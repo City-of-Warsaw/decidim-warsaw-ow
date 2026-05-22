@@ -1,0 +1,71 @@
+<% add_decidim_page_title(t("user_messages.show.title", scope: "decidim.volunteering.offers")) %>
+<% add_decidim_page_title(t("page_title", scope: "decidim.volunteering.offers.user_applications")) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: t("page_title", scope: "decidim.volunteering.offers.user_applications") } %>
+  <div class="container py-12">
+    <div class="grid grid-cols gap-y-6 lg:grid-cols-[auto_1fr] lg:gap-10 items-start">
+      <div class="lg:w-[267px]">
+        <%= link_to messages_individual_user_applications_path(application_id: @application.id), class: "ow-link ow-button-icon" do %>
+          <%= ow_icon "arrow-left", class: "w-3 h-3" %>
+          <%= t("user_messages.show.back_to_messages", scope: "decidim.volunteering.offers") %>
+        <% end %>
+      </div>
+      <div class="grid grid-cols-1 gap-y-6">
+        <button id="manage-application-button" class="w-full bg-primary-50 rounded-md p-3 mb-4 flex justify-between items-center lg:hidden">
+          <%= t("manage_offer", scope: "decidim.volunteering.offers.user_applications") %>
+        </button>
+        <%= render partial: "decidim/shared/user_application_header", locals: { application: application } %>
+        <section id="message-details" class="flex flex-col lg:border lg:border-neutral-50 rounded-md lg:py-6 lg:px-8 gap-8">
+          <div class="message-header">
+            <h2 class="h5 mb-8"><%= @message.title %></h2>
+            
+            <dl class="key-value-list">
+              <div class="key-value-list__row">
+                <dt class="key-value-list__label"><%= t("user_messages.show.sender", scope: "decidim.volunteering.offers") %>:</dt>
+                <dd class="key-value-list__value"><%= message_sender_name(@message) %></dd>
+              </div>
+              <div class="key-value-list__row">
+                <dt class="key-value-list__label"><%= t("user_messages.show.context", scope: "decidim.volunteering.offers") %>:</dt>
+                <dd class="key-value-list__value"><%= decidim_sanitize message_scope_with_context(@message) %></dd>
+              </div>
+              <div class="key-value-list__row">
+                <dt class="key-value-list__label"><%= t("user_messages.show.sent_at", scope: "decidim.volunteering.offers") %>:</dt>
+                <dd class="key-value-list__value"><%= l(@message.created_at) %></dd>
+              </div>
+              <div class="key-value-list__row">
+                <dt class="key-value-list__label"><%= t("user_messages.show.content", scope: "decidim.volunteering.offers") %>:</dt>
+                <dd class="key-value-list__value"><%= simple_format(h(@message.content)) %></dd>
+              </div>
+            </dl>
+          </div>
+
+          <% if current_tab == :received %>
+            <% unless @message.allow_reply? %>
+              <span class="disclaimer bg-warning-50 max-w-[700px] py-3 font-medium">
+                <%= t("user_messages.show.reply_not_allowed", scope: "decidim.volunteering.offers") %>
+              </span>
+            <% end %>
+
+            <% unless can_reply_to_message?(@message) %>
+              <% reason = cannot_reply_reason(@message) %>
+              <% if reason && reason != :reply_not_allowed && reason != :not_recipient && reason != :cannot_reply_to_self %>
+                <span class="disclaimer bg-warning-50 max-w-[700px] py-3 font-medium">
+                  <%= t("user_messages.show.cannot_reply.#{reason}", scope: "decidim.volunteering.offers") %>
+                </span>
+              <% end %>
+            <% end %>
+
+            <% if can_reply_to_message?(@message) %>
+              <div class="flex justify-end">
+                <%= link_to t("user_messages.show.reply", scope: "decidim.volunteering.offers"),
+                            message_reply_individual_user_applications_path(application_id: application.id, id: @message.id, tab: @current_tab),
+                            class: "ow-button ow-button-outline" %>
+              </div>
+            <% end %>
+          <% end %>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>

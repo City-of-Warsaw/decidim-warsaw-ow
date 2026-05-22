@@ -1,0 +1,457 @@
+@import "../../questionnaire_form_creator";
+
+.form-actions {
+  @apply @container;
+
+  &__inner {
+    @apply flex flex-col @xl:flex-row grid-cols-1 gap-y-2 bg-white w-full flex-wrap justify-between gap-4 px-6 py-4;
+
+    a,
+    button {
+      @apply grow @3xl:grow-0;
+    }
+
+    span button {
+      @apply grow;
+    }
+
+    > * {
+      @apply flex flex-1 @3xl:basis-auto @3xl:grow-0;
+
+      &.button-wrapper {
+        @apply basis-full @3xl:basis-auto;
+      }
+    }
+
+    span {
+      @apply @3xl:ml-auto;
+    }
+  }
+}
+
+label [data-tooltip] {
+    @apply fill-black size-5 ml-0.5 inline-flex justify-center items-center align-text-bottom;
+}
+
+.item_show__wrapper {
+    @apply px-4 py-8 lg:p-8;
+}
+
+.form_card {
+    @apply p-6;
+}
+
+.form__wrapper {
+    @apply @container;
+}
+
+.registration-extra-data {
+  @apply hidden;
+}
+
+.hide-smalls small {
+  display: none !important;
+}
+
+.layout-content__container {
+  @apply pb-2;
+}
+
+/* All matching elements get the default spacing */
+.layout-content .form__wrapper .row .columns,
+.layout-content .form__wrapper .row.column {
+  @apply py-[40px] my-0;
+
+  > *:first-child {
+    @apply mt-0;
+  }
+
+  > *:last-child {
+    @apply mb-0;
+  }
+}
+
+/* Override for only the first matching element */
+.layout-content .form__wrapper .row .columns:first-of-type,
+.layout-content .form__wrapper .row.column:first-of-type {
+  @apply pb-[40px] my-0 py-0;
+}
+
+.layout-content__container-sidebar {
+  @apply pb-2;
+}
+
+.ow-checkbox-wrapper {
+  svg {
+    z-index: 0 !important;
+  }
+}
+
+button.tutorial-btn {
+  @apply border border-primary-800 hover:border-primary-800;
+}
+
+.label-required span {
+  @apply text-error-600;
+}
+
+.item_show__wrapper {
+  @apply bg-transparent;
+}
+
+.item__edit {
+  @apply mb-0;
+}
+
+.item__edit-form .row {
+  @apply px-0;
+}
+
+@media (max-width: 1024px) {
+  .item__edit-1col {
+    @apply grid-cols-[100%];
+  }
+}
+
+.item__edit-form .card {
+  @apply border-0 rounded-none xl:rounded-lg;
+}
+
+.form__wrapper {
+  @apply pb-0 gap-0;
+}
+
+// input[type="radio"] {
+//   @apply appearance-none w-[18px] h-[18px] cursor-pointer aspect-[1/1] rounded-[50%] border-2 border-solid border-[gray] checked:bg-transparent checked:border-[7px] checked:border-solid checked:border-[black];
+//   -webkit-appearance: none;
+//   -moz-appearance: none;
+// }
+
+h3 {
+  @apply text-neutral-600 font-[normal] mt-1.5;
+}
+
+.title_input {
+  outline: none;
+}
+
+.card {
+  .card-section {
+    .answer_option {
+      .label--tabs {
+        label {
+          color: theme('colors.neutral.800') !important;
+          font-size: theme('fontSize.md') !important;
+          font-weight: normal;
+        }
+      }
+    }
+  }
+}
+
+
+.row.column.registration_question {
+  padding-bottom: 16px !important;
+  padding-top: 0 !important;
+
+  .label--tabs {
+    label {
+      color: theme('colors.neutral.800') !important;
+      font-size: theme('fontSize.md') !important;
+      font-weight: normal;
+    }
+  }
+
+  label {
+    color: theme('colors.neutral.800') !important;
+    font-size: theme('fontSize.md') !important;
+    font-weight: normal;
+  }
+
+  input[type="text"] {
+    @apply bg-neutral-5 min-h-[46px] border-neutral-100;
+  }
+
+  select {
+    @apply bg-neutral-5 min-h-[46px] border-neutral-100;
+  }
+}
+
+.ow-form {
+
+  .label-required {
+    @apply w-auto h-auto;
+  }
+  .categories {
+    .form-error {
+      @apply col-span-full;
+    }
+  }
+}
+
+.location-address {
+
+  .input-character-counter {
+    @apply mt-0;
+
+    &__container {
+      @apply hidden;
+    }
+  }
+}
+
+#offer-form .row.column {
+  fieldset {
+    @apply min-w-0;
+  }
+
+  .group_count,
+  .location {
+    label {
+      color: theme('colors.neutral.600') !important;
+      font-size: theme('fontSize.sm') !important;
+      font-weight: normal;
+    }
+
+    input[type="text"] {
+      @apply bg-neutral-5 min-h-[46px] border-neutral-100;
+    }
+
+    select {
+      @apply bg-neutral-5 min-h-[46px] border-neutral-100;
+    }
+  }
+
+  .columns-datepicker {
+    label {
+      color: theme('colors.neutral.600') !important;
+      font-size: theme('fontSize.sm') !important;
+      font-weight: normal !important;
+    }
+
+    .datepicker__date-column input[type="text"] {
+      @apply text-center bg-neutral-5 placeholder:text-neutral-400;
+    }
+
+    .datepicker__calendar-button {
+      @apply left-2 right-auto;
+    }
+
+    .datepicker__calendar-button svg {
+      @apply w-[18px] h-[18px] fill-neutral-400;
+    }
+
+  }
+
+  .single_radio {
+    @apply flex items-center;
+    label {
+      color: theme('colors.neutral.600') !important;
+      font-size: theme('fontSize.md') !important;
+      font-weight: normal !important;
+      text-align: center;
+    }
+
+    input[type=radio],
+    input[type=checkbox] {
+      @apply mt-0;
+    }
+  }
+
+  .all_districts {
+    @apply flex m-0;
+
+    .form__wrapper-checkbox-label {
+      @apply mt-0;
+    }
+
+    label {
+      @apply text-neutral-600 !text-md cursor-pointer;
+    }
+
+    input[type=checkbox] {
+      @apply mt-0;
+    }
+  }
+
+  .label--tabs {
+    label {
+      color: theme('colors.neutral.600') !important;
+      font-size: theme('fontSize.md') !important;
+      font-weight: normal !important;
+    }
+
+    label[for="offer_engagement_time_guidelines"] {
+      @apply hidden;
+    }
+
+    label[for="offer_description"] {
+      @apply hidden;
+    }
+  }
+
+  .tabs-content input[type="text"] {
+    @apply bg-neutral-5;
+  }
+
+
+  label {
+    color: theme('colors.primary.800');
+    font-size: theme('fontSize.lg') !important;
+    font-weight: normal;
+  }
+
+  .form__wrapper {
+    &-checkbox-label,
+    &-radio-label {
+      font-size: theme('fontSize.md') !important;
+    }
+  }
+
+  .recipients,
+  .categories,
+  .text_input {
+    .form__wrapper {
+      &-checkbox-label,
+      &-radio-label {
+        font-size: theme('fontSize.md') !important;
+      }
+    }
+  }
+
+  .form__wrapper {
+    &-checkbox-label,
+    &-radio-label {
+      color: theme('colors.neutral.600') !important;
+      font-weight: normal !important;
+      margin-top: 1rem;
+
+      input[type=radio],
+      input[type=checkbox] {
+        margin-top: 0 !important;
+      }
+    }
+  }
+
+  .upload-modal__files-container > :not([hidden]) ~ :not([hidden]) {
+    @apply mt-0;
+  }
+}
+
+.errors {
+  color: red;
+  font-style: italic;
+}
+
+.publication-methods,
+.extra-benefits {
+  display: none;
+}
+
+.form-creator-bar {
+  @apply flex gap-1 p-4 lg:gap-8 lg:p-6 bg-neutral-25 border-neutral-50 items-center w-full;
+
+  &.invalid {
+    @apply border-2 border-[red];
+  }
+}
+
+.item__edit-form .card-divider .questionnaire-question-type-icon > svg {
+  @apply w-5 h-auto inline-flex;
+}
+
+.restricted-text-width {
+    @apply max-w-[700px];
+}
+
+.restricted-controls-width {
+    @apply max-w-[724px];
+}
+
+.ow-radio-group {
+    @apply grid grid-cols-1 gap-x-2 flex-grow;
+
+    &--two-cols {
+        @apply lg:@2xl:grid-cols-2 lg:@2xl:gap-x-4;
+    }
+
+    &--three-cols {
+        @apply lg:@2xl:grid-cols-3 lg:@2xl:gap-x-4;
+    }
+}
+
+.steps {
+  @apply py-3 px-4 flex justify-center items-center gap-x-2 rounded-t-lg bg-tertiary-50 text-neutral-800 overflow-x-auto xl:mb-[18px] xl:bg-white xl:rounded-lg xl:justify-between;
+
+  &__counter {
+    @apply flex items-center justify-center shrink-0 py-1 px-2 text-primary-800 bg-neutral-25 rounded xl:rounded-full xl:p-0 xl:size-6;
+  }
+
+  &__step {
+    @apply max-xl:hidden flex items-center gap-x-2 gap-y-1 relative bg-inherit last-of-type:after:content-none xl:p-2;
+
+    &.active {
+      @apply text-primary-800;
+
+      .steps {
+        &__counter {
+          @apply bg-tertiary-800;
+        }
+      }
+    }
+
+    &.current {
+      @apply flex;
+
+      .steps {
+        &__label {
+          @apply font-medium;
+        }
+      }
+    }
+
+    &::after {
+      @apply xl:content-[''] absolute w-full max-w-[77px] top-1/2 -translate-y-1/2 left-full h-px bg-neutral-25;
+    }
+  }
+
+  &__step-index {
+    @apply font-semibold xl:font-normal;
+  }
+
+  &__total-steps {
+    @apply xl:hidden;
+  }
+}
+
+[data-dialog="questionnaire-form-creator-modal"] [data-dialog-container] {
+  @apply grid-cols-1;
+
+  > :last-child {
+    @apply col-span-full col-start-1;
+  }
+}
+
+
+
+.layout-content .ow-form.offers_form {
+  input[type=date],
+  input[type=datetime-local],
+  input[type=email],
+  input[type=month],
+  input[type=number],
+  input[type=password],
+  input[type=search],
+  input[type=tel],
+  input[type=text],
+  input[type=time],
+  input[type=url],
+  input[type=week],
+  select,
+  textarea {
+    &:not(.reset-defaults) {
+      @apply bg-neutral-5 border-neutral-400 placeholder:text-neutral-400;
+
+    }
+  }
+}

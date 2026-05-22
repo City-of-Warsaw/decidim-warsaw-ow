@@ -1,0 +1,23 @@
+<% if @resource.confirmed? && @resource.unconfirmed_email.present? %>
+  <%# Email change confirmation %>
+  <%= t("decidim.volunteering.mailer.greeting") %>
+
+  <%= t('.email_change.intro') %>
+
+  <%= t('.email_change.instruction') %>
+
+  <%= confirmation_url(@resource, confirmation_token: @token) %>
+
+  <%= t('.email_change.ignore_info') %>
+<% else %>
+  <%# New account confirmation %>
+  <% if @resource.roles.include?('vplat_volunteer') %>
+    <% if @resource.additional_data&.is_adult? %>
+      <%= render partial: "volunteer_adult_account_confirmation" %>
+    <% else %>
+      <%= render partial: "volunteer_minor_account_confirmation" %>
+    <% end %>
+  <% else %>
+    <%= render partial: "account_confirmation" %>
+  <% end %>
+<% end %>

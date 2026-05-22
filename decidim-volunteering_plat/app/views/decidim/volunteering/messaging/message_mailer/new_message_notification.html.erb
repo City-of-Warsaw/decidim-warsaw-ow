@@ -1,0 +1,20 @@
+<%# frozen_string_literal: true %>
+
+<%= content_for :subject, @subject %>
+
+<p class="email-greeting">
+  <%= t("decidim.volunteering.messaging.mailer.new_message_notification.greeting") %>
+</p>
+
+<p>
+  <%= t("decidim.volunteering.messaging.mailer.new_message_notification.intro", sender: @message.sender.name) %>
+</p>
+
+<blockquote><%= simple_format(@message.content) %></blockquote>
+
+<% if @message.allow_reply %>
+  <p>
+    <%= t("decidim.volunteering.messaging.mailer.new_message_notification.reply_cta_html",
+          login_link: decidim.root_url(host: @organization.host)).html_safe %>
+  </p>
+<% end %>

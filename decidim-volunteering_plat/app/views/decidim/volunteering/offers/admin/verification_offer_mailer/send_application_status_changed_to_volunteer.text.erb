@@ -1,0 +1,7 @@
+<%= t("decidim.volunteering.offers.mailer.volunteer_application_status_changed.greeting") %>
+
+<%= t("decidim.volunteering.offers.mailer.volunteer_application_status_changed.intro", 
+      offer_title: @offer_title, 
+      status: t("decidim.volunteering.offers.mailer.volunteer_application_status_changed.statuses.#{@application_status}")) %>
+
+<%= t("decidim.volunteering.offers.mailer.volunteer_application_status_changed.application_link") %>

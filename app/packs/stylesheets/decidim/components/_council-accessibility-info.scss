@@ -1,0 +1,25 @@
+.council-accessibility {
+
+    .container {
+        @apply max-w-[1182px];
+    }
+
+    a [data-external-link="true"] svg {
+        @apply absolute top-4 right-4 size-[18px];
+    }
+
+    .council-accessibility {
+
+        &__tiles {
+            @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0;
+        }
+
+        &__tile {
+            @apply flex p-0 min-h-60 m-0 relative;
+        }
+
+        &__tile-link {
+            @apply p-6 flex flex-col w-full h-full items-start justify-center flex-1 text-lg rounded outline-offset-4 bg-primary-800 text-white hover:text-neutral-25 hover:bg-primary-600;
+        }
+    }
+}

@@ -1,0 +1,38 @@
+<% add_decidim_page_title(t("volunteering_offers_categories", scope: "decidim.admin.titles")) %>
+
+<div class="card" id="categories">
+    <div class="item_show__header">
+  </div>
+  <div class="table-scroll">
+    <table class="table-list">
+      <thead>
+        <tr>
+          <th>
+            <%= t("models.categories.fields.title", scope: "decidim.volunteering.admin") %>
+          </th>
+          <th>
+            <%= t("models.categories.fields.created_at", scope: "decidim.volunteering.admin") %>
+          </th>
+          <th class="actions"><%= t("actions.title", scope: "decidim.volunteering.admin") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @categories.each do |category| %>
+          <tr>
+            <td>
+              <%= translated_attribute(category.title) %>
+            </td>
+            <td class="table-list__date">
+              <%= l(category.created_at, format: :short) %>
+            </td>
+            <td class="table-list__actions">
+              <%= render_update_category_action_button(category) %>
+              <%= render_destroy_category_action_button(category) %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= decidim_paginate @categories %>
+</div>

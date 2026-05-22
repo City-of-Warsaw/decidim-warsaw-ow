@@ -1,0 +1,137 @@
+<div class="form__wrapper">
+    <div class="pt-4">
+        <div class="row column list-subscription--user-picker">
+            <%= f.select :user_type,
+                options_for_select(f.object.user_types.map {|key, value| [ t(key, scope: "decidim.admin.bulletin.lists.subscriptions.form"), key]}),
+                { label: t("user_type", scope: "decidim.admin.bulletin.lists.subscriptions.form"), value: "existing_user_option" }
+            %>
+        </div>
+        
+        <!-- Existing User Section -->
+        <div class="row column list-subscription--user-picker" id="existing-user-section">
+            <% prompt_options = { 
+                url: decidim_admin.user_entities_organization_url, 
+                placeholder: t("select_user", scope: "decidim.admin.bulletin.lists.subscriptions.form")
+            } %>
+              <% options = { 
+                multiple: false,
+                label: t("existing_user", scope: "decidim.admin.bulletin.lists.subscriptions.form")
+            } %>
+            <%= f.autocomplete_select(:user_id, f.object.user().presence, options, prompt_options) do |user|
+                { value: user.id, label: "#{user.name} (@#{user.nickname})" }
+            end %>
+        </div>
+        
+        <!-- External User Section -->
+        <div id="external-user-section">
+            <div class="row column">
+                <%= f.email_field :email, label: t("email", scope: "decidim.admin.bulletin.lists.subscriptions.form"), disabled: f.object.user_type == 'existing_user_option' || f.object.user_type == nil %>
+            </div>
+        </div>
+        
+        <!-- Bulk Import Section -->
+        <div id="bulk-import-section" style="display: none;">
+            <div class="row column">
+                <%= f.text_area :bulk_emails_text, 
+                    label: t("bulk_emails_text", scope: "decidim.admin.bulletin.lists.subscriptions.form"),
+                    help_text: t("bulk_emails_text_help", scope: "decidim.admin.bulletin.lists.subscriptions.form"),
+                    rows: 8,
+                    placeholder: t("bulk_emails_text_placeholder", scope: "decidim.admin.bulletin.lists.subscriptions.form") %>
+            </div>
+            <div class="row column">
+                <%= f.file_field :bulk_emails_file, 
+                    label: t("bulk_emails_file", scope: "decidim.admin.bulletin.lists.subscriptions.form"),
+                    help_text: t("bulk_emails_file_help", scope: "decidim.admin.bulletin.lists.subscriptions.form"),
+                    accept: ".csv,.txt" %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="application/javascript">
+    const user_type_field = document.getElementById('list_subscription_user_type');
+    const existing_user_section = document.getElementById('existing-user-section');
+    const external_user_section = document.getElementById('external-user-section');
+    const bulk_import_section = document.getElementById('bulk-import-section');
+    
+    const handleExistingUserType = () => {
+        const existing_user_autocomplete_field = document.querySelector("div[data-autocomplete-for='user_id'] input.autocomplete-input");
+        const existing_user_autocomplete_label_field = document.querySelector("div[data-autocomplete-for='user_id'] span.autocomplete__selected-item");
+        const existing_user_field = document.getElementsByName("list_subscription[user_id]")[0];
+        const email_fields = document.getElementsByName("list_subscription[email]");
+        email_fields.forEach(element => {
+            element.value = '';
+            element.setAttribute("disabled", "disabled");
+        });
+        existing_user_autocomplete_field.disabled = false;
+        
+        // Show/hide sections
+        existing_user_section.style.display = 'block';
+        external_user_section.style.display = 'block';
+        bulk_import_section.style.display = 'none';
+    }
+    
+    const handleExternaluserType = () => {
+        const existing_user_autocomplete_field = document.querySelector("div[data-autocomplete-for='user_id'] input.autocomplete-input");
+        const existing_user_autocomplete_label_field = document.querySelector("div[data-autocomplete-for='user_id'] span.autocomplete__selected-item");
+        const existing_user_field = document.getElementsByName("list_subscription[user_id]")[0];
+        const email_fields = document.getElementsByName("list_subscription[email]");
+        email_fields.forEach(element => {
+            element.removeAttribute('disabled');
+        });
+        existing_user_autocomplete_field.disabled = true;
+        existing_user_autocomplete_field.value = '';
+        existing_user_autocomplete_label_field.innerText = '';
+        existing_user_field.value = '';
+        
+        // Show/hide sections
+        existing_user_section.style.display = 'none';
+        external_user_section.style.display = 'block';
+        bulk_import_section.style.display = 'none';
+    }
+    
+    const handleBulkImportType = () => {
+        const existing_user_autocomplete_field = document.querySelector("div[data-autocomplete-for='user_id'] input.autocomplete-input");
+        const existing_user_autocomplete_label_field = document.querySelector("div[data-autocomplete-for='user_id'] span.autocomplete__selected-item");
+        const existing_user_field = document.getElementsByName("list_subscription[user_id]")[0];
+        const email_fields = document.getElementsByName("list_subscription[email]");
+        
+        // Disable single user fields
+        email_fields.forEach(element => {
+            element.value = '';
+            element.setAttribute("disabled", "disabled");
+        });
+        existing_user_autocomplete_field.disabled = true;
+        existing_user_autocomplete_field.value = '';
+        existing_user_autocomplete_label_field.innerText = '';
+        existing_user_field.value = '';
+        
+        // Show/hide sections
+        existing_user_section.style.display = 'none';
+        external_user_section.style.display = 'none';
+        bulk_import_section.style.display = 'block';
+    }
+    
+    if(user_type_field) {
+        user_type_field.addEventListener('change', function() {
+            console.log('User type changed to:', this.value);
+   
+            if("existing_user_option" == this.value) {
+                handleExistingUserType();
+            } else if("external_user_option" == this.value) {
+                handleExternaluserType();
+            } else if("bulk_import_option" == this.value) {
+                handleBulkImportType();
+            }
+        });
+        
+        // Initialize proper state on page load
+        if(user_type_field.value == "bulk_import_option") {
+            handleBulkImportType();
+        } else if(user_type_field.value == "external_user_option") {
+            handleExternaluserType();
+        } else {
+            handleExistingUserType();
+        }
+    }
+</script>

@@ -1,0 +1,105 @@
+<% add_decidim_page_title(t("offer_changes", scope: "decidim.admin.titles")) %>
+
+<style>
+  .locale-version {
+    margin-bottom: 4px;
+    padding: 4px 8px;
+    background: #f8fafc;
+    border-radius: 3px;
+    border-left: 3px solid #e2e8f0;
+    font-size: 14px;
+  }
+  
+  .changes-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  
+  .changes-separator {
+    text-align: center;
+    color: #6b7280;
+    font-weight: 600;
+  }
+  
+  .change-content {
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+  }
+  
+  .empty-value {
+    color: #9ca3af;
+    font-style: italic;
+  }
+</style>
+
+<%
+def format_diff_value(value, key, type = nil)
+  return content_tag(:span, '-', class: 'empty-value') if value.blank?
+  
+  # Handle i18n fields
+  if value.is_a?(Hash) && type == :i18n
+    content = []
+    value.each do |locale, text|
+      next if text.blank?
+      content << content_tag(:div, class: 'locale-version') do
+        content_tag(:strong, "#{locale.upcase}:") + " #{text}"
+      end
+    end
+    return content.join.html_safe if content.any?
+    return content_tag(:span, '-', class: 'empty-value')
+  end
+  
+  # Handle special question field
+  if key.to_sym == :questions && value.respond_to?(:questions)
+    return content_tag(:ol, class: 'answer-questionnaire__step') do
+      value.questions.any? ? cell(
+        "decidim/forms/question_readonly",
+        collection: value.questions,
+        indexed_items: value.questions.map(&:id)
+      ) : content_tag(:span, '-', class: 'empty-value')
+    end
+  end
+  
+  # Default handling
+  simple_format(value.to_s)
+end
+%>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("offer_changes", scope: "decidim.admin.titles") %>
+  </h1>
+</div>
+<% if offer.parent_offer.drafts.any? %>
+  <div class="card">
+    <div class="changes-grid mb-4">
+      <div class="h5"><%= t("before", scope: "decidim.admin.volunteering.offer_changes") %>
+        <% if offer.parent_offer.verified_at.present? %>
+          <%= t("with_date", scope: "decidim.admin.volunteering.offer_changes", date: l(offer.parent_offer.verified_at)) %>
+        <% else %>
+          <%= t("not_verified_yet", scope: "decidim.admin.volunteering.offer_changes", default: "") %>
+        <% end %>
+      </div>
+      <div class="changes-separator">|</div>
+      <div class="h5"><%= t("after", scope: "decidim.admin.volunteering.offer_changes") %></div>
+    </div>
+    <% Decidim::Volunteering::Offers::DiffRenderer.new(offer.parent_offer.drafts.first).diff.each do |key, diff| %>
+      <div class="mb-6">
+        <h5 class="bg-neutral-50 mb-3 px-3 py-2 font-semibold text-gray-700"><%= diff[:label] %></h5>
+        <div class="changes-grid">
+          <div class="change-content">
+            <%= format_diff_value(diff[:old_value], key, diff[:type]) %>
+          </div>
+          <div class="changes-separator">→</div>
+          <div class="change-content">
+            <%= format_diff_value(diff[:new_value], key, diff[:type]) %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

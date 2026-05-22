@@ -1,0 +1,12 @@
+<div class="user-language row column">
+  <div class="flex flex-col lg:flex-row gap-4">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 flex-grow">
+      <%= form.select :language, select_languages, { include_blank: t("select_language") } %>
+      <%= form.select :language_proficiency_level, select_language_levels, { include_blank: t("select_language_proficiency_level") } %>
+    </div>
+    <button class="button button__sm button__transparent-secondary mt-[17px] h-9 remove-language basis-full lg:basis-auto" type="button">
+      <%= t("decidim.accounts.remove") %>
+    </button>
+  </div>
+  <%= form.hidden_field :deleted %>
+</div>

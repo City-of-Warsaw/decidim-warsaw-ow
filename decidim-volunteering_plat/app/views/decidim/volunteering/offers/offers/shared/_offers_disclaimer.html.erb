@@ -1,0 +1,8 @@
+<% if current_locale != default_locale %>
+  <div class="disclaimer disclaimer--tertiary mb-4 max-w-full">
+    <p class="disclaimer__title"><%= t("offers_list_disclaimer.title", scope: "decidim.volunteering.offers") %></p>
+    <div class="disclaimer__content">
+      <p><%= t("offers_list_disclaimer.message", scope: "decidim.volunteering.offers") %></p>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,19 @@
+#notifications {
+    .notification {
+        &__wrapper {
+            @apply flex-col md:flex-row;
+        }
+
+        &__snippet {
+            &-content {
+                >* {
+                    @apply mb-4;
+                }
+                
+                a {
+                    @apply inline-block rounded-lg px-1.5 font-medium text-primary-800 underline underline-offset-2 hover:text-primary-400 focus:outline-primary-600 disabled:cursor-not-allowed disabled:text-primary-200 p-0;
+                }
+            }
+        }
+    }
+}

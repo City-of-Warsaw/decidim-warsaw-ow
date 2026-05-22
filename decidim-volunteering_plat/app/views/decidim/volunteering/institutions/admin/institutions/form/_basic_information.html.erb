@@ -1,0 +1,122 @@
+<section>
+  <h3 class="h5 text-neutral-800 mb-4"><%= t("decidim.admin.institutions.form.basic_info") %></h3>
+  <div class="card-section mt-8">
+    <div class="row">
+      <div class="columns">
+        <% isBranch = @institution.is_branch ? t("branch", scope: "decidim.volunteering.registration.organizations.options.is_branch") : t("main", scope: "decidim.volunteering.registration.organizations.options.is_branch") %>
+        <%= f.hidden_field :is_branch %>
+        <label>
+          <%= t("is_branch_select", scope: "decidim.volunteering.registration.organizations.placeholders") %>
+          <input autocomplete="off" value="<%= isBranch %>" type="text" name="institution[is_branch_readonly]" readonly />
+        </label>
+      </div>
+      <div class="columns">
+        <div class="flex items-end gap-4">
+          <%= f.text_field :regon, required: true, label_options: { class: "flex-grow" } %>
+          <button id="get-gus-data-button-main"
+                  type="button"
+                  class="get-gus-data-button ow-button ow-button-outline ow-button-outline-primary mt-2"
+                  data-rate-limit-msg="<%= t('gus.rate_limit_exceeded', scope: 'decidim.volunteering.registration.organizations.labels') %>">
+            <%= t("decidim.admin.institutions.form.regon.fill_up_data") %>
+          </button>
+        </div>
+      </div>
+      <div class="columns">
+        <%= render partial: "gus_readonly", locals: {
+          f:,
+          type: "text",
+          name: "name",
+          placeholder: t("name", scope: "decidim.volunteering.registration.organizations.placeholders"),
+          label: t("full_name", scope: "decidim.volunteering.registration.organizations.labels")
+        } %>
+      </div>
+      <div class="columns">
+        <%= f.text_field :short_name %>
+      </div>
+      <div class="columns">
+        <%= render partial: "gus_readonly", locals: {
+          f:,
+          type: "text",
+          name: "nip",
+          placeholder: t("nip", scope: "decidim.volunteering.registration.organizations.placeholders"),
+          label: t("nip", scope: "decidim.volunteering.registration.organizations.labels")
+        } %>
+      </div>
+      <div class="columns">
+        <%= f.text_field :krs %>
+      </div>
+      <div class="columns">
+        <%= render partial: "gus_readonly", locals: {
+          f:,
+          type: "textarea",
+          name: "legal_form",
+          placeholder: t("legal_form", scope: "decidim.volunteering.registration.organizations.placeholders"),
+          label: t("legal_form", scope: "decidim.volunteering.registration.organizations.labels")
+        } %>
+      </div>
+      <% if @institution.is_branch %>
+        <div class="columns">
+          <%= f.text_field :street_name, required: true %>
+        </div>
+        <div class="columns">
+          <%= f.text_field :building_no, required: true %>
+        </div>
+        <div class="columns">
+          <%= f.text_field :apartment_no %>
+        </div>
+        <div class="columns">
+          <%= f.text_field :postal_code, required: true %>
+        </div>
+        <div class="columns">
+          <%= f.text_field :city, required: true %>
+        </div>
+      <% else %>
+        <div class="columns">
+          <%= render partial: "gus_readonly", locals: {
+            f:,
+            type: "text",
+            name: "street_name",
+            placeholder: t("street_name", scope: "decidim.volunteering.registration.organizations.placeholders"),
+            label: t("street_name", scope: "decidim.volunteering.registration.organizations.labels")
+          } %>
+        </div>
+        <div class="columns">
+          <%= render partial: "gus_readonly", locals: {
+            f:,
+            type: "text",
+            name: "building_no",
+            placeholder: t("number", scope: "decidim.volunteering.registration.organizations.placeholders"),
+            label: t("building_no", scope: "decidim.volunteering.registration.organizations.labels")
+          } %>
+        </div>
+        <div class="columns">
+          <%= render partial: "gus_readonly", locals: {
+            f:,
+            type: "text",
+            name: "apartment_no",
+            placeholder: t("number", scope: "decidim.volunteering.registration.organizations.placeholders"),
+            label: t("apartment_no", scope: "decidim.volunteering.registration.organizations.labels")
+          } %>
+        </div>
+        <div class="columns">
+          <%= render partial: "gus_readonly", locals: {
+            f:,
+            type: "text",
+            name: "postal_code",
+            placeholder: t("postal_code", scope: "decidim.volunteering.registration.organizations.placeholders"),
+            label: t("postal_code", scope: "decidim.volunteering.registration.organizations.labels")
+          } %>
+        </div>
+        <div class="columns">
+          <%= render partial: "gus_readonly", locals: {
+            f:,
+            type: "text",
+            name: "city",
+            placeholder: t("city", scope: "decidim.volunteering.registration.organizations.placeholders"),
+            label: t("city", scope: "decidim.volunteering.registration.organizations.labels")
+          } %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

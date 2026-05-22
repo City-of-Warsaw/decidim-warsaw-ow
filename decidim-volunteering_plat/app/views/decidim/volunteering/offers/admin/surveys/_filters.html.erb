@@ -1,0 +1,9 @@
+<%= search_form_for(query, url: url_for, class: "filters ow-form") do %>
+  <div class="my-4">
+    <%= cell "decidim/volunteering/shared/search", nil,
+             name: "q[questionnaire_title_cont]",
+             value: params.dig(:q, :questionnaire_title_cont),
+             placeholder: t("offer_surveys.index.search_placeholder", scope: "decidim.volunteering.offers.admin")
+    %>
+  </div>
+<% end %>

@@ -1,0 +1,23 @@
+.resource-card-institution {
+    .resource-card {
+        &__content {
+            @apply @xs:grid-cols-[auto_minmax(0,1fr)] @2xl:grid-cols-[auto_minmax(0,1fr)_auto];
+        }
+
+        &__recommendations {
+            @apply inline-flex gap-1 font-bold;
+        }
+
+        &__recommendations-wrapper {
+            @apply relative text-sm @2xl:text-center;
+        }
+
+        &__type-image {
+            @apply bg-white;
+        }
+
+        .ow-logo-img {
+            @apply bg-inherit;
+        }
+    }
+}

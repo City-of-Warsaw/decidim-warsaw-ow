@@ -1,0 +1,96 @@
+<% add_decidim_page_title(t("add_campaign", scope: "decidim.admin.bulletin.campaigns.index")) %>
+
+<% content_for :breadcrumb_context_menu do %>
+  <div class="process-title-content-breadcrumb-container-right">
+    <%= link_to campaigns_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "arrow-left-line", class: "w-4 h-4" %>
+      <span><%= t("back", scope: "decidim.admin.bulletin") %></span>
+    <% end %>
+  </div>
+<% end %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("add_campaign",   scope: "decidim.admin.bulletin.campaigns.index") %>
+  </h1>
+</div>
+<div class="item__edit item__edit-1col newsletter_campaigns">
+  <div class="item__edit-form">
+    <%= decidim_form_for(
+        @form, 
+        url: campaigns_path,
+        html: { id: "form", class: "form-defaults form campaigns" }) do |f| %>
+            <%= render partial: "form", locals: { f: } %>
+
+            <div class="item__edit-sticky">
+                <div class="item__edit-sticky-container">
+                <%= f.submit t("save_as_draft", scope: "decidim.admin.bulletin.campaigns.create"), class: "button button__sm button__secondary", data: {form_url: create_draft_campaigns_path, form_method: "post"}%>
+                <%= f.submit t("send_test_message", scope: "decidim.admin.bulletin.campaigns.create"), class: "button button__sm button__secondary", data: {form_url:  send_test_email_campaigns_path, form_method: "post"} %>
+                <%= f.submit t("send_campaign", scope: "decidim.admin.bulletin.campaigns.create"), class: "button button__sm button__secondary", data: {form_url: campaigns_path, form_method: "post"} %>
+                </div>
+            </div>
+    <% end %>    
+     <%# Explicity defined outside of for to avoid overriding editor styles by decidim form styles %>
+    <div class="grapejs-editor-container">
+      <label>
+        <%= t("body", scope: "decidim.admin.bulletin.campaigns.form") %>
+        <span aria-hidden="true">*</span>
+      </label>
+      <p class="text-sm">
+          <%= t("variables_description", scope: "decidim.admin.bulletin.campaigns.form") %>
+      </p>
+      <ul class="text-sm pb-4">
+          <li><code> %{unsubscribe_url}</code> - <%= t("variables_options.unsubscribe_url", scope: "decidim.admin.bulletin.campaigns.form") %></li>
+      </ul>
+      <% if @form.errors[:body].any? %>
+        <span class="form-error is-visible mb-2">
+          <%= @form.errors[:body].join(", ") %>
+        </span>
+      <% end %>
+      <div class="grapejs-editor" data-input-element-id="campaign_body"></div>
+    </div>
+  </div>
+
+</div>
+
+
+<script type="application/javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('form');
+        if(!form) {
+            return
+        }
+        const submitButtons = form.querySelectorAll('button[type="submit"]');
+        submitButtons.forEach(button => {
+            button.addEventListener('click', function(event) {
+                // Prevent default form submission
+                event.preventDefault();
+
+                // Check if the form is valid
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                } else {
+                    // Get the value of the clicked button
+                    const form_url = this.dataset["formUrl"];
+                    if(form_url) {
+                        form.action = form_url;
+                    }
+                    const form_method = this.dataset["formMethod"];
+                    if(form_method) {
+                        form.method = form_method;
+                        const methodInput = form.querySelector("input[name='_method']");
+                        if (methodInput) {
+                            methodInput.value = form_method;
+                        }
+                    }
+                    // Submit the form
+                    form.submit();
+                }
+            });
+        });
+    });
+</script>
+
+
+<%= append_javascript_pack_tag "decidim_newsletter" %>
+<%= append_stylesheet_pack_tag "decidim_newsletter" %>

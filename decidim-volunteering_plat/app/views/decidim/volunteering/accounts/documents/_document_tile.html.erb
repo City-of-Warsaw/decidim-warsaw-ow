@@ -1,0 +1,21 @@
+<div id="document-tile-<%= document.id %>" class="document-tile flex flex-row items-center justify-between gap-2 bg-neutral-5 rounded-sm border border-neutral-50 px-3.5 py-4">
+    <div class="flex flex-col gap-3">
+        <h3 id="document-name-<%= document.id %>" class="document-name text-neutral-800 text-lg"><%= document.respond_to?(:name) ? document.name : "Karta pracy" %></h3>
+        <span><%= t("added_date", scope: "decidim.volunteering.offers.user_applications") %> <%= l(document.created_at, format: :short)%></span>
+    </div>
+    <div>
+        <% if document.respond_to?(:offer_file) %>
+            <%= link_to document&.offer_file&.url, class: "ow-button ow-button-outline gap-2", target: "_blank", data: { "external-link": false } do %>
+                <%= ow_icon "download", class: "w-4.5" %>
+                <%= t("download_file", scope: "decidim.volunteering.offers.user_applications") %>
+                <%= document.offer_file&.filename&.to_s&.split('.')&.last&.upcase %>
+            <% end %>
+        <% else %>
+            <%= link_to '#', class: "ow-button ow-button-outline gap-2", target: "_blank", data: { "external-link": false } do %>
+                <%= ow_icon "download", class: "w-4.5" %>
+                <%= t("download_file", scope: "decidim.volunteering.offers.user_applications") %>
+            <% end %>
+        <% end %>
+    </div>
+    <span class="document-date hidden"><%= document.created_at %></span>
+</div>

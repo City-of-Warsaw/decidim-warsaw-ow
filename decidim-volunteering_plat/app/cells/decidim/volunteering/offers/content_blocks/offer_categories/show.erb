@@ -1,0 +1,33 @@
+<section id="<%= component_id %>" class="home__categories">
+  <div class="home__section text-center relative isolate">
+    <h2 class="font-bold text-xl lg:font-normal lg:text-2xl text-neutral-800"><%= t("title", scope:) %></h2>
+    <p class="font-medium lg:font-normal text-lg mt-4 mb-6"><%= t("subtitle", scope:) %></p>
+    <div class="mt-6 mb-14 lg:mt-7 lg:mb-[60px]">
+      <%= switcher %>
+    </div>
+    <div class="relative">
+      <div class="shapes-layer" role="presentation">
+        <%= cell "decidim/volunteering/shared/shape", :ribbon_horizontal %>
+      </div>
+      <%= cell "decidim/volunteering/offers/offer_categories", categories, { type: "individual", id: "individual-offers-#{component_id}" } %>
+      <%= cell "decidim/volunteering/offers/offer_categories", categories, { type: "group", hidden: true, id: "group-offers-#{component_id}" } %>
+    </div>
+
+    <div class="shapes-layer" role="presentation">
+      <%= cell "decidim/volunteering/shared/shape", :rectangle %>
+      <%= cell "decidim/volunteering/shared/shape", :dots %>
+      <%= cell "decidim/volunteering/shared/shape", :ribbon %>
+      <%= cell "decidim/volunteering/shared/shape", :ring %>
+    </div>
+  </div>
+  <script>
+    const categoriesSection = document.getElementById("<%= component_id %>");
+    const switcher = categoriesSection.querySelector("#categories-switcher-<%= component_id %>");
+    const groupOffersList = categoriesSection.querySelector("#group-offers-<%= component_id %>");
+    const individualOffersList = categoriesSection.querySelector("#individual-offers-<%= component_id %>");
+
+    switcher.addEventListener("change", (event) => {
+        [groupOffersList, individualOffersList].forEach(list => list.classList.toggle('hidden', event.target.value !== list.dataset.type))
+    })
+  </script>
+</section>

@@ -1,0 +1,330 @@
+---
+pl:
+    decidim:
+        volunteering:
+            offers:
+                user_applications:
+                    choose_a_tag: Wybierz tag
+                    add_tag: Dodaj tag
+                    page_title: Moje oferty wolontariatu
+                    individual_title: Moje oferty wolontariatu - zgłoszenia indywidualne
+                    groups_title: Moje oferty wolontariatu - zgłoszenia grupowe
+                    individual_subtitle: W tym panelu możesz zarządzać swoim udziałem w wolontariacie w ramach ofert, na które zgłoszenia były przyjmowane przez Miejski Portal Wolontariatu. Nie zobaczysz tu zgłoszeń wysłanych mailowo lub poprzez zewnętrzne formularze.
+                    groups_subtitle: Zgłoszenia grupowe zarządzane są poza portalem. Oczekuj na kontakt od organizatora.
+                    counter_title: Oferty dla osób indywidualnych
+                    groups_counter_title: Oferty dla grup
+                    no_applications: Brak aplikacji
+                    application_date: "Data zgłoszenia"
+                    filters_individuals: Zgłoszenia indywidualne
+                    filters_groups: Zgłoszenia grupowe
+                    all_statuses_text: Wszystkie statusy
+                    status_text: "Status: "
+                    download_pdf: Pobierz
+                    work_card: Karta pracy
+                    statuses:
+                        awaiting: Oczekujący
+                        accepted: Przyjęty
+                        completed: Działania zakończone
+                        rejected: Odrzucony
+                        in_recruitment: W trakcie rekrutacji
+                        resignation: Rezygnacja
+                        submitted: Dostarczono
+                    processed_outside: Zgłoszenie przetwarzane poza portalem
+                    check_details: Sprawdź szczegóły
+                    assign_tag: Przypisz tag
+                    assign_tag_success: Tag został przypisany
+                    assign_tag_success_with_skipped: "Tag został przypisany do %{assigned} wolontariuszy. %{skipped} wolontariuszy pominięto (przekroczono limit tagów)"
+                    assign_tag_cannot: Nie udało się przypisać tagu
+                    assign_position_success: Stanowisko zostało przypisane
+                    assign_position_success_with_skipped: "Stanowisko zostało przypisane do %{assigned} wolontariuszy. %{skipped} wolontariuszy pominięto (przekroczono limit stanowisk)"
+                    assign_position_cannot: Nie udało się przypisać stanowiska
+                    application_not_found: Nie znaleziono aplikacji
+                    tag_not_found: Nie znaleziono tagu lub wybrany tag nie jest przypisany do zgłoszenia
+                    tag_already_assigned: Tag jest już przypisany
+                    delete_tag_success: Tag został usunięty
+                    delete_tag_cannot: Nie udało się usunąć tagu
+                    position_not_found: Nie znaleziono stanowiska lub wybrane stanowisko nie jest przypisane do zgłoszenia
+                    position_already_assigned: Stanowisko jest już przypisane
+                    delete_position_success: Stanowisko zostało usunięte
+                    delete_position_cannot: Nie udało się usunąć stanowiska
+                    choose_a_position: Wybierz stanowisko
+                    assign_position: Przypisz stanowisko
+                    back_to_tags: Powrót do listy tagów
+                    cancel: Anuluj
+                    add_position: Dodaj stanowisko
+                    tag: Tag
+                    send_message: Wyślij wiadomość
+                    export_data: Eksportuj dane
+                    application_form: Podgląd formularza zgłoszeniowego
+                    basic_information: Podstawowe informacje
+                    first_name: Imię
+                    last_name: Nazwisko
+                    birth_date: Data urodzenia
+                    pesel: PESEL
+                    phone_number: Numer telefonu
+                    email: Email
+                    address_information: Informacje adresowe
+                    street: Ulica
+                    building_number: Numer budynku
+                    apartment: Numer lokalu
+                    postal_code: Kod pocztowy
+                    city: Miejscowość
+                    contact_details: Wyświetl informacje kontaktowe
+                    group_details: Informacje o grupie
+                    institution_name: Nazwa organizatora
+                    group_size: Liczebność grupy
+                    group_age_range: Przedział wieku uczestników
+                    language_information: Informacje o językach
+                    volunteer_list: Przejdź do listy przyjętych
+                    actions: Więcej
+                    all: Wszystkie
+                    tags: Tagi
+                    positions: Stanowiska
+                    task_team: Zespół zadaniowy
+                    status_change_confirmation: Czy na pewno chcesz zmienić status aplikacji na
+                    reject_confirmation: Odrzucić zgłoszenie wolontariusza?
+                    reject_confirmation_message: Wolontariusz zostanie poinformowany o odrzuceniu jego zgłoszenia.
+                    reject_confirmation_confirm_button: Potwierdź odrzucenie
+                    send_message_confirmation: Czy na pewno chcesz wysłać wiadomość?
+                    filters: Filtry
+                    mass_actions: Zarządzaj zaznaczonymi
+                    mass_actions_tooltip: Zaznacz co najmniej jedną osobę, aby sprawdzić dostępne opcje
+                    close: Zamknij
+                    add_event: Dodaj wydarzenie
+                    status: Status
+                    position: Stanowiska
+                    clear: Wyczyść
+                    no_tags: Brak
+                    no_positions: Brak
+                    application_history: Historia zgłoszenia
+                    application_preview: Podgląd zgłoszenia
+                    contact_first_name: Imię osoby kontaktowej
+                    contact_last_name: Nazwisko osoby kontaktowej
+                    contact_phone_number: Numer telefonu osoby kontaktowej
+                    contact_email: Email osoby kontaktowej
+                    back_to_offers: Wróć do listy ofert
+                    close_details_tree: Zamknij menu
+                    available_actions: Dostępne akcje
+                    leave_praise: Zostaw pochwałę organizatorowi
+                    hours: Godziny
+                    organization: Organizacja
+                    places: Miejsca
+                    leave_praise_description: "Czy na pewno chcesz zostawić pochwałę organizatorowi?"
+                    offer_resignation: Czy na pewno chcesz zrezygnować?
+                    offer_resignation_confirmation_button: Potwierdź rezygnację
+                    offer_resignation_description: Twoje zgłoszenie zostanie usunięte i stracisz dostęp do informacji o rekrutacji. Tej decyzji nie można cofnąć.
+                    withdraw_organizer_praise: Wycofaj pochwałę organizatora
+                    withdraw_organizer_praise_description: "Czy na pewno chcesz wycofać pochwałę organizatora?"
+                    withdraw_application: Wycofaj zgłoszenie
+                    resign: Rezygnacja
+                    application_resigned: Zrezygnowano z oferty
+                    status_tooltip: "Status „W trakcie rekrutacji” pozwala grupować wolontariuszy, z którymi planujesz dodatkowy kontakt i pozwala udostępniać im wydarzenia – np. zaproszenie na rozmowę lub szkolenie. Użycie statusu jest opcjonalne."
+                    resignation_confirmation: Czy na pewno chcesz zrezygnować z oferty?
+                    confirm_restore: Czy na pewno chcesz przywrócić artykuł?
+                    confirm_archive: Czy na pewno chcesz zarchiwizować artykuł?
+                    confirm_publish: Czy na pewno chcesz opublikować artykuł?
+                    confirm_unpublish: Czy na pewno chcesz cofnąć publikację artykułu?
+                    manage_offer: Zarządzaj ofertą
+                    documents: Moje dokumenty
+                    documents_desc: Tu znajdziesz pliki udostępnione przez organizatora wolontariatu
+                    my_positions: Stanowiska
+                    positions_desc: Stanowiska wybrane przez Ciebie w formularzu zgłoszeniowym mogą zostać zmienione przez organizatora. Pierwotnie wybrane stanowiska znajdziesz w zakładce "Szczegóły zgłoszenia".
+                    work_documents: Dokumenty pracy
+                    generated_documents: Dokumenty wygenerowane
+                    search_documents_placeholder: Szukaj dokumentów po nazwie...
+                    search: Szukaj
+                    clear_search: Wyczyść wyszukiwanie
+                    no_documents_found: "Nie znaleziono dokumentów dla frazy: \"%{search}\""
+                    valid_until: Ważny do
+                    expired: wygasł
+                    file_size: Rozmiar pliku
+                    document_expired: Dokument wygasł
+                    file_not_available: Plik niedostępny
+                    download_error: Nie udało się pobrać dokumentu
+                    document_content_error: Błąd w zawartości dokumentu - nie można wygenerować PDF
+                    document_expired_cannot_download: Dokument wygasł i nie można go pobrać
+                    added_date: Dodano
+                    download_file: Pobierz
+                    download_work_card_pdf: Pobierz
+                    work_card_not_found: Nie znaleziono karty pracy
+                    work_card_not_ready: Karta pracy nie jest gotowa do pobrania (musi być sfinalizowana i zawierać wpisy)
+                    work_card_pdf_error: Błąd podczas generowania PDF karty pracy
+                    work_card_not_downloadable: Karta pracy nie jest jeszcze dostępna do pobrania
+                    document_not_available: Dokument nie jest jeszcze dostępny (organizator musi go udostępnić)
+                    no_documents: Brak dokumentów
+                    details:
+                        details: Szczegóły zgłoszenia
+                        available_events: Dostępne wydarzenia
+                        calendar: Mój kalendarz
+                        messages: Wiadomości
+                        documents: Dokumenty
+                        task_teams: Zespoły zadaniowe
+                        positions: Stanowiska
+                        surveys: Ankiety
+                        institution: Podgląd szczegółów organizacji
+                        offer_preview: Podgląd oferty
+                        expired_offer_tooltip_message: Ta oferta nie jest już dostępna publicznie - organizator zakończył zbieranie zgłoszeń.
+                    status_change: Zmień status na
+                    no_status_change: Brak dostępnych akcji dla wybranych kandydatów
+                    available_events:
+                        title: Dostępne wydarzenia
+                        description: Wydarzenia udostępnione przez organizatora, na które możesz się zapisać.
+                        multiple_time_slots: Dostępnych kilka przedziałów czasowych
+                        available_places: "Wolnych miejsc: %{count}"
+                        no_places: Brak wolnych miejsc
+                        details_and_register: Szczegóły i zapis
+                        no_places_available: Brak miejsc
+                        no_events_title: Brak dostępnych wydarzeń
+                        no_events_description: Obecnie nie ma wydarzeń dostępnych do zapisów. Sprawdź ponownie później lub skontaktuj się z organizatorem.
+                    calendar:
+                        back_to_calendar: Wróć do wydarzeń w kalendarzu
+                        title: Mój kalendarz
+                        description: Tu znajdziesz wybrane przez Ciebie wydarzenia
+                        past_events:
+                            back_to_past_events: Wróć do listy minionych wydarzeń
+                            description: Tu znajdziesz wybrane przez Ciebie, zakończone wydarzenia.
+                            no_events:
+                                description: Brak minionych wydarzeń w ramach tej oferty. Po zakończeniu wydarzenia, w którym weźmiesz udział, pojawi się ono tutaj.
+                                title: Brak wydarzeń
+                        registered: Zapisany
+                        status:
+                            upcoming: Nadchodzące
+                            in_progress: W trakcie
+                        multiple_blocks:
+                            one: "Zapisany na %{count} blok"
+                            few: "Zapisany na %{count} bloki"
+                            many: "Zapisany na %{count} bloków"
+                            other: "Zapisany na %{count} bloków"
+                        registered_on: Zapisano dnia
+                        registered_blocks: Zapisane bloki
+                        view_details: Szczegóły
+                        no_events_title: Brak zapisanych wydarzeń
+                        no_events_description: Nie bierzesz udziału w żadnych nadchodzących wydarzeniach. Sprawdź dostępne wydarzenia w sekcji powyżej.
+                        tabs:
+                            past_events: Minione wydarzenia
+                            upcoming_events: Nadchodzące wydarzenia
+                    my_task_teams:
+                        back_to_task_teams: Wróć do listy zespołów
+                        contact_leader: Napisz do lidera
+                        contact_coordinator: Napisz do koordynatora
+                        helper_text: Grupują wolontariuszy według obszaru działania.
+                        leader_confirm:
+                            confirm_button: OK
+                            message_row_1: Organizator oferty %{offer_title}, w której jesteś wolontariuszem, mianował Cię liderem zespołu zadaniowego %{team_name}.  Lider zespołu ma możliwość wyświetlenia jego członków oraz kontaktowania się z nimi.
+                            message_row_2: Jako lider otrzymujesz dostęp do danych osobowych innych wolontariuszy w zespole zadaniowym.
+                            message_row_3: Aby uzyskać więcej informacji o Twoich nowych zadaniach lub zrezygnować z roli lidera, skontaktuj się z organizatorem oferty.
+                            title: Uzyskanie statusu lidera
+                        leader_indicator_text: W tym zespole posiadasz status lidera.
+                        leader_explanation: Status lidera w zespole zadaniowym pozwala na wyświetlanie listy przypisanych osób i kontaktowanie się z nimi. Więcej informacji znajdziesz u organizatora wolontariatu.
+                        members_list: Lista przypisanych
+                        organizers: Koordynatorzy
+                        show:
+                            assigned_members_list: Lista przypisanych osób
+                            fields:
+                                email: Adres email
+                                first_name: Imię
+                                last_name: Nazwisko
+                                phone_number: Numer telefonu
+                            leader_disclaimer_text_row_1: Jako lider zespołu zadaniowego otrzymujesz dostęp do danych osobowych innych wolontariuszy w zespole zadaniowym.
+                            leader_disclaimer_text_row_2: Aby uzyskać więcej informacji o roli lidera, skontaktuj się z organizatorem oferty.
+                            send_message: Napisz
+                            send_message_to_leader: Napisz do lidera
+                            send_message_to_all: Napisz do wszystkich
+                        task_team_x: Zespół zadaniowy %{name}
+                        title: Moje zespoły zadaniowe
+                    event_details:
+                        event_details: Szczegóły wydarzenia
+                        event_not_found: Wydarzenie nie zostało znalezione
+                        event_not_found_description: Wydarzenie, którego szukasz, nie istnieje lub nie masz do niego dostępu.
+                        back_to_calendar: Powrót do kalendarza
+                        back_to_events: Wróć do listy dostępnych wydarzeń
+                        view_calendar: Zobacz kalendarz
+                        description: Opis
+                        registration_blocks: Bloki zapisów
+                        single_event_registration: Zapis na wydarzenie
+                        block_description: Opis bloku
+                        time_block: Blok czasowy
+                        capacity: Pojemność
+                        status: Status
+                        actions: Akcje
+                        available: Dostępne
+                        full: Pełne
+                        registered_participants: Zapisani uczestnicy
+                        register: Zapisz się
+                        withdraw: Wypisz się
+                        registering: Zapisywanie...
+                        withdrawing: Wycofywanie...
+                        processing: Przetwarzanie...
+                        registration_successful: Pomyślnie zapisano
+                        withdrawal_successful: Pomyślnie wycofano
+                        registration_error: Błąd zapisu
+                        withdrawal_error: Błąd wycofania
+                        registration_success: Pomyślnie zapisano na blok wydarzenia
+                        registration_success_event: Pomyślnie zapisano na wydarzenie
+                        unregistration_success: Pomyślnie wypisano z bloku wydarzenia
+                        withdrawal_success: Pomyślnie wypisano z bloku wydarzenia
+                        withdrawal_success_event: Pomyślnie wypisano z wydarzenia
+                        capacity_full: Ten przedział czasowy jest pełny
+                        unknown_error: Wystąpił nieznany błąd
+                        access_denied: Nie masz dostępu do tego wydarzenia
+                        block_not_found: Blok wydarzenia nie został znaleziony
+                        already_registered: Masz już zgłoszenie na ten blok.
+                        already_withdrawn: Twoje zgłoszenie do tego bloku zostało już wycofane.
+                        not_registered: Nie masz zgłoszenia na ten blok.
+                        event_block_already_started: Blok wydarzenia już się rozpoczął - wypisanie nie jest możliwe
+                        network_error: Wystąpił błąd sieci. Spróbuj ponownie.
+                        block_id_required: Aby zobaczyć szczegóły wydarzenia blokowego, wybierz konkretny blok z kalendarza
+                        not_registered_for_block: Nie masz zgłoszenia na wybrany blok czasowy.
+                        use_calendar_for_blocks: To wydarzenie ma bloki czasowe. Aby się zapisać, przejdź do listy dostępnych wydarzeń i wybierz konkretny blok
+                        in_recruitment: W TRAKCIE REKRUTACJI
+                        event_date: Data wydarzenia
+                        multiple_day_event_dates: Od %{start_date} do %{end_date}
+                        one_day_event_dates: "%{date} od %{start_time} do %{end_time}"
+                        place: Miejsce
+                        signup_deadline: Termin zapisów
+                        signup_deadline_until: Do
+                        total_capacity: Łączna liczba miejsc
+                        total_registered: Liczba osób zapisanych
+                        available_time_blocks: Dostępne przedziały czasowe
+                        registered_time_blocks: Wybrane przedziały czasowe
+                        date: Data
+                        time: Godzina
+                        registered_count: Liczba osób zapisanych
+                        registered_status: Zapisano
+                        withdraw_action: Wypisz się
+                        register_action: Zapisz się
+                        no_places: Brak miejsc
+                        already_registered_other_block: Masz już zgłoszenie na inny blok.
+                        no_available_places: Brak wolnych miejsc
+                        confirm_registration_title: Potwierdzenie rejestracji
+                        confirm_registration_message: Czy na pewno chcesz zapisać się na ten blok wydarzenia?
+                        confirm_withdrawal_title: Potwierdzenie wycofania
+                        confirm_withdrawal_message: Czy na pewno chcesz wycofać się z tego bloku wydarzenia?
+                        block_already_started: Blok już się rozpoczął
+                        event_already_started: Wydarzenie już się rozpoczęło
+                        registration_closed: Rejestracja zamknięta
+                        registration_period_ended: Okres rejestracji zakończony
+                        registration_not_available: Rejestracja niedostępna
+                        cannot_register: Nie można się zarejestrować
+                    surveys:
+                        actions:
+                            fill_up: Wypełnij
+                            submit: Wyślij
+                        back_to_surveys: Wróć do listy ankiet
+                        index:
+                            no_surveys: Brak ankiet
+                            title: Ankiety
+                        show:
+                            already_answered_survey:
+                                title: Ankieta %{name} została wypełniona
+                                subtitle: Odpowiedź została przesłana do organizatora
+                            fields:
+                                title: Tytuł
+                                type: Typ
+                            survey_types:
+                                anonymous: Ankieta anonimowa
+                                personal: Ankieta imienna - organizator zobaczy Twoje imię i nazwisko
+                            title: Wypełnij ankietę
+                        update:
+                            error: Wystąpił błąd podczas zapisywania odpowiedzi ankiety
+                            success: Odpowiedzi do ankiety zostały zapisane i przekazane do organizatora

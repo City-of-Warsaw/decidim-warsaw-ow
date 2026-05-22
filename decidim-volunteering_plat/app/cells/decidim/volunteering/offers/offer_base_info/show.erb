@@ -1,0 +1,80 @@
+<div class="offer__card offer-info">
+  <div class="offer__card-content">
+    <div class="grid grid-cols-[auto_1fr] md:grid-cols-[1fr_auto] grid-rows-[auto_auto] items-start gap-x-4 md:gap-x-6 mb-6 text-medium min-h-20">
+      <h1 class="col-span-full md:col-auto text-[22px] font-normal md:font-medium md:text-2xl offer__title mb-3 font-normal md:font-medium bolded-text-color"><%= translated_attribute(model.title) %></h1>
+      <div class="col-start-1 row-start-2 md:col-start-2 offer__institution-logo flex-shrink-0 w-20 h-20 border border-neutral-50 rounded md:flex items-center justify-content-center md:row-span-full">
+        <% if institution.attached_uploader(:logo).present? %>
+          <img src="<%= institution.attached_uploader(:logo).variant_url(:profile).presence || "" %>" alt="" class="ow-logo-img">
+        <% end %>
+      </div>
+      <div class="self-center">
+        <%= link_to institution.display_name, institution_path, class: "ow-link inline" %>
+        <% if institution.recommendations.positive? %>
+          <div class="relative text-sm @2xl:text-center inline">
+            <%= with_tooltip t("decidim.volunteering.institutions.recommendations_tooltip_message") do %>
+              <span class="inline-flex gap-1 font-bold"><%= ow_icon "star" %> <%= institution.recommendations %></span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <%= cell "decidim/volunteering/offers/join", model %>
+    <hr class="h-px bg-neutral-100 my-8 border-none"/>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 font-medium bolded-text-color">
+      <div class="grid grid-cols-1 gap-y-6 self-start">
+        <div class="flex items-start">
+          <%= ow_icon "people", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
+          <%= offer_recipients %>
+        </div>
+        <div class="flex items-start">
+          <%= ow_icon "calendar", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
+          <ul>
+            <% model.offer_types.each do |offer_type| %>
+              <li><%= t(offer_type, scope: "decidim.volunteering.offers.participate_type") %></li>
+            <% end %>
+          </ul>
+        </div>
+        <div class="flex items-start">
+          <%= ow_icon "time", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
+          <span><%= t(remaining_time_translation_key, scope: "decidim.volunteering.offers.offer_valid", count: remain_time_in_days, date: l(model.visibility_end_date.to_date, format: :long)) %></span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-y-6 self-start">
+        <%= render "location" %>
+        <div class="flex items-start">
+          <%= ow_icon "tag", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
+          <span>
+            <span class="mr-2"><%= t("categories", scope: "decidim.volunteering.offers.offers.show") %></span>
+            <% if model.categories.any? %>
+              <ul class="inline [&>*:not(:last-child)]:mr-2">
+                <% model.categories.each do |category| %>
+                  <li class="inline">
+                    <%= link_to translated_attribute(category.title), offer_category_path(translated_attribute(category.title), model), class: "ow-link" %>
+                  </li>
+                <% end %>
+              </ul>
+            <% end %>
+          </span>
+        </div>
+        <div class="flex items-start">
+          <%= ow_icon "eye", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
+          <span><%= t("display_count", scope: "decidim.volunteering.offers") %>: <%= displays %></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="offer-top-bar" class="print:hidden offer__top-bar hidden lg:block fixed top-0 left-0 right-0 bg-neutral-25 border-b border-neutral-50 z-[100]" aria-hidden="true">
+      <div class="grid grid-cols-[auto_200px] gap-x-6 py-6 container items-center">
+        <p class="text-2xl"><%= translated_attribute(model.title) %></p>
+        <%= cell "decidim/volunteering/offers/join_button", model, render_popup: false %>
+      </div>
+    </div>
+
+    <div id="offer-bottom-bar" class="print:hidden offer__bottom-bar lg:hidden fixed bottom-0 left-0 right-0 bg-neutral-25 border-t border-neutral-50 z-[100]" aria-hidden="true">
+      <div class="grid grid-cols-1 py-6 container items-center">
+        <p class="text-2xl sr-only"><%= translated_attribute(model.title) %></p>
+        <%= cell "decidim/volunteering/offers/join_button", model, render_popup: false %>
+      </div>
+    </div>
+  </div>
+</div>

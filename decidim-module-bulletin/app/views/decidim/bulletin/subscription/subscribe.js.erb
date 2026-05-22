@@ -1,0 +1,247 @@
+<%# Handle response for success, general error, and validation error cases %>
+<% if flash.present? || @form.try(:errors).present? %>
+<% 
+  # Store flash messages locally and clear them to prevent them from appearing at the top of the page
+  local_notice = flash[:notice]
+  local_alert = flash[:alert]
+  flash.discard(:notice)
+  flash.discard(:alert)
+%>
+(function() { // Use an IIFE to isolate variables and prevent conflicts
+
+  // --- HELPER FUNCTIONS ---
+
+  // Function to clear all form errors and validation styling
+  function clearFormErrors(form) {
+    // Remove all error messages
+    form.querySelectorAll('.form-error').forEach(function(errorElement) {
+      errorElement.remove();
+    });
+
+    // Reset all validation classes
+    form.querySelectorAll('.is-invalid-input, .is-invalid-label').forEach(function(element) {
+      element.classList.remove('is-invalid-input', 'is-invalid-label');
+
+      // Clear inline styles
+      if (element.style) {
+        element.style.border = '';
+        element.style.outline = '';
+        element.style.color = '';
+      }
+    });
+
+    // Reset all labels
+    form.querySelectorAll('label').forEach(function(label) {
+      label.style.color = '';
+    });
+
+    // Reset all inputs
+    form.querySelectorAll('input').forEach(function(input) {
+      input.style.border = '';
+      input.style.outline = '';
+
+      // Special handling for checkbox labels
+      if (input.type === 'checkbox') {
+        var checkboxLabel = input.closest('label');
+        if (checkboxLabel) {
+          checkboxLabel.style.color = '';
+        }
+      }
+    });
+  }
+
+  // Function to reset the form
+  function resetForm(form) {
+    // Reset the form
+    form.reset();
+
+    // Clear any validation errors
+    clearFormErrors(form);
+
+    // Clear input values explicitly (for browsers that don't reset properly)
+    form.querySelectorAll('input').forEach(function(input) {
+      if (input.type === 'text' || input.type === 'email') {
+        input.value = '';
+      }
+    });
+  }
+
+  // Function to enable the submit button
+  function enableSubmitButton() {
+    var submitBtn = document.getElementById('bulletin-subscription-submit');
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.value = submitBtn.dataset.originalValue || "<%= t('subscribe', scope: 'decidim.bulletin.content_blocks.bulletin_subscription') %>";
+    }
+  }
+
+  // Function to display a message in the status container
+  function displayMessage(messageHTML) {
+    var statusContainer = document.getElementById('bulletin-subscription-status');
+    if (statusContainer) {
+      statusContainer.innerHTML = messageHTML;
+      statusContainer.style.display = "block";
+
+      // Scroll to the message
+      statusContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Animate the message appearance
+      statusContainer.style.opacity = '0';
+      setTimeout(function() {
+        statusContainer.style.transition = 'opacity 0.5s';
+        statusContainer.style.opacity = '1';
+      }, 100);
+    }
+    return statusContainer;
+  }
+
+  // --- MAIN CODE ---
+  <% if local_notice.present? %>
+    // --- SUCCESS HANDLING ---
+
+    // Display success message
+    var statusContainer = displayMessage("<div class='flash success my-0'><%= j local_notice %></div>");
+
+    // Get and reset the form
+    var form = document.getElementById('bulletin-subscription-form');
+    if (form) {
+      resetForm(form);
+      enableSubmitButton();
+    }
+
+    <% elsif @form.try(:errors).present? %>
+      // --- VALIDATION ERROR HANDLING ---
+      // Display validation error message
+      var statusContainer = displayMessage(
+              `<div class='flash alert text-left block'>
+                <span><%= t('invalid', scope: 'decidim.bulletin.subscription') %></span>
+                <ul class='list-disc list-inside mt-2  ml-4'>
+                  <%= @form.errors.messages.values.flatten.map { |msg| content_tag(:li, msg) }.join.html_safe %>
+                 </ul>
+              </div>`
+      );
+      // Get form and clear previous validation states
+      var form = document.getElementById('bulletin-subscription-form');
+      if (form) {
+        // Clear any existing error messages and styling before adding new ones
+        clearFormErrors(form);
+
+        <% if @form.errors.any? %>
+          // Function to apply validation error styling to a field
+          function applyFieldValidationError(field, errorMessage) {
+            if (!field) return;
+
+            // Add error class to the input
+            field.classList.add('is-invalid-input');
+
+            // Get field container
+            var fieldWrapper = field.closest('div');
+            var fieldContainer = fieldWrapper;
+
+            if (fieldWrapper) {
+              fieldWrapper.classList.add('is-invalid-label');
+
+              // Apply specific styling based on input type
+              if (field.type === 'checkbox') {
+                // For checkboxes - style the label and checkbox
+                var label = field.closest('label');
+                if (label) {
+                  label.classList.add('is-invalid-label');
+                  label.style.color = '#cc0000';
+                }
+
+                // Add outline to checkbox
+                field.style.outline = '2px solid #cc0000';
+                field.style.outlineOffset = '2px';
+              } else {
+                // For text inputs - add red border
+                field.style.border = '1px solid #cc0000';
+              }
+
+              // Add error message if provided
+              if (errorMessage && fieldContainer) {
+                // Remove any existing error messages
+                fieldContainer.querySelectorAll('.form-error').forEach(function(error) {
+                  error.remove();
+                });
+
+                // Create and style the error message container
+                var errorContainer = document.createElement('div');
+                errorContainer.id = `error-${field.id}`;
+                errorContainer.className = 'form-error is-visible';
+                errorContainer.style.color = '#cc0000';
+                errorContainer.style.marginTop = '0.25rem';
+                errorContainer.style.fontWeight = 'bold';
+                errorContainer.innerHTML = errorMessage;
+
+                // Position the error message appropriately
+                if (field.type === 'checkbox') {
+                  var label = field.closest('label');
+                  if (label && label.parentNode) {
+                    label.parentNode.insertBefore(errorContainer, label.nextSibling);
+                  } else {
+                    fieldContainer.appendChild(errorContainer);
+                  }
+                } else {
+                  fieldContainer.appendChild(errorContainer);
+                }
+              }
+            }
+          }
+
+          // Add error styling and messages to each field with errors
+          <% @form.errors.attribute_names.each do |attribute_name| %>
+            <% messages = @form.errors.messages[attribute_name] %>
+            // Get the correct field name format
+            var fieldName = "subscription[<%= attribute_name %>]";
+
+            // Find the field, handling checkbox special case
+            var field = form.querySelector('input[name="' + fieldName + '"]');
+            if ("<%= attribute_name %>" === "gdpr_accepted" && field && field.type === "hidden") {
+              field = form.querySelector('input[type="checkbox"][name="' + fieldName + '"]');
+            }
+
+            // Apply validation error to the field
+            if (field) {
+              applyFieldValidationError(field, '<%= j messages.join(", ") %>');
+            }
+          <% end %>
+        <% end %>
+
+        // Re-enable the submit button
+        enableSubmitButton();
+      }
+
+    <% elsif local_alert.present? %>
+      // --- GENERAL ERROR HANDLING ---
+
+      // Display error message
+      var statusContainer = displayMessage("<div class='flash flash--alert'><%= j local_alert %></div>");
+
+      // Re-enable the submit button
+      enableSubmitButton();
+    <% end %>
+
+    // Auto-hide success and general error messages, but not validation errors
+    <% if local_notice.present? || (local_alert.present? && !@form.try(:errors).present?) %>
+      // Function to hide the message after a delay
+      function hideMessageAfterDelay(container) {
+        setTimeout(function() {
+          container.style.transition = 'opacity 1s';
+          container.style.opacity = '0';
+
+          // After fade out is complete, clear the message
+          setTimeout(function() {
+            container.innerHTML = '';
+            container.style.display = 'none';
+          }, 1000);
+        }, 10000); // 10 seconds
+      }
+
+      // If we have a valid status container, hide it after delay
+      if (statusContainer) {
+        hideMessageAfterDelay(statusContainer);
+      }
+    <% end %>
+})(); // Close the IIFE
+<% end %>

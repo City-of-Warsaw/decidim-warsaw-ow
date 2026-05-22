@@ -1,0 +1,12 @@
+<div class="text-center card bg-white rounded px-8 lg:px-14 py-10">
+  <h1 class="h3 mb-8"><%= t("group.application_to_offer", scope:) %>:</h1>
+  <h2 class="offer-registration__offer-title text-2xl mb-2"><%= translated_attribute(offer.title) %></h2>
+  <div class="offer-registration__institution flex justify-center items-center">
+    <% if offer.institution.attached_uploader(:logo).present? %>
+      <div class="offer-registration__institution-logo w-10 h-10 rounded border border-neutral-50 mr-3 flex items-center justify-center">
+        <%= image_tag offer.institution.attached_uploader(:logo).variant_url(:profile).presence || "", alt: "", class: "ow-logo-img" %>
+      </div>
+    <% end %>
+    <%= link_to offer.institution.display_name, decidim_volunteering_institutions.institution_path(offer.institution), class: "ow-link" %>
+  </div>
+</div>

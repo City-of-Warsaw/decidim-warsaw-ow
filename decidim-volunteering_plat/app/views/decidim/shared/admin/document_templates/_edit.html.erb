@@ -1,0 +1,33 @@
+<% add_decidim_page_title(t("templates.edit.title", scope: "decidim.admin.document_generator")) %>
+
+<div class="reset-item-show-wrapper">
+  <div class="ow-layout">
+    <div class="ow-layout__content mx-auto">
+      <div class="card">
+        <div class="item__edit-form">
+          <%= decidim_form_for(@form, url: defined?(local_assigns[:update_path]) ? local_assigns[:update_path] : template_path(template), method: :patch, html: { id: "document-generator-form", class: "form-defaults ow-form" }) do |form| %>
+            <div class="form__wrapper">
+              <div class="max-w-[748px]">
+                <h1 class="h3 mb-4">
+                  <%= t("templates.edit.title", scope: "decidim.admin.document_generator") %>
+                </h1>
+                <p class="disclaimer disclaimer--tertiary">
+                  <%= ow_icon "info", class: "disclaimer__icon" %>
+                  <%= t("templates.disclaimer", scope: "decidim.admin.document_generator") %>
+                </p>
+                <%= render "decidim/shared/admin/document_templates/form", form: form,
+                           preview_pdf_path: defined?(local_assigns[:preview_pdf_path]) ? local_assigns[:preview_pdf_path] : preview_pdf_templates_path %>
+              </div>
+              <div class="form-actions flex justify-end">
+                <%= form.submit t("templates.edit.update", scope: "decidim.admin.document_generator"),
+                                class: "ow-button ow-button-primary" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_document_generator_form_admin" %>

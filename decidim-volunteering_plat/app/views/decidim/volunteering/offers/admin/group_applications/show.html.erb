@@ -1,0 +1,66 @@
+<% add_decidim_page_title(t("group_application_details", scope: "decidim.admin.titles")) %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("application_details", scope: "decidim.admin.volunteering.offers.group_applications.show") %>
+  </h1>
+</div>
+<div class="card">
+  <table class="table table-striped">
+    <tbody>
+    <tr>
+      <td class="font-medium w-[25%]"><%= t("application_type", scope: "decidim.admin.volunteering.offers.group_applications.show") %></td>
+      <td><%= t(application.application_type, scope: "decidim.volunteering.offers.type_of_recipients") %></td>
+    </tr>
+    <% if application.institution_name.present? && !application.family_application? %>
+      <tr>
+        <td class="font-medium"><%= t("institution_name", scope: "decidim.admin.volunteering.offers.group_applications.show") %></td>
+        <td><%= application.institution_name || t("decidim.admin.volunteering.offers.group_applications.index.institution_name_lack") %></td>
+      </tr>
+    <% end %>
+    <tr>
+      <td class="font-medium"><%= t("created_at", scope: "decidim.admin.volunteering.offers.group_applications.show") %></td>
+      <td><%= l(application.created_at) %></td>
+    </tr>
+    <tr>
+      <td class="font-medium"><%= t("representative", scope: "decidim.admin.volunteering.offers.group_applications.show") %></td>
+      <td><%= application.contact_first_name %> <%= application.contact_last_name %></td>
+    </tr>
+    <tr>
+      <td class="font-medium"><%= t("representative_email", scope: "decidim.admin.volunteering.offers.group_applications.show") %></td>
+      <td><%= mail_to application.contact_email, class: "ow-link" %></td>
+    </tr>
+    <tr>
+      <td class="font-medium"><%= t("representative_phone", scope: "decidim.admin.volunteering.offers.group_applications.show") %></td>
+      <td><%= phone_to application.contact_phone_no, class: "ow-link" %></td>
+    </tr>
+    <tr>
+      <td class="font-medium"><%= t("group_size", scope: "decidim.admin.volunteering.offers.group_applications.show") %></td>
+      <td><%= application.group_size %></td>
+    </tr>
+    <tr>
+      <td class="font-medium"><%= t("group_age_range", scope: "decidim.admin.volunteering.offers.group_applications.show") %></td>
+      <td><%= application.group_volunteer_min_age %> - <%= application.group_volunteer_max_age %></td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+<div class="card">
+  <% if @application.offer.questionnaire&.questions&.any? %>
+  <h2 class="text-lg text-black font-medium my-8"><%= t("recruitment_form_title", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></h2>
+  <table class="table table-striped">
+    <tbody>
+          <% @application.offer.questionnaire.questions.each_with_index do |question, index| %>
+            <tr>
+              <td class="font-medium w-[25%]">
+                <%= translated_attribute(question.body) %>
+              </td>
+              <td>
+                <%= answer_for_question(question) %>
+              </td>
+            </tr>   
+          <% end %>
+      </tbody>
+  </table>
+<% end %>
+</div>

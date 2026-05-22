@@ -1,0 +1,8 @@
+<%= t("decidim.volunteering.offers.mailer.organizer_offer_removed.greeting") %>
+
+<%= t("decidim.volunteering.offers.mailer.organizer_offer_removed.intro", offer_name: translated_attribute(@offer.title)) %>
+
+<%= t("decidim.volunteering.offers.mailer.organizer_offer_removed.panel_link") %>: https://<%= @organization.host %>/pages/kontakt
+
+<%= t("decidim.volunteering.offers.mailer.organizer_offer_removed.outro") %>
+

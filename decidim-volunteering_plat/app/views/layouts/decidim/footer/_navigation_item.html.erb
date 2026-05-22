@@ -1,0 +1,12 @@
+<li class="nav__item">
+  <% if menu_item[:item].url.present? %>
+    <%= link_to translated_attribute(menu_item[:item].title), menu_item[:item].url, class: "ow-link nav__link", target: ("_blank" if menu_item[:item].external_link), data: { external: false } %>
+  <% else %>
+    <span class="nav__list-label">
+      <%= translated_attribute(menu_item[:item].title) %>
+    </span>
+  <% end %>
+  <% if menu_item[:children].present? %>
+    <%= render partial: "layouts/decidim/footer/navigation_list", locals: { items: menu_item[:children], level: menu_item[:level] } %>
+  <% end %>
+</li>

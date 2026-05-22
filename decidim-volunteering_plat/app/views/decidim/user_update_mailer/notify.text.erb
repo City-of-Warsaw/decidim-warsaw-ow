@@ -1,0 +1,11 @@
+<%= t('decidim.user_update_mailer.notify.greeting') %>
+
+<% if @email_only_change %>
+  <%= t('decidim.user_update_mailer.notify.email_change.body') %>
+
+  <%= t('decidim.user_update_mailer.notify.email_change.security_notice', contact_email: 'ochotnicy@um.warszawa.pl') %>
+<% else %>
+  <%= t('decidim.user_update_mailer.notify.other_changes.body', updates: @updates) %>
+
+  <%= t('decidim.user_update_mailer.notify.other_changes.security_notice', contact_email: 'ochotnicy@um.warszawa.pl') %>
+<% end %>

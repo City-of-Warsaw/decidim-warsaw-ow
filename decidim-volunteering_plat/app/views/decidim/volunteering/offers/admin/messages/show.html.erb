@@ -1,0 +1,125 @@
+<% add_decidim_page_title(@message.title) %>
+
+<div class="card" id="offer-message-show">
+  <!-- Header with navigation -->
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t("messages.show.title", scope: "decidim.volunteering.offers.admin") %>
+    </h1>
+  </div>
+
+  <!-- Message details -->
+  <div class="item_show__content" style="display: block;">
+    <!-- Message header info -->
+    <div class="mb-6 w-full">
+      <dl class="key-value-list">
+        <div class="key-value-list__row">
+          <dt class="key-value-list__label">
+            <%= t("messages.table.sender", scope: "decidim.volunteering.offers.admin") %>
+          </dt>
+          <dd class="key-value-list__value"><%= @message.sender.name if @message.sender %></dd>
+        </div>
+        <div class="key-value-list__row">
+          <dt class="key-value-list__label">
+            <%= t("messages.table.date", scope: "decidim.volunteering.offers.admin") %>
+          </dt>
+          <dd class="key-value-list__value"><%= l(@message.created_at) %></dd>
+        </div>
+        <div class="key-value-list__row">
+          <dt class="key-value-list__label">
+            <%= t("messages.show.recipients", scope: "decidim.volunteering.offers.admin") %>
+          </dt>
+          <dd class="key-value-list__value">
+            <ul class="grid grid-cols-1 gap-y-1">
+              <% @message.message_recipients.each do |recipient| %>
+              <li class="flex items-center justify-between">
+                <span>
+                  <% if recipient.decidim_recipient_id.present? %>
+                    <%= user_full_name(recipient.recipient) %>
+                  <% elsif recipient.decidim_institution_id.present? %>
+                    <%= recipient.institution&.name || t("show.unknown_institution", scope: "decidim.volunteering.offers.admin") %>
+                  <% end %>
+                </span>
+                <span class="flex items-center gap-x-2">
+                  <span class="inline-flex items-center text-xs font-medium">
+                    <span class="mr-1">
+                      <%= recipient.read_at.present? ? '✓' : '○' %>
+                    </span>
+                    <%= t("messages.status.#{recipient.read_at.present? ? 'read' : 'unread'}", scope: "decidim.volunteering.offers.admin") %>
+                  </span>
+                  <% if recipient.read_at.present? %>
+                    <span class="text-xs text-neutral-600">
+                      <%= l(recipient.read_at, format: :short) %>
+                    </span>
+                  <% end %>
+                </span>
+              </li>
+            <% end %>
+            </ul>
+          </dd>
+        </div>
+        <div class="key-value-list__row">
+          <dt class="key-value-list__label">
+            <%= t("messages.show.scope", scope: "decidim.volunteering.offers.admin") %>
+          </dt>
+          <dd class="key-value-list__value"><%= @message.scope_name %></dd>
+        </div>
+        <div class="key-value-list__row">
+          <dt class="key-value-list__label">
+            <%= t("messages.show.scope_item", scope: "decidim.volunteering.offers.admin") %>
+          </dt>
+          <dd class="key-value-list__value"><%= @message.scope_identifier(current_user) %></dd>
+        </div>
+        <div class="key-value-list__row">
+          <dt class="key-value-list__label">
+            <%= t("messages.show.subject", scope: "decidim.volunteering.offers.admin") %>
+          </dt>
+          <dd class="key-value-list__value"><%= @message.title %></dd>
+        </div>
+        <div class="key-value-list__row">
+          <dt class="key-value-list__label">
+            <%= t("messages.show.content", scope: "decidim.volunteering.offers.admin") %>
+          </dt>
+          <dd class="key-value-list__value"><%= simple_format(@message.content) %></dd>
+        </div>
+        <% if @message.metadata.present? && @message.metadata['attachments'].present? %>
+          <div class="key-value-list__row">
+            <dt class="key-value-list__label">
+              <%= t("messages.show.attachments", scope: "decidim.volunteering.offers.admin") %>
+            </dt>
+            <dd class="key-value-list__value">
+              <div class="flex items-center">
+                <%= ow_icon "attachment", class: "w-4 h-4 text-neutral-600 mr-2" %>
+                <span class="text-sm text-neutral-900">QAZ123</span>
+                <span class="text-xs text-neutral-500">(250kb)</span>
+              </div>
+              <% @message.metadata['attachments'].each do |attachment| %>
+                <div class="flex items-center">
+                  <%= ow_icon "attachment", class: "w-4 h-4 text-neutral-600 mr-2" %>
+                  <span class="text-sm text-neutral-600 mr-1"><%= attachment['name'] %></span>
+                  <span class="text-xs text-neutral-400">(<%= attachment['size'] %>)</span>
+                </div>
+              <% end %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Action buttons at bottom -->
+  <div class="item_show__footer">
+    <div class="flex items-center justify-end mt-8 gap-4">
+      <%= link_to current_tab == :sent ? sent_offer_messages_path(offer) : received_offer_messages_path(offer),
+              class: "inline-flex items-center justify-center py-3 px-4 gap-2 ow-button ow-button-outline ow-button-outline-primary" do %>
+        <%= ow_icon "arrow-left", class: "w-3.5 h-3.5" %>
+        <%= t("messages.actions.back_to_list", scope: "decidim.volunteering.offers.admin") %>
+      <% end %>
+      
+      <% if @message.sender != current_user && @message.allow_reply? && @message.recipient?(current_user) %>
+          <%= link_to t("messages.actions.reply", scope: "decidim.volunteering.offers.admin"), reply_offer_message_path(offer, @message, tab: current_tab),
+              class: "ow-button ow-button-primary" %>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<main>
+  <article class="py-12">
+    <div class="container ow-form">
+      <article class="offer-registration max-w-[946px]">
+        <%= link_to offer_path(offer), class: "ow-link mb-10 inline-flex items-center" do %>
+          <%= ow_icon "arrow-left", class: "mr-4" %>
+          <%= t("back_to_offer", scope: "decidim.volunteering.offers") %>
+        <% end %>
+        <%= decidim_form_for(@form, url: offer_registration_path, html: { id: "application-form" }) do |form| %>
+          <div class="grid gap-4">
+            <%= render partial: "decidim/volunteering/offers/registrations/individual/title", locals: { form: } %>
+            <div class="card bg-white rounded px-8 lg:px-14 py-8">
+              <p class="bg-[#FCF2E6] px-4 py-3 text-neutral-600 font-medium rounded mb-6"><%= t("form_auto_fill_disclaimer", scope:) %></p>
+              <%= render partial: "decidim/volunteering/offers/registrations/individual/base_informations", locals: { form: } %>
+              <hr class="border-top border-neutral-100 my-10"/>
+              <%= render partial: "decidim/volunteering/offers/registrations/individual/residential_address", locals: { form: } %>
+            </div>
+            <% if offer.positions.any? %>
+              <div class="card bg-white rounded px-8 lg:px-14 py-8">
+                <%= render partial: "decidim/volunteering/offers/registrations/individual/positions", locals: { form: } %>
+              </div>
+            <% end %>
+            <div class="card bg-white rounded px-8 lg:px-14 py-8">
+              <%= render partial: "decidim/volunteering/offers/registrations/individual/known_languages", locals: { form: } %>
+            </div>
+            <% if offer.questionnaire&.questions&.any? %>
+              <%= render partial: "decidim/volunteering/offers/registrations/individual/questionnaire", locals: { form: } %>
+            <% end %>
+            <div class="card bg-white rounded px-8 lg:px-14 py-8">
+              <div class="space-y-4">
+                <% if current_user&.additional_data&.is_adult %>
+                  <!-- Consents for adult volunteers -->
+                  <div id="card__consent_individual_adult_1">
+                    <%= form.checkbox :consent_individual_adult_1,
+                                      label: (t("consent_individual_adult_1", scope: "decidim.volunteering.offers.registration_form") + required_indicator).html_safe,
+                                      required: true %>
+                    <span class="form-error"><%= t("errors.required") %></span>
+                  </div>
+                  <div id="card__consent_individual_adult_2">
+                    <%= form.checkbox :consent_individual_adult_2,
+                                      label: (t("consent_individual_adult_2", scope: "decidim.volunteering.offers.registration_form") + required_indicator).html_safe,
+                                      required: true
+                    %>
+                    <span class="form-error"><%= t("errors.required") %></span>
+                  </div>
+                <% else %>
+                  <!-- Consents for minor volunteers -->
+                  <div id="card__consent_individual_minor_1">
+                    <%= form.checkbox :consent_individual_minor_1,
+                                      label: (t("consent_individual_minor_1", scope: "decidim.volunteering.offers.registration_form") + required_indicator).html_safe,
+                                      required: true %>
+                    <span class="form-error"><%= t("errors.required") %></span>
+                  </div>
+                  <div id="card__consent_individual_minor_2">
+                    <%= form.checkbox :consent_individual_minor_2,
+                                      label: (t("consent_individual_minor_2", scope: "decidim.volunteering.offers.registration_form") + required_indicator).html_safe,
+                                      required: true
+                    %>
+                    <span class="form-error"><%= t("errors.required") %></span>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+            <div class="form-actions justify-center grid gap-4 mt-8 justify-items-center">
+              <% if allowed_to?(:register, :offer, offer:) %>
+                <%= form.submit t("send_form", scope:), class: "ow-button ow-button-primary" %>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </article>
+    </div>
+  </article>
+</main>
+
+<%= append_javascript_pack_tag "decidim_volunteering_offer_registration" %>

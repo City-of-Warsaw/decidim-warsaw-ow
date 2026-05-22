@@ -1,0 +1,161 @@
+<% question = form.object %>
+<% is_expanded = question.errors.any? %>
+<div class="card questionnaire-question" id="accordion-<%= id %>-field">
+  <div class="form__wrapper" data-component="accordion">
+    <div class="question-bar">
+      <h2 class="card-title flex flex-wrap gap-y-4 items-center">
+        <% if editable %>
+          <div class="mr-4 cursor-move question-divider">
+            <%= ow_icon "drag", class: "text-2xl fill-neutral-400" %>
+          </div>
+        <% end %>
+
+        <div class="flex items-center">
+          <div class="questionnaire-question-type-icon w-8 h-8 rounded p-1 mr-3 flex items-center justify-center" data-field-type="<%= question.question_type %>">
+            <%= question_icon(question.question_type) %>
+          </div>
+
+          <div class="flex align-center flex-col font-medium text-neutral-800">
+            <span class="questionnaire-question-type inline-block text-sm mt-2 font-normal">
+              <% if question.question_type.present? %>
+                <%= t("field_type.#{question.question_type}", scope: "decidim.admin.forms") %>
+              <% end %>
+            </span>
+
+            <span>
+              <%= dynamic_title(translated_attribute(question.body), class: "question-title-statement", max_length: 50, omission: "...", placeholder: t("question", scope: "decidim.forms.admin.questionnaires.question")) %>
+            </span>
+          </div>
+        </div>
+
+        <span class="ml-auto flex items-center gap-2">
+          <% if editable %>
+            <button type="button" class="button button__sm small alert move-up-question relative group">
+              <%= icon("arrow-up-line", class: "h-[24px] w-[24px]") %>
+              <span class="sr-only"><%= t("up", scope: "decidim.forms.admin.questionnaires.question") %></span>
+              <div class="absolute bottom-full mb-1 hidden group-hover:block text-xs text-white bg-black px-1 py-1 rounded shadow">
+                <%= t("up", scope: "decidim.forms.admin.questionnaires.question") %>
+              </div>
+            </button>
+            <button type="button" class="button button__sm small alert move-down-question relative group">
+              <%= icon("arrow-down-line", class: "h-[24px] w-[24px]") %>
+              <span class="sr-only"><%= t("down", scope: "decidim.forms.admin.questionnaires.question") %></span>
+              <div class="absolute bottom-full mb-1 hidden group-hover:block text-xs text-white bg-black px-1 py-1 rounded shadow">
+                <%= t("down", scope: "decidim.forms.admin.questionnaires.question") %>
+              </div>
+            </button>
+
+            <button type="button" class="button button__sm small alert remove-question relative group">
+              <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 18C2.45 18 1.97917 17.8042 1.5875 17.4125C1.19583 17.0208 1 16.55 1 16V3H0V1H5V0H11V1H16V3H15V16C15 16.55 14.8042 17.0208 14.4125 17.4125C14.0208 17.8042 13.55 18 13 18H3ZM13 3H3V16H13V3ZM5 14H7V5H5V14ZM9 14H11V5H9V14Z" fill="#D70323"/>
+              </svg>
+              <span class="sr-only"><%= t("remove", scope: "decidim.forms.admin.questionnaires.question") %></span>
+              <div class="absolute bottom-full mb-1 hidden group-hover:block text-xs text-white bg-black px-1 py-1 rounded shadow">
+                <%= t("remove", scope: "decidim.forms.admin.questionnaires.question") %>
+              </div>
+            </button>
+          <% end %>
+          <button type="button" class="question--collapse <%= "question-error" if is_expanded %>" data-open="<%= is_expanded.to_s %>" data-controls="panel-<%= id %>-question-card">
+            <span class="icon-collapse relative group">
+              <%== icon("arrow-up-s-line", aria_label: t("collapse", scope: "decidim.forms.admin.questionnaires.question"), role: "img", class: "fill-primary-800 w-[24px] h-[24px]") %>
+              <div class="absolute bottom-full mb-1 hidden group-hover:block text-xs text-white bg-black px-1 py-1 rounded shadow">
+                <%= t("collapse", scope: "decidim.forms.admin.questionnaires.question") %>
+              </div>
+            </span>
+
+            <span class="icon-expand relative group">
+              <%== icon("arrow-down-s-line", aria_label: t("expand", scope: "decidim.forms.admin.questionnaires.question"), role: "img", class: "fill-primary-800 w-[24px] h-[24px]") %>
+              <div class="absolute bottom-full mb-1 hidden group-hover:block text-xs text-white bg-black px-1 py-1 rounded shadow">
+                <%= t("expand", scope: "decidim.forms.admin.questionnaires.question") %>
+              </div>
+            </span>
+          </button>
+        </span>
+      </h2>
+    </div>
+
+    <div id="panel-<%= id %>-question-card" class="panel-question-card card-section collapsible <%= "panel-error" if is_expanded %>">
+      <div class="row column registration_question">
+        <%=
+          form.translated(
+            :text_field,
+            :body,
+            tabs_id: id,
+            label: t("statement", scope: "decidim.forms.admin.questionnaires.question"),
+            disabled: !editable,
+            maxlength: 200,
+            data: { field_name: "question_title" }
+          )
+        %>
+      </div>
+
+      <div class="row column registration_question">
+        <%=
+          form.translated(
+            :text_area,
+            :description,
+            toolbar: :full,
+            tabs_id: id,
+            rows: 10,
+            label: t("description", scope: "decidim.forms.admin.questionnaires.question"),
+            disabled: !editable,
+            maxlength: 500,
+            data: { field_name: "question_description" }
+          )
+        %>
+      </div>
+
+      <div class="row column registration_question">
+        <%=
+          form.check_box(
+            :mandatory,
+            disabled: !editable,
+            label: t("activemodel.attributes.questionnaire_question.mandatory"),
+            data: { field_name: "question_mandatory" }
+          )
+        %>
+      </div>
+      <div class="row column registration_question hidden">
+        <%=
+          form.select(
+            :question_type,
+            options_from_collection_for_select(question_types, :first, :last, question.question_type),
+            {},
+            disabled: !editable
+          )
+        %>
+        <%= form.hidden_field :question_type, disabled: !editable %>
+      </div>
+
+      <% if question.persisted? %>
+        <%= form.hidden_field :id, disabled: !editable %>
+      <% end %>
+
+      <%= form.hidden_field :position, value: question.position || 0, disabled: !editable %>
+      <%= form.hidden_field :deleted, disabled: !editable, data: { field_name: "question_deleted" } %>
+
+      <div class="questionnaire-question-answer-options" data-template="<%= answer_option_template_selector %>">
+        <div class="questionnaire-question-answer-options-list">
+          <% question.answer_options.each do |answer_option| %>
+            <%= fields_for "questionnaire[questions][#{question.to_param}][answer_options][]", answer_option do |answer_option_form| %>
+              <%= render "decidim/forms/admin/questionnaires/creator/answer_option", form: answer_option_form, question:, editable: %>
+            <% end %>
+          <% end %>
+        </div>
+
+        <% if editable %>
+          <div class="registration_question">
+            <button type="button" class="mt-4 add-answer-option flex">
+              <span class="inline-flex items-center align-center bg-neutral-50 rounded-full p-1 mr-2">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 8H0V6H6V0H8V6H14V8H8V14H6V8Z" fill="#000A5A"/>
+              </svg>
+              </span>
+              <span class="text-primary-800 text-underline font-medium"><%= t("add_answer_option", scope: "decidim.forms.admin.questionnaires.question") %></span>
+            </button>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

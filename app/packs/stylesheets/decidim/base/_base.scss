@@ -1,0 +1,33 @@
+body {
+    @apply bg-neutral-5 break-words;
+
+    word-break: break-word;
+
+    &.text-black {
+        @apply text-neutral-800;
+    }
+}
+
+address {
+    @apply not-italic;
+}
+
+main .container {
+    @apply max-w-[1182px];
+}
+
+iframe {
+    max-width: 100%;
+}
+
+.is-disabled {
+    @apply overflow-hidden;
+
+    .layout-container {
+        @apply blur-[10px];
+    }
+}
+
+span[data-external-link] svg {
+    @apply size-[1em];
+}

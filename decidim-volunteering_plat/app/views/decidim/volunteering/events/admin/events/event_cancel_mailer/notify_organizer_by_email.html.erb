@@ -1,0 +1,11 @@
+<p class="email-greeting">
+  <%= t("decidim.volunteering.events.mailer.event_cancel_mailer.greeting") %>
+</p>
+
+<p>
+  <%= t("decidim.volunteering.events.mailer.event_cancel_mailer.intro_message_organizer", event_name: translated_attribute(@event_title)).html_safe %>
+</p>
+
+<p>
+  <%= t("decidim.volunteering.events.mailer.event_cancel_mailer.outro_message_organizer") %>
+</p>

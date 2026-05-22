@@ -1,0 +1,190 @@
+<div id="volunteer-data-tab">
+    <div class="card-section p-6 mb-4">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-medium ">
+                <%= t("volunteer_activity", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %>
+            </h2>
+            <button id="edit-volunteer-data-button" class="ow-button ow-button-link !py-0">
+                <%= t("edit", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %>
+            </button>
+        </div>
+        <div id="volunteer-data-table" class="table-scroll">
+            <table class="table-list">
+                <tbody>
+                    <tr>
+                        <td class="w-[200px] font-medium !text-md"><%= t("status", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex items-center">
+                                <p class="px-2"><%= t(@volunteer.application_status, scope: "decidim.volunteering.offers.user_applications.statuses") %></p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium !text-md"><%= t("positions", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex divide-x-2 divide-neutral-50">
+                                <% @volunteer.positions.each do |position| %>
+                                    <p class="px-2"><%= translated_attribute(position.title) %></p>
+                                <% end %>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium !text-md"><%= t("task_teams", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex divide-x-2 divide-neutral-50">
+                                <% @task_teams.each do |team| %>
+                                    <p class="px-2"><%= team.name %></p>
+                                <% end %>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium !text-md"><%= t("tags", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex divide-x-2 divide-neutral-50">
+                                <% @volunteer.offer_tags.each do |tag| %>
+                                    <p class="px-2"><%= tag.name %></p>
+                                <% end %>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="volunteer-data-form" class="hidden">
+            <% @form_url = request.path.include?("individual_applications") ? update_volunteer_data_offer_individual_application_path(offer_id: offer.id, id: @volunteer.id) : update_volunteer_data_offer_accepted_volunteer_path(offer_id: offer.id, id: @volunteer.id) %>
+            <%= decidim_form_for @affiliation_form, url: @form_url, method: :patch, html: { class: "form-defaults" } do |f| %>
+                <div class="w-full flex flex-col gap-2 mb-4">
+                    <h2 class="text-md font-medium mt-4"><%= t("status", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></h2>
+                    <div class="w-full flex flex-col lg:flex-row gap-2">
+                        <% application_statuses_options.each do |status| %>
+                            <label class="flex items-center justify-center text-center gap-1">
+                                <%= f.radio_button :status, status[:id], label: false %>
+                                <%= status[:name] %>
+                            </label>
+                        <% end %>
+                    </div>
+                    <h2 class="text-md font-medium mt-4"><%= t("positions", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></h2>
+                    <div class="flex flex-col lg:flex-row gap-3 w-full justify-start">
+                        <% if positions_options.any? %>
+                        <%= f.collection_check_boxes :position_ids, positions_options, :id, ->(item) { translated_attribute(item.title) } do |builder| %>
+                            <%= builder.label class: "ow-checkbox-wrapper" do %>
+                            <%= builder.check_box %>
+                            <%= ow_icon "checkbox-checked" %>
+                            <%= builder.text %>
+                            <% end %>
+                        <% end %>
+                        <% else %>
+                            <p class="px-2">-</p>
+                        <% end %>
+                    </div>
+                    <h2 class="text-md font-medium mt-4"><%= t("task_teams", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></h2>
+                    <div class="flex flex-col lg:flex-row gap-3 w-full justify-start">
+                        <% if task_teams_options.any? %>
+                        <%= f.collection_check_boxes :task_team_ids, task_teams_options, :id, :name do |builder| %>
+                            <%= builder.label class: "ow-checkbox-wrapper" do %>
+                            <%= builder.check_box %>
+                            <%= ow_icon "checkbox-checked" %>
+                            <%= builder.text %>
+                            <% end %>
+                        <% end %>
+                        <% else %>
+                            <p class="px-2">-</p>
+                        <% end %>
+                    </div>
+                    <h2 class="text-md font-medium mt-4"><%= t("tags", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></h2>
+                    <div class="flex flex-col lg:flex-row gap-3 w-full justify-be">
+                        <% if tags_options.any? %>
+                        <%= f.collection_check_boxes :tag_ids, tags_options, :id, :name do |builder| %>
+                            <%= builder.label class: "ow-checkbox-wrapper" do %>
+                            <%= builder.check_box %>
+                            <%= ow_icon "checkbox-checked" %>
+                            <%= builder.text %>
+                            <% end %>
+                        <% end %>
+                        <% else %>
+                            <p class="px-2">-</p>
+                        <% end %>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <%= f.submit t("save", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details"), class: "ow-button ow-button-primary", id: "save-volunteer-data-button" %>
+                </div>
+            <% end %>
+        </div>
+    </div>
+    <div class="card-section p-6">
+        <h2 class="text-lg font-medium mb-4">
+            <%= t("volunteer_data", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %>
+        </h2>
+        <div class="table-scroll">
+            <table class="table-list">
+                <tbody>
+                    <tr>
+                        <td class="w-[200px] font-medium !text-md"><%= t("first_and_last_name", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex items-center">
+                                <p class="px-2"><%= @volunteer.first_name %> <%= @volunteer.last_name %></p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium !text-md"><%= t("email", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex divide-x-2 divide-neutral-50">
+                                <p class="px-2"><%= @volunteer.email %></p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium !text-md"><%= t("phone_number", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex divide-x-2 divide-neutral-50">
+                                <p class="px-2"><%= @volunteer.phone_number %></p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium !text-md"><%= t("birth_date", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex divide-x-2 divide-neutral-50">
+                                <p class="px-2"><%= @volunteer.birth_date %></p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium !text-md"><%= t("pesel", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex divide-x-2 divide-neutral-50">
+                                <p class="px-2"><%= @volunteer.pesel %></p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium !text-md"><%= t("residential_address", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex divide-x-2 divide-neutral-50">
+                                <p class="px-2"><%= @volunteer.street_name %> <%= @volunteer.building_no %>/<%= @volunteer.apartment_no %> <%= @volunteer.postal_code %> <%= @volunteer.city %></p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium !text-md items-start"><%= t("language_knowledge", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex flex-col items-start gap-2">
+                                <% if language_data_for_volunteer.any? %>
+                                    <% language_data_for_volunteer.each do |language| %>
+                                        <p class="px-2"><%= t("languages.#{language[:language]}") %> - <%= t("language_levels.#{language[:proficiency_level]}") %></p>
+                                    <% end %>
+                                <% else %>
+                                    <p class="px-2">-</p>
+                                <% end %>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

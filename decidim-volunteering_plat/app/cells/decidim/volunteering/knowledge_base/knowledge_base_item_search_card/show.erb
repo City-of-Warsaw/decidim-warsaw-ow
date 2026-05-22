@@ -1,0 +1,36 @@
+<article class="resource-card resource-card-knowledge-base resource-card--neutral hover-shadow">
+  <div class="resource-card__content">
+    <div class="resource-card__column">
+      <div class="resource-card__type-image">
+        <%= image_tag asset_pack_path("media/images/type-knowledge-base.svg"),
+                      alt: translated_attribute(knowledge_base_item.title),
+                      class: "inline-block" %>
+      </div>
+    </div>
+    <div class="resource-card__column">
+      <h3 id="resource-<%= knowledge_base_item.id %>-title" class="resource-card__title"><%= translated_attribute(knowledge_base_item.title) %></h3>
+      <ul class="resource-card__tags">
+        <% if knowledge_base_item.faq? %>
+          <li class="resource-card__tag badge badge--tertiary">
+            <%= t("decidim.cms.navigations.admin.knowledge.categories.organizers.faq_o") %>
+          </li>
+        <% else %>
+          <li class="resource-card__tag badge badge--tertiary">
+            <%= t(knowledge_base_item.knowledge_base_category.general_category, scope: "decidim.cms.navigations.admin.knowledge.categories.#{knowledge_base_item.viewers.first}") %>
+          </li>
+        <% end %>
+        <% if knowledge_base_item.knowledge_base_category&.title.present? %>
+          <li class="resource-card__tag badge badge--tertiary">
+            <%= translated_attribute(knowledge_base_item.knowledge_base_category.title) %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+    <div class="resource-card__column">
+      <%= link_to t("decidim.cms.knowledge_base.search.see_more"), knowledge_base_item_path(knowledge_base_item),
+                  class: "details-button ow-button ow-button-primary",
+                  aria: { describedby: "resource-#{knowledge_base_item.id}-title" }
+      %>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,21 @@
+<section>
+  <div class="card mt-8">
+    <div class="card-section">
+      <h3 class="h5 text-neutral-800 mb-4"><%= t("title", scope: "decidim.admin.institutions.form.contact") %></h3>
+      <div class="disclaimer disclaimer--tertiary max-w-[700px]">
+        <%= t("subtitle", scope: "decidim.admin.institutions.form.contact") %>
+      </div>
+      <div class="row">
+        <div class="columns">
+          <%= f.email_field :contact_email, label: t("contact_email", scope: "decidim.volunteering.registration.organizations.labels"), required: true %>
+        </div>
+        <div class="columns">
+          <%= f.text_field :contact_phone, label: t("contact_phone", scope: "decidim.volunteering.registration.organizations.labels") %>
+        </div>
+        <div class="columns">
+          <%= f.translated :text_area, :contact_additional_info, label: t("contact_additional_info", scope: "decidim.volunteering.registration.organizations.labels"), rows: 3 %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

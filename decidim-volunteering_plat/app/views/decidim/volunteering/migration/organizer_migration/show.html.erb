@@ -1,0 +1,357 @@
+<% add_decidim_page_title(t(".title")) %>
+<%
+  messages = {
+    gus: t("decidim.volunteering.registration.organizations.labels.gus").transform_keys { |k| k.to_s.camelize(:lower) },
+  }
+%>
+<% push_extra_messages(messages) %>
+<% gus_readonly = true %>
+
+<%= render layout: "layouts/decidim/shared/layout_center", locals: { columns: 10 } do %>
+  <div class="user-registration ow-card mt-10 layout-1col cols-10">
+    <div class="flex justify-center">
+      <h1 class="user-registration__title my-8"><%= t("decidim.volunteering.migration.organizers.title") %></h1>
+    </div>
+
+    <%= decidim_form_for(@form, namespace: "user", url: decidim_volunteering_migration.organizer_path, method: :patch, multipart: true, html: { id: "register-form", class: "ow-form" }) do |f| %>
+      <%= invisible_captcha %>
+
+      <%# contact data %>
+      <div class="form__wrapper">
+        <h2 class="section__title"><%= t("decidim.volunteering.registration.organizations.labels.account_details") %></h2>
+        <div class="section__col-2">
+          <%= f.text_field :first_name, autocomplete: "first_name", placeholder: t("first_name", scope: "decidim.accounts.placeholders") %>
+          <%= f.text_field :last_name, autocomplete: "last_name", placeholder: t("last_name", scope: "decidim.accounts.placeholders") %>
+        </div>
+        <div class="section__col-2">
+          <%= f.email_field :email, autocomplete: "email", placeholder: t("placeholder_email", scope: "decidim.devise.shared"), value: current_user.email, readonly: true, class: "bg-gray-100", label: "E-mail" %>
+          <div>
+            <%= f.text_field :organizer_phone_number, autocomplete: "organizer_phone_number", placeholder: t("phone_number", scope: "decidim.accounts.placeholders"), label: t("orgnizer_phone_number", scope: "decidim.volunteering.registration.organizations.labels") %>
+          </div>
+        </div>
+      </div>
+
+      <%# Dane organizacji %>
+      <div class="form__wrapper pt-0">
+        <div class="login__info-separator my-4"></div>
+        <h2 class="section__title"><%= t("decidim.volunteering.registration.organizations.labels.organization_details") %></h2>
+        <%= fields_for "user[institution]", @form.institution, builder: Decidim::FormBuilder do |f| %>
+          <%= field_set_tag f.label(:is_branch, t("is_branch", scope: "decidim.volunteering.registration.organizations.placeholders"), for: nil) do %>
+            <%= f.collection_radio_buttons :is_branch,
+                                           [[false, t("main", scope: "decidim.volunteering.registration.organizations.options.is_branch")], [true, t("branch", scope: "decidim.volunteering.registration.organizations.options.is_branch")]],
+                                           :first,
+                                           :last,
+                                           radio_group: { class: "flex w-full flex-col lg:flex-row gap-2 lg:gap-4" } do |builder| %>
+              <%= builder.label for: nil, class: "is-branch-selector form__wrapper-radio-label has-[:checked]:border-3 has-[:checked]:border-primary-800 has-[:checked]:outline-2 has-[:checked]:outline-primary-800 relative w-full px-[1rem] pt-[1rem] pb-[1rem] flex flex-col items-start text-neutral-600 rounded-sm border border-neutral-200 mt-3" do %>
+                <div class="radio-wrapper flex justify-start text-md">
+                  <%= builder.radio_button(id: nil) %>
+                  <div class="flex flex-col">
+                    <span class="block mb-4"><%= builder.text %></span>
+                    <small>
+                      <%= t("#{builder.value}", scope: "decidim.volunteering.registration.organizations.options.is_branch.description").html_safe %>
+                    </small>
+                  </div>
+                </div>
+              <% end %>
+            <% end %>
+          <% end %>
+          </div>
+
+          <%# Dane organizacji %>
+          <% institution_has_errors = @form.institution&.errors&.any? || @form.errors[:institution].any? %>
+          <div class="institution-details <%= 'hidden' unless institution_has_errors %>">
+
+            <%# Organizacja główna %>
+            <%= render partial: "decidim/volunteering/registration/organizations/main", locals: { f:, gus_readonly: } %>
+
+            <%# Oddział / filia %>
+            <%= render partial: "decidim/volunteering/registration/organizations/branch", locals: { f:, gus_readonly: } %>
+
+            <%# Dane do wizytówki %>
+            <div class="form__wrapper pt-0">
+              <div class="login__info-separator my-4"></div>
+              <h2 class="section__title"><%= t("decidim.volunteering.registration.organizations.labels.display_details") %></h2>
+              <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-4">
+                <div>
+                  <%= f.file_field :logo,
+                                   required: true,
+                                   help_text: t("logo.help_text", scope: "decidim.volunteering.registration.organizations"),
+                                   accept: Decidim::Volunteering::Institutions::Institution.logo_allowed_extensions.map { |ext| ".#{ext}" }.join(", "),
+                                   class: "block mt-4 font-normal"
+                  %>
+                  <ul class="help-text list-disc">
+                    <li class="ml-4"><%= t("logo.recommended_aspect_ratio", scope: "decidim.volunteering.registration.organizations") %></li>
+                    <li class="ml-4"><%= t("max_file_dimension", scope: "decidim.forms.file_validation", resolution: Decidim::Volunteering::Institutions::Institution.logo_max_dimensions) %></li>
+                    <li class="ml-4"><%= t("max_file_size", scope: "decidim.forms.file_validation", megabytes: Decidim::Volunteering::Institutions::Institution.logo_max_file_size(current_organization) ) %></li>
+                    <li class="ml-4"><%= t("allowed_file_extensions", scope: "decidim.forms.file_validation", extensions: Decidim::Volunteering::Institutions::Institution.logo_allowed_extensions.join(", ") ) %></li>
+                  </ul>
+                </div>
+                <div id="logo-preview" class="size-32 flex-shrink-0 rounded border border-neutral-50 flex items-center justify-center justify-self-end">
+                  <img src="" alt="" class="ow-logo-img"/>
+                </div>
+              </div>
+              <%= f.text_field :video, placeholder: t("video", scope: "decidim.volunteering.registration.organizations.placeholders"), help_text: t("video.help_text", scope: "decidim.volunteering.registration.organizations.new"), label: t("video", scope: "decidim.volunteering.registration.organizations.labels"), class: "form-control mt-4", data: { validator: "url" } %>
+              <div class="section__col-1">
+                <div>
+                  <%= f.translated :text_area, :description, autocomplete: "description", placeholder: t("description", scope: "decidim.volunteering.registration.organizations.placeholders"), rows: 10, required: true %>
+                </div>
+              </div>
+            </div>
+
+            <div class="form__wrapper pt-0">
+              <div class="login__info-separator my-4"></div>
+              <h2 class="section__title"><%= t("faq", scope: "decidim.volunteering.registration.organizations.labels") %></h2>
+              <div class="flex flex-col gap-8">
+                <div><%= f.translated :text_area, :faq_about_us, placeholder: t("faq_about_us", scope: "decidim.volunteering.registration.organizations.placeholders"), label: t("faq_about_us", scope: "decidim.volunteering.registration.organizations.labels"), rows: 4 %></div>
+                <div><%= f.translated :text_area, :faq_mission_values, placeholder: t("faq_mission_values", scope: "decidim.volunteering.registration.organizations.placeholders"), label: t("faq_mission_values", scope: "decidim.volunteering.registration.organizations.labels"), rows: 4 %></div>
+                <div><%= f.translated :text_area, :faq_volunteers_role, placeholder: t("faq_volunteers_role", scope: "decidim.volunteering.registration.organizations.placeholders"), label: t("faq_volunteers_role", scope: "decidim.volunteering.registration.organizations.labels"), rows: 4 %></div>
+                <div><%= f.translated :text_area, :faq_what_makes_us_unique, placeholder: t("faq_what_makes_us_unique", scope: "decidim.volunteering.registration.organizations.placeholders"), label: t("faq_what_makes_us_unique", scope: "decidim.volunteering.registration.organizations.labels"), rows: 4 %></div>
+                <div><%= f.translated :text_area, :faq_volunteers_support, placeholder: t("faq_volunteers_support", scope: "decidim.volunteering.registration.organizations.placeholders"), label: t("faq_volunteers_support", scope: "decidim.volunteering.registration.organizations.labels"), rows: 4 %></div>
+              </div>
+            </div>
+
+            <%# Media społecznościowe %>
+            <div class="form__wrapper pt-0">
+              <div class="login__info-separator my-4"></div>
+              <h2 class="section__title"><%= t("decidim.volunteering.registration.organizations.labels.social_media") %></h2>
+              <div id="social-media-status-live"
+                   class="sr-only"
+                   aria-live="polite"
+                   aria-atomic="true"
+                   role="status"></div>
+              <ol id="social-media-fields" class="form__wrapper list-decimal ml-4 py-0">
+                <% if @form.social_media_labels.present? && @form.social_media_urls.present? %>
+                  <% @form.social_media_labels.each_with_index do |label, index| %>
+                    <li class="social-media-field ">
+                      <div class="section__col-2 pl-4">
+                        <div>
+                          <label class="block text-sm font-medium mb-2"><%= t("social_media_label", scope: "decidim.volunteering.registration.organizations.labels") %></label>
+                          <%= text_field_tag "user[social_media_labels][]", label, placeholder: t("social_media_label", scope: "decidim.volunteering.registration.organizations.placeholders"), class: "form-control" %>
+                        </div>
+                        <div>
+                          <label class="block text-sm font-medium mb-2"><%= t("social_media_url", scope: "decidim.volunteering.registration.organizations.labels") %></label>
+                          <%= text_field_tag "user[social_media_urls][]", @form.social_media_urls[index], placeholder: t("social_media_url", scope: "decidim.volunteering.registration.organizations.placeholders"), class: "form-control", data: { validator: "url" } %>
+                        </div>
+                        <div class="relative md:top-[40px] basis-0">
+                          <button type="button" class="text-error-800 remove-social-media items-center gap-1" aria-label="<%= t("remove_social_media_profile", scope: "decidim.volunteering.registration.organizations.labels") %>" <%= 'style="display: none;"' if index == 0 %>><%= ow_icon "trash" %>
+                            <span class="inline-block md:hidden"><%= t("remove_social_media", scope: "decidim.volunteering.registration.organizations.labels") %></span>
+                          </button>
+                        </div>
+                      </div>
+                    </li>
+                  <% end %>
+                <% else %>
+                  <li class="social-media-field ">
+                    <div class="section__col-2 pl-4">
+                      <div>
+                        <label class="block text-sm font-medium mb-2"><%= t("social_media_label", scope: "decidim.volunteering.registration.organizations.labels") %></label>
+                        <%= text_field_tag "user[social_media_labels][]", "", placeholder: t("social_media_label", scope: "decidim.volunteering.registration.organizations.placeholders"), class: "form-control" %>
+                      </div>
+                      <div>
+                        <label class="block text-sm font-medium mb-2"><%= t("social_media_url", scope: "decidim.volunteering.registration.organizations.labels") %></label>
+                        <%= text_field_tag "user[social_media_urls][]", "", placeholder: t("social_media_url", scope: "decidim.volunteering.registration.organizations.placeholders"), class: "form-control", data: { validator: "url" } %>
+                      </div>
+                      <div class="relative md:top-[40px] basis-0">
+                        <button type="button" class="text-error-800 remove-social-media items-center gap-1" aria-label="<%= t("remove_social_media_profile", scope: "decidim.volunteering.registration.organizations.labels") %>" style="display: none;"><%= ow_icon "trash" %>
+                          <span class="inline-block md:hidden"><%= t("remove_social_media", scope: "decidim.volunteering.registration.organizations.labels") %></span>
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                <% end %>
+              </ol>
+              <div class="form__wrapper buttons py-0">
+                <div></div>
+                <button type="button"
+                        id="add-social-media"
+                        class="ow-button ow-button-outline ow-button-outline-primary mt-2"
+                        data-added-message="<%= t("social_media_added", scope: "decidim.volunteering.registration.organizations.labels") %>"
+                        data-removed-message="<%= t("social_media_removed", scope: "decidim.volunteering.registration.organizations.labels") %>"
+                        data-fields-count-label="<%= t("fields_count", scope: "decidim.volunteering.registration.organizations.labels") %>"
+                        data-remaining-label="<%= t("remaining", scope: "decidim.volunteering.registration.organizations.labels") %>">
+                  <%= t("add_social_media", scope: "decidim.volunteering.registration.organizations.labels") %>
+                </button>
+              </div>
+            </div>
+
+            <%# Dane kontaktowe %>
+            <div class="form__wrapper pt-0">
+              <div class="login__info-separator my-4"></div>
+              <h2 class="section__title"><%= t("decidim.volunteering.registration.organizations.labels.contact_details") %></h2>
+              <div class="section__col-2">
+                <%= f.email_field :contact_email, placeholder: t("contact_email", scope: "decidim.volunteering.registration.organizations.placeholders"), label: t("contact_email", scope: "decidim.volunteering.registration.organizations.labels"), class: "form-control mt-4" %>
+                <%= f.text_field :contact_phone, placeholder: t("contact_phone", scope: "decidim.volunteering.registration.organizations.placeholders"), label: t("contact_phone", scope: "decidim.volunteering.registration.organizations.labels"), class: "form-control mt-4" %>
+              </div>
+              <div class="mt-4">
+                <%= f.translated :text_area, :contact_additional_info, placeholder: t("contact_additional_info", scope: "decidim.volunteering.registration.organizations.placeholders"), label: t("contact_additional_info", scope: "decidim.volunteering.registration.organizations.labels"), rows: 4, class: "form-control" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <div class="form__wrapper form__wrapper-block">
+          <div id="card__tos">
+            <%= f.check_box :tos_agreement, label: (t("decidim.devise.registrations.new.tos_agreement", link: link_to(t("decidim.devise.registrations.new.terms"), decidim.page_path("terms-of-service"), id: "tos-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") }), privacy_policy_link: link_to(t("decidim.devise.registrations.new.privacy_policy"), decidim.page_path("terms-of-service"), id: "pp-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") })) + required_indicator).html_safe, label_options: { class: "form__wrapper-checkbox-label" } %>
+            <span class="form-error"><%= t("errors.required") %></span>
+          </div>
+          <div id="card__presidential_agreement">
+            <%= f.check_box :presidential_agreement, label: (t("decidim.volunteering.registration.organizations.new.presidential_agreement") + required_indicator).html_safe, checked: @form.presidential_agreement, label_options: { class: "form__wrapper-checkbox-label" } %>
+            <span class="form-error"><%= t("errors.required") %></span>
+          </div>
+          <div id="card__rodo">
+            <%= f.check_box :rodo, label: t("decidim.volunteering.registration.organizations.new.rodo"), checked: @form.rodo, label_options: { class: "form__wrapper-checkbox-label" } %>
+          </div>
+        </div>
+
+        <div class="login__info-separator my-4"></div>
+
+        <div class="login__info-required">
+          <%= form_required_explanation %>
+        </div>
+
+        <div class="form__wrapper buttons">
+          <div></div>
+          <button id="submit-form" type="submit" class="ow-button ow-button-primary">
+            <%= t("decidim.volunteering.migration.complete_migration") %>
+          </button>
+        </div>
+    <% end %>
+
+
+  </div>
+  <%= append_stylesheet_pack_tag "decidim_volunteering_registration_organizer" %>
+  <%= append_javascript_pack_tag "decidim_volunteering_registration_organizer" %>
+
+  <script>
+      document.addEventListener("DOMContentLoaded", function () {
+          const branchSelector = document.querySelectorAll("[name='user[institution][is_branch]']");
+          const institutionDetails = document.querySelector(".institution-details");
+          const organizationMain = document.getElementById("organization-type-main");
+          const organizationBranch = document.getElementById("organization-type-branch");
+          const form = document.getElementById('register-form');
+
+          if (branchSelector && institutionDetails && organizationMain && organizationBranch) {
+
+              function enable(type) {
+                  institutionDetails.classList.remove('hidden');
+                  if (type === "branch") {
+                      organizationBranch.classList.remove('hidden');
+                      organizationBranch.querySelectorAll('input:not([readonly]), textarea:not([readonly])').forEach(field => field.disabled = false);
+                      organizationMain.classList.add('hidden');
+                      organizationMain.querySelectorAll('input:not([readonly]), textarea:not([readonly])').forEach(field => field.disabled = true);
+                  } else {
+                      organizationBranch.classList.add('hidden');
+                      organizationBranch.querySelectorAll('input:not([readonly]), textarea:not([readonly])').forEach(field => field.disabled = true);
+                      organizationMain.classList.remove('hidden');
+                      organizationMain.querySelectorAll('input:not([readonly]), textarea:not([readonly])').forEach(field => field.disabled = false);
+                  }
+              }
+
+              function isBranchChangeHandler() {
+                  institutionDetails.classList.remove('hidden');
+                  if (this.value === "true") {
+                      enable("branch");
+                  } else {
+                      enable("main");
+                  }
+              }
+
+              Array.prototype.forEach.call(branchSelector, radio => radio.addEventListener('change', isBranchChangeHandler));
+
+              branchSelector.forEach(radio => {
+                  if (radio.checked) {
+                      if (radio.value === "true") {
+                          enable("branch");
+                      } else {
+                          enable("main");
+                      }
+                  }
+              })
+          }
+
+          const addButton = document.getElementById("add-social-media");
+          const socialMediaContainer = document.getElementById("social-media-fields");
+
+          function updateRemoveButtons() {
+              const fields = socialMediaContainer.querySelectorAll(".social-media-field");
+              fields.forEach((field, index) => {
+                  const removeButton = field.querySelector(".remove-social-media");
+                  if (fields.length > 1) {
+                      removeButton.style.display = "flex";
+                  } else {
+                      removeButton.style.display = "none";
+                  }
+              });
+          }
+
+          function updateAriaLive(message, element) {
+              if (element) {
+                  element.textContent = '';
+                  setTimeout(() => {
+                      element.textContent = message;
+                  }, 100);
+              }
+          }
+
+          addButton.addEventListener("click", function () {
+              const statusLive = document.getElementById("social-media-status-live");
+              const addedMessage = addButton.dataset.addedMessage || "Dodano pole mediów społecznościowych";
+              const fieldsCountLabel = addButton.dataset.fieldsCountLabel || "Liczba pól";
+              const newField = document.createElement("li");
+              newField.className = "social-media-field";
+              newField.innerHTML = `
+              <div class="section__col-2 pl-4">
+                <div>
+                  <label class="block text-sm font-medium mb-2"><%= t("social_media_label", scope: "decidim.volunteering.registration.organizations.labels") %></label>
+                  <input type="text" name="user[social_media_labels][]" placeholder="<%= t("social_media_label", scope: "decidim.volunteering.registration.organizations.placeholders") %>" class="form-control">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2"><%= t("social_media_url", scope: "decidim.volunteering.registration.organizations.labels") %></label>
+                  <input type="text" name="user[social_media_urls][]" placeholder="<%= t("social_media_url", scope: "decidim.volunteering.registration.organizations.placeholders") %>" class="form-control" data-validator="url">
+                  <span class="form-error" data-form-error-on="url" data-form-error-for><%= t("activemodel.errors.messages.url") %></span>
+                </div>
+                <div class="relative md:top-[40px] basis-0"><button type="button" class="text-error-800 remove-social-media items-center gap-1" aria-label="<%= t("remove_social_media_profile", scope: "decidim.volunteering.registration.organizations.labels") %>" style="display: none;"><%= ow_icon "trash" %><span class="inline-block md:hidden"><%= t("remove_social_media", scope: "decidim.volunteering.registration.organizations.labels") %></span></button></div>
+              </div>
+              `;
+
+              socialMediaContainer.appendChild(newField);
+              updateRemoveButtons();
+
+              const fields = socialMediaContainer.querySelectorAll(".social-media-field");
+              const message = `${addedMessage}. ${fieldsCountLabel}: ${fields.length}`;
+              updateAriaLive(message, statusLive);
+
+              newField
+                  .querySelector(".remove-social-media")
+                  .addEventListener("click", function () {
+                      const removedMessage = addButton.dataset.removedMessage || "Usunięto pole mediów społecznościowych";
+                      const remainingLabel = addButton.dataset.remainingLabel || "Pozostało pól";
+                      newField.remove();
+                      updateRemoveButtons();
+                      const remainingFields = socialMediaContainer.querySelectorAll(".social-media-field");
+                      const removeMessage = `${removedMessage}. ${remainingLabel}: ${remainingFields.length}`;
+                      updateAriaLive(removeMessage, statusLive);
+                  });
+
+              $(form).foundation('_reflow', 'abide');
+          });
+
+          socialMediaContainer.addEventListener("click", function (e) {
+              if (e.target.parentElement.classList.contains("remove-social-media")) {
+                  const statusLive = document.getElementById("social-media-status-live");
+                  const removedMessage = addButton.dataset.removedMessage || "Usunięto pole mediów społecznościowych";
+                  const remainingLabel = addButton.dataset.remainingLabel || "Pozostało pól";
+                  e.target.closest(".social-media-field").remove();
+                  updateRemoveButtons();
+                  const remainingFields = socialMediaContainer.querySelectorAll(".social-media-field");
+                  const removeMessage = `${removedMessage}. ${remainingLabel}: ${remainingFields.length}`;
+                  updateAriaLive(removeMessage, statusLive);
+              }
+          });
+
+          updateRemoveButtons();
+      });
+  </script>
+<% end %>
+
+<%= append_javascript_pack_tag "decidim_volunteering_migration_organizer" %>

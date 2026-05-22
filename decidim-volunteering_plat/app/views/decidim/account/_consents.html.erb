@@ -1,0 +1,25 @@
+<div>
+    <% if current_user.additional_data&.is_adult && current_user.additional_data&.registered_as_adult? %>
+      <div class="row column">
+        <%= form.check_box :rodo_profile_adult,
+                           label_options: { class: "checkbox-label"},
+                           label: t("decidim.accounts.show.rodo_profile_adult") + required_indicator,
+                           required: true
+        %>
+        <span class="form-error" data-form-error-for="user_rodo_profile_adult" data-form-error-on="required">
+          <%= t("errors.messages.accepted") %>
+        </span>
+      </div>
+    <% else %>
+      <div class="row column">
+        <%= form.check_box :rodo_profile_non_adult,
+                           label_options: { class: "checkbox-label"},
+                           label: t("decidim.accounts.show.rodo_profile_non_adult") + required_indicator,
+                           required: true
+        %>
+        <span class="form-error" data-form-error-for="user_rodo_profile_non_adult" data-form-error-on="required">
+          <%= t("errors.messages.accepted") %>
+        </span>
+      </div>
+    <% end %>
+</div>

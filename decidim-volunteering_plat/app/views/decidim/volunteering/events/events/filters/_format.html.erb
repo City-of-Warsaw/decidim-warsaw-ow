@@ -1,0 +1,17 @@
+<%= render layout: "decidim/shared/filters/collection", locals: { label: t("format", scope: "decidim.volunteering.events"), id: "format-type" } do %>
+  <div class="grid gap-3">
+    <%= form.collection_check_boxes :form, event_form_type_options, :first, :last do |input| %>
+      <%= input.label class: "form_element flex cursor-pointer", data: { filter_name: input.value.to_s } do %>
+        <span class="ow-checkbox-wrapper">
+          <%= input.check_box(checked: category_checked?(input.value)) %>
+          <%= ow_icon "checkbox-checked" %>
+        </span>
+        <span class="flex-grow"><%= input.text %></span>
+        <span class="counter-label">(<span class="counter-value" data-counter-name="<%= input.value.to_s %>"><%= @format_type_counters[input.value.to_s] %></span>)</span>
+      <% end %>
+    <% end %>
+  </div>
+  <button type="button" id="show-more-btn-forms" class="hidden px-0 ow-link mt-3 lg:mt-4 w-fit" data-show="<%= t("show_more", scope: "decidim.volunteering_plat.filters") %>" data-hide="<%= t("show_less", scope: "decidim.volunteering_plat.filters") %>">
+    <span></span>
+  </button>
+<% end %>

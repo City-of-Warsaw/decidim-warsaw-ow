@@ -1,0 +1,105 @@
+<div>
+    <div class="w-full flex items-center justify-between mb-4">
+        <div class="flex items-center">
+          <button id="filters-toggle-button"
+                  class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-400 gap-2"
+                  aria-controls="filters-section"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+          >
+            <%= ow_icon "filters", class: "w-4 h-4" %>
+            <p><%= t("filters", scope: "decidim.volunteering.offers.user_applications") %></p>
+          </button>
+          <% if applied_filter? %>
+            <div class="ml-4">
+              <%= remove_all_filters_tag %>
+            </div>
+          <% end %>
+        </div>
+        <div class="flex items-center justify-center gap-4">
+            <button type="button" id="export-accepted-volunteers-trigger" class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-200 gap-2">
+                <%= ow_icon "export", class: "w-4 h-4" %>
+                <p><%= t("export_data", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+            </button>
+            <div id="mass-actions" class="relative inline-block text-left">
+                <span id="mass-actions-tooltip-wrapper">
+                    <%= with_tooltip t("decidim.volunteering.admin.accepted_volunteers.mass_actions_tooltip") do %>
+                        <button type="button" class="inline-flex items-center justify-center py-3 px-4 rounded-sm bg-tertiary-800 gap-2 disabled:opacity-50 disabled:cursor-not-allowed" id="mass-actions-button" aria-expanded="true" aria-haspopup="true" disabled>
+                            <p><%= t("mass_actions", scope: "decidim.volunteering.admin.accepted_volunteers") %></p><%= ow_icon "arrow-down", class: "w-2 h-2" %>
+                        </button>
+                    <% end %>
+                </span>
+                <button type="button" class="hidden inline-flex items-center justify-center py-3 px-4 rounded-sm bg-tertiary-800 gap-2" id="mass-actions-button-active" aria-expanded="true" aria-haspopup="true">
+                    <p><%= t("mass_actions", scope: "decidim.volunteering.admin.accepted_volunteers") %></p><%= ow_icon "arrow-down", class: "w-2 h-2" %>
+                </button>
+                <div class="origin-top-right z-[1000] absolute right-0 mt-2 w-[350px] rounded-md shadow-lg bg-white hidden" id="mass-actions-dropdown">
+                    <%= render "mass_actions_dropdown" %>
+                </div>
+            </div>
+        </div>
+    </div>
+    <%= search_form_for(query, url: url_for, html: { class: "filters ow-form" }) do |form| %>
+        <div id="filters-section" class="<%= "hidden" if params[:offer_position].blank? && params[:offer_tags].blank? %>">
+            <div class="filters__list">
+                <div class="filters__filter row column">
+                  <%= form.label :offer_position, t("position", scope: "decidim.volunteering.offers.user_applications") %>
+                  <%= form.select :offer_position, positions_options, {
+                    label: false,
+                    selected: filter_params.dig(:offer_position)
+                  }, { multiple: true, data: { multiple_select: true, placeholder: t("all", scope: "decidim.volunteering.offers.user_applications") } } %>
+                </div>
+                <div class="filters__filter row column">
+                  <%= form.label :offer_tags, t("tags", scope: "decidim.volunteering.offers.user_applications") %>
+                  <%= form.select :offer_tags, tags_options, {
+                    label: false,
+                    selected: filter_params.dig(:offer_tags)
+                  }, { multiple: true, data: { multiple_select: true, placeholder: t("all", scope: "decidim.volunteering.offers.user_applications") } } %>
+                </div>
+                <button type="submit" class="button button__sm button__secondary h-9">
+                  <%= t("common.filters.filter") %>
+                </button>
+            </div>
+        </div>
+    <% end %>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const toggleFiltersButton = document.getElementById("filters-toggle-button")
+        const filtersSection = document.getElementById("filters-section")
+
+        const positionsButton = document.getElementById('positions-filter-button');
+        const positionsDropdown = document.getElementById('positions-filter-dropdown');
+
+        const tagsButton = document.getElementById('tags-filter-button');
+        const tagsDropdown = document.getElementById('tags-filter-dropdown');
+
+        if (toggleFiltersButton) {
+            toggleFiltersButton.addEventListener('click', function() {
+              const isExpanded = toggleFiltersButton.ariaExpanded === 'true';
+              filtersSection.classList.toggle('hidden');
+              toggleFiltersButton.ariaExpanded = (!isExpanded).toString();
+            });
+        }
+
+        if (positionsButton){
+            positionsButton.addEventListener('click', function () {
+                positionsDropdown.classList.toggle('hidden');
+            });
+        }
+
+        if (tagsButton){
+            tagsButton.addEventListener('click', function () {
+                tagsDropdown.classList.toggle('hidden');
+            });
+        }
+
+        document.addEventListener('click', function (event) {
+            if (positionsButton && !positionsButton.contains(event.target) && !positionsDropdown.contains(event.target)) {
+                positionsDropdown.classList.add('hidden');
+            }
+            if (tagsButton && !tagsButton.contains(event.target) && !tagsDropdown.contains(event.target)) {
+                tagsDropdown.classList.add('hidden');
+            }
+        });
+    });
+</script>

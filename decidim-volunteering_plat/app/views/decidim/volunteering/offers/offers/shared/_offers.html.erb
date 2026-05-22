@@ -1,0 +1,60 @@
+<div class="hidden md:flex justify-between items-center flex-wrap gap-y-4 gap-x-6 mb-6">
+  <button class="flex gap-x-3 items-center <%= "hidden" if @map_offers.empty? %>" data-dialog-open="offers-map-dialog">
+    <%= ow_icon "map" %>
+    <%= t("show_offers_on_map", scope: "decidim.volunteering.offers") %>
+  </button>
+  <button class="flex gap-x-3 items-center" data-dialog-open="offers-subscription-dialog">
+    <%= ow_icon "bell" %>
+    <%= t("turn_on_offer_alerts", scope: "decidim.volunteering.offers") %>
+  </button>
+  <div class="ml-auto">
+    <%= layout_switcher %>
+  </div>
+</div>
+<div class="flex justify-between items-center mb-6 gap-2 sm:gap-4">
+  <p class="hidden md:block"><%= t("total_results", scope: "decidim.volunteering_plat.results") %>: <%= offers.total_count %></p>
+  <%= sort_dropdown %>
+  <button id="show-filters-btn" class="ow-button ow-button-link inline-flex lg:hidden gap-2 items-center" type="button">
+    <%= ow_icon "filters", class: "w-5 h-5" %>
+    <%= t("filters", scope: "decidim.volunteering_plat.filters") %>
+  </button>
+  <div class="md:hidden">
+    <div data-dropdown>
+      <button class="dropdown-trigger ow-button ow-button-link inline-flex md:hidden gap-2 items-center"
+              type="button" data-component="dropdown" data-target="dropdown-menu-offer-actions" aria-haspopup="true" aria-expanded="false">
+        <%= ow_icon "menu-dots", class: "w-4 h-4" %>
+        <%= t("more", scope: "decidim.volunteering_plat") %>
+      </button>
+      <ul id="dropdown-menu-offer-actions" class="dropdown right-0">
+        <li class="<%= "hidden" if @map_offers.empty? %>">
+          <button class="flex gap-x-3 text-left items-center" data-dialog-open="offers-map-dialog">
+            <%= ow_icon "map" %>
+            <%= t("show_offers_on_map", scope: "decidim.volunteering.offers") %>
+          </button>
+        </li>
+        <li>
+          <button class="flex gap-x-3 text-left items-center" data-dialog-open="offers-subscription-dialog">
+            <%= ow_icon "bell" %>
+            <%= t("turn_on_offer_alerts", scope: "decidim.volunteering.offers") %>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p class="block md:hidden mb-6"><%= t("total_results", scope: "decidim.volunteering_plat.results") %>: <%= offers.total_count %></p>
+
+<% if offers.total_count > 0 %>
+  <ul id="offers-list" class="grid gap-6 offers <%= selected_layout %> grid-cols-[repeat(auto-fill,minmax(262px,1fr))]">
+    <% offers.each do |offer| %>
+      <li class="grid">
+        <% card_classes = selected_layout == "table-layout" ? "vertical" : "" %>
+        <%= cell "decidim/volunteering/offers/offer_card", offer, card_classes:, title_tag: "h2" %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-center bg-neutral-5/50 p-4 rounded"><%= t("no_offers", scope: "decidim.volunteering.offers") %></p>
+<% end %>
+
+<%= decidim_paginate offers %>

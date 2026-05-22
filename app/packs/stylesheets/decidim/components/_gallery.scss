@@ -1,0 +1,31 @@
+.photo-modal {
+    @apply px-24 pb-6;
+
+    [data-dialog-container] {
+        @apply grid-cols-1;
+
+        > .photo-modal__img {
+            grid-column: 1;
+        }
+    }
+}
+
+.photo {
+
+    &:focus {
+        .photo__img {
+            @apply border-neutral-25;
+        };
+    }
+
+    .photo__img {
+        @apply border-neutral-25;
+    }
+
+    &:focus-visible,
+    &:hover {
+        .photo__img {
+            @apply border-primary-400;
+        }
+    }
+}

@@ -1,0 +1,21 @@
+.dropdown {
+    @apply bg-white border-none px-0 py-1;
+
+    > li {
+        @apply p-0 first:p-0 last:p-0;
+
+        a, button {
+            @apply flex px-6 py-3 w-full hover:bg-neutral-25;
+        }
+    }
+}
+
+[data-target*="dropdown"] {
+    svg {
+        @apply size-4;
+    }
+
+    &[aria-expanded="false"] + .dropdown {
+        @apply hidden;
+    }
+}

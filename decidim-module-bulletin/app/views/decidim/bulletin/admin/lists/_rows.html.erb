@@ -1,0 +1,7 @@
+<% if items.total_count > 0 %>
+  <% items.each do |item| %>
+    <%= render partial: "decidim/bulletin/admin/lists/row", locals: { item: } %>
+  <% end %>
+<% else %>
+  <%= render partial: "decidim/bulletin/admin/lists/no_results_row" %>
+<% end %>

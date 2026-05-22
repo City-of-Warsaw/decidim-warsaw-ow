@@ -1,0 +1,29 @@
+<p class="email-greeting">
+  <%= t("greeting", scope: "decidim.volunteering.offers.mailer.new_offer") %>
+</p>
+
+<p>
+  <%= t("daily_digest_intro", scope: "decidim.volunteering.offers.mailer.new_offer", count: @total_count) %>
+</p>
+
+<ul>
+  <% @offers.first(5).each do |offer| %>
+    <li>
+      <%= link_to translated_attribute(offer.title), decidim_volunteering_offers.offer_url(offer, host: @organization.host) %>
+    </li>
+  <% end %>
+</ul>
+
+<hr />
+
+<p>
+  <%= t("unsubscribe_info", scope: "decidim.volunteering.offers.mailer.new_offer") %>
+</p>
+
+<div class="email-button email-button__cta">
+  <%= link_to t("unsubscribe_button", scope: "decidim.volunteering.offers.mailer.new_offer"), @unsubscribe_link %>
+</div>
+
+<p>
+  <%= t("preferences_info", scope: "decidim.volunteering.offers.mailer.new_offer") %>
+</p>

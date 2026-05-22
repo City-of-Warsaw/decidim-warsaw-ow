@@ -1,0 +1,19 @@
+<% tutorial_article_path = get_knowledge_base_article_path_by_slug("samouczek") %>
+
+<%= decidim_modal id: "tutorial_modal", class: "modal tutorial_modal flex justify-center rounded-b-md w-[80%] md:w-[632px]" do %>
+  <div class="flex flex-col w-full gap-6">
+    <h2 id="dialog-title-tutorial_modal" class="h4"><%= t("decidim.volunteering.offers.admin.tutorial.title") %></h2>
+    <% if tutorial_article_path.present? %>
+      <%= link_to t("decidim.volunteering.offers.admin.tutorial.link_label"),
+                  tutorial_article_path,
+                  class: "ow-button ow-button-primary",
+                  target: "_blank",
+                  data: { external_link: false }
+      %>
+    <% else %>
+      <button type="button" class="ow-button ow-button-primary" disabled>
+        <%= t("decidim.volunteering.offers.admin.tutorial.link_label") %>
+      </button>
+    <% end %>
+  </div>
+<% end %>

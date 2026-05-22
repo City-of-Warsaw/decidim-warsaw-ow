@@ -1,0 +1,42 @@
+<% add_decidim_page_title(@title) %>
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: @title } %>
+  <div class="container py-6 lg:py-24">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <% general_categories = @context == "volunteers" ? general_categories_v : general_categories_o %>
+      <% if @context == "volunteers" %>
+        <%= link_to knowledge_base_volunteers_faq_v_item_path(slug: "najczęściej_zadawane_pytania"), class: "block rounded min-h-[200px] flex flex-col items-center justify-center gap-4 focus-visible:ring focus-visible:ring-primary-800 ring-offset-2 outline-none border border-neutral-100 bg-primary-800 hover:bg-primary-600 text-white p-6 transition" do %>
+          <%= ow_icon "question-mark-tooltip", class: "text-secondary-800 size-8 fill-secondary-800" %>
+          <h2 class="h5 text-center"><%= t("categories.volunteers.faq_v", scope: "decidim.cms.navigations.admin.knowledge") %></h2>
+          <p class="text-sm text-center text-neutral-50"><%= t("knowledge_base_desc.faq_v") %></p>
+        <% end %>
+      <% else %>
+        <%= link_to knowledge_base_organizers_faq_o_item_path(slug: "najczęściej_zadawane_pytania"), class: "block rounded min-h-[200px] flex flex-col items-center justify-center gap-4 focus-visible:ring focus-visible:ring-primary-800 ring-offset-2 outline-none border border-neutral-100 bg-primary-800 hover:bg-primary-600 text-white p-6 transition" do %>
+          <%= ow_icon "question-mark-tooltip", class: "text-secondary-800 size-8 fill-secondary-800" %>
+          <h2 class="h5 text-center"><%= t("categories.organizers.faq_o", scope: "decidim.cms.navigations.admin.knowledge") %></h2>
+          <p class="text-sm text-center text-neutral-50"><%= t("knowledge_base_desc.faq_o") %></p>
+        <% end %>
+      <% end %>
+      <% general_categories.each do |label, key| %>
+        <% icon_name = case key.to_s
+                       when "organization" then "list"
+                       when "rights_and_obligations" then "file"
+                       when "psychological_support" then "heart"
+                       when "tutorial" then "bulb"
+                       when "inspirations" then "star-line"
+                       when "legal" then "hammer"
+                       when "workers" then "suitcase"
+                       when "school" then "backpack"
+                       when "promotion_o" then "promotion"
+                       when "promotion_v" then "promotion"
+                       else "info"
+                       end %>
+        <%= link_to send("knowledge_base_#{@context}_item_path", key, "empty"), class: "block rounded min-h-[200px] flex flex-col items-center justify-center gap-4 focus-visible:ring focus-visible:ring-primary-800 ring-offset-2 outline-none border border-neutral-100 bg-primary-800 hover:bg-primary-600 text-white p-6 transition" do %>
+          <%= ow_icon icon_name || "hammer", class: "text-secondary-800 size-8 fill-secondary-800" %>
+          <h2 class="h5 text-center"><%= label %></h2>
+          <p class="text-sm text-center text-neutral-50"><%= t("knowledge_base_desc.#{key}") %></p>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</main>

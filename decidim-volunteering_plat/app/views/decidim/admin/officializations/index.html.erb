@@ -1,0 +1,78 @@
+<% add_decidim_page_title(t("decidim.admin.titles.participants")) %>
+<div class="card" id="user-groups">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title"><%= t "decidim.admin.titles.participants" %></h1>
+  </div>
+  <%= admin_filter_selector %>
+  <div class="table-scroll">
+    <table class="table-list">
+      <thead>
+      <tr>
+        <th><%= sort_link(query, :email, t("decidim.admin.officializations.email"), default_order: :desc) %></th>
+        <th><%= sort_link(query, :additional_data_first_name, t("decidim.admin.officializations.first_name")) %></th>
+        <th><%= sort_link(query, :additional_data_last_name, t("decidim.admin.officializations.last_name")) %></th>
+        <th><%= sort_link(query, :roles, t("decidim.admin.officializations.role"), default_order: :desc) %></th>
+        <th><%= sort_link(query, :blocked_at, t("decidim.admin.officializations.blocked_at"), default_order: :desc) %></th>
+        <th><%= sort_link(query, :created_at, t(".created_at"), default_order: :desc) %></th>
+        <th>MFA</th>
+        <th><%= t(".actions") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @users.order(email: :asc).each do |user| %>
+        <tr data-user-id="<%= user.id %>">
+          <td><%= link_to user.email, decidim_admin_officializations.edit_account_officialization_path(user) %></td>
+          <td><%= user.additional_data&.first_name %></td>
+          <td><%= user.additional_data&.last_name %></td>
+          <td>
+            <% if user.roles.first.present? %>
+              <%= t("decidim.admin.models.user.fields.roles.#{user.roles.first}") %>
+            <% elsif user.admin? %>
+              <%= t("decidim.groups.roles.admin") %>
+            <% end %>
+          </td>
+          <td><%= user.blocked_at.present? ? l(user.blocked_at, format: :short) : nil %></td>
+          <td><%= l(user.created_at, format: :short) %></td>
+          <td>
+            <% if user.additional_data&.mfa_enabled? %>
+              <span class="label success"><%= t("decidim.volunteering.admin.users.mfa_status.enabled") %></span>
+            <% else %>
+              <span class="label secondary"><%= t("decidim.volunteering.admin.users.mfa_status.disabled") %></span>
+            <% end %>
+          </td>
+          <td class="table-list__actions">
+            <% if user.locked_at.present? || user.additional_data&.mfa_locked? %>
+              <%= icon_link_to "lock-unlock-line", decidim_admin_officializations.unlock_account_officialization_path(id: user.id), t("decidim.admin.officializations.unlock"), class: "action-icon action-icon--unlock", method: :post, data: { confirm: t("decidim.admin.officializations.confirm_unlock") } %>
+            <% end %>
+            <% if allowed_to?(:block, :admin_user, user: user) %>
+              <% if user.blocked? %>
+                <%= icon_link_to "forbid-2-line", user_block_path(user_id: user.id), t(".unblock"), class: "action-icon action-icon--disabled", method: :delete %>
+              <% else %>
+                <%= icon_link_to "forbid-2-line", new_user_block_path(user_id: user.id), t(".block"), class: "action-icon action-icon" %>
+              <% end %>
+            <% end %>
+            <% if allowed_to? :show_email, :user, user: user %>
+              <%= icon_link_to "mail-open-line", show_email_officialization_path(user_id: user.id), t(".show_email"), class: "action-icon action-icon--show-email", data: { full_name: user.name, dialog_open: "show-email-modal" } %>
+            <% end %>
+            <% unless user.admin? %>
+              <%= icon_link_to "pencil-line", decidim_admin_officializations.edit_account_officialization_path(id: user.id), t("decidim.admin.officializations.edit"), class: "action-icon action-icon" %>
+            <%end %>
+            <% if user.additional_data&.mfa_enabled? %>
+              <%= icon_link_to "close-circle-line", decidim_admin_officializations.disable_multi_factor_officialization_path(user), 
+                  t("decidim.volunteering.admin.users.actions.disable_multi_factor"), 
+                  class: "action-icon action-icon--remove",
+                  method: :delete,
+                  data: { 
+                    confirm: t("decidim.volunteering.admin.users.disable_multi_factor.confirm", user_name: user.name)
+                  } %>
+            <% end %>
+            <%= icon_link_to "delete-bin-line", decidim_admin_officializations.remove_account_officialization_path(id: user.id), t("decidim.admin.officializations.delete"), class: "action-icon action-icon", method: :delete, data: { confirm: t("decidim.admin.officializations.confirm_delete") } %>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%= decidim_paginate @users %>
+<%= render "show_email_modal" %>

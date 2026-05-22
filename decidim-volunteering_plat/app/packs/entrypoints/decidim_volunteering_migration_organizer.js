@@ -1,0 +1,1 @@
+import "src/decidim/volunteering/migration/migration_organizer"

@@ -1,0 +1,151 @@
+<% add_decidim_page_title(t("offer_event_registrations.index.title", scope: "decidim.volunteering.offers.admin")) %>
+
+<div class="reset-item-show-wrapper">
+  <div class="ow-layout">
+    <div class="flex flex-col sm:flex-row items-start justify-between gap-6 mb-10">
+      <div class="flex gap-4 items-start flex-wrap">
+        <div class="flex flex-col gap-2 text-neutral-800">
+          <%= link_to t("offer_event_registrations.index.back_to_event", scope: "decidim.volunteering.offers.admin"),
+                      offer_offer_event_path(@offer, @offer_event),
+                      class: "ow-link" %>
+          <h1 class="h3 item_show__header-title">
+            <%= t("offer_event_registrations.index.title", scope: "decidim.volunteering.offers.admin") %>
+          </h1>
+          <span class="h5 inline-block">
+            <%= translated_attribute(@offer_event.title) %>
+          </span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-6 w-full xs:flex-row xs:w-auto">
+        <% if offer_event_block.present? %>
+          <button id="export-block-registrations-trigger" class="ow-button ow-button-icon ow-button-outline ow-button-outline-primary">
+            <%= t("offer_event_registrations.index.export_data", scope: "decidim.volunteering.offers.admin") %>
+            <%= ow_icon "download" %>
+          </button>
+        <% else %>
+          <button id="export-event-registrations-trigger" class="ow-button ow-button-icon ow-button-outline ow-button-outline-primary">
+            <%= t("offer_event_registrations.index.export_data", scope: "decidim.volunteering.offers.admin") %>
+            <%= ow_icon "download" %>
+          </button>
+        <% end %>
+        <% if offer_event_block.present? %>
+          <%= link_to t("offer_events.actions.message_to_registered", scope: "decidim.volunteering.offers.admin"),
+                      send_message_to_all_offer_offer_event_block_path(@offer, @offer_event, offer_event_block),
+                      method: :post,
+                      class: "ow-button ow-button-primary" %>
+        <% else %>
+          <%= link_to t("offer_events.actions.message_to_registered", scope: "decidim.volunteering.offers.admin"),
+                      send_message_to_all_registrations_offer_offer_event_path(@offer, @offer_event),
+                      method: :post,
+                      class: "ow-button ow-button-primary" %>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="ow-layout__content !max-w-[1338px]">
+      <div class="card">
+        <h2 class="h5 mb-8">
+          <% if offer_event_block.present? %>
+            <%= translated_attribute(offer_event_block.title) %><% if offer_event_block.user_defined? %>,
+              <span><%= offer_event_block.start_at.to_fs(:time) %>-<%= offer_event_block.end_at.to_fs(:time) %></span>
+            <% end %>
+          <% else %>
+            <%= t("offer_event_registrations.index.all_registrations", scope: "decidim.volunteering.offers.admin", default: "All Registrations") %>
+          <% end %>
+        </h2>
+        <% if @registrations.any? %>
+          <div class="table-scroll">
+            <table class="table-ow table-striped whitespace-nowrap">
+              <thead>
+              <tr>
+                <th>
+                  <input type="checkbox" id="select-all-registrations" class="sr-only" />
+                  <label for="select-all-registrations" class="checkbox-label">
+                    <span class="sr-only"><%= t("select_all", scope: "decidim.volunteering.offers.admin") %></span>
+                  </label>
+                </th>
+                <th><%= t("offer_event_registrations.index.first_name", scope: "decidim.volunteering.offers.admin") %></th>
+                <th><%= t("offer_event_registrations.index.last_name", scope: "decidim.volunteering.offers.admin") %></th>
+                <th><%= t("offer_event_registrations.index.phone", scope: "decidim.volunteering.offers.admin") %></th>
+                <th><%= t("offer_event_registrations.index.email", scope: "decidim.volunteering.offers.admin") %></th>
+                <th><%= t("offer_event_registrations.index.tags", scope: "decidim.volunteering.offers.admin") %></th>
+                <th><%= t("offer_event_registrations.index.actions", scope: "decidim.volunteering.offers.admin") %></th>
+              </tr>
+              </thead>
+              <tbody>
+              <% @registrations.each do |registration| %>
+                <% application = registration.offer_application %>
+                <% user = application.user %>
+                <tr>
+                  <td>
+                    <input type="checkbox" 
+                           id="registration-<%= registration.id %>" 
+                           class="registration-checkbox sr-only" 
+                           value="<%= registration.id %>" />
+                    <label for="registration-<%= registration.id %>" class="checkbox-label">
+                      <span class="sr-only"><%= t("select_item", scope: "decidim.volunteering.offers.admin") %></span>
+                    </label>
+                  </td>
+                  <td>
+                    <%= user.additional_data.first_name %>
+                  </td>
+                  <td>
+                    <%= user.additional_data.last_name %>
+                  </td>
+                  <td>
+                    <%= format_phone_number(user.additional_data.phone_number) %>
+                  </td>
+                  <td>
+                    <%= user.email %>
+                  </td>
+                  <td>
+                    <% if application.offer_tags.any? %>
+                      <ul class="flex flex-wrap gap-2 items-start max-w-96">
+                        <% application.offer_tags.each do |tag| %>
+                          <li class="inline-block px-2 py-1 text-neutral-800 border border-neutral-800 max-w-48 text-sm truncate rounded-full"><%= tag.name %></li>
+                        <% end %>
+                      </ul>
+                    <% else %>
+                      <span class="muted">-</span>
+                    <% end %>
+                  </td>
+                  <td>
+                    <%= link_to t("offer_event_registrations.index.view_profile", scope: "decidim.volunteering.offers.admin"),
+                                offer_individual_application_path(@offer, application),
+                                class: "ow-link",
+                                target: "_blank", data: { "external-link": false } %>
+                  </td>
+                </tr>
+              <% end %>
+              </tbody>
+            </table>
+          </div>
+          <%= decidim_paginate @registrations, { per_page: 1} %>
+        <% else %>
+          <p class="my-4 p-4 bg-warning-50 border border-warning-800 rounded-md text-warning-800">
+            <%= t("offer_event_registrations.index.no_registrations", scope: "decidim.volunteering.offers.admin") %>
+          </p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Export Modals -->
+<% if offer_event_block.present? %>
+  <%= render "decidim/volunteering/admin/shared/export_modal", 
+             modal_id: "export-block-registrations-modal",
+             export_url: export_block_registrations_offer_offer_event_block_path(@offer, @offer_event, offer_event_block),
+             export_trigger_id: "export-block-registrations-trigger",
+             show_filtered_option: false,
+             show_selected_option: false %>
+<% else %>
+  <%= render "decidim/volunteering/admin/shared/export_modal", 
+             modal_id: "export-event-registrations-modal",
+             export_url: export_registrations_offer_offer_event_path(@offer, @offer_event),
+             export_trigger_id: "export-event-registrations-trigger",
+             show_filtered_option: false,
+             show_selected_option: false %>
+<% end %>
+
+<%= append_javascript_pack_tag "decidim_volunteering_offers_admin_event_registrations" %>

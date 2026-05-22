@@ -1,0 +1,27 @@
+<%= t("greeting", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>
+
+<%= t("intro", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>
+
+<%= t("preferences_header", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>
+
+- <%= t("offer_type_label", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>: <%= t(@subscription.offer_type, scope: "decidim.volunteering.offers.offers_subscription.offer_type") %>
+
+<% if @subscription.categories.any? %>
+- <%= t("categories_label", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>:
+<% @subscription.categories.each do |category| %>
+  * <%= translated_attribute(category.title) %>
+<% end %>
+<% end %>
+
+<% if @subscription.districts.any? %>
+- <%= t("districts_label", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>:
+<% @subscription.districts.each do |district| %>
+  * <%= t(district, scope: "decidim.volunteering_plat.districts.warsaw") %>
+<% end %>
+<% end %>
+
+<%= t("click_on_link_message", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>
+
+<%= t("confirm", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>: <%= @confirmation_link %>
+
+<%= t("copy_link_message", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>

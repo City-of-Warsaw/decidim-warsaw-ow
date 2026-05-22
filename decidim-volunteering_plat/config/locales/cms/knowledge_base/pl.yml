@@ -1,0 +1,14 @@
+pl:
+  decidim:
+    cms:
+      knowledge_base:
+        search:
+          see_more: Sprawdź szczegóły
+        faq_to_delete: Artykuł FAQ istnieje, ale jest zarchiwizowany lub znajduje się w koszu. Przed utworzeniem nowego artykułu FAQ, usuń bieżący artykuł.
+        add_faq: Dodaj artykuł FAQ
+      navigations:
+        admin:
+          knowledge:
+            bulk_destroy:
+              success: Pomyślnie usunięto zaznaczone artykuły
+              error: Wystąpił błąd podczas usuwania zaznaczonych artykułów

@@ -1,0 +1,25 @@
+<% if has_any_contact? %>
+  <div class="offer__card offer-contact" data-section="contact">
+    <div class="offer__card-content">
+      <h2 class="h5 mb-4 bolded-text-color"><%= t("contact", scope: "decidim.volunteering.offers") %></h2>
+      <dl class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div>
+          <dt class="font-medium mb-1 bolded-text-color"><%= t("phone", scope: "decidim.volunteering.offers") %></dt>
+          <dd class="[&:not(:last-child)]:mb-2">
+            <a href="callto:<%= phone_number %>" class="ow-link">
+              <%= phone_number %>
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt class="font-medium mb-1 bolded-text-color grid gap-y-2"><%= t("email", scope: "decidim.volunteering.offers") %></dt>
+          <dd class="[&:not(:last-child)]:mb-2">
+            <a href="mailto:<%= email %>" class="ow-link">
+              <%= email %>
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+<% end %>

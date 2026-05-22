@@ -1,0 +1,23 @@
+<% add_decidim_page_title(t("decidim.bulletin.unsubscribe.title")) %>
+
+<div class="row pt-16 pb-16">
+  <div class="columns large-6 large-centered text-center">
+    <div class="card">
+      <div class="card__content">
+        <% if @unsubscribed %>
+          <i class="icon icon--check-circle" style="font-size: 3rem; color: #28a745;"></i>
+          <h1><%= t("decidim.bulletin.unsubscribe.success_title") %></h1>
+          <p><%= t("decidim.bulletin.unsubscribe.success_message") %></p>
+        <% else %>
+          <i class="icon icon--x-circle" style="font-size: 3rem; color: #dc3545;"></i>
+          <h1><%= t("decidim.bulletin.unsubscribe.error_title") %></h1>
+          <p><%= t("decidim.bulletin.unsubscribe.error_message") %></p>
+        <% end %>
+        
+        <p class="text-small muted">
+          <%= link_to t("decidim.bulletin.unsubscribe.back_to_home"), decidim.root_path, class: "button secondary" %>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

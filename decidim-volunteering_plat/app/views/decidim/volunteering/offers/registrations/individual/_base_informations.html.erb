@@ -1,0 +1,17 @@
+<fieldset class="mt-6">
+  <legend class="h5 text-primary-800 font-medium mb-6"><%= t("basic_informations", scope:) %><%= required_indicator %></legend>
+  <div class="grid md:grid-cols-2 gap-x-4 lg:gap-x-8 gap-y-6 items-start">
+    <%= form.text_field :first_name, label: t("first_name", scope: "activemodel.attributes.user"), class: "ow-input-text", readonly: true %>
+    <%= form.text_field :last_name, label: t("last_name", scope: "activemodel.attributes.user"), class: "ow-input-text", readonly: true %>
+    <% if form.object.pesel.present? %>
+      <%= form.text_field :pesel, label: t("pesel", scope: "activemodel.attributes.user"), class: "ow-input-text", readonly: true %>
+    <% elsif form.object.passport_number.present? %>
+      <%= form.text_field :passport_number, label: t("passport_number", scope: "activemodel.attributes.user"), class: "ow-input-text", readonly: true %>
+    <% else %>
+      <%= form.text_field :residence_card_number, label: t("residence_card_number", scope: "activemodel.attributes.user"), class: "ow-input-text", readonly: true %>
+    <% end %>
+    <%= form.text_field :birth_date, label: t("birth_date", scope: "activemodel.attributes.user"), hide_help: true, class: "ow-input-text", readonly: true, value: @form.birth_date ? l(@form.birth_date) : nil %>
+    <%= form.email_field :email, label: t("email", scope: "activemodel.attributes.user"), placeholder: t("placeholders.email"), class: "ow-input-text" %>
+    <%= form.text_field :phone_number, label: t("phone_number", scope: "activemodel.attributes.user"), placeholder: t("placeholders.phone_number"), class: "ow-input-text", data: { validator: "phone" } %>
+  </div>
+</fieldset>

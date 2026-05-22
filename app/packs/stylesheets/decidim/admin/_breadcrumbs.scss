@@ -1,0 +1,14 @@
+.process-title-content-breadcrumb {
+    @apply truncate max-w-[850px] flex-shrink-0;
+}
+
+.process-title {
+
+    .process-title-content {
+        @apply gap-x-4;
+    }
+
+    .process-title-content-breadcrumb-container-left {
+        @apply flex;
+    }
+}

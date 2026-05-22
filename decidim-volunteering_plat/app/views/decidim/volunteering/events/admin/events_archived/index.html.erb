@@ -1,0 +1,22 @@
+<% add_decidim_page_title(t("events.archived", scope: "decidim.admin.titles")) %>
+
+<% add_secondary_root_menu(:admin_events_menu) %>
+
+<div class="card" id="events">
+  <div class="item_show__header">
+    <h1 class="text-2xl font-medium"><%= t("title", scope: "decidim.volunteering.events.admin.events_archived.index") %></h1>
+  </div>
+  <%= render partial: "decidim/volunteering/events/admin/events/filters" %>
+  <div class="table-scroll">
+    <table class="table-ow">
+      <thead>
+      <%= render partial: "decidim/volunteering/events/admin/events/events_heading_row" %>
+      </thead>
+      <tbody>
+      <%= render partial: "decidim/volunteering/events/admin/events/event_rows", locals: { events: @events } %>
+      </tbody>
+    </table>
+    <%= decidim_paginate @events %>
+  </div>
+</div>
+

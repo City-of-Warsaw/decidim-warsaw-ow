@@ -1,0 +1,38 @@
+<%
+  messages = {
+    knownLanguages: {
+      languageRowAdded: t("language_row_added", scope: "decidim.volunteering.shared.known_languages"),
+      languageRowRemoved: t("language_row_removed", scope: "decidim.volunteering.shared.known_languages")
+    },
+  }
+%>
+<% push_extra_messages(messages) %>
+
+<fieldset class="offer__languages">
+  <script type="text/template" class="decidim-template">
+    <%= fields_for "offer_individual_registration[languages][#{blank_language.to_param}]", blank_language do |language_form| %>
+      <%= render "decidim/volunteering/offers/registrations/individual/known_language",
+                 form: language_form,
+                 id: id_for_language(language_form)
+      %>
+    <% end %>
+  </script>
+  <legend class="h5 text-primary-800 font-medium mb-6"><%= t("known_languages", scope:) %><%= required_indicator %></legend>
+  <p class="bg-[#FCF2E6] px-4 py-3 text-neutral-600 font-medium rounded mb-6"><%= t("known_languages_disclaimer", scope:) %></p>
+  <div class="mb-6 offer__languages-list grid gap-y-4">
+    <div id="langLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <% form.object.languages.each_with_index do |language, index| %>
+      <%= fields_for "offer_individual_registration[languages][#{language.to_param}]", language do |language_form| %>
+        <%= render "decidim/volunteering/offers/registrations/individual/known_language",
+                   form: language_form,
+                   id: id_for_language(language_form),
+                   removable: !index.zero?
+        %>
+      <% end %>
+    <% end %>
+  </div>
+  <button id="add-language-btn" class="ow-button ow-button-outline ow-button-outline-primary" type="button">
+    <%= ow_icon "plus", class: "mr-2 text-sm self-center" %>
+    <%= t("add_language", scope:) %>
+  </button>
+</fieldset>

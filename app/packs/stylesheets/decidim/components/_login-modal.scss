@@ -1,0 +1,12 @@
+.login {
+    &__modal-links {
+        > a {
+            @apply text-primary-800;
+        }
+    }
+
+    &__omniauth-button.is-hover,
+    &__omniauth-button:not([disabled]):not([class*=button__text]):not(label):hover {
+        @apply text-black;
+    }
+}

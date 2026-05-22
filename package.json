@@ -1,0 +1,54 @@
+{
+  "name": "decidim-development-app",
+  "private": true,
+  "dependencies": {
+    "@decidim/browserslist-config": "^0.29.4",
+    "@decidim/core": "^0.29.4",
+    "@decidim/webpacker": "^0.29.4",
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tiptap/extension-gapcursor": "^2.12.0",
+    "@tiptap/extension-horizontal-rule": "2.12.0",
+    "@tiptap/extension-table": "^2.12.0",
+    "@tiptap/extension-table-cell": "^2.12.0",
+    "@tiptap/extension-table-header": "^2.12.0",
+    "@tiptap/extension-table-row": "^2.12.0",
+    "@tiptap/extension-text-align": "^2.12.0",
+    "ace-builds": "^1.41.0",
+    "js-beautify": "^1.15.4",
+    "multiple-select-vanilla": "^4.3.8",
+    "swiper": "^11.2.10"
+  },
+  "version": "0.1.0",
+  "devDependencies": {
+    "@decidim/dev": "^0.29.4",
+    "@decidim/eslint-config": "^0.29.4",
+    "@decidim/prettier-config": "^0.29.4",
+    "@decidim/stylelint-config": "^0.29.4",
+    "@types/jest": "^30.0.0",
+    "jest": "^30.0.5",
+    "jest-environment-jsdom": "^30.0.5"
+  },
+  "browserslist": [
+    "extends @decidim/browserslist-config"
+  ],
+  "jest": {
+    "testEnvironment": "jsdom",
+    "setupFiles": [
+      "<rootDir>/spec/js/entry_test.js"
+    ],
+    "moduleFileExtensions": [
+      "js"
+    ],
+    "moduleDirectories": [
+      "node_modules",
+      "app/packs"
+    ],
+    "moduleNameMapper": {
+      "\\.(scss|css|less)$": "identity-obj-proxy"
+    },
+    "transform": {
+      "\\.js$": "babel-jest"
+    },
+    "testRegex": "\\.(test|spec)\\.js$"
+  }
+}

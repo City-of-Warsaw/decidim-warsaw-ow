@@ -1,0 +1,15 @@
+# Add configuration values here, as shown below.
+#
+# GOOGLE_TAG_MANAGER_ID: GTM-12345
+#
+# test:
+#   # Use ~ for "nil"
+#   GOOGLE_TAG_MANAGER_ID: ~
+#
+# prelive:
+#   GOOGLE_ TAG_MANAGER_ID: GTM-45678
+#
+# production:
+#   GOOGLE_TAG_MANAGER_ID: GTM-98765
+DATABASE_USERNAME: oliver
+DECIDIM_AVAILABLE_LOCALES: "en,pl"

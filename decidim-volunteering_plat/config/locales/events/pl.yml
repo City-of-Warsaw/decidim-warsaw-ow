@@ -1,0 +1,593 @@
+---
+pl:
+  activemodel:
+    attributes:
+      user:
+        first_name: Imię
+        last_name: Nazwisko
+        email: Email
+        phone_number: Numer telefonu
+        age: Wiek
+        organization_name: Nazwa organizacji
+        amenities: Specjalne udogodnienia
+        placeholders:
+          email: example@example.com
+          phone_number: +48 000 000 000
+          age: "20"
+          birth_date: "2000-01-01"
+          organization_name: "Nazwa organizacji"
+        application_to_event: Zgłoszenie do wydarzenia
+        send_form: Wyślij zgłoszenie
+        agreement: Zgadzam się na przetwarzanie moich danych osobowych
+      event:
+        age: Minimalny wiek
+        apartment_no: Numer mieszkania
+        building_no: Numer budynku
+        categories: Dodatkowe kategorie
+        city: Miejscowość
+        content: Treść
+        district: Dzielnica
+        event_image: Obrazek wydarzenia
+        event_end_date: Data zakończenia wydarzenia
+        event_start_date: Data rozpoczęcia wydarzenia
+        external_resource_embed_code: Kod osadzający
+        filter_start_date: Data od
+        filter_end_date: Data do
+        in_person: Stacjonarnie
+        leading_person: Osoba prowadząca
+        location_type: Typ lokalizacji
+        main_category: Główna kategoria
+        online: Zdalnie
+        place_name: Nazwa miejsca
+        postal_code: Kod pocztowy
+        registration_end_date: Data zakończenia rejestracji
+        registration_end_time: Godzina zakończenia rejestracji
+        registration_method: Forma zapisu
+        registration_start_date: Data rozpoczęcia rejestracji
+        registration_start_time: Godzina rozpoczęcia rejestracji
+        registration_url: Adres rejestracji
+        sponsorships: Sponsorowanie
+        street_name: Ulica
+        title: Tytuł
+        not_allowed_volunteer:
+          title: Wydarzenie tylko dla organizatorów
+          message: Zaloguj się na swoje konto organizatora lub utwórz takie konto, aby zgłosić się do tego wydarzenia.
+        not_allowed_organizer:
+          title: Wydarzenie tylko dla wolontariuszy
+          message: Zaloguj się na swoje konto wolontariusza lub utwórz takie konto, aby zgłosić się do tego wydarzenia.
+    errors:
+      models:
+        event:
+          attributes:
+            categories:
+              too_long: Można wybrać maksymalnie %{count} kategorie
+            districts:
+              required: Należy wybrać co najmniej jedną z dzielnic
+            event_end_date:
+              date_in_past: Data zakończenia wydarzenia nie może być z przeszłości
+            event_start_date:
+              date_in_past: Data rozpoczęcia wydarzenia nie może być z przeszłości
+            registration_end_date:
+              date_in_past: Data zakończenia rejestracji nie może być z przeszłości
+            registration_start_date:
+              date_in_past: Data rozpoczęcia rejestracji nie może być z przeszłości
+  activerecord:
+    attributes:
+      decidim/volunteering/event:
+        created_at: Data publikacji
+  decidim:
+    events:
+      volunteering:
+        events:
+          event_canceled:
+            notification_title: 'Wydarzenie %{resource_title} zostało anulowane'
+          event_deleted:
+            notification_title: 'Wydarzenie <q>%{resource_title}</q> lub jego blok zostało usunięte.'
+    admin:
+      actions:
+        new_event: Nowe wydarzenie
+        send_messages: Wyślij wiadomości
+      events:
+        applications:
+          create:
+            error: Nie udało się wysłać zgłoszenia na wydarzenie
+            success: Zgłoszenie na wydarzenie zostało wysłane
+          resignation:
+            error: Nie udało się wypisać z wydarzenia
+            success: Wypisano z wydarzenia
+        categories: Kategorie
+        create:
+          error: Podczas tworzenia wydarzenia wystąpił błąd
+          success: Wydarzenie zostało utworzone
+        delete:
+          error: Nie udało się usunąć wydarzenia
+          success: Wydarzenie zostało usunięte
+        edit:
+          see_event: Zobacz wydarzenie
+          title: Edycja wydarzenia
+          update: Zaktualizuj
+        form:
+          additional_categories: Dodatkowe kategorie (opcjonalne)
+          additional_categories_help_message: Wybierz maksymalnie dwie.
+          attachments: Załączniki
+          attachments_information: Dodaj dodatkowe dokumenty możliwe do pobrania przez wolontariuszy, np. zgodę dla rodzica/opiekuna, broszurę informacyjną.
+          event_dates: Data wydarzenia
+          gallery: Galeria
+          gallery_information: Dodaj grafikę promocyjną, plakat lub zdjęcie zachęcające do udziału w wolontariacie.
+          recipients: Grupa odbiorców
+          registration_dates: Data rejestracji
+          select_a_location_type: Wybierz lokalizację wydarzenia
+          select_main_category: Wybierz główną kategorię
+        index:
+          published: Opublikowany
+          unpublished: Nieopublikowany
+        new:
+          create: Utwórz
+          title: Nowe wydarzenie
+        sponsorship_type:
+          none: Żaden z poniższych
+        update:
+          error: Podczas aktualizowania wystąpił błąd
+          success: Wydarzenie zostało zaktualizowane
+      filters:
+        created_at_dtgteq:
+          label: Data publikacji (od)
+        created_at_dtlteq:
+          label: Data publikacji (do)
+        registration_method_eq:
+          blank_option_text: Wybierz sposób zapisu
+          label: Forma zapisu
+        title_or_description_cont:
+          label: Tytuł lub opis
+          placeholder: Wyszukaj wydarzenie po tytule lub opisie
+      menu:
+        events:
+          active: Aktywne
+          archived: Archiwalne
+          events: Wydarzenia
+          messages: Wiadomości
+        event_submenu:
+          event_details: Szczegóły wydarzenia
+          participants: Uczestnicy
+          messages: Wiadomości
+      models:
+        event:
+          fields:
+            actions: Akcje
+            application_count: Liczba zgłoszeń
+            created_at: Data utworzenia
+            event_start_date: Data startu wydarzenia
+            private: Prywatny
+            publish_status: Status publikacji
+            recipients: Odbiorcy
+            registration_method: Forma zapisu
+            title: Tytuł
+            visits: Liczba wyświetleń
+      titles:
+        events:
+          active: Aktywne wydarzenia
+          archived: Archiwalne wydarzenia
+    volunteering:
+      events:
+        admin:
+          actions:
+            send_messages: Wyślij wiadomości
+            cancel_event: Anuluj wydarzenie
+            confirm_cancel_event: Czy na pewno chcesz anulować wydarzenie?
+            confirm_destroy: Czy na pewno usunąć wydarzenie?
+            copy_link: Skopiuj link
+            participants: Uczestnicy
+            send_message: Wyślij wiadomość
+          event_participants:
+            index:
+              title: Uczestnicy wydarzenia
+          events:
+            send_message_to_participants: Wyślij wiadomość do wszystkich
+            send_message_to_participants_tooltip: Zaznacz co najmniej jedną osobę, aby przejść do wysyłania wiadomości
+            export_participants_list: Eksportuj listę zapisanych
+            index:
+              title: Wydarzenia
+            registration_form:
+              age: Wiek
+              email: Email
+              first_name: Imię
+              fixed_fields: Stałe pola
+              information_message: Domyślnie formularz zapisu zawiera podstawowe pytania wymagane dla wszystkich zgłoszeń. Możesz dodać dodatkowe pytania, jeśli chcesz uzyskać więcej informacji od wolontariuszy.
+              last_name: Nazwisko
+              organization_name: Nazwa organizacji
+              phone_number: Numer telefonu
+              registration_form_label: Formularz zgłoszeniowy
+              special_facilities: Specjalne udogodnienia
+              title: Dostosuj formularz zapisu
+              actions: Akcje
+          events_archived:
+            index:
+              title: Archiwalne wydarzenia
+          messages:
+            send_new_message: Wyślij nową wiadomość
+            empty_received: Brak otrzymanych wiadomości
+            empty_sent: Brak wysłanych wiadomości
+            sent: Wysłane
+            read: Przeczytane
+            unread: Nieprzeczytane
+            read_status_format: "%{read_count}/%{total_count} przeczytanych"
+            sent_to_count: "Wysłano do %{count} odbiorców"
+            actions:
+              back_to_list: Powrót
+              back_to_message: Powrót do wiadomości
+              reply: Odpowiedz
+              show: Pokaż
+              cancel: Anuluj
+            tabs:
+              navigation: Nawigacja
+              received: Otrzymane
+              sent: Wysłane
+            new:
+              title: Nowa wiadomość
+              title_global: Nowa wiadomość
+            form:
+              recipients_section: Odbiorcy
+              events_section: Wybierz wydarzenia
+              select_events: Wybierz wydarzenia do wysłania wiadomości
+              participants_count:
+                one: "%{count} uczestnik"
+                few: "%{count} uczestników"
+                many: "%{count} uczestników"
+                other: "%{count} uczestników"
+              no_events_available: Brak dostępnych wydarzeń
+              choose_recipients: Wybierz odbiorców wiadomości
+              group_description: Grupa odbiorców
+              selected_recipients: Wybrani odbiorcy
+              subject: Temat wiadomości
+              subject_placeholder: Wprowadź temat wiadomości
+              subject_help: Maksymalnie 500 znaków
+              content: Treść wiadomości
+              content_placeholder: Wprowadź treść wiadomości
+              content_help: Maksymalnie 5000 znaków
+              reply_content: Treść odpowiedzi
+              reply_content_placeholder: Wprowadź treść odpowiedzi...
+              reply_options: Opcje odpowiedzi
+              options: Opcje wiadomości
+              allow_reply: Zezwól na odpowiedzi
+              allow_reply_help: Odbiorcy będą mogli odpowiedzieć na tę wiadomość
+              send_email_notification: Wyślij powiadomienie e-mail
+              send_email_notification_help: Odbiorcy otrzymają powiadomienie e-mail o nowej wiadomości
+              send_message: Wyślij wiadomość
+              send_reply: Wyślij odpowiedź
+              content_hint: "Maksymalnie 5000 znaków"
+              content_section: "Treść wiadomości"
+              options_section: "Opcje wiadomości"
+              options_hint: "Konfiguruj dodatkowe opcje dla tej wiadomości."
+            create:
+              success: Wiadomość została wysłana pomyślnie
+              error: Nie udało się wysłać wiadomości
+              no_events_selected: Nie wybrano żadnych wydarzeń
+              no_recipients: Nie można wysłać wiadomości - nie wybrano odbiorców lub wydarzenie jest puste
+              all_events_empty: Nie można wysłać wiadomości - wszystkie wybrane wydarzenia nie mają uczestników
+              success_multiple: "Pomyślnie wysłano %{count} wiadomości"
+              partial_success: "Wysłano %{success_count} wiadomości. Błędy dla wydarzeń: %{failed_events}"
+              skipped_empty_events: "Pominięto wydarzenia bez uczestników: %{skipped_events}"
+              failed_events: "Nie udało się wysłać do wydarzeń: %{failed_events}"
+            reply:
+              title: Odpowiedź na wiadomość
+              success: Odpowiedź została wysłana pomyślnie
+              error: Nie udało się wysłać odpowiedzi
+              not_allowed: Nie możesz odpowiedzieć na tę wiadomość
+              original_message: Oryginalna wiadomość
+            table:
+              subject: Temat
+              sender: Nadawca
+              event: Wydarzenie
+              scope: Zakres
+              date: Data
+              status: Status
+              read_status: Status odczytu
+              event_not_found: Wydarzenie nie zostało znalezione
+            show:
+              event_name: Nazwa wydarzenia
+              from: Od
+              date: Data
+              scope: Zakres
+              global: Globalna
+              event_specific: Specyficzna dla wydarzenia
+              subject: Temat
+              content: Treść
+              recipients_count: Liczba odbiorców
+              reply_allowed: Odpowiedzi dozwolone
+              reply_not_allowed: Odpowiedzi niedozwolone
+              recipients_list: Lista odbiorców
+              read_at: Przeczytano
+              back_to_list: Powrót do listy wiadomości
+              unread: Nieprzeczytane
+          errors:
+            category_not_selected: Co najmniej jedna kategoria musi być zaznaczona
+            event_location_not_selected: Co najmniej jedna z lokalizacji wydarzenia musi być zaznaczona
+            recipient_not_selected: Co najmniej jeden odbiorca musi być zaznaczony
+          event:
+            copy_link:
+              copied: Skopiowano
+              copy_message: Link do wydarzenia został skopiowany
+            event_dates_day_difference_too_big: Wydarzenie może trwać maksymalnie %{days} dni
+            event_start_date_greater_than_event_end_date: Data rozpoczęcia wydarzenia nie może być późniejsza niż data zakończenia wydarzenia
+            event_start_date_lower_than_today: Data rozpoczęcia wydarzenia nie może być wcześniejsza od aktualnego dnia
+            event_end_date_lower_than_event_start_date: Data zakończenia wydarzenia nie może być wcześniejsza niż data rozpoczęcia wydarzenia
+            event_end_date_lower_than_today: Data zakończenia wydarzenia nie może być wcześniejsza od aktualnego dnia
+            event_extra_sponsorship:
+              up: W górę
+              down: W dół
+              remove: Usuń
+              title: Tytuł
+            form:
+              add_event_sponsorship: Dodaj inną opcję
+              add_attachments: Dodaj załączniki
+              edit_attachments: Edytuj załączniki
+              event_format: Tryb
+              registration_email: Adres e-mail
+              registration_url: Adres URL
+              select_a_location_type: Wybierz lokalizację wydarzenia
+              select_main_category: Wybierz główną kategorię
+              sponsorship: Sponsorowanie
+              sponsorships: Sponsorowania
+              errors:
+                category_not_selected: Co najmniej jedna kategoria musi być zaznaczona
+                recipient_not_selected: Co najmniej jeden odbiorca musi być zaznaczony
+            max_sponsorships: Maksymalnie można dodać %{max_sponsorships} sponsorowania
+            no_results: Brak wydarzeń
+            registration_end_date_greater_than_event_end_date: Data zakończenia rejestracji musi być wcześniejsza od daty zakończenia wydarzenia
+            registration_end_date_lower_than_registration_start_date: Data zakończenia rejestracji nie może być wcześniejsza niż data rozpoczęcia rejestracji
+            registration_start_date_greater_than_event_start_date: Data rozpoczęcia rejestracji musi być wcześniejsza od daty rozpoczęcia wydarzenia
+            registration_start_date_greater_than_registration_end_date: Data rozpoczęcia rejestracji nie może być późniejsza niż data zakończenia rejestracji
+            sponsorship_type:
+              none: Żadne z poniższych
+            status:
+              canceled: Anulowany
+          models:
+            events:
+              name: Wydarzenia
+        mailer:
+          event_cancel_mailer:
+            subject_volunteer: "Niestety, wydarzenie zostało anulowane"
+            subject_organizer: "Niestety, wydarzenie zostało anulowane"
+            greeting: "Hej, tu Twój Portal!"
+            intro_message_volunteer: "Niestety Twój zapis na %{event_name} jest nieaktualny. Wydarzenie (lub jego blok) zostało odwołane przez Organizatora"
+            intro_message_organizer: "Niestety Twój zapis na %{event_name} jest nieaktualny. Wydarzenie (lub jego blok) zostało odwołane przez"
+            outro_message: Ale jest też dobra wiadomość – zwolniło Ci się trochę czasu. Sprawdź inne dostępne wydarzenia i oferty wolontariatu!
+            outro_message_organizer: Ale jest też dobra wiadomość – zwolniło Ci się trochę czasu. Sprawdź inne dostępne wydarzenia!
+          partner_new_event_application:
+            subject: "Chodzą słuchy, że coś organizujesz..."
+            greeting: "Hej, tu Twój Portal!"
+            intro: "Widziałem, że rejestracja na Twoje wydarzenie: %{event_title} nieźle hula! Ze swoich źródeł wiem też, że właśnie wpłynęło nowe zgłoszenie. Nie wierzysz? Sprawdź w swoim panelu."
+          resignation_notify_mailer:
+            greeting: "Hej, tu Twój Portal!"
+            intro: "%{user} zrezygnował z udziału w wydarzeniu %{event_name}"
+          volunteer_event_application_confirmation:
+            subject: "Zgłoszenie wysłane!"
+            greeting: "Hej, tu Twój Portal!"
+            intro: "Twoje zgłoszenie na wydarzenie: %{event_title} zostało wysłane! Wszystkie szczegóły znajdziesz w swoim zgłoszeniu."
+          partner_event_reminder:
+            subject: "Czas się przygotować! Twoje wydarzenie już za moment!"
+            greeting: "Hej, tu Twój Portal!"
+            intro: "Za 2 dni startuje Twoje wydarzenie: %{event_title}. Sprawdź szczegóły i przygotuj się do działania!"
+          volunteer_account_deleted_mailer:
+            intro: "%{user} usunął swoje konto i jednocześnie zrezygnował z udziału w wydarzeniu %{title}"
+        admin_log:
+          event:
+            cancel: "Wydarzenie %{resource_name} zostało anulowane przez %{user_name}."
+            create: "Wydarzenie %{resource_name} zostało utworzone przez %{user_name}."
+            delete: "Wydarzenie %{resource_name} zostało usunięte przez %{user_name}."
+            duplicate: "Wydarzenie %{resource_name} zostało zduplikowane przez %{user_name}."
+            update: "Wydarzenie %{resource_name} zostało zaktualizowane przez %{user_name}."
+          event_application:
+            create: "Zgłoszenie na wydarzenie %{event_title} zostało złożone przez %{user_name}."
+            delete: "Zgłoszenie na wydarzenie %{user_name} zostało usunięte przez %{user_name}."
+        events:
+          show:
+            categories: "Kategorie:"
+            multiple_locations: "Kilka lokalizacji"
+        age:
+          lt_13: Brak wymogu wiekowego
+          bt_13_15: Od 13 lat
+          bt_16_17: Od 16 lat
+          gt_18: Od 18 lat
+        archived: Archiwalne
+        registration_form:
+          consent_adult: Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych zawartych w niniejszym formularzu oraz na ich udostępnienie podmiotowi, który organizuje to wydarzenie. Zgód udzielam w celu wzięcia udziału w wydarzeniu.
+          consent_minor: Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy danych osobowych mojego dziecka / podopiecznego zawartych w niniejszym formularzu oraz na ich udostępnienie podmiotowi, który organizuje to wydarzenie. Zgód udzielam w celu umożliwienia wzięcia udziału przez moje dziecko/podopiecznego w wydarzeniu.
+          registration:
+            error: Formularz zawiera błędy
+        user_events:
+          title: Moje wydarzenia i szkolenia
+          active: Nadchodzące
+          archived: Archiwalne
+          messages: Wiadomości
+        user_messages:
+          messages: Wiadomości
+          tabs:
+            navigation: Nawigacja wiadomości
+            received: Odebrane
+            sent: Wysłane
+          table:
+            event_organizer: Organizator wydarzenia
+            subject: Temat
+            sender: Nadawca
+            event: Wydarzenie
+            date: Data
+            status: Status
+            read: Przeczytane
+            unread: Nieprzeczytane
+            event_not_found: Wydarzenie nie znalezione
+          show:
+            title: Informacja o zmianie terminu wydarzeń
+            back_to_list: Wróć do listy wiadomości
+            sender: Nadawca
+            within: W ramach
+            sent: Wysłane
+            content_label: Treść
+            event_not_found: Wydarzenie nie znalezione
+            reply_allowed: Odpowiedzi dozwolone
+            yes: Tak
+            no: Nie
+            back_to_message: Wróć do wiadomości
+          reply:
+            title: Odpowiedz na wiadomość
+            original_message: Oryginalna wiadomość
+            content: Treść odpowiedzi
+            content_placeholder: Wpisz treść swojej odpowiedzi...
+            content_help: Maksymalnie 5000 znaków
+            send_email_notification: Wyślij powiadomienie e-mail
+            send_email_notification_help: Odbiorca otrzyma powiadomienie e-mail o Twojej odpowiedzi
+            send: Wyślij
+            cancel: Anuluj
+            success: Odpowiedź wysłana pomyślnie
+            error: Nie udało się wysłać odpowiedzi
+            not_allowed: Nie możesz odpowiedzieć na tę wiadomość
+            back_to_message: Powrót do wiadomości
+          actions:
+            title: Działania
+            show: Zobacz
+            reply: Odpowiedz
+          empty:
+            title: Brak wiadomości
+            description: Nie masz żadnych wiadomości w tym folderze
+          errors:
+            original_message_required: Oryginalna wiadomość jest wymagana
+        categories:
+          training: Szkolenie
+          study_visit: Wizyta studyjna
+          conference: Konferencja
+          workshop: Warsztat
+          special_event: Wydarzenie specjalne
+        event:
+          event_details: Szczegóły wydarzenia
+          event_for:
+            vplat_organizer: Wydarzenie dla organizatorów
+            vplat_volunteer: Wydarzenie dla wolontariuszy
+          event_place: Miejsce wydarzenia
+          leading_person: Osoba prowadząca
+          registration_deadline: Termin zapisów
+          registration_modal:
+            email:
+              description: "Aby dołączyć, skontaktuj się z organizatorem poprzez poniższy adres email:"
+              title: Zapisy na to wydarzenie odbywają się poprzez email
+            external:
+              action_button_label: Przejdź do formularza
+              help_message: Klikając "Przejdź do formularza" lub wklejając skopiowany link w przeglądarce, opuszczasz portal.
+              title: Zapisy na to wydarzenie odbywają się poprzez formularz na stronie organizatora
+        event_date: Data wydarzenia
+        back_to_event: Powrót do wydarzenia
+        event_description: Opis wydarzenia
+        event_registration_ends_at: Koniec rejestracji na wydarzenie
+        event_registration_starts_at: Start rejestracji na wydarzenie
+        number_of_events: Liczba wydarzeń
+        no_applications: Brak zgłoszeń
+        description: W tym panelu możesz zarządzać swoim udziałem w wydarzeniach i szkoleniach organizowanych przez miasto stołeczne Warszawa. Wydarzenia te nie są powiązane z ofertami wolontariatów.
+        description_archived: W tym panelu możesz przeglądać swoje archiwalne wydarzenia i szkolenia.
+        applications_title: Nadchodzące wydarzenia i szkolenia
+        archived_applications_title: Archiwalne wydarzenia i szkolenia
+        available_actions: Dostępne akcje
+        resign: Wypisz się
+        resign_confirmation: Czy na pewno chcesz wypisać się z wydarzenia?
+        event_details: Wyświetl szczegóły wydarzenia
+        event_end_date: Data zakończenia wydarzenia
+        event_start_date: Data rozpoczęcia wydarzenia
+        registration_modal:
+          back: Wróć
+          back_to_event: Wróć do wydarzenia
+          already_registered:
+            message: Twoje zgłoszenie na to wydarzenie zostało już wcześniej wysłane. Dziękujemy za zaangażowanie!
+            title: Zgłoszenie już wysłane
+          incomplete_profile:
+            complete_profile: Uzupełnij profil
+            message: Aby zapisać się na wydarzenie, uzupełnij brakujące dane w profilu. Po zapisaniu zmian zostaniesz przekierowany do formularza zgłoszeniowego wydarzenia.
+            title: Uzupełnij dane w profilu
+          sign_in_or_create_account: Zaloguj się lub załóż konto
+          minimum_age:
+            message_row_1: Niestety, to wydarzenie jest przeznaczone tylko osób, które ukończyły %{age} lat.
+            message_row_2: Wróć do wydarzeń i skorzystaj z filtru wieku, aby znaleźć wydarzenie dla siebie.
+            title: Nie spełniasz wymaganego wieku
+        registration_confirmation:
+          go_to_my_offer_applications: Przejdź do moich zgłoszeń
+          message_row_1_html: Organizator wydarzenia otrzymał Twoje zgłoszenie.<br />Jeśli spełniasz wymagania, skontaktuje się z Tobą w wybrany sposób.
+          message_row_2_html: Możesz sprawdzić status zgłoszenia w swoim profilu.
+          title: Twoje zgłoszenie zostało wysłane!
+        filters:
+          age:
+            your_age: Twój wiek
+          date_input_placeholder: Wybierz
+          end_date: Data do
+          start_date: Data od
+        financing: Finansowanie
+        in_progress: W trakcie
+        no_entries: Brak wydarzeń
+        notifications:
+          new_event_registration:
+            title: "Nowe zgłoszenie do Twojego wydarzenia"
+            body: "Na Twoje wydarzenie %{event_name} pojawiło się nowe zgłoszenie. Sprawdź szczegóły w swoim panelu."
+          participant_resignation:
+            title: "Uczestnik zrezygnował z udziału w wydarzeniu"
+            body: "Jedna z zapisanych osób zrezygnowała z udziału w Twoim wydarzeniu: %{event_name}."
+            volunteers: "Wolontariuszy"
+            organizers: "Organizatorów"
+            participants: "Uczestników"
+          cancel_event:
+              title: "Anulowano wydarzenie"
+              body: "Twoje wydarzenie %{event_name} zostało anulowane."
+          delete_event:
+              title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+              title: "Wydarzenie usunięte"
+              body: "Niestety Twój zapis na wydarzenie %{event_name} jest nieaktualny. Wydarzenie (lub jego blok) zostało usunięte przez Organizatora."
+          new_offer_event:
+              title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+              title: "Dostępne nowe wydarzenie w ramach Twojego wolontariatu"
+              body: "Pojawiło się nowe wydarzenie: %{event_name} w wybranej przez Ciebie ofercie wolontariatu %{offer_title}. Koniecznie sprawdź szczegóły."
+        online_event: Wydarzenie on-line
+        onsite_event: Wydarzenie stacjonarne
+        page:
+          title:
+            default: Wydarzenia i szkolenia
+            organizer: Dla organizatora - Wydarzenia i szkolenia
+            volunteer: Dla wolontariusza - Wydarzenia i szkolenia
+        format: Tryb
+        format_type:
+          in_person: Stacjonarnie
+          online: Zdalnie
+        no_events: Brak wydarzeń
+        recommended_events: Polecane wydarzenia
+        recommended_offers: Polecane oferty wolontariatu
+        registration_method:
+          decidim_form: Przez portal
+          email: Przez adres e-mail
+          external: Przez formularz zewnętrzny
+        registration_remaining_time:
+          one: Na zgłoszenie został %{count} dzień
+          few: Na zgłoszenie zostało %{count} dni
+          other: Na zgłoszenie zostało %{count} dni
+        see_details: Sprawdź szczegóły
+        sponsorship_type:
+          none: Żadne z poniższych
+          city_partial_sponsorship: Wydarzenie jest współfinansowane ze środków miasta stołecznego Warszawy, w ramach realizacji projektu "Ochotnicy warszawscy"
+          city_full_sponsorship: Wydarzenie jest finansowane ze środków miasta stołecznego Warszawy, w ramach realizacji projektu "Ochotnicy warszawscy"
+        suggested_age: Sugerowany wiek
+        total_results: Liczba wyników
+        events_training_disclaimer:
+          link_label: Dowiedz się więcej
+          message: Szkolenia Miasta Stołecznego Warszawy to szansa na rozwój i poznanie innych wolontariuszy – wybierz temat i ucz się na własnych zasadach!
+          organizer_recipient: Dla organizatora
+          volunteer_recipient: Dla wolontariusza
+          title: Wydarzenia i szkolenia
+        event_recipients:
+          vplat_organizer: Organizatorzy wolontariatu
+          vplat_volunteer: Wolontariusze
+          vplat_partner: Partnerzy
+          organizer: Organizatorzy wolontariatu
+          volunteer: Wolontariusze
+          partner: Partnerzy
+        event_form_recipients:
+          organizer: Organizatorzy wolontariatu
+          volunteer: Wolontariusze
+          partner: Partnerzy
+  errors:
+    attributes:
+      age:
+        min: Wiek nie może być niższy niż %{min_age} lat
+        negative: Wiek nie może być ujemny

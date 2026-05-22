@@ -1,0 +1,9 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+ruby RUBY_VERSION
+
+gem "decidim", "0.29.1"
+gem 'rectify'
+gem "decidim-module-ldapadminauth", path: "."

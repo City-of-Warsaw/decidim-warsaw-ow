@@ -1,0 +1,389 @@
+<%# Partial for displaying version content in comparison view %>
+<% changed_fields = diff_data&.keys&.map(&:to_s) || [] %>
+<% version_class = local_assigns[:version_class] || "" %>
+
+<!-- Basic Information Section -->
+<div class="version-card <%= version_class %>">
+  <div class="section-header">
+    <%= t("section.base_information", scope: "decidim.admin.volunteering.offer_details") %>
+  </div>
+  <div class="section-content">
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('title') %>">
+      <div class="field-label"><%= t("offer_title", scope: "decidim.admin.volunteering.offer_details") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('title') %>">
+        <% if offer.title.is_a?(Hash) && offer.title.any? %>
+          <% offer.title.each do |locale, value| %>
+            <% next if value.blank? %>
+            <div class="locale-version">
+              <strong><%= locale.to_s.upcase %>:</strong> 
+              <%= value %>
+            </div>
+          <% end %>
+        <% else %>
+          <%= translated_attribute(offer.title) %>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('description') %>">
+      <div class="field-label"><%= t("offer_description", scope: "decidim.admin.volunteering.offer_details") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('description') %>">
+        <% if offer.description.is_a?(Hash) && offer.description.any? %>
+          <% offer.description.each do |locale, value| %>
+            <% next if value.blank? %>
+            <div class="locale-version">
+              <strong><%= locale.to_s.upcase %>:</strong> 
+              <div class="whitespace-pre-line"><%= value&.html_safe %></div>
+            </div>
+          <% end %>
+        <% else %>
+          <span class="whitespace-pre-line"><%= translated_attribute(offer.description)&.html_safe %></span>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('registration_method') %>">
+      <div class="field-label"><%= t("registration_method_title", scope: "decidim.volunteering.offers") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('registration_method') %>">
+        <%= t(offer.registration_method, scope: "decidim.admin.volunteering.offers_verifications.registration_method") %>
+        <% unless offer.registration_method_decidim_form? %>
+          <span>
+            (<%= mail_to offer.registration_extra_data, class: "ow-link" if offer.registration_method_email? %>
+            <%= link_to offer.registration_extra_data, offer.registration_extra_data, class: "ow-link" if offer.registration_method_external? %>
+            )
+          </span>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('recipients') %>">
+      <div class="field-label"><%= t("offer_recipients", scope: "decidim.admin.volunteering.offer_details") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('recipients') %>">
+        <% if offer.recipients.any? %>
+          <% offer.recipients.each do |recipient| %>
+            <%= t(recipient, scope: "decidim.volunteering.offers.type_of_recipients") %><br/>
+          <% end %>
+        <% else %>
+          <span class="empty"><%= t("empty_field", scope: "decidim.admin.volunteering.offer_version_comparison") %></span>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('categories') %>">
+      <div class="field-label"><%= t("categories", scope: "decidim.admin.volunteering.offer_details") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('categories') %>">
+        <% if offer.categories.any? %>
+          <% offer.categories.each do |category| %>
+            <% if category.title.is_a?(Hash) && category.title.any? %>
+              <% category.title.each do |locale, value| %>
+                <% next if value.blank? %>
+                <div class="locale-version">
+                  <strong><%= locale.to_s.upcase %>:</strong> <%= value %>
+                </div>
+              <% end %>
+            <% else %>
+              <%= translated_attribute(category.title) %><br/>
+            <% end %>
+          <% end %>
+        <% else %>
+          <span class="empty"><%= t("empty_field", scope: "decidim.admin.volunteering.offer_version_comparison") %></span>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('offer_types') %>">
+      <div class="field-label"><%= t("offer_type", scope: "decidim.admin.volunteering.offer_details") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('offer_types') %>">
+        <% if offer.offer_types.any? %>
+          <% offer.offer_types.each do |offer_type| %>
+            <%= t(offer_type, scope: "decidim.volunteering.offers.type_of_offers") %><br/>
+          <% end %>
+        <% else %>
+          <span class="empty"><%= t("empty_field", scope: "decidim.admin.volunteering.offer_version_comparison") %></span>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('engagement_time') || changed_fields.include?('engagement_time_guidelines') %>">
+      <div class="field-label"><%= t("engagement_time", scope: "decidim.admin.volunteering.offer_details") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('engagement_time') || changed_fields.include?('engagement_time_guidelines') %>">
+        <% if offer.engagement_time_determined_individually? %>
+          <%= t("decidim.volunteering.offers.engagement_times.determined_individually") %>
+        <% else %>
+          <% if offer.engagement_time_guidelines.is_a?(Hash) && offer.engagement_time_guidelines.any? %>
+            <% offer.engagement_time_guidelines.each do |locale, value| %>
+              <% next if value.blank? %>
+              <div class="locale-version">
+                <strong><%= locale.to_s.upcase %>:</strong> 
+                <p class="whitespace-pre-line"><%= value %></p>
+              </div>
+            <% end %>
+          <% else %>
+            <p class="whitespace-pre-line"><%= translated_attribute(offer.engagement_time_guidelines) %></p>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('tasks') %>">
+      <div class="field-label"><%= t("tasks", scope: "decidim.admin.volunteering.offer_details") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('tasks') %>">
+        <% if offer.tasks.any? %>
+          <ul>
+            <% offer.tasks.each do |task| %>
+              <li>
+                <% if task.title.is_a?(Hash) && task.title.any? %>
+                  <% task.title.each do |locale, value| %>
+                    <% next if value.blank? %>
+                    <div class="locale-version">
+                      <strong><%= locale.to_s.upcase %>:</strong> <%= value %>
+                    </div>
+                  <% end %>
+                <% else %>
+                  <%= translated_attribute(task.title) %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <span class="empty"><%= t("empty_field", scope: "decidim.admin.volunteering.offer_version_comparison") %></span>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('volunteer_age') %>">
+      <div class="field-label"><%= t("minimum_volunteer_age", scope: "decidim.admin.volunteering.offer_details") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('volunteer_age') %>">
+        <%= t(Decidim::Volunteering::Offer::VOLUNTEER_AGE.key(offer.volunteer_age), scope: "decidim.volunteering.offers.volunteer_age") %>
+      </div>
+    </div>
+    
+    <% if offer.additional_requirements.any? %>
+      <div class="field-row <%= 'changed-field' if changed_fields.include?('additional_requirements') %>">
+        <div class="field-label"><%= t("additional_requirements", scope: "decidim.volunteering.offers") %></div>
+        <div class="field-value <%= 'changed-value' if changed_fields.include?('additional_requirements') %>">
+          <ul>
+            <% offer.additional_requirements.each do |requirement| %>
+              <li>
+                <% if requirement.title.is_a?(Hash) && requirement.title.any? %>
+                  <% requirement.title.each do |locale, value| %>
+                    <% next if value.blank? %>
+                    <div class="locale-version">
+                      <strong><%= locale.to_s.upcase %>:</strong> <%= value %>
+                    </div>
+                  <% end %>
+                <% else %>
+                  <%= translated_attribute(requirement.title) %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    <% end %>
+    
+    <% if offer.positions.any? %>
+      <div class="field-row <%= 'changed-field' if changed_fields.include?('positions') %>">
+        <div class="field-label"><%= t("positions.title", scope: "decidim.volunteering.offers.admin.offers") %></div>
+        <div class="field-value <%= 'changed-value' if changed_fields.include?('positions') %>">
+          <ul>
+            <% offer.positions.each do |position| %>
+              <li>
+                <% if position.title.is_a?(Hash) && position.title.any? %>
+                  <strong><%= t("offer_title", scope: "decidim.admin.volunteering.offer_details") %>:</strong>
+                  <% position.title.each do |locale, value| %>
+                    <% next if value.blank? %>
+                    <div class="locale-version">
+                      <strong><%= locale.to_s.upcase %>:</strong> <%= value %>
+                    </div>
+                  <% end %>
+                <% else %>
+                  <strong><%= translated_attribute(position.title) %></strong><br/>
+                <% end %>
+                
+                <% if position.description.is_a?(Hash) && position.description.any? %>
+                  <strong><%= t("offer_description", scope: "decidim.admin.volunteering.offer_details") %>:</strong>
+                  <% position.description.each do |locale, value| %>
+                    <% next if value.blank? %>
+                    <div class="locale-version">
+                      <strong><%= locale.to_s.upcase %>:</strong> <%= value %>
+                    </div>
+                  <% end %>
+                <% else %>
+                  <%= translated_attribute(position.description) %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    <% end %>
+    
+    <% if offer.modules.any? %>
+      <div class="field-row <%= 'changed-field' if changed_fields.include?('modules') %>">
+        <div class="field-label"><%= t("volunteers_management_label", scope: "decidim.volunteering.offers") %></div>
+        <div class="field-value <%= 'changed-value' if changed_fields.include?('modules') %>">
+          <% offer.modules.each do |offer_module| %>
+            <%= t("type_of_modules.#{offer_module}", scope: "decidim.volunteering.offers") %><br/>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    
+    <% if offer.has_benefits? %>
+      <div class="field-row <%= 'changed-field' if changed_fields.include?('volunteer_benefits') || changed_fields.include?('extra_benefits') %>">
+        <div class="field-label"><%= t("volunteer_benefits_title", scope: "decidim.volunteering.offers") %></div>
+        <div class="field-value <%= 'changed-value' if changed_fields.include?('volunteer_benefits') || changed_fields.include?('extra_benefits') %>">
+          <% offer.volunteer_benefits.each do |benefit| %>
+            <%= t("type_of_benefits.#{benefit}", scope: "decidim.volunteering.offers") %><br/>
+          <% end %>
+          <% offer.extra_benefits.each do |benefit| %>
+            <% if benefit.title.is_a?(Hash) && benefit.title.any? %>
+              <% benefit.title.each do |locale, value| %>
+                <% next if value.blank? %>
+                <div class="locale-version">
+                  <strong><%= locale.to_s.upcase %>:</strong> <%= value %>
+                </div>
+              <% end %>
+            <% else %>
+              <%= translated_attribute(benefit.title) %><br/>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('contact_phone_number') || changed_fields.include?('contact_email') %>">
+      <div class="field-label"><%= t("contact_info_label", scope: "decidim.volunteering.offers") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('contact_phone_number') || changed_fields.include?('contact_email') %>">
+        <%= offer.contact_phone_number %><br/>
+        <%= offer.contact_email %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Time and Place Section -->
+<div class="version-card <%= version_class %>">
+  <div class="section-header">
+    <%= t("section.time_and_place", scope: "decidim.admin.volunteering.offer_details") %>
+  </div>
+  <div class="section-content">
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('visibility_start_date') || changed_fields.include?('visibility_end_date') %>">
+      <div class="field-label"><%= t("visibility_time_title", scope: "decidim.volunteering.offers") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('visibility_start_date') || changed_fields.include?('visibility_end_date') %>">
+        <%= t("from") %> <%= l(offer.visibility_start_date.to_date) %> <%= t("until").downcase %> <%= l(offer.visibility_end_date.to_date) %>
+      </div>
+    </div>
+    
+    <div class="field-row <%= 'changed-field' if changed_fields.include?('location_type') || changed_fields.include?('place_name') || changed_fields.include?('address_street') || changed_fields.include?('address_number') || changed_fields.include?('address_premises') || changed_fields.include?('address_postal_code') || changed_fields.include?('address_city') || changed_fields.include?('address_district') || changed_fields.include?('districts') %>">
+      <div class="field-label"><%= t("volunteering_location", scope: "decidim.volunteering.offers.admin.offers.steps.offer_parameters") %></div>
+      <div class="field-value <%= 'changed-value' if changed_fields.include?('location_type') || changed_fields.include?('place_name') || changed_fields.include?('address_street') || changed_fields.include?('address_number') || changed_fields.include?('address_premises') || changed_fields.include?('address_postal_code') || changed_fields.include?('address_city') || changed_fields.include?('address_district') || changed_fields.include?('districts') %>">
+        <% if offer.location_type_online? %>
+          <%= t("decidim.volunteering.offers.type_of_location.online") %>
+        <% elsif offer.location_type_districts? %>
+          <% if offer.districts&.compact_blank&.any? %>
+            <% offer.districts.compact_blank.each do |district| %>
+              <%= t(district, scope: "decidim.volunteering_plat.districts.warsaw") %><br/>
+            <% end %>
+          <% else %>
+            <span class="empty"><%= t("empty_field", scope: "decidim.admin.volunteering.offer_version_comparison") %></span>
+          <% end %>
+        <% else %>
+          <%= offer.place_name if offer.place_name.present? %> <br/>
+          <%= format_street_name(offer.address_street, offer.address_number, offer.address_premises) %> <br/>
+          <%= t(offer.address_district, scope: "decidim.volunteering_plat.districts.warsaw") if offer.address_district.present? %>
+          <br/>
+          <%= offer.address_postal_code %> <%= offer.address_city %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Attachments Section -->
+<% if offer.documents.any? || offer.photos.any? %>
+  <div class="version-card <%= version_class %>">
+    <div class="section-header">
+      <%= t("section.attachments_and_gallery", scope: "decidim.admin.volunteering.offer_details") %>
+    </div>
+    <div class="section-content">
+      <% if offer.documents.any? %>
+        <div class="field-row">
+          <div class="field-label"><%= t("downloadable_label", scope: "decidim.volunteering.offers") %></div>
+          <div class="field-value">
+            <ul>
+              <% offer.documents.each do |document| %>
+                <li>
+                  <% if document.title.is_a?(Hash) && document.title.any? %>
+                    <% document.title.each do |locale, value| %>
+                      <% next if value.blank? %>
+                      <div class="locale-version">
+                        <strong><%= locale.to_s.upcase %>:</strong> 
+                        <%= link_to value, document.url, class: "ow-link" %>
+                      </div>
+                    <% end %>
+                  <% else %>
+                    <%= link_to translated_attribute(document.title), document.url, class: "ow-link" %>
+                  <% end %>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      <% end %>
+      
+      <% if offer.photos.any? %>
+        <div class="field-row">
+          <div class="field-label"><%= t("gallery_label", scope: "decidim.volunteering.offers") %></div>
+          <div class="field-value">
+            <% offer.photos.first(3).each_with_index do |photo, index| %>
+              <%= cell "decidim/volunteering/shared/gallery_photo", photo, index: %>
+            <% end %>
+            <% if offer.photos.count > 3 %>
+              <p><%= t("and_more_photos", count: offer.photos.count - 3, scope: "decidim.admin.volunteering.offer_version_comparison") %></p>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<!-- Registration Form Section -->
+<% if offer.questionnaire && offer.questionnaire.questions.any? %>
+  <div class="version-card <%= version_class %>">
+    <div class="section-header">
+      <%= t("section.registration_additional_form", scope: "decidim.admin.volunteering.offer_details") %>
+    </div>
+    <div class="section-content">
+      <div class="field-row <%= 'changed-field' if changed_fields.include?('questions') %>">
+        <div class="field-label"><%= t("additional_form_questions", scope: "decidim.admin.volunteering.offer_version_comparison") %></div>
+        <div class="field-value <%= 'changed-value' if changed_fields.include?('questions') %>">
+          <div class="answer-questionnaire">
+            <ol class="answer-questionnaire__step">
+              <%= cell(
+                    "decidim/forms/question_readonly",
+                    collection: offer.questionnaire.questions.not_conditioned.not_separator,
+                    indexed_items: offer.questionnaire.questions.not_conditioned.not_separator.not_title_and_description.pluck(:id)
+                  ) %>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <div class="version-card <%= version_class %>">
+    <div class="section-header">
+      <%= t("section.registration_additional_form", scope: "decidim.admin.volunteering.offer_details") %>
+    </div>
+    <div class="section-content">
+      <div class="field-row">
+        <div class="field-value empty">
+          <%= t("no_additional_form", scope: "decidim.admin.volunteering.offer_version_comparison") %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

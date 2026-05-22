@@ -1,0 +1,11 @@
+<div id="js-delete-files-action" class="js-bulk-action-form hide">
+  <%= form_tag(decidim_admin_repository.bulk_delete_path, method: :delete, id: "js-form-delete-files", class: "form form-defaults flex items-center gap-x-2") do %>
+    <div class="hide">
+      <% files.each do |file| %>
+        <%= check_box_tag "file_ids[]", file.id, false, class: "js-check-all-file js-file-id-#{file.id}" %>
+      <% end %>
+    </div>
+
+    <%= submit_tag(t("decidim.admin.repository.files.index.delete_files"), data: { confirm: t("decidim.admin.repository.files.actions.bulk_remove.confirm_message") }, id: "js-submit-delete-files", class: "button button__sm button__secondary small button--simple float-left") %>
+  <% end %>
+</div>

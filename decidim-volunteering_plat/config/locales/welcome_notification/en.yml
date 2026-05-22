@@ -1,0 +1,19 @@
+---
+pl:
+  decidim:
+    events:
+      core:
+        welcome_notification:
+          volunteer:
+            subject: "Registration confirmed! You've already taken the first step"
+            body_html: |
+              <p>Hi, this is your Portal!</p>
+              <p>You've just taken the first step toward finding the right volunteering role for you. I offer opportunities in culture, ecology, education, and much more! Check out the current listings (currently available: %{offers_count}) and get involved. See you there!</p>
+              <p><a href="%{offers_url}">Current offers</a></p>
+              <p>Your account has been successfully approved. Remember – registration is the first step, but it does not automatically mean joining a volunteering opportunity.</p>
+              <p>- City Volunteer Portal – <a href="https://ochotnicy.waw.pl">ochotnicy.waw.pl</a></p>
+          general:
+            subject: "Registration confirmed!"
+            body_html: |
+              <p>Hi, this is your Portal!</p>
+              <p>Thanks for confirming your email address. You can now log in to your account. You will be able to create offers once your organization's account has been approved by our administrators. Speak soon!</p>

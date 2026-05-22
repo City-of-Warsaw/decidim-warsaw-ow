@@ -1,0 +1,12 @@
+<% if sections_to_render.any? %>
+  <% sections_to_render.each_with_index do |(type, results), index| %>
+    <%=
+      cell(
+        "decidim/volunteering/search/search_results_section",
+        { type => results },
+        is_paginated: has_selected_resource_type?
+      ) %>
+  <% end %>
+<% else %>
+  <p><%= t("no_results_found_for_term", scope: "decidim.searches", term: content_tag(:q, term)) %></p>
+<% end %>

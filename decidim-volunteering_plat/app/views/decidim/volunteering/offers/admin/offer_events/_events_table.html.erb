@@ -1,0 +1,59 @@
+<% if @offer_events.any? %>
+  <div class="table-scroll">
+    <table class="table-list">
+      <thead>
+      <tr>
+        <th><%= t(".name") %></th>
+        <th><%= t(".status") %></th>
+        <th><%= t(".creation_date") %></th>
+        <th><%= t(".event_date") %></th>
+        <th><%= t(".registration_period") %></th>
+        <th><%= t(".registered_count") %></th>
+        <th><%= t(".available_places") %></th>
+        <th><%= t(".actions") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @offer_events.each do |offer_event| %>
+        <tr>
+          <td>
+            <strong><%= translated_attribute(offer_event.title) %></strong>
+          </td>
+          <td>
+            <%= render "status_badge", offer_event: offer_event %>
+          </td>
+          <td>
+            <%= l(offer_event.created_at.to_date, format: :decidim_short) %>
+          </td>
+          <td>
+            <%= render "event_dates", offer_event: offer_event %>
+          </td>
+          <td>
+            <%= render "registration_period", offer_event: offer_event %>
+          </td>
+          <td>
+              <span class="text-center">
+                <%= offer_event.total_registered_users %>
+              </span>
+          </td>
+          <td>
+              <span class="text-center">
+                <%= render "available_capacity", offer_event: offer_event %>
+              </span>
+          </td>
+          <td>
+            <%= render "actions", offer_event: offer_event %>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <%= paginate @offer_events, theme: "decidim" %>
+<% else %>
+  <div class="callout primary">
+    <%= t(".no_events") %>
+    <%= link_to t(".create_first_event"), new_offer_offer_event_path(@offer), class: "button small" %>
+  </div>
+<% end %>

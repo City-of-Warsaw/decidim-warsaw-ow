@@ -1,0 +1,111 @@
+.editor-content {
+    @apply text-neutral-600 space-y-4;
+
+    .editor-indent-1 {
+        @apply ml-4;
+    }
+
+    .editor-indent-2 {
+        @apply ml-8;
+    }
+
+    .editor-indent-3 {
+        @apply ml-12;
+    }
+
+    .editor-indent-4 {
+        @apply ml-16;
+    }
+
+    .editor-indent-5 {
+        @apply ml-20;
+    }
+
+    .editor-indent-6 {
+        @apply ml-24;
+    }
+
+    .editor-indent-7 {
+        @apply ml-28;
+    }
+
+    .editor-indent-8 {
+        @apply ml-32;
+    }
+
+    .editor-indent-9 {
+        @apply ml-36;
+    }
+
+    .editor-indent-10 {
+        @apply ml-40;
+    }
+
+    iframe {
+        @apply max-w-full;
+    }
+
+    img {
+        &[style*="float: left"] {
+            @apply mr-4 mb-4;
+        }
+
+        &[style*="float: right"] {
+            @apply ml-4 mb-4;
+        }
+    }
+
+    > :not([hidden]) ~ :not([hidden]) {
+        &.editor-content-image {
+            @apply m-0;
+        }
+    }
+
+    :where(hr):not(:where([class~="not-prose"],[class~="not-prose"] *)) {
+        @apply my-4;
+    }
+
+    :is(:where(ul):not(:where([class~="not-prose"],[class~="not-prose"] *))) {
+        @apply pl-8;
+    }
+
+    .editor-content-videoEmbed {
+        &[style*="float: left"],
+        &[style*="float: right"] {
+
+            @apply max-w-80 w-full;
+
+            > div {
+                @apply relative pb-[56.25%] w-full h-0;
+            }
+
+            iframe {
+                @apply absolute w-full h-full top-0 left-0 m-0;
+            }
+        }
+
+        figcaption {
+            @apply text-inherit font-medium mb-2 text-[length:inherit];
+        }
+
+        video {
+            @apply aspect-video;
+        }
+
+        &[style*="float: left"] {
+            @apply mr-4 mb-4;
+        }
+
+        &[style*="float: right"] {
+            @apply ml-4 mb-4;
+        }
+
+        .video-title {
+            @apply font-semibold;
+
+            + div video {
+                @apply mt-2;
+            }
+        }
+    }
+}

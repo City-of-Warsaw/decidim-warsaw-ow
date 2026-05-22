@@ -1,0 +1,16 @@
+---
+# Concurrency controls how many jobs are processed simultaneously
+# For pods with 2 vCPU / 4GB RAM running Puma (2 workers × 5 threads):
+# - Keep concurrency low (3) to not starve HTTP requests
+# - Formula: DB pool >= (puma_workers × threads) + sidekiq_concurrency
+:concurrency: <%= ENV.fetch('SIDEKIQ_CONCURRENCY', 3).to_i %>
+
+# Queues with weights - higher weight = higher priority
+# Format: [queue_name, weight] - queue is polled 'weight' times more often
+:queues:
+    - [mailers, 10]        # Highest priority - emails should go out fast
+    - [default, 3]         # Standard priority
+    - [events, 2]          # Event processing
+    - [exports, 1]         # Lowest priority - exports can wait
+    - [offers_subscription, 1]
+    - [user_report, 1]

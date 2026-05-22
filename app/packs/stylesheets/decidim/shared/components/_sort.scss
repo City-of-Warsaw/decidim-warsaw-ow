@@ -1,0 +1,57 @@
+.sort__section {
+    @apply flex gap-x-6 items-center relative;
+
+    .ow-button {
+        @apply p-0;
+    }
+
+    svg {
+        @apply w-auto;
+    }
+
+    .dropdown {
+        @apply relative p-0 border-0;
+    }
+
+    .menu {
+        @apply absolute drop-shadow-md border w-max z-10 top-full border-neutral-25 bg-white left-0 md:left-auto md:right-0 p-0 mt-3;
+
+        &[aria-hidden="true"] {
+            @apply hidden;
+        }
+
+        &.js-dropdown-active {
+            @apply block;
+        }
+
+        a {
+            @apply no-underline py-3 px-6 text-left;
+        }
+
+        li {
+            @apply w-full md:whitespace-nowrap hover:bg-neutral-25;
+        }
+
+        .ow-button {
+            @apply text-neutral-800 font-normal;
+        }
+
+        .is-dropdown-submenu {
+            a {
+                @apply w-full inline-block;
+            }
+
+            li {
+                @apply w-full whitespace-nowrap relative;
+            }
+        }
+    }
+
+    .dropdown.menu {
+        z-index: 5;
+
+        li {
+            @apply p-0;
+        }
+    }
+}

@@ -1,0 +1,25 @@
+<% add_decidim_page_title(t("offer_events.edit.title", scope: "decidim.volunteering.offers.admin")) %>
+
+<div class="reset-item-show-wrapper">
+  <div class="ow-layout">
+    <section class="offer-event-form container">
+      <h1 class="h3 mb-8">
+        <%= t("offer_events.edit.title", scope: "decidim.volunteering.offers.admin") %>
+      </h1>
+      <div class="card">
+          <%= decidim_form_for(@form, url: offer_offer_event_path(@offer, @offer_event), method: :patch, html: { id: "edit-offer-event-form", class: "form form-defaults ow-form edit_offer_event", multipart: true }) do |form| %>
+            <div class="row column">
+              <%= render "form", form: form, offer: @offer %>
+            </div>
+
+            <div class="form-actions flex justify-end mt-10">
+              <%= form.submit t("offer_events.update.submit", scope: "decidim.volunteering.offers.admin"), class: "ow-button ow-button-primary" %>
+            </div>
+          <% end %>
+        </div>
+    </section>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_admin_offer_event_form" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_admin_offer_event_form" %>

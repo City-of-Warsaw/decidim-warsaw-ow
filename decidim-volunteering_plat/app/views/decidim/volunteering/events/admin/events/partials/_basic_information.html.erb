@@ -1,0 +1,8 @@
+<div class="card-section">
+  <div class="row column">
+    <%= form.translated :text_field, :title, autofocus: true, aria: { label: :title }, required: true %>
+  </div>
+  <div class="row column">
+    <%= form.translated :editor, :description, aria: { label: :content }, required: true, context: current_user.role %>
+  </div>
+</div>

@@ -1,0 +1,278 @@
+<% add_decidim_page_title(t("offer_verification", scope: "decidim.admin.titles")) %>
+<% append_stylesheet_pack_tag "decidim_volunteering_admin_offer_details" %>
+
+<div class="item_show__header">
+  <div class="flex flex-wrap gap-x-6 gap-y-4 items-center">
+    <h1 class="item_show__header-title w-auto">
+      <%= t("page.title", scope: "decidim.admin.volunteering.offer_details") %>
+    </h1>
+    <%= render partial: "decidim/volunteering/offers/admin/offers/offers_status", locals: { offer: main_offer_for_status_display } %>
+  </div>
+  <div class="item_show__header-actions ml-auto align-self-start">
+    <% if has_changes_to_compare?(offer) %>
+      <%= link_to(
+            ow_icon("eye", class: "w-[16px] h-[16px] mr-2") + t("compare_changes", scope: "decidim.admin.volunteering.offer_verification"),
+            offer_verification_compare_changes_path(offer),
+            class: "ow-button ow-button-outline ow-button-outline-primary text-sm mr-4"
+          ) %>
+    <% end %>
+    <% if !offer.status_archived? && !offer.status_deleted? %>
+      <%= link_to(
+            ow_icon("pencil", class: "w-[16px] h-[16px] mr-2") + t("edit", scope: "decidim.volunteering.admin.offers_list.actions"),
+            edit_offer_path(offer),
+            class: "ow-button ow-button-primary text-sm ml-4"
+          ) %>
+    <% end %>
+  </div>
+</div>
+<div class="card">
+  <% if %w(changes_required published_changes_required published_verifying verifying revision).member?(offer.status) %>
+    <%= render "decidim/volunteering/offers/admin/offers/partials/offer_info_banner" %>
+  <% end %>
+  <div class="flex items-center mb-8 justify-between">
+    <h2 class="text-lg mr-4 font-medium"><%= t("section.base_information", scope: "decidim.admin.volunteering.offer_details") %></h2>
+  </div>
+
+  <div class="table-scroll">
+    <table class="table table-striped">
+      <tbody>
+      <tr>
+        <td class="font-medium"><%= t("institution_name", scope: "decidim.admin.volunteering.offer_details") %></td>
+        <td><%= offer.institution.display_name %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("offer_title", scope: "decidim.admin.volunteering.offer_details") %></td>
+        <td><%= translated_attribute(offer.title) %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("offer_description", scope: "decidim.admin.volunteering.offer_details") %></td>
+        <td><span class="whitespace-pre-line"><%= translated_attribute(offer.description).html_safe %></span></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("registration_method_title", scope: "decidim.volunteering.offers") %></td>
+        <td>
+          <%= t(offer.registration_method, scope: "decidim.admin.volunteering.offers_verifications.registration_method") %>
+          <% unless offer.registration_method_decidim_form? %>
+          <span>
+            (<%= mail_to offer.registration_extra_data, class: "ow-link" if offer.registration_method_email? %>
+            <%= link_to offer.registration_extra_data, offer.registration_extra_data, class: "ow-link" if offer.registration_method_external? %>
+            )
+          </span>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("offer_recipients", scope: "decidim.admin.volunteering.offer_details") %></td>
+        <td>
+          <% offer.recipients.each do |recipient| %>
+            <%= t(recipient, scope: "decidim.volunteering.offers.type_of_recipients") %><br/>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("categories", scope: "decidim.admin.volunteering.offer_details") %></td>
+        <td>
+          <% offer.categories.each do |category| %>
+            <%= translated_attribute(category.title) %><br/>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("offer_type", scope: "decidim.admin.volunteering.offer_details") %></td>
+        <td>
+          <% offer.offer_types.each do |offer_type| %>
+            <%= t(offer_type, scope: "decidim.volunteering.offers.type_of_offers") %><br/>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("engagement_time", scope: "decidim.admin.volunteering.offer_details") %></td>
+        <td>
+          <% if offer.engagement_time_determined_individually? %>
+            <%= t("decidim.volunteering.offers.engagement_times.determined_individually") %>
+          <% else %>
+            <p class="whitespace-pre-line"><%= translated_attribute(offer.engagement_time_guidelines) %></p>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("tasks", scope: "decidim.admin.volunteering.offer_details") %></td>
+        <td>
+          <% offer.tasks.each do |task| %>
+            <%= translated_attribute(task.title) %><br/>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("minimum_volunteer_age", scope: "decidim.admin.volunteering.offer_details") %></td>
+        <td><%= t(Decidim::Volunteering::Offer::VOLUNTEER_AGE.key(offer.volunteer_age), scope: "decidim.volunteering.offers.volunteer_age") %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("additional_requirements", scope: "decidim.volunteering.offers") %></td>
+        <td>
+          <% if offer.additional_requirements.any? %>
+            <% offer.additional_requirements.each do |requirement| %>
+              <%= translated_attribute(requirement.title) %>
+            <% end %>
+          <% else %>
+            -
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("positions.title", scope: "decidim.volunteering.offers.admin.offers") %></td>
+        <td>
+          <% if offer.positions.any? %>
+            <ul class="list-disc pl-8">
+              <% offer.positions.each do |position| %>
+                <li>
+                  <%= translated_attribute(position.title) %><br/>
+                  <%= translated_attribute(position.description) %>
+                </li>
+              <% end %>
+          <% else %>
+            -
+          <% end %>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("volunteers_management_label", scope: "decidim.volunteering.offers") %></td>
+        <td>
+          <% if offer.modules.present? %>
+            <% offer.modules.each do |offer_module| %>
+              <%= t("type_of_modules.#{offer_module}", scope: "decidim.volunteering.offers") %><br/>
+            <% end %>
+          <% else %>
+            -
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("volunteer_benefits_title", scope: "decidim.volunteering.offers") %></td>
+        <td>
+          <% if offer.has_benefits? %>
+            <% offer.volunteer_benefits.each do |benefit| %>
+              <%= t("type_of_benefits.#{benefit}", scope: "decidim.volunteering.offers") %><br/>
+            <% end %>
+            <% offer.extra_benefits.each do |benefit| %>
+              <%= translated_attribute(benefit.title) %><br/>
+            <% end %>
+          <% else %>
+            -
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("contact_info_label", scope: "decidim.volunteering.offers") %></td>
+        <td>
+          <%= offer.contact_phone_number %><br/>
+          <%= offer.contact_email %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("section.attachments_and_gallery", scope: "decidim.admin.volunteering.offer_details") %></td>
+        <td>
+          <% if offer.documents.any? || offer.photos.any? %>
+            <% if offer.documents.any? %>
+              <div class="mb-4">
+                <p class="font-medium"><%= t("downloadable_label", scope: "decidim.volunteering.offers") %></p>
+                <ul>
+                  <% offer.documents.each do |document| %>
+                    <li><%= link_to translated_attribute(document.title), document.url, class: "ow-link" %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+            <% if offer.photos.any? %>
+              <div class="mb-4">
+                <p class="font-medium"><%= t("gallery_label", scope: "decidim.volunteering.offers") %></p>
+                <% offer.photos.each_with_index do |photo, index| %>
+                  <%= cell "decidim/volunteering/shared/gallery_photo", photo, index: %>
+                <% end %>
+              </div>
+            <% end %>
+          <% else %>
+            -
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("section.registration_additional_form", scope: "decidim.admin.volunteering.offer_details") %></td>
+        <td>
+          <% if offer.questionnaire && offer.questionnaire.questions.any? %>
+            <div class="answer-questionnaire mt-6">
+              <ol class="answer-questionnaire__step">
+                <%= cell(
+                      "decidim/forms/question_readonly",
+                      collection: offer.questionnaire.questions.not_conditioned.not_separator,
+                      indexed_items: offer.questionnaire.questions.not_conditioned.not_separator.not_title_and_description.pluck(:id)
+                    ) %>
+              </ol>
+            </div>
+          <% else %>
+            -
+          <% end %>
+        </td>
+      </tr>
+      <% if current_user.admin? %>
+        <tr>
+          <td class="font-medium"><%= t("section.admin_note", scope: "decidim.admin.volunteering.offer_details") %></td>
+          <td><%= offer.admin_note.presence || "-" %></td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="card">
+  <h2 class="card__title"><%= t("section.time_and_place", scope: "decidim.admin.volunteering.offer_details") %></h2>
+  <div class="table-scroll">
+    <table class="table table-striped">
+      <tr>
+        <td class="font-medium"><%= t("visibility_time_title", scope: "decidim.volunteering.offers") %></td>
+        <td>
+          <% if offer.visibility_start_date.present? && offer.visibility_end_date.present? %>
+            <%= t("from") %> <%= l(offer.visibility_start_date.to_date) %> <%= t("until").downcase %> <%= l(offer.visibility_end_date.to_date) %>
+          <% else %>
+            <%= t("not_set", default: "Not set") %>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("volunteering_location", scope: "decidim.volunteering.offers.admin.offers.steps.offer_parameters") %></td>
+        <td>
+          <% if offer.location_type_online? %>
+            <%= t("decidim.volunteering.offers.type_of_location.online") %>
+          <% elsif offer.location_type_districts? %>
+            <% offer.districts.compact_blank.each do |district| %>
+              <%= t(district, scope: "decidim.volunteering_plat.districts.warsaw") %><br/>
+            <% end %>
+          <% else %>
+            <%= offer.place_name if offer.place_name.present? %> <br/>
+            <%= format_street_name(offer.address_street, offer.address_number, offer.address_premises) %> <br/>
+            <%= t(offer.address_district, scope: "decidim.volunteering_plat.districts.warsaw") if offer.address_district.present? %>
+            <br/>
+            <%= offer.address_postal_code %> <%= offer.address_city %>
+          <% end %>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<% if current_user.admin? && !offer.status_archived? && !offer.status_deleted? %>
+  <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-4">
+    <% unless offer.status_active? %>
+      <button class="ow-button ow-button-primary" data-dialog-open="offer-approve-modal"><%= t("action.accept", scope: "decidim.admin.volunteering.offer_verification") %></button>
+    <% end %>
+    <button class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-open="offer-reject-modal"><%= t("action.suspend", scope: "decidim.admin.volunteering.offer_verification") %></button>
+    <button class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-open="offer-remove-confirm-modal"><%= t("action.remove", scope: "decidim.admin.volunteering.offer_verification") %></button>
+  </div>
+<% end %>
+
+<% if allowed_to?(:manage, :offers_verification) && !offer.status_archived? && !offer.status_deleted? %>
+  <%= render partial: "decidim/volunteering/offers/admin/offer_verifications/partials/offer_approve_modal" %>
+  <%= render partial: "decidim/volunteering/offers/admin/offer_verifications/partials/offer_reject_modal" %>
+  <%= render partial: "decidim/volunteering/offers/admin/offer_verifications/partials/offer_remove_confirm_modal" %>
+<% end %>

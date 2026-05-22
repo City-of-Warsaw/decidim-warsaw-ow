@@ -1,0 +1,7 @@
+<%= t("greeting", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer") %>
+
+<%= t("event_deletion.intro_message", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer", 
+      event_title: translated_attribute(@offer_event.title)) %>
+
+<%= t("event_deletion.outro_message", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer",
+      offer_title: translated_attribute(@offer.title)) %>

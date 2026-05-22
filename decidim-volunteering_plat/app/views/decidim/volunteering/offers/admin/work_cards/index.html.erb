@@ -1,0 +1,135 @@
+<% add_decidim_page_title(t("work_cards", scope: "decidim.admin.titles")) %>
+<div class="card">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t("work_cards", scope: "decidim.admin.titles") %>
+    </h1>
+  </div>
+  <div class="disclaimer disclaimer--tertiary mb-2">
+    <%= ow_icon "info", class: "disclaimer__icon" %>
+    <div class="disclaimer__content">
+      <p class="mb-2">
+        <%= t("work_cards.information_message_1", scope: "decidim.volunteering.admin") %>
+      </p>
+      <p>
+        <%= t("work_cards.information_message_2", scope: "decidim.volunteering.admin") %>
+      </p>
+    </div>
+  </div>
+  <%= render partial: "decidim/volunteering/offers/admin/work_cards/work_cards_filters" %>
+  <div class="table-scroll">
+    <table class="table-ow">
+      <thead>
+      <tr>
+        <th class="w-[50px] relative">
+          <div class="flex items-center justify-between w-full">
+            <span class="ow-checkbox-wrapper">
+              <input type="checkbox" class="js-check-all" id="js-check-all" aria-label="<%= t("decidim.admin.repository.files.index.check_all") %>">
+              <%= ow_icon "checkbox-checked" %>
+            </span>
+            <div class="absolute right-[-4px]">
+                <%= with_tooltip t("decidim.volunteering.admin.accepted_volunteers.checkbox_tooltip") do %>
+                    <%= ow_icon "question-mark", class: "w-4 h-4" %>
+                <% end %>
+            </div>
+          </div>
+        </th>
+        <th>
+          <%= t("work_cards.first_name", scope: "decidim.volunteering.admin") %>
+        </th>
+        <th>
+          <%= t("work_cards.last_name", scope: "decidim.volunteering.admin") %>
+        </th>
+        <th>
+          <%= t("work_cards.position", scope: "decidim.volunteering.admin") %>
+        </th>
+        <th>
+          <%= t("work_cards.task_team", scope: "decidim.volunteering.admin") %>
+        </th>
+        <th>
+          <%= t("work_cards.number_of_hours", scope: "decidim.volunteering.admin") %>
+        </th>
+        <th>
+          <%= t("work_cards.created_at", scope: "decidim.volunteering.admin") %>
+        </th>
+        <th>
+          <%= t("work_cards.card_status", scope: "decidim.volunteering.admin") %>
+        </th>
+        <th class="actions">
+          <%= t("work_cards.actions", scope: "decidim.volunteering.admin") %>
+        </th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @work_cards.each do |work_card| %>
+        <% @application = Decidim::Volunteering::Offers::OfferApplication.find_by(decidim_user_id: work_card.user.id, decidim_volunteering_offer_id: work_card.offer.id) %>
+        <tr>
+          <td class="text-center !w-[50px]">
+                        <span class="ow-checkbox-wrapper">
+                          <%= check_box_tag "work_card[#{work_card.id}]", work_card.id, false, class: "js-check-all-work-cards" %>
+                          <%= ow_icon "checkbox-checked" %>
+                        </span>
+          </td>
+          <td><%= work_card.user.additional_data.first_name %></td>
+          <td><%= work_card.user.additional_data.last_name %></td>
+          <td><%= positions_for_work_card(work_card).present? ? positions_for_work_card(work_card).map { |position| translated_attribute(position.title) }.join(", ") : "-" %></td>
+          <td><%= task_teams_for_work_card(work_card).present? ? task_teams_for_work_card(work_card).map { |task_team| translated_attribute(task_team.name) }.join(", ") : "-" %></td>
+          <td><%= format_work_hours(total_hours(work_card)) %></td>
+          <td><%= l(work_card.created_at, format: :short) %></td>
+          <td><%= t("work_cards.#{work_card.status}", scope: "decidim.volunteering.admin") %></td>
+          <td class="table-list__actions">
+                        <span class="table-list__dropdown" data-dropdown>
+                            <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= work_card.id %>" aria-haspopup="true" aria-expanded="false">
+                              <%= t("more", scope: "decidim.volunteering.admin.offers_list.actions") %>
+                            </button>
+                            <div class="dropdown-pane" id="actions-dropdown-<%= work_card.id %>" data-dropdown data-auto-focus="true">
+                                <ul class="menu">
+                                  <% if work_card.status == "draft" %>
+                                        <li class="!p-0">
+                                          <%= link_to edit_offer_work_card_path(offer_id: offer.id, id: work_card.id), class: "action-icon--edit w-full inline-block text-md p-2" do %>
+                                            <%= ow_icon "pencil", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                                            <%= t("work_cards.edit", scope: "decidim.volunteering.admin") %>
+                                          <% end %>
+                                        </li>
+                                  <% else %>
+                                        <li class="!p-0">
+                                          <%= link_to offer_work_card_path(offer_id: offer.id, id: work_card.id), class: "action-icon--show w-full inline-block text-md p-2" do %>
+                                            <%= ow_icon "eye", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                                            <%= t("work_cards.show", scope: "decidim.volunteering.admin") %>
+                                          <% end %>
+                                        </li>
+                                  <% end %>
+                                  <li class="!p-0">
+                                    <button class="action-icon--show w-full text-left !text-md !font-normal p-2" type="button" data-dialog-open="delete-work-card-modal-<%= work_card.id %>">
+                                      <%= ow_icon "trash", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                                      <%= t("work_cards.delete_label", scope: "decidim.volunteering.admin") %>
+                                    </button>
+                                  </li>
+                                </ul>
+                            </div>
+                        </span>
+          </td>
+        </tr>
+        <%= decidim_modal id: "delete-work-card-modal-#{work_card.id}", class: "modal advantages_modal border-t-8 border-primary-800 rounded-b-md w-[60%] md:w-[632px] p-6" do %>
+            <h2 id="dialog-title-delete-work-card" class="text-lg text-black font-medium mb-4"><%= t("work_cards.delete_confirm.title", scope: "decidim.volunteering.admin") %></h2>
+            <% if work_card.status == "final" %>
+              <% if has_offer_events?(work_card) %>
+                <p class="text-sm text-neutral-400 mb-2"><%= t("work_cards.delete_confirm.question_with_events", scope: "decidim.volunteering.admin") %></p>
+              <% else %>
+                <p class="text-sm text-neutral-400 mb-2"><%= t("work_cards.delete_confirm.question", scope: "decidim.volunteering.admin") %></p>
+              <% end %>
+            <% end %>
+            <p class="text-sm text-neutral-400"><%= t("work_cards.delete_confirm.confirmation", scope: "decidim.volunteering.admin") %></p>
+            <div class="flex justify-end mt-10 gap-4">
+                <button type="button" class="ow-button ow-button-outline" data-dialog-close="delete-work-card-modal-<%= work_card.id %>">
+                    <%= t("offer_events.actions.back", scope: "decidim.volunteering.offers.admin") %>
+                </button>
+                <%= link_to t("work_cards.yes_delete", scope: "decidim.volunteering.admin"), offer_work_card_path(offer, work_card), method: :delete, class: "ow-button ow-button-primary" %>
+            </div>
+        <% end %>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%= append_javascript_pack_tag "decidim_volunteering_offers_work_cards" %>

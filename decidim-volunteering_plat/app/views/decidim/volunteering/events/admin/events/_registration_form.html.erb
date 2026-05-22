@@ -1,0 +1,29 @@
+<div id="registration-creator" class="questionnaire-form-creator form-wrapper form-creator text-neutral-600 hide">
+  <div class="form-group layout-content">
+    <h3 class="h3 text-primary-800 form-creator__title mb-8">
+      <%= t("title", scope: "decidim.volunteering.events.admin.events.registration_form") %>
+    </h3>
+    <p>
+      <%= t("information_message", scope: "decidim.volunteering.events.admin.events.registration_form") %>
+    </p>
+
+    <div class="text-neutral-800 my-8">
+      <p class="font-normal h5 mb-4">
+        <%= t("fixed_fields", scope: "decidim.volunteering.events.admin.events.registration_form") %>
+      </p>
+      <ul id="fixed-fields-list" class="list-disc pl-5 grid grid-cols-1 md:grid-cols-2 grid-rows-[repeat(4,minmax(0,auto))] gap-x-6 gap-y-2 grid-flow-col content-start">
+        <li><%= t("first_name", scope: "decidim.volunteering.events.admin.events.registration_form") %></li>
+        <li><%= t("last_name", scope: "decidim.volunteering.events.admin.events.registration_form") %></li>
+        <li data-visible-for="<%= Decidim::VolunteeringPlat.role("organizer") %>"><%= t("organization_name", scope: "decidim.volunteering.events.admin.events.registration_form") %></li>
+        <li data-visible-for="<%= Decidim::VolunteeringPlat.role("volunteer") %>"><%= t("age", scope: "decidim.volunteering.events.admin.events.registration_form") %></li>
+        <li><%= t("email", scope: "decidim.volunteering.events.admin.events.registration_form") %></li>
+        <li data-visible-for="<%= Decidim::VolunteeringPlat.role("organizer") %>"><%= t("phone_number", scope: "decidim.volunteering.events.admin.events.registration_form") %></li>
+        <li><%= t("special_facilities", scope: "decidim.volunteering.events.admin.events.registration_form") %></li>
+      </ul>
+    </div>
+
+    <%= render partial: "decidim/shared/admin/forms/questionnaire_creator", locals: { questionnaire:, questions_limit: } %>
+  </div>
+</div>
+
+

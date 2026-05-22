@@ -1,0 +1,20 @@
+.disclaimer {
+
+    @apply rounded p-2 flex items-center text-sm max-w-[748px] w-full;
+
+    &__icon {
+        @apply w-6 h-6 mr-2.5 flex-shrink-0 p-0.5;
+
+        color: var(--icon-color, theme('colors.neutral.800'));
+    }
+
+    &__title {
+        @apply font-medium mb-2;
+    }
+
+    &--tertiary {
+        --icon-color: theme('colors.warning.800');
+
+        @apply bg-tertiary-800/10;
+    }
+}

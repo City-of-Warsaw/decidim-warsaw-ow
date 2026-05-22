@@ -1,0 +1,123 @@
+<% add_decidim_page_title(t("document_generator", scope: "decidim.admin.menu.offer_submenu")) %>
+
+<div class="card" id="document-generator">
+  <div class="item_show__header gap-4 items-center flex-wrap lg:flex-nowrap">
+    <h1 class="h3 item_show__header-title">
+      <%= t("document_generator", scope: "decidim.admin.menu.offer_submenu") %>
+    </h1>
+    <% if allowed_to? :create, :document_generator %>
+      <%= link_to new_template_path(q: { offer_id: params.dig(:q, :offer_id) }.compact), class: "ow-button ow-button-primary inline-flex items-center gap-x-2 flex-shrink-0" do %>
+        <%= ow_icon "plus", class: "fill-white" %>
+        <%= t("actions.new_template", scope: "decidim.admin.document_generator.templates") %>
+      <% end %>
+    <% end %>
+  </div>
+  <p class="disclaimer disclaimer--tertiary mb-6">
+    <%= ow_icon "info", class: "disclaimer__icon" %>
+    <%= t("templates.disclaimer", scope: "decidim.admin.document_generator") %>
+  </p>
+
+  <%= render partial: "navigation_tabs" %>
+
+  <div class="table-scroll">
+    <table class="table-ow list-stripe">
+      <thead>
+      <tr>
+        <th><%= sort_link(query, :name, t("templates.table.name", scope: "decidim.admin.document_generator")) %></th>
+        <th><%= t("templates.table.type", scope: "decidim.admin.document_generator") %></th>
+        <th><%= t("templates.table.added_by", scope: "decidim.admin.document_generator") %></th>
+        <th><%= sort_link(query, :created_at, t("templates.table.date_added", scope: "decidim.admin.document_generator")) %></th>
+        <th><%= t("templates.table.actions", scope: "decidim.admin.document_generator") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% if @templates.any? %>
+        <% @templates.each do |template| %>
+          <tr>
+            <td>
+              <%= translated_attribute(template.name) %>
+            </td>
+            <td>
+              <%= cell "decidim/volunteering/document_generator/document_template_status", template %>
+            </td>
+            <td>
+              <%= template.author.name %>
+            </td>
+            <td>
+              <%= template.created_at.to_date.strftime("%d.%m.%Y") %>
+            </td>
+            <td class="table-list__actions">
+              <div class="table-list__actions__wrapper">
+                <div class="table-list__dropdown" data-dropdown>
+                  <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= template.id %>" aria-haspopup="true" aria-expanded="false">
+                    <%= t("more", scope: "decidim.admin.document_generator.templates.actions") %>
+                  </button>
+                  <div class="dropdown-pane" id="actions-dropdown-<%= template.id %>" data-dropdown data-auto-focus="true">
+                    <ul class="menu">
+                      <li class="!p-0">
+                        <%= link_to preview_template_path(template),
+                                    class: "action-icon flex items-center p-2",
+                                    data: { "external-link": false },
+                                    target: "_blank" do %>
+                          <%= icon "eye-line", class: "mr-2 text-black" %>
+                          <%= t("actions.preview", scope: "decidim.admin.document_generator.templates") %>
+                        <% end %>
+                      </li>
+                      <li class="!p-0">
+                        <%= link_to new_document_generation_path(template_id: template.id),
+                                    class: "action-icon flex items-center p-2" do %>
+                          <%= icon "file-text-line", class: "mr-2 text-black" %>
+                          <%= t("actions.generate_documents", scope: "decidim.admin.document_generator.templates") %>
+                        <% end %>
+                      </li>
+                      <li class="!p-0">
+                        <%= link_to duplicate_template_path(template),
+                                    class: "action-icon flex items-center p-2" do %>
+                          <%= icon "file-copy-line", class: "mr-2 text-black" %>
+                          <%= t("actions.duplicate", scope: "decidim.admin.document_generator.templates") %>
+                        <% end %>
+                      </li>
+                      <% if template_editable?(template) && allowed_to?(:update, :document_generator) %>
+                        <li class="!p-0">
+                          <%= link_to edit_template_path(template),
+                                      class: "action-icon flex items-center p-2" do %>
+                            <%= icon "pencil-line", class: "mr-2 text-black" %>
+                            <%= t("actions.edit", scope: "decidim.admin.document_generator.templates") %>
+                          <% end %>
+                        </li>
+                      <% end %>
+                      <% if template_deletable?(template) && allowed_to?(:delete, :document_generator) %>
+                        <li class="!p-0">
+                          <%= link_to template_path(template),
+                                      method: :delete,
+                                      class: "action-icon action-icon--remove flex items-center p-2",
+                                      data: {
+                                        confirm: t("actions.confirm_delete", scope: "decidim.admin.document_generator.templates")
+                                      } do %>
+                            <%= icon "delete-bin-line", class: "mr-2 text-black" %>
+                            <%= t("actions.delete", scope: "decidim.admin.document_generator.templates") %>
+                          <% end %>
+                        </li>
+                      <% end %>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="6" class="text-center py-8">
+            <p class="text-gray-500">
+              <%= t("templates.empty", scope: "decidim.admin.document_generator") %>
+            </p>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <%= paginate @templates if respond_to?(:paginate) %>
+</div>

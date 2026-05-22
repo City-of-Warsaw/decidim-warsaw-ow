@@ -1,0 +1,44 @@
+<div class="flex flex-wrap w-full gap-2 flex-wrap mb-4">
+  <%= link_to url_for(only_path: true, params: {}) do %>
+    <div class="flex <%= "bg-primary-50" if params[:filter]&.dig(:application_status) == nil %> w-full justify-between items-center border border-primary-100 rounded-3xl py-2 px-3.5 gap-3">
+      <span class="text-start"><%= t("all_statuses_text", scope: "decidim.volunteering.offers.user_applications") %></span>
+      <span>(<%= @all_applications_count %>)</span>
+    </div>
+  <% end %>
+  <%= link_to url_for(params: params.permit(:filter, :application_status).merge(filter: { application_status: "awaiting" })) do %>
+    <div class="flex <%= "bg-primary-50" if params[:filter]&.dig(:application_status) == "awaiting" %> w-full justify-between items-center border border-primary-100 rounded-3xl py-2 px-3.5 gap-3">
+      <span class="text-start"><%= t("status_text", scope: "decidim.volunteering.offers.user_applications") %><%= t("awaiting", scope: "decidim.volunteering.offers.user_applications.statuses") %></span>
+      <span>(<%= @awaiting_count %>)</span>
+    </div>
+  <% end %>
+  <%= link_to url_for(params: params.permit(:filter, :application_status).merge(filter: { application_status: "in_recruitment" })) do %>
+    <div class="flex <%= "bg-primary-50" if params[:filter]&.dig(:application_status) == "in_recruitment" %> w-full justify-between items-center border border-primary-100 rounded-3xl py-2 px-3.5 gap-3">
+      <span class="text-start"><%= t("status_text", scope: "decidim.volunteering.offers.user_applications") %><%= t("in_recruitment", scope: "decidim.volunteering.offers.user_applications.statuses") %></span>
+      <span>(<%= @in_recruitment_count %>)</span>
+    </div>
+  <% end %>
+  <%= link_to url_for(params: params.permit(:filter, :application_status).merge(filter: { application_status: "accepted" })) do %>
+    <div class="flex <%= "bg-primary-50" if params[:filter]&.dig(:application_status) == "accepted" %> w-full justify-between items-center border border-primary-100 rounded-3xl py-2 px-3.5 gap-3">
+      <span class="text-start"><%= t("status_text", scope: "decidim.volunteering.offers.user_applications") %><%= t("accepted", scope: "decidim.volunteering.offers.user_applications.statuses") %></span>
+      <span>(<%= @accepted_count %>)</span>
+    </div>
+  <% end %>
+  <%= link_to url_for(params: params.permit(:filter, :application_status).merge(filter: { application_status: "rejected" })) do %>
+    <div class="flex <%= "bg-primary-50" if params[:filter]&.dig(:application_status) == "rejected" %> w-full justify-between items-center border border-primary-100 rounded-3xl py-2 px-3.5 gap-3">
+      <span class="text-start"><%= t("status_text", scope: "decidim.volunteering.offers.user_applications") %><%= t("rejected", scope: "decidim.volunteering.offers.user_applications.statuses") %></span>
+      <span>(<%= @rejected_count %>)</span>
+    </div>
+  <% end %>
+  <%= link_to url_for(params: params.permit(:filter, :application_status).merge(filter: { application_status: "resignation" })) do %>
+    <div class="flex <%= "bg-primary-50" if params[:filter]&.dig(:application_status) == "resignation" %> w-full justify-between items-center border border-primary-100 rounded-3xl py-2 px-3.5 gap-3">
+      <span class="text-start"><%= t("status_text", scope: "decidim.volunteering.offers.user_applications") %><%= t("resignation", scope: "decidim.volunteering.offers.user_applications.statuses") %></span>
+      <span>(<%= @resignation_count %>)</span>
+    </div>
+  <% end %>
+  <%= link_to url_for(params: params.permit(:filter, :application_status).merge(filter: { application_status: "completed" })) do %>
+    <div class="flex <%= "bg-primary-50" if params[:filter]&.dig(:application_status) == "completed" %> w-full justify-between items-center border border-primary-100 rounded-3xl py-2 px-3.5 gap-3">
+      <span class="text-start"><%= t("status_text", scope: "decidim.volunteering.offers.user_applications") %><%= t("completed", scope: "decidim.volunteering.offers.user_applications.statuses") %></span>
+      <span>(<%= @completed_count %>)</span>
+    </div>
+  <% end %>
+</div>

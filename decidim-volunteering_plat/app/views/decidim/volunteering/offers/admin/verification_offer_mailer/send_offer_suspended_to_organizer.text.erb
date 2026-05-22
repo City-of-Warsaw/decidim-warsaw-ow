@@ -1,0 +1,8 @@
+<%= t("decidim.volunteering.offers.mailer.organizer_offer_suspended.greeting") %>
+
+<%= t("decidim.volunteering.offers.mailer.organizer_offer_suspended.intro", offer_name: translated_attribute(@offer.title)) %>
+
+<% if @offer.reject_reason.present? %>
+  <%= t("decidim.volunteering.offers.mailer.organizer_offer_suspended.admin_notes") %>
+  <%= @offer.reject_reason %>
+<% end %>

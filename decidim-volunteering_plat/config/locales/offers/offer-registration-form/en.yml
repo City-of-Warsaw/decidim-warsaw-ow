@@ -1,0 +1,68 @@
+en:
+    activemodel:
+        attributes:
+            offer_application:
+                group_size: Group size
+                group_volunteer_max_age: To
+                group_volunteer_min_age: From
+                institution_name: Organization name
+        errors:
+            messages:
+                max_age_lower_than_min_age: The maximum age cannot be lower than the minimum age
+                min_age_greater_than_max_age: The minimum age cannot be greater than the maximum age
+                postalCode: Entered postal code is not valid
+    decidim:
+        volunteering:
+            offers:
+                back_to_offer: Back to offer
+                registration_confirmation:
+                    go_to_my_offer_applications: Go to my applications
+                    message_row_1_html: The offer organizer has received your application.<br />If you meet the requirements, they will contact you using your preferred method.
+                    message_row_2_html: You can check the status of your application in your profile.
+                    title: Your application has been sent!
+                registration_form:
+                    add_language: Add language
+                    agreement: Consent to the processing of personal data by the organizer
+                    consent_individual_adult_1: "I consent to the processing by the Mayor of the capital city of Warsaw of my personal data contained in this form. I grant my consent in order to enable me to participate in volunteer work."
+                    consent_individual_adult_2: "I consent to the Mayor of the capital city of Warsaw sharing my personal data contained in this form with the entity organising this volunteer program. I grant my consent in order to enable me to participate in volunteer work."
+                    consent_individual_minor_1: "I consent to the processing by the Mayor of the capital city of Warsaw of my child's/ward's personal data contained in this form. I grant my consent for my child/ward to participate in volunteer work."
+                    consent_individual_minor_2: "I consent to the Mayor of the capital city of Warsaw sharing Warsaw of my child's/ward's personal data contained in this form to the entity organising this volunteer program. I grant my consent to enable my child/ward to participate in volunteer work."
+                    consent_group_1: "I consent to the processing by the Mayor of the capital city of Warsaw of my personal data contained in this form. I grant my consent in order to enable me to participate in volunteer work."
+                    consent_group_2: "I consent to the Mayor of the capital city of Warsaw sharing my personal data contained in this form with the entity organising this volunteer program. I grant my consent in order to enable me to participate in volunteer work."
+                    basic_informations: Basic information
+                    contact_person_data: Contact person's data
+                    form_auto_fill_disclaimer: The data has been filled in based on your profile. To edit your first name, last name, identification method, or date of birth, please change them in your profile settings.
+                    group:
+                        application_to_offer: Group application to the offer
+                        volunteering_group_type: Type of group volunteering
+                    group_age_range: Age range of people in the group
+                    individual:
+                        application_to_offer: Application to the offer
+                    institution_name: Participating organization name
+                    known_languages: Known languages
+                    known_languages_disclaimer: Please provide all languages, specify which languages you speak – including Polish
+                    organizational_information: Organizational information
+                    registration:
+                        error: An error occurred while trying to send the application
+                        success: Your application has been sent to the organizer
+                    remove_language: Remove language
+                    residential_address: Residential address
+                    section:
+                        positions:
+                            disabled_positions_help_text: Only one position is available in this offer, so it has been selected automatically.
+                            heading: Position selection
+                            information: Select all preferred volunteer positions (maximum 5). The organizer will take your selection into account when assigning volunteer tasks based on current needs.
+                    send_form: Submit application
+                    volunteering_type: Type of group volunteering
+    errors:
+        attributes:
+            language:
+                invalid: The selected language is invalid
+            language_proficiency_level:
+                invalid: The selected level is invalid
+            application_type:
+                invalid_application_type: Invalid volunteering type
+            group_size:
+                between_min_and_max: Group size must be between %{min} and %{max}
+            offer_positions:
+                required: At least one position must be selected

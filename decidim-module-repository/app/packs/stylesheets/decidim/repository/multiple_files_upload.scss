@@ -1,0 +1,15 @@
+.upload-modal {
+    &__files {
+        > div {
+            @apply min-h-[100px] bg-neutral-5;
+        }
+
+        > * {
+            @apply justify-center p-4;
+
+            div {
+                @apply bg-transparent;
+            }
+        }
+    }
+}

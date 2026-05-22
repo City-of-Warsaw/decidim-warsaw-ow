@@ -1,0 +1,7 @@
+<% if bulletin_lists.total_count > 0 %>
+  <% bulletin_lists.each do |email_server| %>
+    <%= render partial: "decidim/bulletin/admin/email_servers/email_server_row", locals: { email_server: } %>
+  <% end %>
+<% else %>
+  <%= render partial: "decidim/bulletin/admin/email_servers/email_server_no_results_row" %>
+<% end %>

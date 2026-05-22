@@ -1,0 +1,180 @@
+---
+pl:
+    decidim:
+        volunteering:
+            mailer:
+                greeting: Witaj
+            offers:
+                mailer:
+                    new_offer:
+                        subject: Są nowe oferty, które mogą Cię zainteresować!
+                        daily_digest_subject:
+                            one: "Jest nowa oferta, która może Cię zainteresować!"
+                            few: "Są %{count} nowe oferty, które mogą Cię zainteresować!"
+                            many: "Jest %{count} nowych ofert, które mogą Cię zainteresować!"
+                            other: "Jest %{count} nowych ofert, które mogą Cię zainteresować!"
+                        greeting: "Hej, tu Twój Portal!"
+                        daily_digest_intro:
+                            one: "Na bieżąco przeglądam oferty i sprawdzam, co może Cię zainteresować. W ciągu ostatniej doby pojawiła się nowa oferta dopasowana do Twoich preferencji. Zerkniesz?"
+                            few: "Na bieżąco przeglądam oferty i sprawdzam, co może Cię zainteresować. W ciągu ostatniej doby pojawiły się %{count} nowe oferty dopasowane do Twoich preferencji. Zerkniesz?"
+                            many: "Na bieżąco przeglądam oferty i sprawdzam, co może Cię zainteresować. W ciągu ostatniej doby pojawiło się %{count} nowych ofert dopasowanych do Twoich preferencji. Zerkniesz?"
+                            other: "Na bieżąco przeglądam oferty i sprawdzam, co może Cię zainteresować. W ciągu ostatniej doby pojawiły się nowe ogłoszenia dopasowane do Twoich preferencji. Zerkniesz?"
+                        unsubscribe_info: "Przypominam, że zawsze możesz zmienić preferencje powiadomień: kliknij w link, aby usunąć obecne ustawienia, a na Portalu ustaw nowe! Mam wiele ofert wartych uwagi."
+                        unsubscribe_button: "Usuń obecne powiadomienie"
+                        unsubscribe_aria: "Kliknij, aby usunąć obecne ustawienia powiadomień"
+                        preferences_info: "Po usunięciu obecnych ustawień możesz skonfigurować nowe preferencje powiadomień bezpośrednio na Portalu."
+                    organizer_offer_approval:
+                        subject: Widoczna. Dostępna. PUBLICZNA. Twoja oferta jest na Portalu.
+                        greeting: Hej, tu Twój Portal!
+                        intro: "Właśnie opublikowałem stworzoną przez Ciebie ofertę. Niezły z nas duet. Od teraz chętni mogą się zgłaszać!"
+                        offer_link: "Swoje dzieło możesz zobaczyć tutaj"
+                        outro: "I pamiętaj, trzymaj rękę na pulsie: obserwuj i weryfikuj zgłoszenia."
+                    organizer_offer_suspended:
+                        subject: Wstrzymanie publikacji Twojej oferty
+                        greeting: Hej, tu Twój Portal!
+                        intro: "Musiałem wstrzymać się z publikacją Twojej oferty: %{offer_name}."
+                        admin_notes: "Administrator zostawił wskazówki, które należy uwzględnić. Gdy to zrobisz, oferta zostanie ponownie zweryfikowana i (najprawdopodobniej) opublikowana."
+                    organizer_offer_rejected:
+                        subject: Powiadomienie o wymaganych zmianach w ofercie
+                    organizer_offer_removed:
+                        subject: Twoja oferta usunięta z Portalu
+                        greeting: Hej, tu Twój Portal!
+                        intro: "Administrator usunął lub zarchiwizował Twoją ofertę: \"%{offer_name}\". Oznacza to, że nie jest już ona publicznie dostępna. Jeśli masz pytania, napisz do nas: "
+                        panel_link: "Kontakt"
+                        outro: "."
+                    organizer_unpublished_offer_removed:
+                        subject: Oferta odrzucona
+                        greeting: Hej, tu Twój Portal!
+                        intro: "Twoja oferta %{offer_title} niestety nie spełniła wymogów formalnych i nie może być opublikowana."
+                        outro: "Nie zniechęcaj się. Możesz zawsze przygotować nową ofertę i spróbować ponownie."
+                    admin_new_offer:
+                        subject: Nowa oferta czeka na Twoje czujne oko
+                        greeting: Hej, tu Twój Portal!
+                        intro: "Organizator %{institution_name} dodał nową ofertę: %{offer_title}. Oferta grzecznie czeka na Twoją weryfikację, zanim pojawi się publicznie. Zerknij do panelu i zdecyduj o jej losach: zatwierdź lub poproś o konieczne poprawki."
+                    account_deleted:
+                        subject: Powiadomienie o usunięciu konta
+                    application_accepted:
+                        subject: Powiadomienie o przyjęciu do oferty
+                    team_leader_assigned:
+                        subject: Kim jesteś? Jesteś... liderem!
+                        greeting: Hej, tu Twój Portal!
+                        intro: "Organizator wolontariatu mianował Cię liderem zespołu w ofercie: "
+                        congrats: Gratulacje!
+                    application_received:
+                        subject: Twoje zgłoszenie wysłane do organizatora
+                        greeting: Hej, tu Twój Portal!
+                        intro: Twoje zgłoszenie dotarło do organizatora wolontariatu.
+                        wait_message: Daj mu chwilę, żeby się z nim zapoznał. Jak tylko odpowie, dam Ci znać.
+                    volunteer_application_status_changed:
+                        subject: Status Twojego zgłoszenia zmienił się
+                        greeting: Hej, tu Twój Portal!
+                        intro: "Twój nowy status w ofercie: %{offer_title} to %{status}."
+                        application_link: Sprawdź szczegóły w swoim zgłoszeniu
+                        statuses:
+                            accepted: przyjęty
+                            rejected: odrzucony
+                            in_recruitment: w trakcie rekrutacji
+                    organizer_offer_update_reminder:
+                        subject: Czy Twoja oferta nie wymaga aktualizacji?
+                        greeting: Hej, tu Twój Portal!
+                        intro: "Sprawdzam czy coś się nie zmieniło. Minęło 90 dni od ostatniej zmiany statusu Twojej oferty: %{offer_name}. Warto sprawdzić, czy wszystkie informacje są nadal aktualne i wprowadzić ewentualne modyfikacje."
+                    organizer_new_application:
+                        subject: "Ktoś właśnie zgłosił się do Twojej oferty!"
+                        greeting: "Hej, to ja, Twój Portal!"
+                        intro_html: "Mam dla Ciebie świetną wiadomość. Ktoś właśnie zgłosił się do Twojej oferty: %{offer_title}!"
+                        cta: "Zajrzyj do swojego panelu i zobacz zgłoszenie: "
+                        url: Panel organizatora
+                        encouragement: "Nie ma na co czekać. Przejdź do szczegółów zgłoszenia już teraz i podejmij decyzje."
+                    organizer_recruitment_ending_soon:
+                        subject: Rekrutacja do Twojej oferty niebawem się kończy.
+                        greeting: Hej, tu Twój Portal!
+                        intro: "Do końca zbierania zgłoszeń do Twojej oferty: %{offer_name} zostały 72 h – równiutkie 3 dni. Sprawdź listę zgłoszonych osób i zdecyduj, czy chcesz przedłużyć rekrutację."
+                        outro: "Twój wolontariat zaczyna się już niedługo. Zadbaj o wszystko i przygotuj się na czas. Powodzenia!"
+                    volunteer_rate_organizer_reminder:
+                        subject: "Czas podsumowań: oceń organizatora wolontariatu"
+                        greeting: Hej, tu Twój Portal!
+                        intro: "Wiesz, że możesz ocenić organizatora Twojego wolontariatu? Wystarczy, że zalogujesz się na swoje konto i przejdziesz do swojego wolontariatu. Twoja opinia to ważna informacja zwrotna dla organizatora, więc nie zwlekaj i zrób to „od ręki”."
+                    volunteer_account_deleted_mailer:
+                        greeting: Hej, tu Twój Portal!
+                        subject: Powiadomienie o usunięciu konta
+                        body: "usunął swoje konto i jednocześnie zrezygnował z udziału w ofercie"
+                    upcoming_event_reminder:
+                        subject_event: 48h do wydarzenia! Odliczamy!
+                        subject_block: 48h do wydarzenia! Odliczamy!
+                        greeting: "Hej, tu Twój Portal!"
+                        intro_event: "Za 2 dni wystartuje wydarzenie: %{event_title} w ramach Wolontariatu: %{offer_title}. Sprawdź szczegóły i przygotuj się! Powodzenia."
+                        intro_block: "Za 2 dni wystartuje wydarzenie: %{block_title} w ramach %{event_title} w Wolontariacie: %{offer_title}. Sprawdź szczegóły i przygotuj się! Powodzenia."
+                admin:
+                    mailer:
+                        organizer_new_survey_response:
+                            subject: "Więcej danych, ankieta wytrzyma!"
+                            greeting: "Hej, tu Twój Portal!"
+                            intro: "Ktoś wypełnił ankietę powiązaną z Twoją ofertą: %{offer_title}. Zobacz szczegóły w swoim panelu."
+                            cta: "Zobacz odpowiedzi w swoim panelu"
+                        offer_event_delete_mailer:
+                            greeting: "Hej, tu Twój Portal!"
+                            event_deletion:
+                                subject: "Nie tym razem... wydarzenie zostało usunięte"
+                                intro_message: "Niestety Twój zapis na %{event_title} jest nieaktualny. Wydarzenie zostało usunięte przez Organizatora."
+                                outro_message: "I tak sobie myślę, skoro zwolnił Ci się czas, to może chcesz zaangażować się w coś innego? Sprawdź inne wydarzenia w ofercie: %{offer_title}i do dzieła!"
+                            block_deletion:
+                                subject: "Nie tym razem... wydarzenie zostało usunięte"
+                                intro_message: "Niestety Twój zapis na %{block_title} w wydarzeniu %{event_title} jest nieaktualny. Wydarzenie (lub jego blok) zostało usunięte przez Organizatora."
+                                block_time: "Czas bloku"
+                                event_title: "Wydarzenie"
+                                offer_link: "Przeglądaj inne wydarzenia"
+                                outro_message: "I tak sobie myślę, skoro zwolnił Ci się czas, to może chcesz zaangażować się w coś innego? Sprawdź inne wydarzenia w ofercie: %{offer_title} i do dzieła!"
+                        offer_event_update_mailer:
+                            greeting: "Cześć %{name},"
+                            event_date: "Data wydarzenia"
+                            event_update:
+                                subject: "Zaktualizowano wydarzenie: %{event_title} w ofercie %{offer_title}"
+                                intro_message: "Informujemy, że wydarzenie \"%{event_title}\" w ofercie \"%{offer_title}\", na które jesteś zapisany/a, zostało zaktualizowane."
+                                changes_title: "Zmiany"
+                                from: "Przed"
+                                to: "Po"
+                                outro_message: "Prosimy o zapoznanie się ze zmianami. Jeśli masz jakiekolwiek pytania, skontaktuj się z nami."
+                                title: "Tytuł"
+                                description: "Opis" 
+                                start_date: "Data rozpoczęcia"
+                                end_date: "Data zakończenia"
+                                sign_up_start_date: "Początek zapisów"
+                                sign_up_end_date: "Koniec zapisów"
+                            block_update:
+                                subject: "Zaktualizowano blok wydarzenia: %{event_title} w ofercie %{offer_title}"
+                                intro_message: "Informujemy, że blok wydarzenia \"%{event_title}\" w ofercie \"%{offer_title}\", na który jesteś zapisany/a, został zaktualizowany."
+                                changes_title: "Zmiany w bloku"
+                                from: "Przed"
+                                to: "Po"
+                                outro_message: "Prosimy o zapoznanie się ze zmianami. Jeśli masz jakiekolwiek pytania, skontaktuj się z nami."
+                                start_at: "Czas rozpoczęcia"
+                                end_at: "Czas zakończenia"
+                                capacity: "Liczba miejsc"
+                offers_subscription:
+                    mailer:
+                        offers_new_subscription_mailer:
+                            subject: Potwierdź subskrypcję powiadomień o nowych ofertach
+                            greeting: Hej, tu Miejski Portal Wolontariatu!
+                            intro: Dziękuję za zainteresowanie powiadomieniami o nowych ofertach wolontariatu. Aby aktywować powiadomienia, potwierdź swoją subskrypcję.
+                            preferences_header: Wybrane preferencje
+                            offer_type_label: Rodzaj oferty
+                            categories_label: Kategorie
+                            districts_label: Dzielnice
+                            click_on_link_message: Kliknij w poniższy przycisk, aby potwierdzić chęć otrzymywania powiadomień o nowych ofertach
+                            confirm: Potwierdź subskrypcję
+                            copy_link_message: lub skopiuj poniższy link i wklej go w pasku adresu w przeglądarce
+                        offers_new_subscription_confirmed_mailer:
+                            subject: Powiadomienia aktywne!
+                            greeting: Hej, tu Miejski Portal Wolontariatu!
+                            intro: "Od teraz będziesz dostawać powiadomienia o nowych ofertach zgodnych z Twoimi preferencjami:"
+                            preferences_header: Twoje preferencje
+                            offer_type_label: Rodzaj oferty
+                            categories_label: Kategorie
+                            districts_label: Dzielnice
+                            unsubscribe_info_1: "Przypominam, że zawsze możesz zmienić preferencje powiadomień: kliknij w link, aby usunąć obecne ustawienia: "
+                            unsubscribe_info_2: ", a na Portalu ustaw nowe! Mam wiele ofert wartych uwagi."
+                            unsubscribe_link: kliknij tutaj
+            events:
+                mailer:
+                    account_deleted:
+                        subject: Powiadomienie o usunięciu konta

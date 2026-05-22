@@ -1,0 +1,33 @@
+<p class="email-greeting"><%= t("decidim.volunteering.offers.admin.mailer.offer_event_update_mailer.greeting", name: @user.name) %></p>
+
+<p>
+  <%= raw t("decidim.volunteering.offers.admin.mailer.offer_event_update_mailer.event_update.intro_message",
+        event_title: highlight_text(translated_attribute(@offer_event.title)),
+        offer_title: highlight_text(translated_attribute(@offer.title))) %>
+</p>
+
+<div class="highlighted-block highlighted-block--info">
+  <p class="highlighted-block__title"><%= t("decidim.volunteering.offers.admin.mailer.offer_event_update_mailer.event_update.changes_title") %></p>
+  
+  <% @changes.each do |field, change| %>
+    <div>
+      <strong><%= t("decidim.volunteering.offers.admin.mailer.offer_event_update_mailer.event_update.#{field}") %>:</strong><br>
+      <span class="text-error"><%= t("decidim.volunteering.offers.admin.mailer.offer_event_update_mailer.event_update.from") %>:
+        <%= change[:from].is_a?(Hash) ? translated_attribute(change[:from]) : l(change[:from]) %>
+      </span><br>
+      <span class="text-success"><%= t("decidim.volunteering.offers.admin.mailer.offer_event_update_mailer.event_update.to") %>:
+        <%= change[:to].is_a?(Hash) ? translated_attribute(change[:to]) : l(change[:to]) %>
+      </span>
+    </div>
+  <% end %>
+</div>
+
+<p>
+  <strong><%= t("decidim.volunteering.offers.admin.mailer.offer_event_update_mailer.event_date") %>:</strong>
+  <%= l(@offer_event.start_date, format: :long) %>
+  <% if @offer_event.end_date != @offer_event.start_date %>
+    - <%= l(@offer_event.end_date, format: :long) %>
+  <% end %>
+</p>
+
+<p><%= t("decidim.volunteering.offers.admin.mailer.offer_event_update_mailer.event_update.outro_message") %></p>

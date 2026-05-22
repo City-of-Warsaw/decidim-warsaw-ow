@@ -1,0 +1,27 @@
+<%= decidim_modal id: "offers-subscription-success-dialog", class: "modal offers-subscription-success-dialog max-w-[630px] text-neutral-600 text-center" do %>
+  <div class="lg:max-w-[534px] mx-auto">
+    <div class="size-[120px] flex items-center justify-center bg-gradient-to-br to-secondary-100 from-secondary-50 rounded-full mt-4 mb-8 mx-auto">
+      <%= ow_icon "checkmark-flat", class: "w-auto h-[50px] fill-primary-800" %>
+    </div>
+    <% modal_scope = current_user.present? ? "success_modal_logged" : "success_modal" %>
+    <h3 id="dialog-title-offers-subscription-success" class="h5 bolded-text-color mb-6 text-black text-primary-800">
+      <%= t("title", scope: "decidim.volunteering.offers.offers_subscription.#{modal_scope}") %>
+    </h3>
+    <p class="mb-2"><%= t("message_row_1", scope: "decidim.volunteering.offers.offers_subscription.#{modal_scope}") %></p>
+    <p class="mb-4"><%= t("message_row_2", scope: "decidim.volunteering.offers.offers_subscription.#{modal_scope}") %></p>
+
+    <% if current_user.present? %>
+      <div class="mb-6">
+        <%= link_to t("settings_link", scope: "decidim.volunteering.offers.offers_subscription.success_modal_logged"),
+                    decidim.notifications_settings_path,
+                    class: "ow-link font-medium" %>
+      </div>
+    <% end %>
+
+    <div class="flex flex-wrap gap-4 justify-center mt-10">
+      <button class="ow-button ow-button-primary font-normal" type="button" data-dialog-close="offers-subscription-success-dialog">
+        <%= t("back_to_offers", scope: "decidim.volunteering.offers.offers_subscription.#{modal_scope}") %>
+      </button>
+    </div>
+  </div>
+<% end %>

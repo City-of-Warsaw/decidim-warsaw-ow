@@ -1,0 +1,18 @@
+---
+pl:
+  decidim:
+    events:
+      core:
+        welcome_notification:
+          volunteer:
+            subject: "Rejestracja potwierdzona! Pierwszy krok już za Tobą"
+            body_html: |
+              <p class="email-greeting">Hej, tu Twój Portal!</p>
+              <p>Za Tobą pierwszy krok do znalezienia wolontariatu dla siebie. Mam w ofercie kulturę, ekologię, edukację i wiele więcej! Sprawdź aktualne oferty (obecnie dostępnych: %{offers_count}) i zacznij działać. Do zobaczenia!</p>
+              <p><a href="%{offers_url}">Aktualne oferty</a></p>
+              <p>Twoje konto zostało pomyślnie zatwierdzone. Pamiętaj – rejestracja to pierwszy krok, ale nie oznacza automatycznego dołączenia do wolontariatu.</p>
+          general:
+            subject: "Rejestracja potwierdzona!"
+            body_html: |
+              <p class="email-greeting">Hej, tu Twój Portal!</p>
+              <p>Dzięki za potwierdzenie adresu e-mail. Możesz zalogować się na swoje konto. Tworzenie ofert będzie możliwe po zatwierdzeniu konta Twojej organizacji przez moich administratorów. Do usłyszenia!</p>

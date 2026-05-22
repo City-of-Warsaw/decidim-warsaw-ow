@@ -1,0 +1,24 @@
+<%= decidim_modal id: "changed-event-block-dialog", class: "modal changed-event-block-modal max-w-[547px]" do %>
+  <div>
+    <h3 id="dialog-title-changed-event-block" class="h3 mb-6">
+      <%= t("changed_event_with_registrations_dialog.title", scope: "decidim.volunteering.offers.admin.offer_events.update") %>
+    </h3>
+    <div class="<%= 'hidden' unless @form.has_blocks %>">
+      <p class="text-neutral-400 text-sm">
+        <span><%= t("changed_event_with_registrations_dialog.with_blocks.message_row_1", scope: "decidim.volunteering.offers.admin.offer_events.update") %></span><br />
+        <span id="changed-event-blocks-list" class="inline-block font-medium my-4" aria-live="polite">Blok</span><br />
+        <span><%= t("changed_event_with_registrations_dialog.with_blocks.message_row_2", scope: "decidim.volunteering.offers.admin.offer_events.update") %></span>
+      </p>
+    </div>
+    <div class="<%= 'hidden' if @form.has_blocks %>">
+      <p class="text-neutral-400 text-sm">
+        <%= t("changed_event_with_registrations_dialog.with_no_blocks.message_row_1", scope: "decidim.volunteering.offers.admin.offer_events.update") %><br />
+        <%= t("changed_event_with_registrations_dialog.with_no_blocks.message_row_2", scope: "decidim.volunteering.offers.admin.offer_events.update") %>
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-4 mt-8 justify-end">
+      <button class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="changed-event-block-dialog"><%= t("cancel") %></button>
+      <button id="update-event-confirm-button" class="ow-button ow-button-primary"><%= t("confirm") %></button>
+    </div>
+  </div>
+<% end %>

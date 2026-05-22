@@ -1,0 +1,21 @@
+<article class="resource-card resource-card-news resource-card--neutral hover-shadow">
+  <div class="resource-card__content">
+    <div class="resource-card__column">
+      <div class="resource-card__type-image">
+        <% if news.attached_uploader(:featured_image).present? %>
+          <%= image_tag news.attached_uploader(:featured_image).variant_url(:search_results_icon) || "", class: "w-full h-full object-contain rounded", alt: "" %>
+        <% end %>
+      </div>
+    </div>
+    <div class="resource-card__column">
+      <h3 id="news-<%= news.id %>-title" class="resource-card__title"><%= translated_attribute(news.title) %></h3>
+    </div>
+    <div class="resource-card__column">
+      <time class="resource-card__time"><%= l(news.published_at.to_date) %></time>
+      <%= link_to t("decidim.volunteering.news.search.see_more"), news_path(news.slug),
+                  class: "details-button ow-button ow-button-primary",
+                  aria: { describedby: "news-#{news.id}-title" }
+      %>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,9 @@
+<p class="email-greeting">
+  <%= t("greeting", scope: "decidim.volunteering.events.mailer.volunteer_account_deleted_mailer") %>
+</p>
+<p>
+  <%= t("intro", scope: "decidim.volunteering.events.mailer.volunteer_account_deleted_mailer",
+        user: content_tag(:strong, "#{@user.additional_data.first_name} #{@user.additional_data.last_name}"),
+        title: content_tag(:strong, translated_attribute(@event.title))
+  ) %>
+</p>

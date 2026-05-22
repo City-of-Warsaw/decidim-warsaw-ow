@@ -1,0 +1,16 @@
+<%= decidim_modal id: "not-allowed-dialog", class: "modal not-allowed-modal max-w-[547px]" do %>
+  <div>
+    <h3 id="dialog-title-not-allowed" class="h3 mb-6">
+      <%= t("title", scope: "decidim.volunteering.offers.registration_modal.not_allowed") %>
+    </h3>
+    <p class="text-neutral-400 text-sm">
+      <%= t("message", scope: "decidim.volunteering.offers.registration_modal.not_allowed") %>
+    </p>
+    <div class="flex flex-wrap gap-4 mt-8 justify-end">
+      <button class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="not-allowed-dialog"><%= t("back_to_offer", scope: "decidim.volunteering.offers.registration_modal") %></button>
+      <% if current_user.nil? %>
+        <%= link_to t("sign_in_or_create_account", scope: "decidim.volunteering.offers.registration_modal"), decidim.new_user_session_path(redirect_url: decidim_volunteering_offers.new_offer_registration_path(model)), class: "ow-button ow-button-primary" %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

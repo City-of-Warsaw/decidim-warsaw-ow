@@ -1,0 +1,32 @@
+.upload-modal {
+
+    &__dropzone {
+        [data-filename] {
+            button {
+
+                &:not([disabled]):not([class*=button__text]):not(label):hover {
+                    @apply text-primary;
+                }
+            }
+
+            [data-template=titled] {
+
+                > div {
+
+                    &:not(:first-child) {
+
+                        @apply gap-8 w-full;
+                    }
+
+                    > * {
+                        @apply lg:first:max-w-72 lg:grow;
+                    }
+                }
+
+                input {
+                    @apply px-3 py-2;
+                }
+            }
+        }
+    }
+}

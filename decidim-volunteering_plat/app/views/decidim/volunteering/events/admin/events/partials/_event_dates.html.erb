@@ -1,0 +1,14 @@
+<div class="flex flex-wrap gap-4 row column">
+  <div class="flex-1 min-w-[275px]">
+    <%= form.date_field :event_start_date %>
+  </div>
+  <div class="flex-1 min-w-[275px]">
+    <%= form.date_field :event_end_date %>
+  </div>
+</div>
+<div class="row column">
+  <%= form.datetime_field :registration_start_date, data: { time_label: t("activemodel.attributes.event.registration_start_time") } %>
+</div>
+<div class="row column">
+  <%= form.datetime_field :registration_end_date, data: { time_label: t("activemodel.attributes.event.registration_end_time") } %>
+</div>

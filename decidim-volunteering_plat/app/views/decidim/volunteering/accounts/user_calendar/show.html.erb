@@ -1,0 +1,102 @@
+<% add_decidim_page_title(t("page_title", scope: "decidim.volunteering.offers.user_applications")) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: t("page_title", scope: "decidim.volunteering.offers.user_applications") } %>
+  <div class="container py-12">
+    <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-[auto_1fr] lg:gap-10 items-start">
+      <div class="lg:w-[267px]">
+        <%= render "decidim/volunteering/accounts/user_applications/details_tree" %>
+      </div>
+      <div class="grid grid-cols-1 gap-y-6">
+        <button id="manage-application-button" class="w-full bg-primary-50 rounded p-3 mb-4 flex justify-between items-center lg:hidden">
+          <%= t("manage_offer", scope: "decidim.volunteering.offers.user_applications") %>
+          <%= ow_icon "arrow-right", class: "w-3 h-3" %>
+        </button>
+        <%= render partial: "decidim/shared/user_application_header", locals: { application: } %>
+        <div class="flex flex-wrap gap-4">
+          <%= link_to individual_user_calendar_path(application_id: params[:application_id]),
+                      class: "flex justify-between items-center border border-primary-100 rounded-3xl py-2 px-3.5 gap-3 bg-primary-50" do %>
+            <%= t("tabs.upcoming_events", scope: "decidim.volunteering.offers.user_applications.calendar") %>
+          <% end %>
+
+          <%= link_to individual_user_calendar_past_events_path(application_id: params[:application_id]),
+                      class: "flex justify-between items-center border border-primary-100 rounded-3xl py-2 px-3.5 gap-3" do %>
+            <%= t("tabs.past_events", scope: "decidim.volunteering.offers.user_applications.calendar") %>
+          <% end %>
+        </div>
+        <!-- Calendar Events Section -->
+        <div class="flex flex-col lg:border lg:border-neutral-50 rounded lg:py-6 lg:px-8 gap-y-8">
+          <div>
+            <h2 class="h5"><%= t("calendar.title", scope: "decidim.volunteering.offers.user_applications") %></h2>
+            <p class="text-gray-600 mt-4">
+              <%= t("calendar.description", scope: "decidim.volunteering.offers.user_applications") %>
+            </p>
+          </div>
+
+          <% if @calendar_events.any? %>
+            <!-- Events grouped by day based on registered blocks -->
+            <% 
+              # Flatten to get all blocks with their events, then group by block date
+              blocks_with_events = @calendar_events.flat_map do |event_data|
+                event_data[:registered_blocks].map { |block| { event: event_data[:event], block: block } }
+              end
+              blocks_by_date = blocks_with_events.group_by { |data| data[:block].start_at.to_date }
+            %>
+
+            <div class="grid grid-cols-1 gap-y-6">
+              <% blocks_by_date.sort_by { |date, _| date }.each do |date, blocks_data| %>
+                <div>
+                  <p class="font-bold text-sm text-neutral-800 mb-2">
+                    <%= t("weekdays.#{date.strftime('%A').downcase}", scope: "date") %>, <%= l(date) %>
+                  </p>
+                  <div class="grid grid-cols-1 gap-y-2">
+                    <% blocks_data.each do |data| %>
+                      <% event = data[:event] %>
+                      <% block = data[:block] %>
+                      <div class="resource-card resource-card-offer-event resource-card--neutral resource-card--link py-[28px]">
+                        <%= link_to "",
+                                    event_detail_individual_user_calendar_path(application_id: @application.id, id: event.id, block_id: block.id),
+                                    aria: { label: t("calendar.view_details", scope: "decidim.volunteering.offers.user_applications") },
+                                    class: "resource-card__link-area"
+                        %>
+                        <div class="resource-card__content">
+                          <div class="resource-card__column text-neutral-600">
+                            <h3 class="h5 mb-3 text-neutral-800">
+                              <%= translated_attribute(event.title) %>
+                              <% if block.user_defined? && translated_attribute(block.title).present? %>
+                                - <%= translated_attribute(block.title) %>
+                              <% end %>
+                            </h3>
+                            <p class="mt-3">
+                              <%= l(block.start_at, format: "%H:%M") %>-<%= l(block.end_at, format: "%H:%M") %>
+                            </p>
+                          </div>
+                          <div class="resource-card__column">
+                            <%= link_to t("calendar.view_details", scope: "decidim.volunteering.offers.user_applications"),
+                                        event_detail_individual_user_calendar_path(application_id: @application.id, id: event.id, block_id: block.id),
+                                        class: "ow-button ow-button-primary" %>
+                          </div>
+                        </div>
+                      </div>
+                    <% end %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <!-- Empty State -->
+            <div class="text-center py-12">
+              <h3 class="text-lg font-medium text-gray-900 mb-2">
+                <%= t("calendar.no_events_title", scope: "decidim.volunteering.offers.user_applications") %>
+              </h3>
+              <p class="text-gray-600 max-w-md mx-auto">
+                <%= t("calendar.no_events_description", scope: "decidim.volunteering.offers.user_applications") %>
+              </p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<%= append_javascript_pack_tag "decidim_volunteering_user_application_details" %>

@@ -1,0 +1,47 @@
+<table class="social-media">
+  <tbody>
+  <tr>
+    <td style="font-weight: bold; font-size: 14px; color: #2B2A29; padding-top: 24px; text-align: center;">
+      <%= raw t('decidim.volunteering.layout.footer.follow_project', name: translated_attribute(@organization.name)) %>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <table class="social-items" align="center">
+        <tbody>
+        <tr>
+          <% if @organization.facebook_handler.present? %>
+            <td>
+              <a class="social-link" target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://www.facebook.com/<%= @organization.facebook_handler %>">
+                <img src="<%= asset_pack_path("media/images/facebook.png") %>" class="social-icon" alt="Facebook" width="24" height="24"/>
+              </a>
+            </td>
+          <% end %>
+          <% if @organization.instagram_handler.present? %>
+            <td>
+              <a class="social-link" target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://www.instagram.com/<%= @organization.instagram_handler %>">
+                <img src="<%= asset_pack_path("media/images/instagram.png") %>" class="social-icon" alt="Instagram" width="24" height="24"/>
+              </a>
+            </td>
+          <% end %>
+          <% if @organization.twitter_handler.present? %>
+            <td>
+              <a class="social-link" target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://twitter.com/<%= @organization.twitter_handler %>">
+                <img src="<%= asset_pack_path("media/images/twitter_x.png") %>" class="social-icon" alt="Twitter/X" width="24" height="24"/>
+              </a>
+            </td>
+          <% end %>
+          <% if @organization.youtube_handler.present? %>
+            <td>
+              <a class="social-link" target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://www.youtube.com/<%= @organization.youtube_handler %>">
+                <img src="<%= asset_pack_path("media/images/youtube.png") %>" class="social-icon" alt="YouTube" width="24" height="24"/>
+              </a>
+            </td>
+          <% end %>
+        </tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+  </tbody>
+</table>

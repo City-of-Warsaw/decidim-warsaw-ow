@@ -1,0 +1,85 @@
+<div id="participant-data-tab">
+    <div class="card-section p-6">
+        <h2 class="text-lg font-medium mb-4">
+            <%= t("participant_data", scope: "decidim.volunteering.events.admin.participant_details") %>
+        </h2>
+        <div class="table-scroll">
+            <table class="table-list">
+                <tbody>
+                    <tr>
+                        <td class="w-[200px] font-medium !text-md"><%= t("first_name", scope: "decidim.volunteering.events.admin.events.registration_form") %></td>
+                        <td class="!text-md">
+                            <div class="flex items-center">
+                                <p class="px-2"><%= @participant.first_name %></p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium !text-md"><%= t("last_name", scope: "decidim.volunteering.events.admin.events.registration_form") %></td>
+                        <td class="!text-md">
+                            <div class="flex items-center">
+                                <p class="px-2"><%= @participant.last_name %></p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium !text-md"><%= t("email", scope: "decidim.volunteering.events.admin.events.registration_form") %></td>
+                        <td class="!text-md">
+                            <div class="flex items-center">
+                                <p class="px-2"><%= @participant.email %></p>
+                            </div>
+                        </td>
+                    </tr>
+                    <% if @participant.telephone_number.present? %>
+                        <tr>
+                            <td class="font-medium !text-md"><%= t("phone_number", scope: "decidim.volunteering.events.admin.events.registration_form") %></td>
+                            <td class="!text-md">
+                                <div class="flex items-center">
+                                    <p class="px-2"><%= @participant.telephone_number %></p>
+                                </div>
+                            </td>
+                        </tr>
+                    <% end %>
+                    <% if @participant.organization_name.present? %>
+                        <tr>
+                            <td class="font-medium !text-md"><%= t("organization_name", scope: "decidim.volunteering.events.admin.participant_details") %></td>
+                            <td class="!text-md">
+                                <div class="flex items-center">
+                                    <p class="px-2"><%= @participant.organization_name %></p>
+                                </div>
+                            </td>
+                        </tr>
+                    <% end %>
+                    <% if @participant.age.present? %>
+                        <tr>
+                            <td class="font-medium !text-md"><%= t("age", scope: "decidim.volunteering.events.admin.participant_details") %></td>
+                            <td class="!text-md">
+                                <div class="flex items-center">
+                                    <p class="px-2"><%= @participant.age %></p>
+                                </div>
+                            </td>
+                        </tr>
+                    <% end %>
+                    <% if @participant.amenities.present? %>
+                        <tr>
+                            <td class="font-medium !text-md"><%= t("amenities", scope: "decidim.volunteering.events.admin.participant_details") %></td>
+                            <td class="!text-md">
+                                <div class="flex items-center">
+                                    <p class="px-2"><%= @participant.amenities %></p>
+                                </div>
+                            </td>
+                        </tr>
+                    <% end %>
+                    <tr>
+                        <td class="font-medium !text-md"><%= t("created_at", scope: "decidim.volunteering.events.admin.participant_details") %></td>
+                        <td class="!text-md">
+                            <div class="flex items-center">
+                                <p class="px-2"><%= l(@participant.created_at, format: :long) %></p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+<%= decidim_modal id: "not-allowed-dialog", class: "modal not-allowed-modal max-w-[600px]" do %>
+  <div>
+    <h3 id="dialog-title-not-allowed" class="h3 mb-6">
+      <%= title %>
+    </h3>
+    <p class="text-neutral-400 text-sm">
+      <%= message %>
+    </p>
+    <div class="flex flex-wrap gap-4 mt-8 justify-end">
+      <button class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="not-allowed-dialog"><%= t("back_to_event", scope: "decidim.volunteering.events") %></button>
+      <% if current_user.nil? %>
+        <%= link_to t("sign_in_or_create_account", scope: "decidim.volunteering.events.registration_modal"), decidim.new_user_session_path, class: "ow-button ow-button-primary" %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

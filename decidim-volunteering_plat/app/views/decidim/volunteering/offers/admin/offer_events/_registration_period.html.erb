@@ -1,0 +1,10 @@
+<%= l(offer_event.sign_up_start_date, format: :decidim_short) %> -
+<%= l(offer_event.sign_up_end_date, format: :decidim_short) %>
+
+<% if offer_event.open_for_registration? %>
+  <br><small class="text-success"><%= t("open_for_registration", scope: "decidim.volunteering.offers.admin.offer_events") %></small>
+<% elsif offer_event.sign_up_start_date > Time.current %>
+  <br><small class="text-muted"><%= t("registration_not_started", scope: "decidim.volunteering.offers.admin.offer_events") %></small>
+<% else %>
+  <br><small class="text-alert"><%= t("registration_closed", scope: "decidim.volunteering.offers.admin.offer_events") %></small>
+<% end %>

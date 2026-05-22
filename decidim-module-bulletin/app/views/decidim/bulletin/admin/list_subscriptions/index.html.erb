@@ -1,0 +1,42 @@
+<% add_decidim_page_title(t("page_title", scope: "decidim.admin.bulletin.lists.subscriptions", list_name: @bulletin_list.name)) %>
+
+<% content_for :breadcrumb_context_menu do %>
+  <div class="process-title-content-breadcrumb-container-right">
+    <%= link_to new_bulletin_list_subscription_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "add-line", class: "w-4 h-4" %>
+      <span><%= t("add_subscription", scope: "decidim.admin.bulletin.lists.subscriptions.actions") %></span>
+    <% end %>
+    <%= link_to t("export_csv", scope: "decidim.admin.bulletin.lists.subscriptions.actions"), export_csv_bulletin_list_subscriptions_path,
+                class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link"
+    %>
+    <%= link_to t("export_xlsx", scope: "decidim.admin.bulletin.lists.subscriptions.actions"), export_xlsx_bulletin_list_subscriptions_path,
+                class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link"
+    %>
+  </div>
+<% end %>
+<div class="card" id="knowledge_base">
+  <div class="table-scroll">
+    <table class="table-list">
+      <thead>
+      <tr>
+        <th><%= t("first_name", scope: "decidim.admin.bulletin.lists.subscriptions") %></th>
+        <th><%= t("last_name", scope: "decidim.admin.bulletin.lists.subscriptions") %></th>
+        <th><%= t("email", scope: "decidim.admin.bulletin.lists.subscriptions") %></th>
+        <th><%= t("gdpr", scope: "decidim.admin.bulletin.lists.subscriptions") %></th>
+        <th><%= t("confirmed", scope: "decidim.admin.bulletin.lists.subscriptions") %></th>
+        <th><%= t("actions_title", scope: "decidim.admin.bulletin.lists.subscriptions") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <%= render partial: "rows",
+                 locals: {
+                   items: @items
+                 }
+      %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%= decidim_paginate @items %>
+

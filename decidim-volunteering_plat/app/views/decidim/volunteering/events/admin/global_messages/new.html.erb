@@ -1,0 +1,263 @@
+<% add_decidim_page_title(t("messages.global.new.title", scope: "decidim.volunteering.events.admin")) %>
+<% add_secondary_root_menu(:admin_events_menu) %>
+
+<div class="card" id="new-global-message-form">
+  <!-- Header -->
+  <div class="item_show__header">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <%= link_to events_path, class: "button button--sm button--secondary" do %>
+          ← <%= t("messages.actions.back_to_events", scope: "decidim.volunteering.events.admin") %>
+        <% end %>
+      </div>
+      <h1 class="item_show__header-title">
+        <%= t("messages.global.new.title", scope: "decidim.volunteering.events.admin") %>
+      </h1>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+    <div class="flex items-start space-x-3">
+      <%= icon "information-line", class: "w-5 h-5 text-blue-600 mt-0.5" %>
+      <div>
+        <h3 class="text-sm font-medium text-blue-900">
+          <%= t("messages.global.new.description_title", scope: "decidim.volunteering.events.admin") %>
+        </h3>
+        <p class="text-sm text-blue-700 mt-1">
+          <%= t("messages.global.new.description", scope: "decidim.volunteering.events.admin") %>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form content -->
+  <div class="item_show__content">
+    <%= decidim_form_for(@form, url: global_event_messages_path, method: :post, html: { class: "space-y-6" }) do |form| %>
+      
+      <!-- Event Selection -->
+      <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">
+          <%= t("messages.global.form.event_selection", scope: "decidim.volunteering.events.admin") %>
+        </h3>
+        
+        <!-- Show validation errors for events -->
+        <% if @form.errors[:event_ids].any? %>
+          <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
+            <div class="flex">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-red-800">
+                  <%= @form.errors[:event_ids].join(", ") %>
+                </p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-gray-700">
+            <%= t("messages.global.form.choose_events", scope: "decidim.volunteering.events.admin") %>
+          </label>
+          
+          <div class="space-y-3 max-h-64 overflow-y-auto border border-gray-200 rounded-lg p-4 bg-white">
+            <% @events.each do |event| %>
+              <div class="flex items-start space-x-3">
+                <div class="flex items-center h-5">
+                  <%= form.check_box :event_ids,
+                                     { multiple: true,
+                                       label: false,
+                                       checked: @form.event_ids&.include?(event.id.to_s),
+                                       class: "focus:ring-primary-500 h-4 w-4 text-primary-600 border-gray-300 rounded event-checkbox",
+                                       data: { event_id: event.id } }, 
+                                     event.id, 
+                                     "" %>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <label for="<%= "global_message_event_ids_#{event.id}" %>" class="text-sm text-gray-900 cursor-pointer">
+                    <%= event.title %>
+                  </label>
+                  <p class="text-xs text-gray-500">
+                    <%= t("messages.global.form.participants_count", 
+                          count: event.applications.count, 
+                          scope: "decidim.volunteering.events.admin") %>
+                  </p>
+                </div>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="text-xs text-gray-500 mt-2">
+            <%= t("messages.global.form.events_help", scope: "decidim.volunteering.events.admin") %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipient Scope -->
+      <div class="space-y-4">
+        <label class="block text-sm font-medium text-gray-700">
+          <%= t("messages.global.form.recipient_scope", scope: "decidim.volunteering.events.admin") %>
+        </label>
+        
+        <div class="space-y-2">
+          <div class="flex items-center">
+            <%= form.radio_button :recipient_scope, "all_participants", 
+                                  class: "focus:ring-primary-500 h-4 w-4 text-primary-600 border-gray-300" %>
+            <label for="global_message_recipient_scope_all_participants" class="ml-3 block text-sm text-gray-700">
+              <%= t("messages.global.form.all_participants", scope: "decidim.volunteering.events.admin") %>
+              <span class="text-gray-500">
+                - <%= t("messages.global.form.all_participants_description", scope: "decidim.volunteering.events.admin") %>
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipients count display -->
+      <div id="recipients-count" class="bg-green-50 border border-green-200 rounded-lg p-4 hidden">
+        <div class="flex items-center space-x-2">
+          <%= icon "users-line", class: "w-5 h-5 text-green-600" %>
+          <span class="text-sm font-medium text-green-900">
+            <%= t("messages.global.form.total_recipients", scope: "decidim.volunteering.events.admin") %>:
+            <span id="recipients-count-number">0</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Message Content -->
+      <div class="space-y-6">
+        <!-- Subject field -->
+        <div class="space-y-2">
+          <%= form.label :title, t("messages.form.subject", scope: "decidim.volunteering.events.admin"), 
+                         class: "block text-sm font-medium text-gray-700" %>
+          <%= form.text_field :title, 
+                              class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-primary-500 focus:border-primary-500 sm:text-sm #{'border-red-300' if form.object.errors[:title].any?}",
+                              placeholder: t("messages.form.subject_placeholder", scope: "decidim.volunteering.events.admin"),
+                              maxlength: 500 %>
+          <% if form.object.errors[:title].any? %>
+            <p class="text-sm text-red-600">
+              <%= form.object.errors[:title].join(", ") %>
+            </p>
+          <% end %>
+          <p class="text-xs text-gray-500">
+            <%= t("messages.form.subject_help", scope: "decidim.volunteering.events.admin") %>
+          </p>
+        </div>
+
+        <!-- Content field -->
+        <div class="space-y-2">
+          <%= form.label :content, t("messages.form.content", scope: "decidim.volunteering.events.admin"), 
+                         class: "block text-sm font-medium text-gray-700" %>
+          <%= form.text_area :content, 
+                             rows: 8,
+                             class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-primary-500 focus:border-primary-500 sm:text-sm #{'border-red-300' if form.object.errors[:content].any?}",
+                             placeholder: t("messages.form.content_placeholder", scope: "decidim.volunteering.events.admin"),
+                             maxlength: 5000 %>
+          <% if form.object.errors[:content].any? %>
+            <p class="text-sm text-red-600">
+              <%= form.object.errors[:content].join(", ") %>
+            </p>
+          <% end %>
+          <p class="text-xs text-gray-500">
+            <%= t("messages.form.content_help", scope: "decidim.volunteering.events.admin") %>
+          </p>
+        </div>
+
+        <!-- Message options -->
+        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 space-y-4">
+          <h4 class="text-sm font-medium text-gray-900">
+            <%= t("messages.form.options", scope: "decidim.volunteering.events.admin") %>
+          </h4>
+          
+          <div class="space-y-3">
+            <!-- Allow reply checkbox -->
+            <div class="flex items-start">
+              <div class="flex items-center h-5">
+                <%= form.check_box :allow_reply, 
+                                   class: "focus:ring-primary-500 h-4 w-4 text-primary-600 border-gray-300 rounded" %>
+              </div>
+              <div class="ml-3 text-sm">
+                <%= form.label :allow_reply, t("messages.form.allow_reply", scope: "decidim.volunteering.events.admin"), 
+                               class: "font-medium text-gray-700" %>
+                <p class="text-gray-500">
+                  <%= t("messages.form.allow_reply_help", scope: "decidim.volunteering.events.admin") %>
+                </p>
+              </div>
+            </div>
+
+            <!-- Send email notification checkbox -->
+            <div class="flex items-start">
+              <div class="flex items-center h-5">
+                <%= form.check_box :send_email_notification, 
+                                   class: "focus:ring-primary-500 h-4 w-4 text-primary-600 border-gray-300 rounded" %>
+              </div>
+              <div class="ml-3 text-sm">
+                <%= form.label :send_email_notification, t("messages.form.send_email_notification", scope: "decidim.volunteering.events.admin"), 
+                               class: "font-medium text-gray-700" %>
+                <p class="text-gray-500">
+                  <%= t("messages.form.send_email_notification_help", scope: "decidim.volunteering.events.admin") %>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form actions -->
+      <div class="flex items-center justify-end space-x-4 pt-6 border-t border-gray-200">
+        <%= link_to events_path, class: "button button--ghost" do %>
+          <%= t("cancel", scope: "decidim.admin.actions") %>
+        <% end %>
+
+        <%= form.submit t("messages.global.form.send_messages", scope: "decidim.volunteering.events.admin"), 
+                        class: "button button--secondary", id: "send-global-message-btn" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const eventCheckboxes = document.querySelectorAll('.event-checkbox');
+    const recipientsCountDiv = document.getElementById('recipients-count');
+    const recipientsCountNumber = document.getElementById('recipients-count-number');
+    const sendButton = document.getElementById('send-global-message-btn');
+    
+    // Event participant counts (from server)
+    const eventParticipantCounts = {
+      <% @events.each do |event| %>
+        <%= event.id %>: <%= event.applications.count %>,
+      <% end %>
+    };
+    
+    function updateRecipientsCount() {
+      const selectedEvents = Array.from(eventCheckboxes)
+        .filter(checkbox => checkbox.checked)
+        .map(checkbox => parseInt(checkbox.dataset.eventId));
+      
+      const totalCount = selectedEvents.reduce((sum, eventId) => {
+        return sum + (eventParticipantCounts[eventId] || 0);
+      }, 0);
+      
+      if (selectedEvents.length > 0 && totalCount > 0) {
+        recipientsCountNumber.textContent = totalCount;
+        recipientsCountDiv.classList.remove('hidden');
+        sendButton.disabled = false;
+      } else {
+        recipientsCountDiv.classList.add('hidden');
+        sendButton.disabled = true;
+      }
+    }
+    
+    eventCheckboxes.forEach(function(checkbox) {
+      checkbox.addEventListener('change', updateRecipientsCount);
+    });
+    
+    // Initial update
+    updateRecipientsCount();
+  });
+</script>

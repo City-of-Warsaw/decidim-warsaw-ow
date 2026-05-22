@@ -1,0 +1,19 @@
+<%= decidim_modal id: "reject-permanently-modal", class: "modal confirm-modal" do %>
+  <div>
+    <h3 id="dialog-title-reject-permanently" class="confirm-modal__title">
+      <%= t("decidim.admin.institutions.actions.reject_permanently") %>
+    </h3>
+    <%= form_with url: decidim_admin_volunteering_institutions.institution_path(local_assigns[:institution] || @institution), method: :delete, local: true, html: { class: "ow-form" } do |form| %>
+      <p class="mb-4">
+        <%= t("decidim.admin.institutions.reject_permanently.explanation") %>
+      </p>
+      
+      <div class="confirm-modal__actions">
+        <button type="button" class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="reject-permanently-modal">
+          <%= t("decidim.admin.institutions.actions.cancel") %>
+        </button>
+        <%= form.submit t("decidim.admin.institutions.actions.reject_permanently"), class: "ow-button ow-button-danger" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

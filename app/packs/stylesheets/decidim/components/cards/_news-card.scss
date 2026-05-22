@@ -1,0 +1,25 @@
+.resource-card-news {
+
+    @apply isolate;
+
+    .resource-card {
+
+        &__image {
+            @apply relative -z-[1] transition ease-in-out duration-300;
+        }
+
+        &__content {
+            @apply @xs:grid-cols-[auto_1fr] @2xl:grid-cols-[auto_1fr_auto];
+        }
+
+        &__type-image {
+            @apply bg-neutral-50 border-none;
+        }
+    }
+
+    &:hover {
+        .resource-card__image {
+            @apply brightness-75;
+        }
+    }
+}

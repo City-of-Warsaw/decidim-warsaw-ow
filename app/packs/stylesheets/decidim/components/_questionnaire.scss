@@ -1,0 +1,56 @@
+.answer-questionnaire {
+
+    @apply border-none pt-0;
+
+    &__question {
+
+        @apply mb-10 last:mb-0;
+
+        label {
+            @apply h5 block;
+        }
+
+        .questionnaire-question {
+            @apply text-lg text-primary-800 mb-4;
+        }
+
+        .js-check-box-collection {
+            @apply mt-6;
+        }
+
+        .js-collection-input {
+            @apply mb-3;
+
+            label {
+                @apply flex items-center text-md flex-nowrap;
+            }
+        }
+
+        .ow-checkbox-wrapper {
+            @apply flex-nowrap;
+        }
+
+        > :not([hidden]) ~ :not([hidden]) {
+            @apply mt-3;
+        }
+    }
+
+    &__question-label {
+        @apply before:hidden
+    }
+
+    &__question-description {
+        @apply text-neutral-600 text-sm font-normal mb-2;
+    }
+}
+
+.offer-survey {
+    .answer-questionnaire {
+        &__question {
+
+            .questionnaire-question {
+                @apply text-md font-medium text-neutral-600 mb-3;
+            }
+        }
+    }
+}

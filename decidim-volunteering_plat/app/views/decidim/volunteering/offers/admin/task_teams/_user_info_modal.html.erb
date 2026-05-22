@@ -1,0 +1,50 @@
+<%= decidim_modal id: "#{modal_id}", class: "modal user_info_modal border-t-8 border-primary-800 rounded-b-md w-[60%] md:w-[632px] p-6" do %>
+  <h2 id="dialog-title-user-info" class="text-lg text-black font-medium mb-8">Informacje kontaktowe</h2>
+  <table class="table-list w-full">
+    <tbody>
+    <tr>
+      <td>
+        <%= t("first_name", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %>
+      </td>
+      <td>
+        <p class="text-left">
+          <%= user_data.first_name %>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <%= t("last_name", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %>
+      </td>
+      <td>
+        <p class="text-left">
+          <%= user_data.last_name %>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <%= t("phone_number", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %>
+      </td>
+      <td>
+        <p class="text-left">
+          <%= user_data.phone_number %>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <%= t("email", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %>
+      </td>
+      <td>
+        <p class="text-left">
+          <%= user_email %>
+        </p>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+  <div class="w-full flex items-center justify-end mt-8">
+    <button class="ow-button ow-button-outline ow-button-outline-neutral self-end" data-dialog-close="<%= modal_id %>"><%= t("close", scope: "decidim.volunteering.admin.models.offer_task_team_members.actions") %></button>
+  </div>
+<% end %>

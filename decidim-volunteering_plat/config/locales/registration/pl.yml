@@ -1,0 +1,292 @@
+---
+pl:
+    devise:
+        registrations:
+            signed_up_but_guardian_consent_pending: Twoja rejestracja została pomyślnie zakończona, ale wymaga potwierdzenia przez opiekuna.
+        mailer:
+            invitation_instructions:
+                invited_you_as_volunteer: "%{invited_by} zaprasza Cię do roli wolontariusza w %{application}. Możesz zaakceptować zaproszenie, klikając poniższy link."
+                someone_invited_you_as_volunteer: Ktoś zaprasza Cię do roli wolontariusza w %{application}. Możesz zaakceptować zaproszenie, klikając poniższy link.
+                invited_you_as_partner: "%{invited_by} zaprasza Cię do roli partnera w %{application}. Możesz zaakceptować zaproszenie, klikając poniższy link."
+                someone_invited_you_as_partner: Ktoś zaprasza Cię do roli partnera w %{application}. Możesz zaakceptować zaproszenie, klikając poniższy link.
+            invite_admin:
+                subject: Zostałeś/aś zaproszony do %{organization}
+            reset_password_instructions:
+                action: Zmień moje hasło
+                greeting: Hej, tu Twój Portal!
+                instruction: Widzę, że chcesz zresetować swoje hasło? Kliknij w link i biegnij zmienić hasło. Co powiesz na „kochamWolontariat1234”? Żarcik! Pamiętaj - ustaw własne unikalne hasło.
+                subject: Twój link do zresetowania hasła
+            confirmation_instructions:
+                subject: Prawie gotowe! Jeszcze tylko jedno kliknięcie!
+                greeting: Hej, tu Twój Portal! Miło Cię poznać.
+                intro: Super, że chcesz dołączyć do naszego grona.
+                instruction: "Zanim ruszymy dalej, kliknij w ten link, żeby potwierdzić swoją rejestrację:"
+                action: Potwierdź moje konto
+                volunteer_info: "Po tym jak to zrobisz, możesz już przeglądać oferty i wybrać wolontariat dla siebie. Nie mogę się doczekać, aż zobaczę Twoje pierwsze zgłoszenie!"
+                volunteer_minor:
+                    intro: Super, że chcesz dołączyć do Miejskiego Portalu Wolontariatu.
+                    confirmation_requirements: "Do aktywacji Twojego konta potrzebne są dwa potwierdzenia:"
+                    confirmation_requirement_1: "Twojego potwierdzenia adresu e-mail,"
+                    confirmation_requirement_2: "Zgody Twojego opiekuna."
+                    instruction_message_1: "Wysłałem już wiadomość z prośbą o zgodę na adres opiekuna podany w formularzu rejestracyjnym."
+                    instruction_message_2: "Kliknij poniższy link, żeby potwierdzić swój adres e-mail:"
+                    instruction_message_3: "Konto zostanie aktywowane po potwierdzeniu Twojego adresu e-mail i po udzieleniu zgody przez opiekuna."
+                    instruction_message_4: "Po aktywacji konta będziesz mieć możliwość zgłaszania się na oferty wolontariatu."
+                    outro: "Nie mogę się doczekać Twojego pierwszego zgłoszenia!"
+                email_change:
+                    intro: Widzę, że chcesz zmienić adres e-mail połączony z kontem użytkownika. Nie ma sprawy.
+                    instruction: Kliknij w link w celu potwierdzenia poprawności nowego adresu.
+                    action: Potwierdź zmianę adresu email
+                    ignore_info: Jeśli ten mail został wysłany do Ciebie pomyłkowo, zignoruj go.
+        invitations:
+            edit:
+                header: Zakończ tworzenie konta
+                subtitle: Jeśli akceptujesz zaproszenie, uzupełnij swoje dane i ustaw hasło.
+    activemodel:
+        attributes:
+            user:
+                password_confirm: Potwierdź hasło
+    decidim:
+        volunteering:
+            registration:
+                select:
+                    sign_up:
+                        title: Zarejestruj się
+                        subtitle: Aby rozpocząć proces rejestracji, wybierz typ konta.
+                        organiser:
+                            title: Organizator
+                            subtitle: Publikuj oferty, rekrutuj wolontariuszy i koordynuj działania wolontariackie
+                            description: Opis
+                            register:
+                                button: Zarejestruj się jako organizator
+                        volunteer:
+                            title: Wolontariusz
+                            subtitle: Znajdź wolontariat dla siebie i bierz udział w wydarzeniach i szkoleniach
+                            description: Jeśli masz mniej niż 18 lat, będziesz musiał podać adres e-mail swojego opiekuna, który potwierdzi Twoją rejestrację.
+                            register:
+                                button: Zarejestruj się jako wolontariusz
+                is_adult: Czy jesteś osobą pełnoletnią?
+                is_adult_label: Czy jesteś osobą pełnoletnią? (18+)
+                is_adult_select_placeholder: Wybierz
+                is_adult_yes: Tak
+                is_adult_no: Nie
+                is_adult_required: Wybierz jedną z opcji
+                minimal_age_13: Aby założyć konto, musisz mieć ukończone 13 lat.
+                join_to_organization: Dołącz do organizacji jako organizator
+                register_as_organizer: Zarejestruj się jako organizator
+                register_as_volunteer: Zarejestruj się jako wolontariusz
+                guardian_email_placeholder: Wprowadź adres e-mail opiekuna
+                guardian_email_label: Adres e-mail opiekuna
+                guardian_email_help: Wprowadź adres e-mail opiekuna, jeśli masz mniej niż 18 lat. Adres ten będzie używany do potwierdzenia Twojej rejestracji.
+                guardian_email_same_as_user: Adres e-mail opiekuna nie może być taki sam jak Twój adres e-mail
+                registration_types:
+                    show:
+                        title: Wybierz typ rejestracji
+                        subtitle: Wybierz, w jaki sposób chcesz się zarejestrować na naszej platformie.
+                        volunteer_registration:
+                            title: Zarejestruj się jako Wolontariusz
+                            description: Dołącz do naszej społeczności jako wolontariusz i pomóż realizować lokalne projekty i inicjatywy.
+                            button: Zarejestruj się jako Wolontariusz
+                        organization_registration:
+                            title: Zarejestruj się jako Organizator
+                            description: Utwórz profil organizacji i zacznij publikować oferty wolontariatu dla swoich projektów.
+                            button: Zarejestruj się jako Organizator
+                guardian_consents:
+                    show:
+                        title: Potwierdzenie zgody opiekuna
+                        intro: Osoba niepełnoletnia wystąpiła z prośbą o rejestrację na naszej platformie. Jako opiekun, musisz potwierdzić tę rejestrację.
+                        user_details_title: Dane wolontariusza
+                        name: Imię i nazwisko
+                        email: Adres e-mail
+                        guardian_email: Adres e-mail opiekuna
+                        instructions: Proszę przejrzeć powyższe dane i potwierdzić rejestrację klikając przycisk poniżej.
+                        confirm_button: Potwierdź rejestrację
+                        cancel: Anuluj
+                        confirm_dialog: Czy na pewno chcesz potwierdzić tę rejestrację wolontariusza?
+                        important_note_title: Ważna informacja
+                        important_note: Jeśli nie jesteś opiekunem tej osoby, prosimy nie potwierdzać tej rejestracji. Skontaktuj się natychmiast z administratorem platformy.
+                        link_validity: Ten link potwierdzający jest ważny przez 24 godziny od momentu wysłania.
+                    invalid_token: Link potwierdzający jest nieprawidłowy lub wygasł.
+                    already_confirmed: Ta rejestracja została już potwierdzona.
+                    expired: Link potwierdzający wygasł. Proszę skontaktować się z pomocą techniczną.
+                    confirmed_successfully: Rejestracja konta osoby niepełnoletniej została potwierdzona.
+                    spam_detected: Wykryto podejrzaną aktywność. Proszę spróbować ponownie.
+                guardian_mailer:
+                    confirmation:
+                        subject: Potwierdzenie rejestracji wolontariusza
+                        greeting: Hej, tu Miejski Portal Wolontariatu!
+                        intro: "Bardzo się cieszymy, że %{volunteer_name} chce zostać wolontariuszem."
+                        instructions: "Aby dokończyć rejestrację konta osoby niepełnoletniej w Miejskim Portalu Wolontariatu, konieczne jest potwierdzenie zgody przez rodzica lub opiekuna prawnego."
+                        click_link: "Klikając w poniższy link:"
+                        consent_text: "wyrażasz zgodę na przetwarzanie danych osobowych Twojego dziecka / podopiecznego w celu utworzenia i prowadzenia konta w Miejskim Portalu Wolontariatu,"
+                        age_confirmation: "potwierdzasz, że %{first_name} ukończył(a) 13. rok życia."
+                        confirm_button: Potwierdź rejestrację
+                    consent_confirmed:
+                        subject: Opiekun potwierdził Twoją rejestrację
+                        greeting: Hej, tu Miejski Portal Wolontariatu!
+                        intro: 'Informuję, że Opiekun potwierdził Twoją rejestrację. Sprawdź aktualne oferty (obecnie dostępnych: %{offers_count}) i zacznij działać. Do zobaczenia!'
+                        account_approval: "Twoje konto zostało pomyślnie zatwierdzone. Pamiętaj – rejestracja to pierwszy krok, ale nie oznacza automatycznego dołączenia do wolontariatu."
+                joins:
+                    institution: Organizacja
+                    institution_search: Wyszukiwarka organizacji
+                    new:
+                        sign_up: Utwórz konto organizatora i dołącz do istniejącej organizacji
+                    regon_help_text: Wprowadź pełny numer REGON, aby wyszukać organizację
+                    select_institution: Wybierz organizację
+                    email_from_invitation: Ten adres email został podany w zaproszeniu i nie może być zmieniony
+                    invitation_info: Informacje o zaproszeniu
+                    joining_institution: Dołączasz do organizacji
+                    invited_by: Zaproszenie wysłane przez %{name}
+                    invalid_invitation: Zaproszenie jest nieprawidłowe, wygasło lub zostało już wykorzystane
+                    already_authenticated: Wyloguj się ze swojego konta, aby skorzystać z zaproszenia do organizacji.
+                organizations:
+                    already_authenticated: Jesteś już zalogowany. Aby zarejestrować nowe konto organizatora, musisz się najpierw wylogować.
+                    errors:
+                        organization_type_required: Należy wybrać rodzaj organizacji
+                    get_gus_data_help_message: "Wpisz REGON i kliknij \"Zweryfikuj dane z GUS\" – część pól uzupełni się automatycznie."
+                    logo:
+                        help_text: Logo zostanie wyświetlone w formie kwadratu.
+                        recommended_aspect_ratio: Rekomendujemy użycie pliku o proporcjach 1:1.
+                    new:
+                        address: Adres organizacji
+                        presidential_agreement: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych w zakresie: imienia, nazwiska, adresu e-mail w celu założenia konta na Miejskim Portalu Wolontariatu. Zgody udzielam na podstawie art. 6 ust. 1 lit a Rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 z 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu tych danych oraz uchylenia dyrektywy 95/46/WE, który dotyczy przetwarzania danych osobowych na podstawie dobrowolnej zgody."
+                        rodo: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych w zakresie adresu e-mail w celu otrzymywania informacji o wydarzeniach, przedsięwzięciach i projektach dotyczących działań wolontariackich, rozwoju wolontariatu i aktywności społecznej. Zgody udzielam na podstawie art. 6 ust. 1 lit a RODO, który dotyczy przetwarzania danych osobowych na podstawie dobrowolnej zgody."
+                        sign_up: Rejestracja konta koordynatora i organizacji
+                        video:
+                            help_text: "Aby wyświetlić wideo w wizytówce, wklej link do filmu z YouTube lub Vimeo. Linki z innych serwisów będą widoczne w wizytówce jako zwykły link."
+                    placeholders:
+                        city: Wprowadź miejscowość
+                        description: Podaj opis organizacji
+                        institution_name: Wprowadź pełną nazwę organizacji
+                        institution_scope_of_operations: Opisz obszar działania organizacji
+                        institution_website: Wprowadź adres strony internetowej organizacji
+                        institution_address_street_name: Wprowadź nazwę ulicy
+                        institution_address_building_no: Wprowadź numer budynku
+                        institution_address_apartment_no: Wprowadź numer lokalu
+                        institution_address_postal_code: Wprowadź kod pocztowy
+                        institution_address_city: Wprowadź miejscowość
+                        krs: Wprowadź numer KRS
+                        name: Wprowadź pełną nazwę
+                        nip: Wprowadź 11 cyfrowy numer NIP
+                        registration_authority: Wprowadź organ rejestrowy
+                        registration_number: Wprowadź numer rejestrowy
+                        regon: Wprowadź numer REGON
+                        select_institution_type: Wybierz typ organizacji
+                        short_name: Wprowadź skróconą nazwę
+                        short_name_branch: Wprowadź nazwę placówki
+                        website: Wprowadź adres URL strony internetowej
+                        is_branch: Jakiego rodzaju organizację chcesz zarejestrować?
+                        is_branch_select: Rodzaj organizacji
+                        legal_form: Podaj formę prawną
+                        video: Wprowadź adres URL filmu
+                        contact_email: Wprowadź kontaktowy adres e-mail
+                        contact_phone: Wprowadź kontaktowy numer telefonu
+                        contact_additional_info: Wprowadź dodatkowe informacje kontaktowe
+                        social_media_label: Wprowadź nazwę platformy
+                        social_media_url: Wprowadź adres URL do profilu
+                        faq_about_us: Opisz czym zajmuje się Twoja organizacja
+                        faq_mission_values: Opisz misję i wartości organizacji
+                        faq_volunteers_role: Opisz rolę wolontariuszy w organizacji
+                        faq_what_makes_us_unique: Opisz co wyróżnia Twoją organizację
+                        faq_volunteers_support: Opisz jak dbasz o wolontariuszy
+                        number: Wprowadź numer
+                        postal_code: "__-___"
+                        street_name: Wprowadź nazwę ulicy
+                        social_platform_name: Wprowadź nazwę platformy społecznościowej
+                    options:
+                        is_branch:
+                            main: Organizacja główna
+                            branch: Placówka lokalna lub oddział
+                            description:
+                                false: "Samodzielna organizacja lub główna siedziba większej struktury.<br />Dane organizacji (nazwa, adres, kontakt) zostaną pobrane automatycznie z bazy GUS na podstawie numery REGON.<br /><br />Przykład: fundacja, biblioteka główna, szkoła, dom kultury."
+                                true: "Część większej organizacji działająca pod tym samym numerem REGON, ale z innym adresem lub danymi kontaktowymi.<br />Szczegółowe dane należy uzupełnić samodzielnie.<br /><br />Przykład: placówki biblioteki, lokalny oddział domu kultury, terenowa placówka fundacji."
+                    labels:
+                        institution_name: Nazwa organizatora
+                        institution_scope_of_operations: Obszar działania
+                        institution_website: Strona internetowa organizacji
+                        institution_address_street_name: Ulica
+                        institution_address_building_no: Numer budynku
+                        institution_address_apartment_no: Numer lokalu
+                        institution_address_postal_code: Kod pocztowy
+                        institution_address_city: Miejscowość
+                        institution_district: Dzielnica
+                        website: Strona internetowa
+                        regon: REGON
+                        legal_form: Forma prawna
+                        nip: NIP
+                        krs: KRS
+                        street_name: Ulica
+                        postal_code: Kod pocztowy
+                        city: Miejscowość
+                        building_no: Numer budynku
+                        apartment_no: Numer lokalu
+                        video: Materiał wideo (opcjonalnie)
+                        social_media: Media społecznościowe (opcjonalnie)
+                        contact_email: Kontaktowy e-mail organizacji
+                        contact_phone: Kontaktowy telefon organizacji
+                        contact_additional_info: Dodatkowe informacje kontaktowe organizacji
+                        add_social_media: ＋ Dodaj
+                        social_media_added: Dodano pole mediów społecznościowych
+                        social_media_removed: Usunięto pole mediów społecznościowych
+                        fields_count: Liczba pól
+                        remaining: Pozostało pól
+                        remove_social_media: Usuń
+                        remove_social_media_profile: Usuń profil
+                        address: Adres siedziby
+                        address_branch: Adres placówki
+                        faq: Najczęściej zadawane pytania (opcjonalnie)
+                        faq_description: "Odpowiedz na wybrane pytania, aby lepiej zaprezentować swoją organizację wolontariuszom."
+                        faq_about_us: Czym się zajmujemy?
+                        faq_mission_values: Nasza misja. Wartości, którymi się kierujemy.
+                        faq_volunteers_role: Co robią, kim są nasi wolontariusze/ki?
+                        faq_what_makes_us_unique: Co nas wyróżnia jako organizatora wolontariatu?
+                        faq_volunteers_support: Jak dbamy o naszych wolontariuszy/ki?
+                        get_gus_data: Zweryfikuj dane z GUS
+                        gus_readonly: Dane pobierane z GUS, nieedytowalne
+                        gus_readonly_editable: Dane pobierane z GUS
+                        gus:
+                            regon_required: "Numer REGON jest wymagany"
+                            no_data_found: "Nie znaleziono danych dla podanego numeru REGON"
+                            api_error: "Błąd podczas pobierania danych z GUS. Spróbuj ponownie później."
+                            data_loaded: "Dane zostały pomyślnie pobrane z GUS"
+                            loading: "Pobieranie danych z GUS..."
+                            spam_detected: "Żądanie zostało odrzucone. Spróbuj ponownie później."
+                            rate_limit_exceeded: "Spróbuj ponownie za chwilę."
+                            jdg_not_allowed: "JDG (Jednostka Działalności Gospodarczej) nie może rejestrować się jako organizacja. Zgodnie z ustawą o działalności pożytku publicznego i o wolontariacie, wolontariat jest wyłączony z działalności gospodarczej."
+                            missing_organization_data: "Brakuje wymaganych danych organizacyjnych w odpowiedzi GUS. Upewnij się, że podany REGON należy do organizacji, a nie osoby fizycznej prowadzącej działalność gospodarczą."
+                        account_details: Dane konta
+                        organization_details: Dane organizacji
+                        organization_details_description: Jakiego rodzaju organizację chcesz zarejestrować?
+                        institution_details: Dane organizacji
+                        display_details: Dane do wizytówki
+                        contact_details: Dane kontaktowe
+                        full_name: Pełna nazwa
+                        short_name: Skrócona nazwa
+                        short_name_branch: Nazwa placówki
+                        social_media_label: Nazwa platformy
+                        social_media_url: Link do profilu
+                        email_address: Adres e-mail organizacji
+                        phone_number: Numer telefonu organizacji
+                        orgnizer_phone_number: Numer telefonu
+                        email_address_branch: Adres e-mail placówki
+                        phone_number_branch: Numer telefonu placówki
+                partners:
+                    new:
+                      partner_organization_info: Informacje o organizacji partnera
+                      no_organization_assigned: Nie przypisano jeszcze organizacji do tego konta
+                      partner_organization_help: Wprowadź pełną nazwę Twojej organizacji partnera.
+                      organization_details: Dane organizacji partnera
+                      organization_name: Nazwa organizacji
+                      organization_name_placeholder: Wprowadź pełną nazwę Twojej organizacji
+                volunteers:
+                    already_authenticated: Wyloguj się ze swojego konta, aby zarejestrować się jako wolontariusz.
+                    registration_disabled: Rejestracja wolontariuszy jest obecnie wyłączona.
+                    new:
+                        sign_up: Rejestracja konta wolontariusza
+                        account_details: Dane konta
+                        presidential_agreement: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych w zakresie: imienia, nazwiska, adresu e-mail w celu założenia konta na Miejskim Portalu Wolontariatu. Zgody udzielam na podstawie art. 6 ust. 1 lit a Rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 z 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu tych danych oraz uchylenia dyrektywy 95/46/WE, który dotyczy przetwarzania danych osobowych na podstawie dobrowolnej zgody."
+                        rodo: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych w zakresie adresu e-mail w celu otrzymywania informacji o wydarzeniach, przedsięwzięciach i projektach dotyczących działań wolontariackich, rozwoju wolontariatu i aktywności społecznej. Zgody udzielam na podstawie art. 6 ust. 1 lit a RODO, który dotyczy przetwarzania danych osobowych na podstawie dobrowolnej zgody."
+                        presidential_agreement_non_adult: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy danych osobowych mojego dziecka / podopiecznego w zakresie imienia, nazwiska oraz adresu e-mail w celu założenia konta na Miejskim Portalu Wolontariatu. Zgoda udzielana jest na podstawie art. 6 ust. 1 lit. a RODO."
+                        rodo_non_adult: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych w zakresie adresu e-mail w celu potwierdzenia udzielonej zgody. Zgoda udzielana jest na podstawie art. 6 ust. 1 lit. a RODO."
+                        rodo_2_non_adult: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy danych osobowych mojego dziecka / podopiecznego w zakresie adresu e-mail w celu otrzymywania informacji o wydarzeniach, przedsięwzięciach i projektach dotyczących działań wolontariackich, rozwoju wolontariatu i aktywności społecznej. Zgody udzielam na podstawie art. 6 ust. 1 lit a RODO, który dotyczy przetwarzania danych osobowych na podstawie dobrowolnej zgody."
+                tos_agreement: "Akceptuję %{tos_link} platformy"

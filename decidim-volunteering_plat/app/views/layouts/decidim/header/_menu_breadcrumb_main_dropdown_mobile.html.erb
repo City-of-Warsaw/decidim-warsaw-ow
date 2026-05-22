@@ -1,0 +1,19 @@
+<div id="<%= id %>" class="menu-bar__main-dropdown">
+  <div class="menu-bar__main-dropdown__top">
+    <% if header_navigation.present? %>
+      <nav class="main-nav mobile-main-nav">
+        <%= render partial: "layouts/decidim/header/menu_list", locals: { items: header_navigation, level: 0 } %>
+        <%= render partial: "layouts/decidim/header/user_menu_list" %>
+      </nav>
+    <% end %>
+    <div class="menu-bar__extra-links gap-x-2">
+      <%= render partial: "layouts/decidim/header/main_language_chooser", locals: { id: "trigger-dropdown-mobile-language-selector" } %>
+      <div class="main-bar__a11y">
+        <% page = Decidim::StaticPage.find_by(slug: "dostepnosc") %>
+        <%= link_to page ? decidim.page_path(page) : nil, class: "menu-bar__a11y-control", aria: { label: t("layout.header.a11y.label") } do %>
+          <%= ow_icon "a11y" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1 @@
+import 'entrypoints/decidim_volunteering_admin_volunteers_data.scss'

@@ -1,0 +1,5 @@
+<% if model.attached_uploader(:logo).present? %>
+  <div class="w-[92px] h-[92px] flex-shrink-0 rounded border border-neutral-50 bg-white flex items-center justify-center">
+    <%= image_tag model.attached_uploader(:logo).variant_url(:profile).presence || "", alt: "", class: "ow-logo-img" %>
+  </div>
+<% end %>

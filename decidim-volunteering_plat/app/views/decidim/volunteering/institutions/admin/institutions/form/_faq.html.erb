@@ -1,0 +1,25 @@
+<div class="card">
+  <h3 class="h5 text-neutral-800 mb-4"><%= t("decidim.admin.institutions.form.faq.title") %></h3>
+  <div class="card-section mt-8">
+    <p class="max-w-[700px] disclaimer disclaimer--tertiary">
+      <%= t("decidim.admin.institutions.form.faq.subtitle") %>
+    </p>
+    <div class="row">
+      <div class="column">
+        <%= f.translated :text_area, :faq_about_us, label: t("decidim.volunteering.institutions.faq.about_us"), rows: 4, placeholder: t("decidim.volunteering.institutions.faq.placeholders.faq_about_us") %>
+      </div>
+      <div class="column">
+        <%= f.translated :text_area, :faq_mission_values, label: t("decidim.volunteering.institutions.faq.mission_values"), rows: 4, placeholder: t("decidim.volunteering.institutions.faq.placeholders.faq_mission_values") %>
+      </div>
+      <div class="column">
+        <%= f.translated :text_area, :faq_volunteers_role, label: t("decidim.volunteering.institutions.faq.volunteers_role"), rows: 4, placeholder: t("decidim.volunteering.institutions.faq.placeholders.faq_volunteers_role") %>
+      </div>
+      <div class="column">
+        <%= f.translated :text_area, :faq_what_makes_us_unique, label: t("decidim.volunteering.institutions.faq.what_makes_us_unique"), rows: 4, placeholder: t("decidim.volunteering.institutions.faq.placeholders.faq_what_makes_us_unique") %>
+      </div>
+      <div class="column">
+        <%= f.translated :text_area, :faq_volunteers_support, label: t("decidim.volunteering.institutions.faq.volunteers_support"), rows: 4, placeholder: t("decidim.volunteering.institutions.faq.placeholders.faq_volunteers_support") %>
+      </div>
+    </div>
+  </div>
+</div>

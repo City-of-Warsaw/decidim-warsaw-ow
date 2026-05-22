@@ -1,0 +1,15 @@
+<p class="email-greeting">
+  <%= t("decidim.volunteering.offers.mailer.organizer_offer_removed.greeting") %>
+</p>
+
+<p>
+  <%= t("decidim.volunteering.offers.mailer.organizer_offer_removed.intro", offer_name: translated_attribute(@offer.title)) %>
+</p>
+
+<div class="email-button email-button__cta">
+  <%= link_to t("decidim.volunteering.offers.mailer.organizer_offer_removed.panel_link"), contact_page_url %>
+</div>
+
+<p>
+  <%= t("decidim.volunteering.offers.mailer.organizer_offer_removed.outro") %>
+</p>

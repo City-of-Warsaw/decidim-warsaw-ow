@@ -1,0 +1,42 @@
+<section>
+  <h3 class="h5 mb-6"><%= t("event_details.registered_time_blocks", scope: "decidim.volunteering.offers.user_applications") %></h3>
+  <div class="table-scroll">
+    <table class="table-ow w-full">
+      <thead>
+      <tr>
+        <th><%= t("event_details.date", scope: "decidim.volunteering.offers.user_applications") %></th>
+        <th><%= t("event_details.time", scope: "decidim.volunteering.offers.user_applications") %></th>
+        <th><span class="sr-only"><%= t("sr_empty_heaeder", scope: "decidim.volunteering") %></span></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% user_registrations.each do |registration_block| %>
+        <% event_block = registration_block.offer_event_block %>
+        <tr>
+          <td class="whitespace-nowrap">
+            <%= l(event_block.start_at.to_date) %>
+          </td>
+          <td>
+            <span class="whitespace-nowrap">
+              <%= event_block.start_at.strftime("%H:%M") %> - <%= event_block.end_at.strftime("%H:%M") %>
+            </span>
+          </td>
+
+          <td class="text-right max-w-[150px]">
+            <div class="flex items-center justify-end space-x-2">
+              <span class="bg-success-100 text-success-800 rounded px-2 py-1 text-sm font-bold shrink-0 whitespace-nowrap uppercase">
+                <%= t("event_details.registered_status", scope: "decidim.volunteering.offers.user_applications") %>
+              </span>
+              <%= form_tag withdraw_event_individual_user_calendar_path(application, event_block), method: :patch, class: "inline" do %>
+                <%= submit_tag t("event_details.withdraw_action", scope: "decidim.volunteering.offers.user_applications"), 
+                               class: "ow-button ow-button-link whitespace-nowrap",
+                               data: { confirm: t("event_details.confirm_withdrawal_message", scope: "decidim.volunteering.offers.user_applications") } %>
+              <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

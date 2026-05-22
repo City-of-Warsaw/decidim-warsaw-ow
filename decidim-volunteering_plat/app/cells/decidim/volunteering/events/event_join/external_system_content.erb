@@ -1,0 +1,24 @@
+<div class="flex flex-wrap gap-6 items-center">
+  <%= link_to model.registration_extra_data,
+              target: "_blank",
+              data: { "external-link": "text-only" },
+              rel: "noopener noreferrer",
+              class: "ow-link" do %>
+    <%= t("action_button_label", scope: "decidim.volunteering.events.event.registration_modal.external") %>
+    <%= icon "arrow-right-s-line", class: "inline fill-warning" %>
+  <% end %>
+  <div class="hidden">
+    <%= text_field_tag "registration-resource", model.registration_extra_data, id: "registration-resource" %>
+  </div>
+  <%= button_tag id: "copy", class: "flex items-center", type: "button",
+                 data: {
+                   clipboard_copy: "#registration-resource",
+                   clipboard_copy_label: t("clipboard.copy.successful")
+                 } do %>
+    <%= ow_icon "copy", class: "mr-2" %>
+    <span class="text-sm"><%= t("copy_link") %></span>
+  <% end %>
+</div>
+<p class="text-neutral-400 mt-2 text-sm">
+  <%= t("help_message", scope: "decidim.volunteering.events.event.registration_modal.external") %>
+</p>

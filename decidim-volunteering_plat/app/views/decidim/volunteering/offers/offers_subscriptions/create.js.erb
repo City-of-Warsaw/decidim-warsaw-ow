@@ -1,0 +1,8 @@
+$(() => {
+  const $subscriptionFormFieldsContainer = $('#offers-subscription-form-container');
+  $subscriptionFormFieldsContainer.html("<%= j(render partial: "decidim/volunteering/offers/offers/shared/subscription_form") %>")
+
+  $subscriptionFormFieldsContainer[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  document.dispatchEvent(new CustomEvent('ajax:loaded', { detail: $subscriptionFormFieldsContainer[0] }));
+})

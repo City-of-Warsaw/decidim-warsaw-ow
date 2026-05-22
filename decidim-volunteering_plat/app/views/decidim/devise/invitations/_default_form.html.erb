@@ -1,0 +1,52 @@
+  <%= decidim_form_for(@form, namespace: "invitation", as: resource_name, url: invitation_path(resource_name, invite_redirect: params[:invite_redirect]), html: {method: :put, id: "register-form", class: "ow-form form-defaults" }) do |f| %>
+    <%= invisible_captcha %>
+    <%= f.hidden_field :invitation_token %>
+    <div class="form__wrapper gap-8">
+      <h2 class="section__title"><%= t("decidim.volunteering.registration.volunteers.new.account_details") %></h2>
+      <div class="section__col-2">
+        <%= f.text_field :first_name, autocomplete: "first_name", label: t("first_name", scope: "activerecord.attributes.user"), placeholder: t("first_name", scope: "decidim.accounts.placeholders") %>
+        <%= f.text_field :last_name, autocomplete: "last_name", label: t("last_name", scope: "activerecord.attributes.user"), placeholder: t("last_name", scope: "decidim.accounts.placeholders") %>
+      </div>
+      <div class="section__col-2 gap-8">
+        <%= f.email_field :email, disabled: true, autocomplete: "email", placeholder: t("placeholder_email", scope: "decidim.devise.shared") %>
+        <%= f.hidden_field :email %>
+      </div>
+      <div class="section__col-2">
+        <%= render partial: "decidim/account/password_fields", locals: { form: f, user: :user, confirm: true } %>
+      </div>
+    </div>
+
+    <div class="form__wrapper gap-8">
+      <h2 class="section__title"><%= t("decidim.volunteering.registration.partners.new.organization_details") %></h2>
+      <div class="section__col-1">
+        <%= f.text_field :partner_organization_name, 
+            label: t("decidim.volunteering.registration.partners.new.organization_name"),
+            placeholder: t("decidim.volunteering.registration.partners.new.organization_name_placeholder") %>
+      </div>
+    </div>
+
+    <div class="form__wrapper form__wrapper-block">
+      <div id="card__tos">
+        <%= f.check_box :tos_agreement, label: (t("decidim.devise.registrations.new.tos_agreement", link: link_to(t("decidim.devise.registrations.new.terms"), decidim.page_path("terms-of-service"), id: "tos-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") }), privacy_policy_link: link_to(t("decidim.devise.registrations.new.privacy_policy"), decidim.page_path("terms-of-service"), id: "pp-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") })) + required_indicator).html_safe, label_options: { class: "form__wrapper-checkbox-label" } %>
+        <span class="form-error"><%= t("errors.required") %></span>
+      </div>
+      <div id="card__presidential_agreement">
+        <%= f.check_box :presidential_agreement, label: (t("decidim.volunteering.registration.volunteers.new.presidential_agreement") + required_indicator).html_safe, checked: @form.presidential_agreement, label_options: { class: "form__wrapper-checkbox-label" } %>
+        <span class="form-error"><%= t("errors.required") %></span>
+      </div>
+    </div>
+
+    <div class="login__info-separator mb-4"></div>
+
+    <div class="login__info-required py-4">
+      <%= form_required_explanation %>
+    </div>
+    
+    <div class="form__wrapper buttons">
+      <div></div>
+      <button type="submit" class="ow-button ow-button-primary">
+        <%= t("decidim.devise.registrations.new.sign_up") %>
+      </button>
+    </div>
+  <% end %>
+  <%= append_javascript_pack_tag "decidim_volunteering_registration_volunteer" %>

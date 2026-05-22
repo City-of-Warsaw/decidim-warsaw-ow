@@ -1,0 +1,32 @@
+<% add_decidim_page_title(t("templates.preview.title", scope: "decidim.admin.document_generator")) %>
+
+<div class="card" id="document-generator">
+  <div class="flex flex-col">
+    <div class="item_show__header gap-4 items-center flex-wrap justify-between lg:flex-nowrap">
+      <div class="flex flex-col">
+        <h1 class="h3 item_show__header-title">
+          <%= t("templates.preview.title", scope: "decidim.admin.document_generator") %>
+        </h1>
+        <p class="font-medium"><%= translated_attribute(template.name) %></p>
+      </div>
+      <% if respond_to?(:new_document_generation_path) %>
+        <%= link_to new_document_generation_path(template_id: template.id),
+                    class: "ow-button ow-button-icon ow-button-primary" do %>
+          <%= ow_icon "plus" %>
+          <%= t("actions.generate_documents", scope: "decidim.admin.document_generator.templates") %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+  <div class="disclaimer disclaimer--tertiary mb-4">
+    <%= t("templates.preview.note", scope: "decidim.admin.document_generator") %>
+  </div>
+  <div class="document-template-preview editor-content">
+    <div class="max-w-[748px]">
+      <%= highlight_placeholders(translated_attribute(template.content)).html_safe %>
+    </div>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_document_generator_document_template" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_document_generator_document_template" %>

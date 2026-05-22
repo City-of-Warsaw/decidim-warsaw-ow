@@ -1,0 +1,62 @@
+<section class="bg-primary-800 py-16">
+    <div class="max-w-[1188px] mx-auto px-4 sm:px-6">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <!-- Lewa strona - Tekst -->
+            <div class="text-white">
+                <% if title.present? %>
+                  <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    <%= title %>
+                  </h2>
+                <% end %>
+                <% if subtitle.present? %>
+                  <p class="text-lg text-blue-100 mb-6">
+                    <%= subtitle %>
+                  </p>
+                <% end %>
+
+            </div>
+            <div class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+
+                <% if bulletin_list.present? %>
+                  <%= decidim_form_for form_object,
+                           url: decidim_bulletin.subscription_subscribe_path,
+                           method: :post,
+                           html: { class: "ow-form", id: "bulletin-subscription-form" },
+                           remote: true do |f| %>
+                      <%= f.hidden_field :bulletin_list_id, value: bulletin_list_id %>
+                    <div class="space-y-6">
+                      <%= f.text_field :email,
+                            label: t("email_label", scope: current_scope),
+                            label_options: { class: "block text-sm font-medium text-neutral-700" },
+                            placeholder: t("email_placeholder", scope: current_scope),
+                            class: "w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:border-ochota-blue focus:ring-2 focus:ring-ochota-blue/20 transition mt-1"
+                      %>
+                      <div class="inline-flex mt-4">
+                        <span class="ow-checkbox-wrapper">
+                          <%= f.check_box :gdpr_accepted, label: false %>
+                          <%= ow_icon "checkbox-checked" %>
+                        </span>
+                        <%= f.label :gdpr_accepted,
+                                    t("gdpr_accepted", scope: current_scope, privacy_policy_link: link_to(t("privacy_policy", scope: current_scope), decidim.page_path("polityka-prywatnosci"), class: "ow-link inline", target: "_blank")),
+                                    class: "text-sm text-neutral-600"
+                        %>
+                      </div>
+                      <div>
+                        <div id="bulletin-subscription-status" class="py-2 rounded-md text-center hidden"></div>
+                        <%= invisible_captcha %>
+                        <%= f.submit button_text.presence || t("subscribe", scope: current_scope),
+                                     class: "ow-button ow-button-secondary w-full mt-2",
+                                     id: "bulletin-subscription-submit",
+                                     data: { disable_with: "#{t("submitting", scope: current_scope)}..." } %>
+                      </div>
+                    </div>
+                  <% end %>
+                <% else %>
+                  <div class="text-red-500">
+                    <%= t("missing_bulletin_list", scope: current_scope) %>
+                  </div>
+                <% end %>
+            </div>
+        </div>
+    </div>
+</section>

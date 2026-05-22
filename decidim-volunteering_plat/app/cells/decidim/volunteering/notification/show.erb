@@ -1,0 +1,22 @@
+<div class="notification" data-notification>
+  <div class="notification__wrapper">
+    <div class="notification__time" title="<%= l(notification.created_at) %>"> <%= notification.created_at_in_words %></div>
+    <div class="notification__snippet">
+      <div class="notification__snippet-content"><%= notification_title %></div>
+      <% if notification.display_resource_text? %>
+        <div class="editor-content"><%= notification.resource_text %></div>
+      <% end %>
+      <% if action_cell %>
+        <div class="notification__snippet-actions">
+          <%= cell(action_cell, model) %>
+        </div>
+      <% end %>
+      <div class="border-t border-neutral-50 !mt-4 !mb-4 py-4 flex justify-end">
+        <%= link_to model, remote: true, method: :delete, class: "ow-button-link flex gap-2", data: { "notification-read": "" } do %>
+          <%= icon "check-line", class: "fill-current" %>
+          <span><%= t("mark_as_read", scope: "layouts.decidim.notifications_dashboard") %></span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

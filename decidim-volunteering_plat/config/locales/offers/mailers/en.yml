@@ -1,0 +1,174 @@
+---
+en:
+    decidim:
+        volunteering:
+            offers:
+                mailer:
+                    new_offer:
+                        subject: There are new offers that might interest you!
+                        daily_digest_subject:
+                            one: "There's a new offer that might interest you!"
+                            other: "There are %{count} new offers that might interest you!"
+                        greeting: Hey, it's your Portal!
+                        daily_digest_intro:
+                            one: "I continuously review offers to find what might interest you. In the last 24 hours, a new listing matching your preferences has appeared. Want to take a look?"
+                            other: "I continuously review offers to find what might interest you. In the last 24 hours, %{count} new listings matching your preferences have appeared. Want to take a look?"
+                        unsubscribe_info: "Remember, you can always change your notification preferences: click the link to remove your current settings, then set up new ones on the Portal! I have many great offers waiting for you."
+                        unsubscribe_button: "Remove current notification"
+                        unsubscribe_aria: "Click to remove current notification settings"
+                        preferences_info: "After removing your current settings, you can configure new notification preferences directly on the Portal."
+                    organizer_offer_approval:
+                        subject: Visible. Available. PUBLIC. Your offer is on the Portal.
+                        greeting: Hey, it's your Portal!
+                        intro: "I've just published the offer you created. We make quite a team! From now on, interested candidates can start applying."
+                        offer_link: "You can see your work here"
+                        outro: "And remember, keep your finger on the pulse: monitor and verify the applications as they come in."
+                    organizer_offer_suspended:
+                        subject: Your offer's publication has been paused
+                        greeting: Hey, it's your Portal!
+                        intro: "I had to temporarily suspend the publication of your offer: %{offer_name}."
+                        admin_notes: "The administrator has left some feedback for you to address. Once you've updated it, the offer will be reviewed again and (most likely) published."
+                    organizer_offer_removed:
+                        subject: Your offer has been removed from the Portal
+                        greeting: Hey, it's your Portal!
+                        intro: "The administrator has removed or archived your listing: %{offer_name}. As a result, it is no longer publicly visible. If you have any questions, please contact us at:"
+                        panel_link: Contact
+                        outro: "."
+                    organizer_unpublished_offer_removed:
+                        subject: Offer rejected
+                        greeting: Hey, it's your Portal!
+                        intro: "Unfortunately, your offer %{offer_title} did not meet the formal requirements and cannot be published."
+                        outro: "Don't be discouraged. You can always create a new listing and try again."
+                    admin_new_offer:
+                        subject: New offer awaits your vigilant review
+                        greeting: Hey, it's your Portal!
+                        intro: "The organizer %{institution_name} added a new offer: %{offer_title}. The offer is waiting for your verification before it appears publicly. Take a look at the panel and decide its fate: approve it or ask for necessary corrections."
+                    account_deleted:
+                        subject: Account deletion notification
+                    volunteer_account_deleted_mailer:
+                        greeting: Hey, it's your Portal!
+                        subject: Account deletion notification
+                        body: "deleted their account and simultaneously opted out of the offer"
+                    application_received:
+                        subject: Application received!
+                        greeting: Hey, it's your Portal!
+                        intro: The volunteer organizer has received your application.
+                        wait_message: Give him a moment to look it over. I'll let you know as soon as he responds.
+                    team_leader_assigned:
+                        subject: Who are you? You are... a leader!
+                        greeting: Hey, it's your Portal!
+                        intro: The volunteering organizer has appointed you as a team leader in the offer.
+                        congrats: Congratulations!
+                    volunteer_application_status_changed:
+                        subject: Your application status has been changed
+                        greeting: Hey, it's your Portal!
+                        intro: "Your new status in the offer: %{offer_title} is %{status}."
+                        application_link: Check details in your application
+                        statuses:
+                            accepted: accepted
+                            rejected: rejected
+                            in_recruitment: in recruitment
+                    organizer_offer_update_reminder:
+                        subject: Check if your offer needs updating.
+                        greeting: Hey, it's your Portal!
+                        intro: "Checking for any updates. It has been 90 days since the last status change for your offer: %{offer_name}. It is worth verifying that all information remains up to date and making any necessary modifications."
+                    organizer_new_application:
+                        subject: "Someone just applied to your offer!"
+                        greeting: "Hey, it's your Portal!"
+                        intro_html: "You've just received a new application for your offer: %{offer_title}."
+                        cta: "Check your dashboard to view the application."
+                        url: Organizer dashboard
+                        encouragement: "No time to waste. Go to the ticket details now and take action."
+                    organizer_recruitment_ending_soon:
+                        subject: Recruitment for your offer will end soon.
+                        greeting: Hey, it's your Portal!
+                        intro: "Only 72 hours left – exactly 3 days – until applications close for your job post: %{offer_name}. Review your applicant list now and decide if you'd like to extend the recruitment period."
+                        outro: "Your volunteering journey is about to begin! Make sure you've got everything covered and stay prepared. Good luck!"
+                    volunteer_rate_organizer_reminder:
+                        subject: "Time for a wrap-up: rate your volunteer coordinator."
+                        greeting: Hey, it's your Portal!
+                        intro: "Did you know you can rate your volunteer organizer? Simply log in to your account and go to your volunteer activity. Your feedback is invaluable to the organizer, so don’t wait – share your thoughts right away!"
+                    upcoming_event_reminder:
+                        subject_event: 48h to go! The countdown is on!
+                        subject_block: 48h to go! The countdown is on!
+                        greeting: "Hey, it's your Portal!"
+                        intro_event: "The event %{event_title} is kicking off in 2 days as part of the %{offer_title} volunteering program. Check the details and get ready! Good luck."
+                        intro_block: "The event %{block_title} is kicking off in 2 days as part of %{event_title} within the %{offer_title} volunteering program. Check the details and get ready! Good luck."
+                admin:
+                    mailer:
+                        organizer_new_survey_response:
+                            subject: "Keep the data coming, the survey can take it!"
+                            greeting: "Hey, it's your Portal!"
+                            intro: "Ktoś wypełnił ankietę powiązaną z Twoją ofertą: %{offer_title}. Zobacz szczegóły w swoim panelu."
+                            cta: "Zobacz odpowiedzi w swoim panelu"
+                        offer_event_delete_mailer:
+                            greeting: "Hey, it's your Portal!"
+                            event_deletion:
+                                subject: "Not this time... the event has been cancelled."
+                                intro_message: "The organizer has deleted the event: %{event_title}, to which you were registered."
+                                event_date: "Event date"
+                                description: "Description"
+                                offer_link: "Browse other events"
+                                outro_message: "Since you have some free time on your hands now, why not get involved in something else? Check out other events within %{offer_title} and go for it!"
+                            block_deletion:
+                                subject: "Not this time... the event has been cancelled."
+                                intro_message: "Unfortunately, your registration for %{block_title} within %{event_title} is no longer valid. The event (or this specific block) has been removed by the Organizer."
+                                block_time: "Block time"
+                                event_title: "Event"
+                                offer_link: "Browse other events"
+                                outro_message: "Since you have some free time on your hands now, why not get involved in something else? Check out other events within %{offer_title} and go for it!"
+                        offer_event_update_mailer:
+                            greeting: "Hi %{name},"
+                            event_date: "Event date"
+                            signature: "Team %{organization_name}"
+                            event_update:
+                                subject: "Event updated: %{event_title} in offer %{offer_title}"
+                                intro_message: "We inform you that the event \"%{event_title}\" in the offer \"%{offer_title}\", to which you are registered, has been updated."
+                                changes_title: "Changes"
+                                from: "Before"
+                                to: "After"
+                                outro_message: "Please review the changes. If you have any questions, please contact us."
+                                title: "Title"
+                                description: "Description"
+                                start_date: "Start date"
+                                end_date: "End date"
+                                sign_up_start_date: "Registration start"
+                                sign_up_end_date: "Registration end"
+                            block_update:
+                                subject: "Event block updated: %{event_title} in offer %{offer_title}"
+                                intro_message: "We inform you that the event block \"%{event_title}\" in the offer \"%{offer_title}\", to which you are registered, has been updated."
+                                changes_title: "Block changes"
+                                from: "Before"
+                                to: "After"
+                                outro_message: "Please review the changes. If you have any questions, please contact us."
+                                start_at: "Start time"
+                                end_at: "End time"
+                                capacity: "Capacity"
+                offers_subscription:
+                    mailer:
+                        offers_new_subscription_mailer:
+                            subject: Confirm your subscription to new offers notifications
+                            greeting: Hey, it's the Municipal Volunteering Portal!
+                            intro: Thank you for your interest in notifications about new volunteering offers. To activate notifications, please confirm your subscription.
+                            preferences_header: Selected preferences
+                            offer_type_label: Offer type
+                            categories_label: Categories
+                            districts_label: Districts
+                            click_on_link_message: Click the button below to confirm that you want to receive notifications about new offers
+                            confirm: Confirm subscription
+                            copy_link_message: or copy the link below and paste it in your browser's address bar
+                        offers_new_subscription_confirmed_mailer:
+                            subject: Notifications active!
+                            greeting: Hey, it's the Municipal Volunteering Portal!
+                            intro: "From now on, you will receive notifications about new offers matching your preferences:"
+                            preferences_header: Your preferences
+                            offer_type_label: Offer type
+                            categories_label: Categories
+                            districts_label: Districts
+                            unsubscribe_info_1: "Just a reminder that you can change your notification preferences at any time: click the link to clear your current settings: "
+                            unsubscribe_info_2: " and set up new ones on the Portal! I have many great offers waiting for you."
+                            unsubscribe_link: click here
+            events:
+                mailer:
+                    account_deleted:
+                        subject: Account deletion notification

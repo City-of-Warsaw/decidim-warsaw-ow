@@ -1,0 +1,27 @@
+<div id="panel-additional-requirements" class="card-section" data-invalid-group="<%= form.object.errors.include?(:additional_requirements) %>">
+  <div class="offer-additional-requirements w-full restricted-controls-width">
+    <%= form.label :offer_type, "#{t("decidim.volunteering.offers.additional_req_label")}" %>
+    <%= field_errors_block(form, :additional_requirements) %>
+    <p class="text-neutral-600 my-4"><%= t("decidim.volunteering.offers.additional_req_subtitle") %></p>
+    <script type="text/template" class="decidim-template">
+      <%= fields_for "offer[additional_requirements][#{blank_additional_requirement.to_param}]", blank_additional_requirement do |additional_requirement_form| %>
+        <%= render "additional_requirement", form: additional_requirement_form, id: tabs_id_for_additional_requirement(blank_additional_requirement) %>
+      <% end %>
+    </script>
+
+    <div class="offer-additional-requirements-list">
+      <% form.object.additional_requirements.each do |additional_requirement| %>
+        <%= fields_for "offer[additional_requirements][]", additional_requirement do |additional_requirement_form| %>
+          <%= render "additional_requirement", form: additional_requirement_form, id: tabs_id_for_additional_requirement(additional_requirement) %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <button class="ow-button ow-button-link add-additional-requirement !flex !px-0 items-center gap-2" type="button" data-focus-on-invalid-form>
+      <div class="inline-block bg-neutral-50 p-1 rounded-full">
+        <%= ow_icon "plus", class: "w-3.5 h-3.5" %>
+      </div>
+      <%= t(".add_additional_requirement") %>
+    </button>
+  </div>
+</div>

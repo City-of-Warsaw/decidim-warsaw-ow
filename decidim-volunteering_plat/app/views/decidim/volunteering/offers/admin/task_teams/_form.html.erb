@@ -1,0 +1,85 @@
+<div class="row column">
+  <%= form.text_field :name, placeholder: t("name", scope: "decidim.volunteering.admin.models.offer_task_team_members.placeholders"), label_options: { class: "form-label-primary" }  %>
+</div>
+<div class="row column">
+  <div class="mb-4">
+    <%= label_tag nil, nil, class: "form-label-primary" do %>
+      <%= t("activemodel.attributes.offer_task_team.members") %><%= required_indicator %>
+    <% end %>
+    <span class="help-text"><%= t("decidim.admin.volunteering.offers.task_teams.form.members_helper_text") %></span>
+    <%= field_errors_block(form, :task_team_members) %>
+  </div>
+
+  <div class="table-scroll">
+    <table class="table-ow has-check-all">
+      <thead>
+      <tr>
+        <th class="fit-column"></th>
+        <th><%= t("first_name", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+        <th><%= t("last_name", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+        <th><%= t("positions", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+        <th><%= t("tags", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% offer_applicants.each do |user| %>
+        <%
+          user_application = user.offer_application_for(offer)
+          assigned_task_teams_count = user.task_teams_for(user_application.offer).size
+        %>
+        <tr>
+          <td>
+            <span class="ow-checkbox-wrapper">
+              <% if !@form.task_team_member_checked?(user) && assigned_task_teams_count >= Decidim::Volunteering::Offers::VolunteerLimits::MAX_TASK_TEAMS_PER_VOLUNTEER %>
+                <%= with_tooltip t("max_volunteer_task_teams_reached", scope: "decidim.admin.volunteering.offers.task_teams", max_task_teams: Decidim::Volunteering::Offers::VolunteerLimits::MAX_TASK_TEAMS_PER_VOLUNTEER) do %>
+                  <%= check_box_tag "offer_task_team[task_team_members][#{user.id}]", user.id, @form.task_team_member_checked?(user), class: "js-check-all-members",
+                                    disabled: !@form.task_team_member_checked?(user) && assigned_task_teams_count >= Decidim::Volunteering::Offers::VolunteerLimits::MAX_TASK_TEAMS_PER_VOLUNTEER %>
+                  <%= ow_icon "checkbox-checked" %>
+                <% end %>
+              <% else %>
+                <%= check_box_tag "offer_task_team[task_team_members][#{user.id}]", user.id, @form.task_team_member_checked?(user), class: "js-check-all-members",
+                                  disabled: !@form.task_team_member_checked?(user) && assigned_task_teams_count >= Decidim::Volunteering::Offers::VolunteerLimits::MAX_TASK_TEAMS_PER_VOLUNTEER %>
+                <%= ow_icon "checkbox-checked" %>
+              <% end %>
+            </span>
+          </td>
+          <td><%= user.additional_data.first_name %></td>
+          <td><%= user.additional_data.last_name %></td>
+          <td>
+            <% positions = user_application.positions.order(title: :asc) %>
+            <% if positions.any? %>
+              <ul class="flex flex-wrap gap-2 items-start">
+                <% positions.each_with_index do |position, index| %>
+                  <% last = index === positions.length - 1 %>
+                  <li><%= translated_attribute(position.title) %>
+                    <% unless last %>,
+                    <% end %></li>
+                <% end %>
+              </ul>
+            <% end %>
+          </td>
+          <td>
+            <% tags = user_application.offer_tags.order(name: :asc) %>
+            <% if tags.any? %>
+              <ul class="flex flex-wrap gap-2 items-start max-w-96">
+                <% tags.each do |tag| %>
+                  <li class="inline-block px-2 py-1 text-neutral-800 border border-neutral-800 max-w-48 text-sm truncate rounded-full"><%= tag.name %></li>
+                <% end %>
+              </ul>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row column">
+  <%= form.label :leader, nil, class: "form-label-primary" do %>
+    <%= t("decidim.admin.volunteering.offers.task_teams.form.select_leader") %> <%= optional_field_indicator %>
+  <% end %>
+  <%= form.select :leader,
+                  offer_applicants.map { |user| ["#{user.additional_data.first_name} #{user.additional_data.last_name}", user.id] },
+                  { label: false, include_blank: t("decidim.admin.volunteering.offers.task_teams.form.select_leader"), help_text: t("decidim.admin.volunteering.offers.task_teams.form.leader_helper_text") } %>
+</div>

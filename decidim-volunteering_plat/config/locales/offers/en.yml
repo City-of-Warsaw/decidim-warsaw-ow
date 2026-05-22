@@ -1,0 +1,2156 @@
+---
+en:
+    activemodel:
+        attributes:
+            offer:
+                place_name: Place name
+                reject_reason: Reject reason
+                visibility_end_date: Offer visibility time to
+                visibility_start_date: Offer visibility time from
+            questionnaire_question:
+                mandatory: Mandatory
+                max_characters: Max characters
+            reject_offer:
+                reject_reason: Reject reason
+                admin_note: Administrator's note (optional)
+            remove_offer:
+                admin_note: Administrator's note (optional)
+            offer_survey:
+                not_published: Not published
+                published: Published
+                survey_type: Survey type
+                title: Title
+                not_unpublished: Unpublished
+            offer_task_team:
+                leader: Leader
+                members: Members
+                name: Team name
+            work_card_report_form:
+                format:
+                    pdf: PDF
+                    xlsx: Excel
+                    csv: CSV
+            volunteering_offer:
+                additional_requirements: Additional requirements
+                address_city: Locality
+                address_district: District
+                address_number: Building number
+                address_street: Street
+                address_postal_code: Postal code
+                categories: Categories
+                contact_email: Contact email
+                contact_phone: Contact phone
+                contact_phone_number: Contact phone
+                address_premises: Premises
+                description: Description
+                districts: Districts
+                engagement_time: Engagement time
+                extra_benefits: Additional benefits for the volunteer
+                engagement_time_guidelines: Engagement details
+                group_max_size: Maximum group size
+                group_min_size: Minimum group size
+                location_type: Volunteering location type
+                modules: Modules
+                offer_types: Offer types
+                place_name: Place name
+                positions: Positions
+                positions_enabled: Positions enabled
+                recipients: Recipients
+                registration_extra_data: Email/link for collecting applications
+                registration_method: Registration method
+                tasks: Tasks
+                title: Title
+                visibility_end_date: Offer visible until
+                visibility_start_date: Offer visible from
+                volunteer_age: Minimum volunteer age
+                volunteer_benefits: Volunteer benefits
+            work_card_entry:
+                event_name: Event name
+            category:
+                title: Title
+        volunteering:
+            offers:
+                type_of_offers:
+                    once: Once
+                    permanent: Permanent
+                type_of_recipients:
+                    individuals: Individuals
+                    individual: Individuals
+                    family_groups: Groups - Families
+                    scholar_groups: Groups - Scholar
+                    employees_groups: Groups - Employees
+        errors:
+            models:
+                offer_group_registration:
+                    attributes:
+                        group_volunteer_min_age:
+                            positive_number: Age must be greater than 0
+                offer:
+                    attributes:
+                        contact_phone_number:
+                            phone: "The entered phone number is invalid. Please enter the number in the \"123456789\" or \"+48123456789\" format."
+                        group_max_size:
+                            lower_than_group_min_size: Cannot be smaller than the minimum number of people
+                        group_min_size:
+                            greater_than_group_max_size: Cannot be greater than the maximum number of people
+                offer_event:
+                    attributes:
+                        blocks_attributes:
+                            block_start_outside_event_dates: The block start date must fall within the event start and end dates
+                            block_end_outside_event_dates: The block end date must fall within the event start and end dates
+                        end_date:
+                            end_date_before_start_date: The event end date cannot be earlier than the start date
+                            event_duration:
+                                one: The event can last a maximum of %{count} day
+                                other: The event can last a maximum of %{count} days
+                            end_date_in_past: The event end date cannot be earlier than the current date
+                        end_time:
+                            must_be_after_start_time: End time must be later than start time
+                        sign_up_end_date:
+                            end_date_after_event_end_date: The registration end date cannot be later than the event end date.
+                            end_date_before_start_date: The sign-up end date cannot be earlier than the start date
+                        sign_up_start_date:
+                            start_date_after_event_end_date: The registration start date cannot be later than the event end date
+                        start_date:
+                            start_date_in_past: The event start date cannot be earlier than the current date
+                        target_group:
+                            position_or_task_team_or_tag_or_status_required: At least one position, task team, tag, or status must be selected
+                offer_event_block:
+                    attributes:
+                        capacity:
+                            integer: Only whole numbers are allowed
+                            positive_number: Only numbers greater than or equal to 1 are allowed
+                        end_at:
+                            event_block_date_range: The event block date range is invalid
+                            event_block_overlap: Event blocks cannot overlapThe block end date cannot be earlier than the current date
+                            block_end_before_block_start: The block end date cannot be earlier than the block start date
+                            block_end_in_past: The block end date cannot be earlier than the current date
+                        start_at:
+                            event_block_date_range: The event block date range is invalid
+                            event_block_overlap: Event blocks cannot overlap
+                            block_end_in_past: The block start date cannot be earlier than the current date
+                            block_start_in_past: The block start date cannot be earlier than the current date
+                        title:
+                            required: Event block title cannot be empty
+                offer_survey:
+                    position_or_task_team_required: At least one position or task team must be selected
+                    attributes:
+                        questionnaire:
+                            invalid: This section contains errors
+                offers_subscription:
+                    category_or_district_required: At least one category or district must be selected.
+                    attributes:
+                        email:
+                            already_subscribed: The email address you entered is already on the subscription list. Please unsubscribe from the previous subscription to enable notifications for the new criteria.
+                        offer_type:
+                            blank: Offer type must be selected
+                decidim/volunteering/offers/admin/offer_tag_form:
+                    attributes:
+                        name:
+                            taken: "A tag with this name already exists in this offer. Please choose a different name."
+    decidim:
+        forms:
+            admin:
+                questionnaires:
+                    question:
+                        statement: Header
+                        description: Additional description (optional)
+                    answer_option:
+                        statement: Answer
+            upload:
+                labels:
+                    validation_error: Validation error! Check that the file has an allowed extension or size.
+        admin:
+            select_all: Select all
+            select_item: Select item
+            tutorial_sr_title: Tutorial
+            tutorial:
+                link_label: Use the tutorial
+                title: Do you want to learn how to create an offer?
+            titles:
+                group_application_details: Group application details
+                recruitment: Recruitment
+                group_applications: Group applications
+                volunteering_offers: List of offers
+                volunteering_offers_categories: List of categories
+                volunteering_offers_verifications: Offers pending verification
+                work_card: Work card
+                accepted_volunteers: Accepted volunteers
+                volunteer_details: Volunteer details
+                work_cards: Work cards
+                categories: Categories
+                offer_changes: Offer changes
+                offer_verification: Offer verification
+                offer_version_comparison: Offer version comparison
+                tags: Tags
+                tag_details: Tag details
+                task_teams: Task teams
+                task_teams_assigned_members: Assigned members list
+                work_card_details: Work card
+                catalogs_and_files: Catalogs and files
+                new_catalog: Add catalog
+                new_file: Add file
+                event_name: Event name
+                date_from: Date from
+                date_to: Date to
+                time_from: From
+                time_to: To
+                time: Time [h]
+                positions: Positions
+                new_position: Add position
+                edit_position: Edit position
+                position_details: List of registered
+                new_tag: Add tag
+                edit_tag: Edit tag
+                functionalities: Manage additional functionalities
+                actions: Actions
+                catalog: 'Catalog:'
+                hour_from: Time from
+                hour_to: Time to
+                work_cards_reports: Generate work cards report
+            actions:
+                new_offer: New offer
+                new_category: New category
+                categories: Categories
+                destroy: Destroy
+                offer_verifications:
+                    show_changes: Show changes
+                    show_organizer_data: Show organizer data
+                back: Back
+            menu:
+                events:
+                    events: Events
+                offer_submenu:
+                    offer_details: Offer details
+                    edit_offer: Edit offer
+                    user_applications: Recruitment
+                    group_applications: Group applications
+                    tags: Tags
+                    positions: Positions
+                    task_teams: Task teams
+                    offer_events: Events
+                    work_cards: Work cards
+                    offer_catalogs_and_files: Catalogs and files
+                    accepted_volunteers: Accepted volunteers
+                    functionalities: Manage additional functionalities
+                    document_generator: Document generator
+                    surveys: Surveys
+                offers: Offers
+                offer_survey_cloning:
+                    create:
+                        error: An error occurred while duplicating the survey
+                        success: The survey has been successfully duplicated
+                    message: Do you want to move the duplicated survey to another offer?
+                    title: Survey duplication
+                offers_verification: Verifying offers
+            offers:
+                create:
+                    institution_not_verified: "Offers cannot be created - your organization is awaiting verification. Please wait for administrator approval."
+                    institution_new_status: "Offers cannot be created - your organization is awaiting verification. Please wait for administrator approval."
+                    institution_rejected_status: "Offers cannot be created - your organization has been rejected. Please contact the administrator."
+                    institution_not_organizer: "Offers cannot be created - your organization has been rejected. Please contact the administrator."
+                update:
+                    success: Changes saved. After the administrator verifies them, they will appear on the website.
+            volunteering:
+                offer_version_comparison:
+                    comparison_subtitle: "Comparison between the currently published version and the new version awaiting verification"
+                    previous_version: "Previous version"
+                    new_version: "New version"
+                    currently_published: "Currently published"
+                    awaiting_verification: "Awaiting verification"
+                    no_additional_form: "No additional form"
+                    empty_field: "Empty field"
+                    no_changes_found: "No changes found"
+                    no_changes_description: "No differences detected between offer versions."
+                    additional_form_questions: "Form questions"
+                    photos_count:
+                        one: "%{count} photo"
+                        other: "%{count} photos"
+                        few: '%{count} photos'
+                        many: '%{count} photos'
+                    and_more_photos:
+                        one: "and %{count} more photo"
+                        other: "and %{count} more photos"
+                        few: and %{count} more photos
+                        many: and %{count} more photos
+                offers:
+                    offer_surveys:
+                        notifications:
+                            new_survey:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "A survey is waiting for you"
+                                body: "A survey is waiting for you! It was prepared by the Organizer of your volunteering: %{offer_title}. Please fill it out when you have time."
+                    notifications:
+                        archive_offer:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "Completed project! Offer archived"
+                            body: "Activities under the offer: %{offer_title} have been completed. Thanks for your participation. I hope you will find a new opportunity soon! Good luck."
+                        new_offer_application:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "New application to your offer is waiting!"
+                            body: "You have a new application for your offer: %{offer_title}. Great that things are happening! Check the details in your panel."
+                        new_organizer_praise: "You have received new praise for your work in the volunteering %{offer_title}!"
+                        offer_resignation_notify:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "Volunteer has resigned"
+                            body: "Unfortunately, one of the volunteers has resigned from participating in your volunteering opportunity."
+                        volunteer_status_update:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "Update of your status"
+                            body: "Did you know that your status in the offer %{offer_title} you selected has changed? Check the details in your panel."
+                    task_team_members:
+                        actions:
+                            volunteer_details: Volunteer details
+                            profile_details: Open profile details
+                            send_message: Send message
+                    tags:
+                        more: More
+                        remove_tag_assignment: Remove tag assignment
+                        name: Name
+                        participants_assigned: Number of assigned
+                        assigned_count: Number of assigned
+                        actions: Actions
+                        edit: Edit
+                        delete: Delete
+                        participants_list: List of assigned
+                        empty_list: No tags
+                        empty_list_description: No tags have been added yet.
+                        add_first_tag: Add first tag
+                        add_position: Add position
+                        put_tag_name: Enter tag name
+                        create_tag: Create tag
+                        edit_tag: Edit tag
+                        tag_info: Tag information
+                        name_surname: Name and surname
+                        email: Email
+                        save_button: Save changes
+                        registration_date: Registration date
+                        status: Status
+                        empty_assigned_list: No assigned applications
+                        description: Description
+                        members: Assignments
+                        members_helper_text: From the applicants waiting for approval, during the recruitment process, or accepted to the offer, select those you want to assign to this tag
+                        max_tags_reached: "Maximum number of tags for this offer (%{max}) has been reached. Cannot add new tag."
+                        max_volunteer_tags_reached: "Maximum number of assigned tags reached: %{max}"
+                        remove_assignment:
+                            confirmation_message: Are you sure you want to remove the assignment of the tag %{position} from the volunteer %{user}?
+                            error: An error occurred while removing the tag assignment from the volunteer.
+                            success: The tag assignment has been successfully removed from the volunteer.
+                        confirm_delete: Are you sure you want to delete this tag?
+                        create:
+                            error: Failed to create the tag
+                            success: The tag has been created successfully
+                            success_with_skipped: The tag has been created. Assigned to %{assigned} volunteers. %{skipped} volunteers skipped (tag limit exceeded)
+                        delete_button: Delete tag
+                        destroy:
+                            error: Failed to delete the tag
+                            success: The tag has been deleted successfully
+                        edit_button: Edit tag
+                        events_using_tag: Events where this tag was used
+                        first_name: First name
+                        helper_text: Tags are labels invisible to volunteers. Create your own tags to mark people with information relevant to you, e.g. "Speaks German", "Leadership experience". One person can have several tags assigned
+                        last_name: Last name
+                        phone: Phone number
+                        positions: Positions
+                        tag: Tag
+                        task_teams: Task teams
+                        update:
+                            error: Failed to update the tag
+                            success: The tag has been updated successfully
+                    positions:
+                        more: More
+                        remove_position_assignment: Remove position assignment
+                        add_position: Add position
+                        description: Description
+                        assigned_count: Number of assigned
+                        actions: Actions
+                        assigned_list: Assigned list
+                        edit: Edit
+                        edit_button: Edit position
+                        delete: Delete
+                        confirm_delete: Are you sure you want to delete this position?
+                        helper_text: Create, edit, and add positions within this volunteering offer. A volunteer can be assigned to multiple positions.
+                        position: Position
+                        name: Name
+                        surname: Surname
+                        phone: Phone number
+                        email: Email
+                        tags: Tags
+                        account_details: Open profile details
+                        create_button: Add position
+                        save_button: Save changes
+                        members: Members
+                        members_helper_text: From the accepted applicants, select the ones you want to assign to this position.
+                        max_positions_reached: "Maximum number of positions for this offer (%{max}) has been reached. Cannot add new position."
+                        max_volunteer_positions_reached: "Maximum number of assigned positions reached: %{max_positions}"
+                        create:
+                            error: An error occurred while creating the position
+                            success: Position was successfully created
+                            success_with_skipped: "Position was created. Assigned %{assigned} volunteers. %{skipped} volunteers were skipped (position limit exceeded)"
+                        update:
+                            error: An error occurred while updating the position
+                            success: Position was successfully updated
+                            success_with_skipped: "Position was updated. Assigned %{assigned} volunteers. %{skipped} volunteers were skipped (position limit exceeded)"
+                        remove_assignment:
+                            confirmation_message: Are you sure you want to remove the assignment of the position %{position} from the volunteer %{user}?
+                            error: An error occurred while removing the position assignment from the volunteer.
+                            success: The position assignment has been successfully removed from the volunteer.
+                        destroy:
+                            error: An error occurred while deleting the position
+                            success: The position has been deleted
+                        first_name: First name
+                        notifications:
+                            user_assigned_to_position:
+                                body: You have been assigned a new position %{position_name} in your volunteering %{offer_title}. Check the details in your panel.
+                                title: You have a new position!
+                                title_and_body: <p><strong>%{title}</strong></p>%{body}
+                            user_removed_from_position:
+                                body: 'Your assignment to position %{position_name} in volunteering: %{offer_title} has been removed. If you have questions, contact your organizer.'
+                                title: Removal of your position assignment
+                                title_and_body: <p><strong>%{title}</strong></p>%{body}
+                        positions: Positions
+                        status: Status
+                        task_teams: Task teams
+                        title: Name
+                    functionalities:
+                        name: Name
+                        description: Description
+                        status_column: Status
+                        actions: Actions
+                        edit: Edit
+                        delete: Delete
+                        helper_text: Additional tools are recommended for larger, more complex volunteer opportunities involving more than 10 people, requiring grouping volunteers, conducting complex recruitment, generating multiple documents, or creating a longer schedule of work.
+                        modules:
+                            enable: Enable
+                            calendars: Events
+                            calendars_description: Allows you to create events with the option to register within a volunteer offer.
+                            task_teams: Task Teams
+                            task_teams_description: Allows grouping accepted volunteers into teams, e.g., those operating in different locations or areas.
+                            work_card: Work Cards
+                            work_card_description: Allows tracking and summing up volunteers’ working hours.
+                            document_generator: Document Generator
+                            document_generator_description: Enables creating and managing document templates (e.g., agreement, certificate) and sharing them with selected volunteers.
+                            document_register: Catalogs and Files
+                            document_register_description: Allows adding and categorizing files within an offer and sharing them with selected groups of volunteers.
+                        status:
+                            active: Enabled
+                            disabled: Disabled
+                        update:
+                            error: An error occurred while updating the functionality
+                            success: The functionality has been updated
+                    task_teams:
+                        max_task_teams_reached: "Maximum number of task teams for this offer (%{max}) has been reached. Cannot add new task team."
+                        actions:
+                            show_members: Show assigned members
+                            edit: Edit
+                            delete: Delete
+                            more: More
+                            send_message: Send message
+                            volunteer_details: Volunteer details
+                            remove_assignment: Remove from team
+                        max_volunteer_task_teams_reached: "Maximum number of assigned task teams reached: %{max_task_teams}"
+                        create:
+                            error: An error occurred while creating the task team
+                            success: Task team was successfully created
+                            success_with_skipped: "Task team was created. Assigned %{assigned} volunteers. %{skipped} volunteers were skipped (task team limit exceeded)"
+                        update:
+                            error: An error occurred while updating the task team
+                            success: Task team was successfully updated
+                            success_with_skipped: "Task team was updated. Assigned %{assigned} volunteers. %{skipped} volunteers were skipped (task team limit exceeded)"
+                        destroy:
+                            confirm:
+                                cancel_button: Go back
+                                confirm_button: Yes, delete
+                                message_row_1: When the task team is deleted, all events, files, and surveys for which this team was the sole audience will also be removed.
+                                message_row_2: Are you sure you want to delete the task team %{name} and all associated items?
+                                title: Deleting task team
+                            error: An error occurred while deleting the task team
+                            success: The task team has been deleted
+                        edit:
+                            save_team: Save team
+                            title: Edit task team
+                        index:
+                            add_task_team: Add task team
+                            task_teams_disclaimer: This tool allows you to group accepted volunteers into teams operating in different locations.
+                            no_leader: None
+                        form:
+                            members_helper_text: From the accepted applicants, select the ones you want to assign to this task team.
+                            leader_helper_text: From the volunteers assigned to the team, you can designate one person to serve as the leader. The leader can view the list of assigned members and contact them.
+                            select_leader: Select leader
+                        new:
+                            save_team: Save team
+                            title: Add task team
+                        notifications:
+                            task_team_deleted: The task team %{name} you were assigned to has been deleted
+                            user_added_to_task_team:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "Welcome to a new task team"
+                                body: "The organizer has added you to a new task team as part of their volunteering %{offer_title}. Keep it up! You can check the details in your panel."
+                            user_removed_from_task_team:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "Removal from team"
+                                body: "You are no longer a member of the task team as part of your volunteering %{offer_title}. If you have any questions, please contact your organizer."
+                            user_assigned_as_team_leader:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "We have a leader! Who? You!"
+                                body: "You are the newly appointed leader of the task team %{task_team_name} as part of your volunteering: %{offer_title}. Congratulations! If you have any questions, please contact your organizer."
+                            user_removed_as_team_leader:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "Team leader position changed"
+                                body: "Your assignment to the leader role of %{task_team_name} within the offer: %{offer_title} has been removed. If you have any questions, please contact your organizer."
+                            user_assigned_to_position:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "You have a new position!"
+                                body: "You have been assigned a new position %{position_name} as part of your volunteering %{offer_title}. Check the details in your panel."
+                            user_removed_from_position:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "Removal of your position assignment"
+                                body: "Your assignment to the position %{position_name} within the volunteering: %{offer_title} has been removed. If you have any questions, please contact your organizer."
+                        remove_assignment:
+                            confirm:
+                                message: Are you sure you want to remove volunteer %{user}'s assignment to the task team %{task_team}?
+                            error: An error occurred while removing the task team assignment from the volunteer.
+                            success: The task team assignment has been successfully removed from the volunteer.
+                        show:
+                            edit_task_team: Edit team
+                        task_team_x: Task team %{name}
+                    files:
+                        new: Add file
+                        edit: Edit file
+                        file_upload: File upload
+                        no_members_selected: No team members selected
+                    type_of_recipients:
+                        group: Group
+                        individuals: Individual
+                        family_groups: Group – For families
+                        scholar_groups: Group – For schools
+                        employees_groups: Group – For employees
+                        individual: Individual
+                    actions:
+                        edit:
+                            error:
+                                offer_archived: The offer has been archived and cannot be edited
+                                offer_deleted: The offer has been deleted and cannot be edited
+                    archive:
+                        error:
+                            already_archived: The offer has already been archived
+                            cannot_archive_draft: A draft offer cannot be archived. Delete it or submit for verification.
+                            invalid_status: The offer cannot be archived in this status
+                        success: The offer has been archived
+                    delete:
+                        error:
+                            already_deleted: The offer has already been deleted
+                            invalid_status: The offer cannot be deleted in this status
+                        success: The offer has been deleted
+                    expire:
+                        error:
+                            already_expired: Registration has already been closed
+                            invalid_status: Registration cannot be closed in this offer status
+                        success: Registration for the offer has been closed
+                    group_applications:
+                        index:
+                            actions: Actions
+                            created_at: Application date and time
+                            group_age_range: Participants' age range
+                            group_size: Group size
+                            institution: Organizer
+                            institution_name_lack: none
+                            representative: Representative
+                            status: Status
+                            statuses:
+                                new: New
+                                read: Read
+                        show:
+                            application_details: Application details
+                            application_type: Type of volunteering
+                            created_at: Application date and time
+                            group_age_range: Participants' age range
+                            group_size: Group size
+                            institution_name: Organizer
+                            representative: Representative
+                            representative_email: Contact email
+                            representative_phone: Contact phone
+                            status_update_error: Failed to mark the application as read
+                    type_of_offers:
+                        once: One-time
+                        permanent: Permanent
+                    withdraw_verification:
+                        error:
+                            invalid_status: The offer cannot be withdrawn from verification in this status
+                        success: The offer has been withdrawn from verification
+                offer_changes:
+                    after: Current version
+                    before: Previous version
+                    with_date: (dated %{date})
+                offer_details:
+                    categories: Categories
+                    engagement_time: Engagement time
+                    institution_name: Organization name
+                    minimum_volunteer_age: Minimum volunteer age
+                    offer_description: Offer description
+                    offer_recipients: Type of volunteering
+                    offer_title: Offer title
+                    offer_type: Offer type
+                    page:
+                        title: Offer details
+                    registration_method: Registration format
+                    section:
+                        attachments_and_gallery: Attachments and gallery
+                        base_information: Basic information
+                        registration_additional_form: Additional questions in the application form
+                        time_and_place: Time and place
+                        admin_note: Administrator's note
+                    tasks: Tasks
+                offer_verification:
+                    compare_changes: Compare changes
+                    no_changes_to_compare: No changes to compare
+                    action:
+                        accept: Accept
+                        remove: Reject
+                        suspend: Suspend
+                    approve:
+                        title: Offer acceptance
+                        error:
+                            already_approved: The offer has already been approved
+                        success: The offer has been approved
+                    delete:
+                        title: Offer deletion
+                        error:
+                            already_deleted: The offer has already been deleted
+                        success: The offer has been deleted
+                    actions:
+                        edit:
+                            error:
+                                offer_archived: The offer has been archived and cannot be edited
+                                offer_deleted: The offer has been deleted and cannot be edited
+                    archive:
+                        error:
+                            invalid_status: The offer cannot be archived in its current state
+                            already_archived: The offer has already been archived
+                            cannot_archive_draft: Draft offers cannot be archived. Delete it or submit for verification.
+                        success: The offer has been archived
+                        title: Offer archiving
+                    expire:
+                        title: End the submission period
+                        error:
+                            invalid_status: The submission period cannot be closed in the current status of the offer
+                            already_expired: The submission period has already ended
+                        success: The submission period for the offer has ended
+                    withdraw_verification:
+                        title: Offer withdrawal
+                        error:
+                            invalid_status: The offer cannot be withdrawn in its current state
+                        success: The offer has been withdrawn
+                    reject:
+                        title: Offer rejection
+                        error:
+                            already_rejected: The offer has already been rejected
+                        success: Offer rejected - comments have been sent to the organizer
+                    remove:
+                        title: Offer rejection
+                        confirm:
+                            message: Are you sure you want to reject the offer?
+                            title: Offer rejection confirmation
+                        error:
+                            already_removed: The offer has already been deleted
+                        success: Offer has been removed
+                offers_verifications:
+                    actions: Actions
+                    institution_name: Organization
+                    offer_recipients: For whom?
+                    offer_type: Offer type
+                    registration_method:
+                        decidim_form: Internal
+                        email: Email
+                        external: External
+                        registration_method: Registration method
+                    submission_date: Last update of the application
+                    submission_reason: Submission reason
+                    submission_reason_after_admin_feedback_submission: After admin feedback
+                    submission_reason_new_organizer_submission: New organizer's submission
+                    title: Title
+        sort:
+            published_at_asc:
+                label: Publish date (ascending)
+            published_at_desc:
+                label: Publish date (descending)
+            title_asc:
+                label: Title (A-Z)
+            title_desc:
+                label: Title (Z-A)
+            visibility_end_date_asc:
+                label: Finish date (ascending)
+            visibility_end_date_desc:
+                label: Finish date (descending)
+            joined_at_asc:
+                label: Oldest first
+            joined_at_desc:
+                label: Newest first
+        offer_events:
+            title_asc:
+                label: Name (A-Z)
+            title_desc:
+                label: Name (Z-A)
+            status_asc:
+                label: Status (ascending)
+            status_desc:
+                label: Status (descending)
+            created_at_asc:
+                label: Creation date (oldest)
+            created_at_desc:
+                label: Creation date (newest)
+            start_date_asc:
+                label: Event date (earliest)
+            start_date_desc:
+                label: Event date (latest)
+            registrations_asc:
+                label: Registered count (ascending)
+            registrations_desc:
+                label: Registered count (descending)
+            capacity_asc:
+                label: Available places (ascending)
+            capacity_desc:
+                label: Available places (descending)
+        volunteering:
+            offers:
+                content_blocks:
+                    group_offers:
+                        name: Group offers
+                        subtitle: Get your family, friends, class, or work team involved.
+                        title: Volunteering opportunities for groups
+                    individual_offers:
+                        name: Individual offers
+                        subtitle: Take action on your own, at a time that suits you.
+                        title: Volunteering opportunities for individuals
+                    offer_categories:
+                        group_offers: For groups
+                        individual_offers: For individuals
+                        name: Thematic categories
+                        subtitle: Choose a topic that interests you and explore available opportunities
+                        title: Thematic categories
+                admin_log:
+                    offer:
+                        archive: "%{user_name} archived the volunteer offer %{resource_name}"
+                        approve: "%{user_name} approved the volunteer offer %{resource_name}"
+                        clone: "%{user_name} duplicated the volunteer offer %{resource_name}"
+                        create: "%{user_name} created the volunteer offer %{resource_name}"
+                        delete: "%{user_name} deleted the volunteer offer %{resource_name}"
+                        expire: "%{user_name} expired the volunteer offer %{resource_name}"
+                        suspend: "%{user_name} suspended the volunteer offer %{resource_name}"
+                        update: "%{user_name} updated the volunteer offer %{resource_name}"
+                    offer_application:
+                        create: "%{user_name} applied for the volunteer offer %{offer_title}"
+                        delete: "%{user_name} has resigned from the volunteer offer %{offer_title}"
+                        read: "%{user_name} read the application %{resource_name} for the volunteer offer %{offer_title}"
+                    offer_catalog:
+                        create: "%{user_name} has created the catalog %{resource_name} as part of the %{offer_title} offer"
+                        delete: "%{user_name} has deleted the catalog %{resource_name} as part of the %{offer_title} offer"
+                        update: "%{user_name} has updated the catalog %{resource_name} as part of the %{offer_title} offer"
+                    offer_file:
+                        create: "%{user_name} has created the file %{resource_name} as part of the %{offer_title} offer"
+                        delete: "%{user_name} has deleted the file %{resource_name} as part of the %{offer_title} offer"
+                        update: "%{user_name} has updated the file %{resource_name} as part of the %{offer_title} offer"
+                    offer_event:
+                        create: "%{user_name} has created the event %{resource_name} as part of the %{offer_title} offer"
+                        delete: "%{user_name} has deleted the event %{resource_name} as part of the %{offer_title} offer"
+                        update: "%{user_name} has updated the event %{resource_name} as part of the %{offer_title} offer"
+                    offer_position:
+                        create: "%{user_name} has created the position %{resource_name} as part of the %{offer_title} offer"
+                        delete: "%{user_name} has deleted the position %{resource_name} as part of the %{offer_title} offer"
+                        update: "%{user_name} has updated the position %{resource_name} as part of the %{offer_title} offer"
+                    offer_survey:
+                        create: "%{user_name} created the survey %{resource_name} as part of the %{offer_title} offer"
+                        delete: "%{user_name} deleted the survey %{resource_name} as part of the %{offer_title} offer"
+                        finish: "%{user_name} closed the survey %{resource_name} as part of the %{offer_title} offer"
+                        update: "%{user_name} updated the survey %{resource_name} as part of the %{offer_title} offer"
+                        publish: "Survey %{resource_name} for offer %{offer_title} was published by %{user_name}"
+                    offer_task_team:
+                        create: "%{user_name} has created the task team %{resource_name} as part of the %{offer_title} offer"
+                        delete: "%{user_name} has deleted the task team %{resource_name} as part of the %{offer_title} offer"
+                        update: "%{user_name} has updated the task team %{resource_name} as part of the %{offer_title} offer"
+                    offer_work_card:
+                        create: "%{user_name} has created the volunteer user work card %{volunteer_user} as part of the %{offer_title} offer"
+                        delete: "%{user_name} has deleted the volunteer user work card %{volunteer_user} as part of the %{offer_title} offer"
+                        update: "%{user_name} has updated the volunteer user work card %{volunteer_user} as part of the %{offer_title} offer"
+                    offer_work_card_entry:
+                        create: "%{user_name} has created an entry in the volunteer user work card %{volunteer_user} as part of the %{offer_title} offer"
+                        delete: "%{user_name} has deleted an entry from the volunteer user work card %{volunteer_user} as part of the %{offer_title} offer"
+                        update: "%{user_name} has updated an entry in the volunteer user work card %{volunteer_user} as part of the %{offer_title} offer"
+                offers:
+                    show:
+                        categories: "Categories:"
+                        location_type:
+                            away: Away
+                            online: Online
+                        multiple_locations: Multiple locations
+                category: Category
+                banner1: Your offer will be published after approval by the administrator. If it requires completion, we will contact you.
+                banner2: We usually verify offers twice a day on weekdays.
+                edit_published_offer_banner: Fields affecting the offer structure and volunteer management are not editable after the offer has been published.
+                date_input_placeholder: dd/mm/yyyy
+                disabled_field_explanation: It is not possible to edit a field that affects the structure of the offer after it has been published
+                additional_requirements: Additional requirements
+                banner1_reject-reason: Offer has been rejected
+                banner2_reject-reason: Administrator's note
+                for_individuals: For individuals
+                leave: Leave
+                offer_title: Offer title
+                offer_subtitle: Enter the title of your offer. Avoid using only capital letters.
+                offer_title_placeholder: Enter title
+                registration_method_title: How to report
+                registration_method_subtitle: Choose how to accept applications for your offer. If you choose to accept applications through the portal form, you will be able to manage the volunteering process via the portal.
+                recommended: Recommended
+                recommended_link: Discover the benefits
+                categories_title: Categories
+                categories_subtitle: Select 1 to 5 thematic categories in which your offer will be published on the portal.
+                offer_type_title: Offer type
+                offers_type_title: Offers type
+                offer_type_subtitle: Choose the type of commitment you expect. You can check both boxes if your offer is flexible.
+                visibility_time_title: Offer visibility time
+                visibility_time_subtitle: Indicate the days your offer should be visible on the portal. During this time, you will be able to collect applications.
+                admin_note: Administrator's note
+                reject_reason: Reject reason
+                groups_volunteering_title: Forms of group volunteering
+                groups_volunteering_subtitle: Select the forms of group volunteering accepted in this offer.
+                number_of_people_in_group: Number of people in the group
+                number_of_people_in_group_min_max: From %{min} to %{max}
+                registration_extra_email: Provide an email address where interested applicants should apply.
+                registration_extra_email_placeholder: Enter email address
+                registration_extra_link: Choose how you will manage applications for the offer.
+                registration_extra_link_placeholder: Enter link to the form
+                recipients_title: For whom?
+                recipients_subtitle: Select who will be able to apply for your offer.
+                address_place_name: Place name (optional)
+                address_district: Address district
+                address_street: Address street
+                address_number: Address building
+                address_premises: Address number (optional)
+                address_postal_code: Address postal code
+                address_city: Address city
+                place_name_placeholder: Enter the venue name
+                address_street_placeholder: Enter the street
+                address_number_placeholder: Enter the building number
+                address_premises_placeholder: Enter the unit number
+                address_postal_code_placeholder: xx-xxx
+                address_city_placeholder: Enter the city
+                age_disabled_disclaimer: No possibility to impose age restrictions for family volunteering.
+                districts_subtitle: Select districts
+                engagement_time_subtitle: Specify how much time volunteers should dedicate to participating in your offer.
+                engagement_time_guidelines_placeholder: Enter details
+                requirements_title: Scope of activities and requirements
+                offer_description_label: Offer description
+                offer_description_subtitle: Provide contextual information that may help the volunteer decide to join, e.g., a description of the recipients and the purpose of the activities.
+                volunteer_age_title: Minimum age for volunteers
+                volunteer_age_subtitle: Specify the age limit that fits your offer.
+                volunteers_organisation: Volunteer application and organization
+                positions_add_position_disabled_tooltip_message: The maximum number of positions has been added. Remove one of the existing positions to add a new one.
+                positions_label: Positions
+                positions_subtitle: Do you plan to recruit volunteers for multiple positions within this offer?
+                positions_enabled_options:
+                    true: "Yes"
+                    false: "No"
+                registration_form_label: Application form
+                registration_form_subtitle: By default, the application form contains basic questions required for all applications. You can add additional questions if you want to gather more information from volunteers.
+                questions_count:
+                    one: "%{count} question"
+                    other: "%{count} questions"
+                    few: '%{count} questions'
+                    many: '%{count} questions'
+                questions_modified_info:
+                    one: "Form modified (%{count} question)"
+                    other: "Form modified (%{count} questions)"
+                    few: "Form modified (%{count} questions)"
+                    many: "Form modified (%{count} questions)"
+                volunteers_management_label: Advanced volunteer management
+                volunteers_management_subtitle: Do you want to use additional tools for participant management?
+                volunteers_management_info: Additional tools are recommended for complex volunteering activities with more than 10 people, requiring volunteer grouping, advanced recruitment, generating multiple documents, or creating a longer work schedule. If you change your mind, you can manage the tools in the offer panel.
+                volunteer_benefits_title: Benefits
+                volunteer_benefits_subtitle: Indicate what benefits and provisions you will offer to volunteers. Choose from available options or add your own.
+                contact_info_label: Contact details
+                contact_info_subtitle: Provide contact details visible in the offer, where interested individuals can ask additional questions.
+                contact_info_email: Email address
+                contact_info_email_placeholder: Enter email address
+                contact_info_telephone_number: Phone number
+                contact_info_telephone_number_placeholder: Enter phone number
+                downloadable_label: Downloads
+                downloadable_subtitle: Add additional documents available for volunteers to download, e.g., parental/guardian consent, informational brochure.
+                downloadable_info: "You can add up to 3 files. Each file must not exceed 5MB. Accepted file formats: %{extensions}."
+                gallery_label: Gallery
+                gallery_subtitle: Add a promotional graphic, poster, or photo encouraging participation in volunteering.
+                gallery_info: "You can add up to 3 files. Each file must not exceed 5MB. Accepted file formats: %{extensions}."
+                additional_req_label: Additional requirements
+                additional_req_subtitle: List all additional requirements that must be met by the volunteer (e.g., communicative foreign language skills, experience working with seniors, youth camp counselor course, etc.).
+                positions_add_subtitle: For each position, provide a short name and a detailed task description. Based on this description, volunteers will choose their preferred positions when signing up.
+                tasks_add_task_disabled_tooltip_message: The maximum number of tasks has been added. Remove one of the existing tasks to add a new one.
+                tasks_label: Tasks
+                tasks_subtitle: List the activities that the volunteer will perform.
+                basic_section_label: Basic information
+                time_place_label: Time and place
+                details_label: Offer and registration details
+                additional_info_label: Additional information
+                categories: Categories
+                questionnaire_edit_disabled_tooltip: No possibility to edit the registration form from the moment of offer publication.
+                advantages_modal:
+                    title: Gain full control over your volunteering!
+                    ad_1: Recruitment in one place
+                    ad_2: Efficient communication through the portal
+                    ad_3: Comprehensive management of volunteers and their tasks
+                    footer: Submissions via the portal form are only available to logged-in users.
+                display_count: Displays count
+                engagement_times:
+                    provide_guidelines: I want to provide guidelines
+                    determined_individually: To be determined individually
+                filters:
+                    headings:
+                        age: Your age
+                        category: Offer categories
+                        districts: Districts
+                        min_age_in_group: "Youngest person's age"
+                        offer_type: Offer type
+                        recipient: For whom?
+                    recipients:
+                        individuals: Individually
+                        employees_groups: For companies
+                        family_groups: For families
+                        scholar_groups: For schools
+                engagement_time: Engagement time
+                group_offer: Offer for groups
+                join: Join
+                no_offers: No offers
+                offers_layout_variant:
+                    list: List
+                    table: Table
+                offers_map_dialog:
+                    description: The map shows only offers located within Warsaw that have a specified exact address for the place of activity. Remote offers, off-site offers, and offers without a precise address are not visible on the map.
+                    title: Offer preview on the map
+                offer_recipients_type:
+                    groups: Offer for group participants
+                    individuals: Offer for individual participants
+                offers_subscription:
+                    message: Enter your email address and select the criteria for which you want to receive notifications. You will receive a notification when a new offer matching your selected criteria appears.
+                    editing_subscription_info: You have an active notification subscription. You can edit your preferences below.
+                    subscription_updated: Your subscription preferences have been updated.
+                    offers_subscription_consent: "I consent to the processing by the Mayor of the Capital City of Warsaw of my personal data in the form of an email address for the purpose of receiving notifications about selected volunteering offers. The consent is given pursuant to Article 6(1)(a) of Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC, which concerns the processing of personal data based on voluntary consent."
+                    offer_type:
+                        groups: For groups
+                        individuals: For individuals
+                    title: Get notified about new offers
+                    turn_on_alerts: Turn on alerts
+                    update_alerts: Update alerts
+                    unsubscribe_information: You can unsubscribe from notifications at any time by clicking the link in the email.
+                    success_modal:
+                        back_to_offers: Back to offers list
+                        message_row_1: We have sent you an email with a subscription confirmation link.
+                        message_row_2: Click it to start receiving notifications about new offers.
+                        title: Check your email
+                    success_modal_logged:
+                        back_to_offers: Back to offers list
+                        message_row_1: Subscription has been activated. You will receive notifications about new offers matching your selected criteria.
+                        message_row_2: You can change your preferences at any time in notification settings.
+                        settings_link: Go to notification settings
+                        title: Subscription activated
+                offer_status:
+                    active: Published offer
+                    archived: Archived
+                    changes_required: Changes required in offer
+                    draft: Draft
+                    verifying: Verification in progress
+                    expired: Application collection completed
+                    deleted: Deleted
+                    published_changes_required: Changes required in offer
+                    published_verifying: Verification in progress
+                    revision: In revision
+                offers_subscription_error:
+                    title: An error occurred while confirming your subscription
+                    errors:
+                        confirmation_token_expired: Confirmation link has expired
+                offers_subscription_success:
+                    message: You will receive emails about new volunteer opportunities that match your selected criteria.
+                    title: Subscription confirmed
+                page:
+                    groups:
+                        title: Volunteering offers for groups
+                    individuals:
+                        title: Volunteering offers for individuals
+                participate_type:
+                    once: One-time participation
+                    permanent: Ongoing participation
+                registration_form:
+                    basic_informations: Basic informations
+                    organizational_informations: Organizational information
+                    registration:
+                        address_data_required: "Aby zapisać się na ofertę wolontariatu, musisz najpierw uzupełnić swoje dane."
+                remaining_time_to_join:
+                    time:
+                        one: "%{count} day"
+                        other: "%{count} days"
+                    text:
+                        one: " left to join the offer"
+                        other: " left to join the offer"
+                registration_method:
+                    decidim_form: Applications via the form on the portal
+                    email: Applications via email
+                    external: Applications via external form
+                registration_modal:
+                    back_to_offer: Back to offer
+                    email:
+                        description: "To be able to develop with the organizer by using the e-mail address:"
+                        title: Registration for this volunteering program is done via email.
+                    external:
+                        action_button_label: Go to form
+                        help_message: By clicking "Go to form" or pasting the copied link in your browser, you are leaving the portal.
+                        title: Registration for this volunteering program is done via the form on the organizer's website
+                    minimum_age:
+                        find_matching_offers: Find matching offers
+                        message_row_1: Unfortunately, this offer is only available to people aged %{age} and over.
+                        message_row_2: Go back to the offers and use the age filter to find the offer for you.
+                        title: You do not meet the required age
+                    incomplete_profile:
+                        complete_profile: Complete profile
+                        message: To apply for this offer, please complete the missing information in your profile. After saving your changes, you will be redirected to the offer application form.
+                        title: Complete your profile details
+                    not_allowed:
+                        title: Offer only for volunteers
+                        message: Log in as a volunteer or create a volunteer account to apply for this opportunity.
+                    sign_in_or_create_account: Sign in or create new account
+                    already_registered:
+                        message: Your application for this offer has already been submitted. Thank you for your commitment!
+                        title: Application already submitted
+                print: Print
+                see_details: See details
+                see_offer_x_details: See %{name} offer details
+                schema_org:
+                    incentive_compensation: No pay - volunteer work.
+                    minimum_volunteer_age: "Minimum volunteer age: %{age}"
+                show_offers_on_map: Show offers on map
+                type_of_location:
+                    away: Off-site volunteering
+                    districts: One or multiple districts
+                    exact_address: Exact address
+                    online: Remote volunteering
+                type_of_location_description:
+                    away: Requirement to specify a location outside of Warsaw
+                    districts: If the location covers a larger area, e.g., a march or run
+                    exact_address: If the volunteering takes place in a single, specific location in Warsaw
+                    online: No need to provide an address
+                recipients_types:
+                    individuals: Offer for individuals
+                    groups: Offer for groups
+                offers_list_disclaimer:
+                    message: Please check the offer details before applying to make sure the organizer accepts volunteers who do not speak Polish.
+                    title: Some offers are available only in Polish.
+                turn_on_offer_alerts: Turn on alerts for similar offers
+                type_of_recipients:
+                    group: Grupowa
+                    individuals: Individual
+                    individual: Individual
+                    family_groups: Group offer for families
+                    scholar_groups: Group offer for schools
+                    employees_groups: Group offer for employees
+                type_of_benefits:
+                    agreement: Agreement
+                    certificate: Certificate of completed volunteering
+                    free_public_transport: Free public transport
+                    insurance: Insurance
+                    integration_meetings: Integration meetings
+                    meals: Meals
+                    other: Other
+                    travel_reimbursement: Travel cost reimbursement
+                    training: Training
+                    uniform: Outfit
+                    personal_accident_insurance: Personal accident insurance
+                type_of_offers:
+                    once: Once
+                    permanent: Permanent
+                type_of_modules:
+                    calendars: Calendars
+                    files: Files
+                    task_teams: Task teams
+                    work_card: Work card
+                    document_generator: Document generator
+                    document_register: Files and catalogs
+                modules_descriptions:
+                    calendars: Allows creating events with the option for volunteers to sign up within an offer.
+                    task_teams: Allows grouping accepted volunteers into teams, e.g., working in different locations or areas.
+                    work_card: Allows summing up volunteers’ working hours.
+                    document_generator: Enables creating and managing document templates (e.g., agreements, certificates) and sharing them with selected volunteers.
+                    document_register: Allows adding and categorizing files within an offer and sharing them with selected groups of volunteers.
+                volunteer_age:
+                    lt_13: No age limit (under 13 required to attend with a guardian)
+                    bt_13_15: At least 13 years old
+                    bt_16_17: At least 16 years old
+                    gt_18: At least 18 years old
+                publication_methods:
+                    automatically: Automatically
+                    manual: Manual
+                volunteers_management:
+                    yes_key:
+                        title: "Yes"
+                        desc: I want to select tools
+                    no_key:
+                        title: "No"
+                        desc: I do not need additional tools
+                districts:
+                    warsaw:
+                        all: All districts
+                        mokotov: Mokotów
+                        praga_south: Praga-Południe
+                        ursynow: Ursynów
+                        wola: Wola
+                        bielany: Bielany
+                        targowek: Targówek
+                        downtown: Śródmieście
+                        bemowo: Bemowo
+                        bialoleka: Białołęka
+                        ochota: Ochota
+                        wawer: Wawer
+                        praga_north: Praga-Północ
+                        ursus: Ursus
+                        zoliborz: Żoliborz
+                        wlochy: Włochy
+                        wilanow: Wilanów
+                        rembertow: Rembertów
+                        wesola: Wesoła
+                        city_name: Warsaw
+                notifications:
+                    offer_resignation_notify:
+                        title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                        title: "Volunteer has resigned"
+                        body: "Unfortunately, one of the volunteers has resigned from participating in your volunteering opportunity."
+                    application_acceptance_notify: "You have been accepted as a volunteer for the %{offer_title}"
+                    volunteer_account_deleted:
+                        title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                        title: "One of the volunteers deleted their account"
+                        body: "A volunteer who applied to your volunteering opportunity has unfortunately deleted their account."
+                    archive_offer:
+                        title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                        title: "Completed project! Offer archived"
+                        body: "Activities under the offer: %{offer_title} have been completed. Thanks for your participation. I hope you will find a new opportunity soon! Good luck."
+                    new_organizer_praise:
+                        title: "Great job, new praise"
+                        body: "You have new praise! Congratulations and keep up the good work."
+                files:
+                    next_page: Next
+                    previous_page: Previous
+                    search_placeholder: Search file
+                admin:
+                    select_all: Select all
+                    select_item: Select item
+                    actions:
+                        confirm_destroy: Are you sure you want to remove %{name} offer?
+                        confirm_archive: Are you sure you want to archive the offer?
+                        confirm_archive_message: The offer will be closed and moved to the archive. Further actions within this offer will not be possible.
+                        confirm_archive_confirm_button: Archive
+                        confirm_expire: End application collection?
+                        confirm_expire_message: Closing the application window will mean your listing will no longer be public on the portal. You will still be able to manage those who have already applied. If you wish to repost this listing in the future, it will need to be re-verified.
+                        confirm_expire_confirm_button: Close application collection
+                        confirm_clone: Duplicate the offer?
+                        confirm_clone_message: A copy of this offer will be created with all its content in an editable version. Before publication, it will be sent for administrator verification.
+                        confirm_clone_confirm_button: Duplicate
+                        confirm_permanent_destroy: Are you sure you want to PERMANENTLY delete %{name} offer? This action cannot be undone!
+                        permanently_delete: "Delete permanently"
+                        select_action: "Select an action"
+                        archive: "Archive offer"
+                        reactivate: "Reactivate offer"
+                        approve: "Approve offer"
+                        delete: "Delete offer"
+                        restore: "Restore offer"
+                        approve_changes: "Approve changes"
+                        request_changes: "Request changes"
+                        show_details: "Show details"
+                        edit: "Edit offer"
+                        preview: "Preview offer"
+                        copy_link: "Copy link"
+                        expire: "Finish gathering applications"
+                        edit_published_offer: "Edit offer"
+                        manage_volunteers: "Manage volunteers"
+                        publish_again: "Publish again"
+                        duplicate: "Duplicate offer"
+                        edit_published: "Edit published offer"
+                        delete_offer: "Delete offer"
+                        confirm_withdraw: "Confirm withdrawal"
+                        confirm_delete_draft: "Are you sure you want to delete this draft %{name}? This action is irreversible."
+                        details_and_verification: Details and verification
+                        go_to_applications: Go to applications
+                        withdraw_verification: Withdraw from verification and edit
+                    models:
+                        offer:
+                            name: Name
+                    errors:
+                        categories:
+                            max: You can select up to %{max} categories
+                            min: At least one category must be selected
+                        tasks:
+                            min_max: Minimum %{min} and maximum %{max}
+                        positions:
+                            max: The maximum number of positions for one offer is %{max}
+                            min: Add at least one position
+                        tags:
+                            max: The maximum number of tags for one offer is %{max}
+                        task_teams:
+                            max: The maximum number of task teams for one offer is %{max}
+                        volunteer:
+                            max_tags: The maximum number of tags for one volunteer is %{max}
+                            max_positions: The maximum number of positions for one volunteer is %{max}
+                            max_task_teams: The maximum number of task teams for one volunteer is %{max}
+                        recipients_type:
+                            not_selected: At least one recipient must be selected
+                        volunteer_benefits:
+                            required: Select one of the available options or add your own.
+                        visibility_dates:
+                            end_date_before_start_date: Offer end date cannot be earlier than start date
+                            end_date_in_past: Offer end date cannot be in the past
+                            max_duration: Maximum duration of the offer are 365 days
+                            max_delay: Maximum delay of the start date are 90 days
+                            start_date_after_end_date: Offer start date cannot be later than end date
+                        offer_types: Select at least one offer type
+                        positions_enabled: Cannot be empty
+                    draft:
+                        default_title: "Draft offer %{timestamp}"
+                        institution_required: "Select an organizer to save your draft."
+                        saved: "Draft has been saved."
+                        no_fields_filled: "To save a draft, complete at least one field."
+                        not_draft: "This offer is not a draft and cannot be edited in this mode."
+                        cannot_save_verified: "Cannot save a draft for an offer that has already been verified."
+                        missing_value: "none"
+                        reverted_to_draft: "Offer has been withdrawn from verification and saved as a draft."
+                        not_verifying: "Only offers under verification or revision can be reverted to draft."
+                        not_authorized: "You are not authorized to revert this offer to draft."
+                    categories:
+                        new:
+                            title: New category
+                            create: Create
+                        edit:
+                            title: Edit a category
+                            update: Update
+                        destroy:
+                            success: Category has been deleted
+                            error: An error occurred while deleting the category
+                            category_in_use: Kategoria jest używana w jednej lub więcej ofertach
+                    offers:
+                        form:
+                            field_change_confirmation:
+                                message: Changing the selection in this field will delete data in subsequent fields that depend on it. Do you want to continue anyway?
+                                title: Change confirmation
+                            next: Next step
+                            prev: Previous step
+                            save_draft: Save as draft
+                            save_draft_tooltip: To save a draft, complete at least one field.
+                        tags:
+                            max_tags_reached: "Maximum number of tags for this offer (%{max}) has been reached. Cannot add new tag."
+                            create:
+                                success: Tag has been created successfully
+                                success_with_skipped: "Tag has been created. Assigned to %{assigned} volunteers. %{skipped} volunteers were skipped (tag limit exceeded)"
+                                error: Failed to create tag
+                            update:
+                                success: Tag has been updated successfully
+                                error: Failed to update tag
+                            destroy:
+                                success: Tag has been deleted successfully
+                                error: Failed to delete tag
+                        positions:
+                            create:
+                                success: Position has been created successfully
+                                success_with_skipped: "Position has been created. Assigned to %{assigned} volunteers. %{skipped} volunteers were skipped (position limit exceeded)"
+                                error: Failed to create position
+                            update:
+                                success: Position has been updated successfully
+                                error: Failed to update position
+                            destroy:
+                                success: Position has been deleted successfully
+                                error: Failed to delete position
+                            add_position: Add another position
+                            title: Positions
+                        create:
+                            institution_not_verified: "Cannot create offers - your organization is not verified or has been rejected. Please contact the administrator."
+                            institution_new_status: "Cannot create offers - your organization is awaiting verification. Please wait for administrator approval."
+                            institution_rejected_status: "Cannot create offers - your organization has been rejected. Please contact the administrator."
+                        update:
+                            institution_not_verified: "Cannot update offers - your organization is not verified or has been rejected. Please contact the administrator."
+                        clone:
+                            institution_not_verified: "Cannot clone offers - your organization is not verified or has been rejected. Please contact the administrator."
+                        registration_form:
+                            birth_date: Birth date
+                            first_name: First name
+                            fixed_fields: Fixed fields
+                            groups:
+                                email: Email address
+                                first_name_and_last_name: Representative’s name and surname (contact person)
+                                group_age_range: Age range of people in the group
+                                group_size: Group size
+                                institution_name: Name of institution (for school or corporate volunteering)
+                            information_message: By default, the sign-up form includes basic questions required for all applications. You can add additional questions if you want to get more information from volunteers.
+                            known_languages: Known languages
+                            last_name: Last name
+                            pesel: PESEL number
+                            phone_number: Phone number
+                            registration_form: Registration form
+                            residential_address: Residential address
+                        index:
+                            actions:
+                                registrations: Registration form
+                        edit:
+                            publish: Publish
+                            title: Edit offer
+                            update: Update
+                            update_disabled_tooltip_message: Make changes to the offer to update it.
+                            submit_for_verification: Submit for verification
+                            tutorial: Tutorial
+                        tasks:
+                            title: Tasks
+                            add_task: Add another task
+                        task:
+                            task: Task
+                            up: Up
+                            down: Down
+                            remove: Remove
+                            title: Task
+                        additional_requirements:
+                            additional_requirements: Additional requirements for volunteers
+                            add_additional_requirement: Add another requirement
+                        additional_requirement:
+                            additional_requirement: Additional requirement
+                            up: Up
+                            down: Down
+                            remove: Remove
+                            title: Requirement
+                        extra_benefits:
+                            title: Other benefits
+                            add_extra_benefit: Add point
+                        extra_benefit:
+                            extra_benefit: Benefit
+                            up: Up
+                            down: Down
+                            remove: Remove
+                            title: Title
+                        group_offer:
+                            title: Number of people in the group
+                            help_message: Enter the minimum and maximum number of people in the group.
+                            from: From
+                            to: To
+                            placeholder_from: e.g. 3
+                            placeholder_to: e.g. 15
+                        new:
+                            organizer: Organizer
+                            select_organizer: Select organizer from list
+                            title: New offer
+                            create: Submit for verification
+                            tutorial: Tutorial
+                        place_name: Place name (optional)
+                        offer_positions:
+                            title: Positions
+                            add_position: Add another position
+                        position:
+                            description: Tasks description
+                            down: Down
+                            remove: Remove
+                            title: Position
+                            title_field: Position name
+                            up: Up
+                        steps:
+                            additional_information:
+                                add_documents: Add documents
+                                documents_legend: Add several documents
+                                edit_documents: Edit documents
+                                title: Additional Information
+                            basic_information:
+                                title: Basic Information
+                                visibility_dates: Offer visibility duration
+                            offer_parameters:
+                                volunteering_location: Place of volunteering
+                                engagement_time: Engagement duration
+                                provide_guidelines_1_1: For a
+                                provide_guidelines_1_2: one-time offer,
+                                provide_guidelines_1_3: provide the date(s) and the number or range of hours (e.g. December 23-24 from 4:00 PM to 6:00 PM, May 21 for 4 hours).
+                                provide_guidelines_2_1: For a
+                                provide_guidelines_2_2: permanent offer,
+                                provide_guidelines_2_3: provide the days and hours or frequency (e.g. Monday-Friday from 3:30 PM to 4:30 PM, 2 hours per week).
+                                select_district: Select district
+                                select_a_location_type: Select a location type
+                                title: Offer parameters
+                                visibility_dates: Offer visibility duration
+                            requirements:
+                                title: Requirements
+                        group_task:
+                            engagement_time: Estimated time needed for the task
+                            max_volunteers: Maximum number of volunteers
+                            min_volunteers: Minimum number of volunteers
+                            task: Task
+                            title: Group tasks
+                    offer_event_registrations:
+                        index:
+                            title: List of registered volunteers
+                            volunteer: Volunteer
+                            contact: Contact
+                            tags: Tags
+                            application_status: Application status
+                            block: Block
+                            registration_date: Registration date
+                            status: Registration status
+                            actions: Actions
+                            export_csv: Export registered users
+                            export_data: Export data
+                            send_message_to_all: Send message to all
+                            send_message_to_all_in_block: Send message to all in block
+                            send_message_to_selected: Send message to selected
+                            back_to_event: Back to event
+                            view_profile: View profile details
+                            active: Active
+                            withdrawn: Withdrawn
+                            withdrawn_at: Withdrawn at
+                            virtual_block: Virtual block
+                            no_registrations: No registered volunteers
+                            first_name: First name
+                            last_name: Last name
+                            email: Email address
+                            phone: Phone number
+                            all_registrations: Registrations
+                        send_message:
+                            no_recipients_selected: No recipients selected
+                        filters:
+                            all_statuses: All registration statuses
+                            active: Active registrations
+                            withdrawn: Withdrawn registrations
+                            all_application_statuses: All application statuses
+                            all_blocks: All blocks
+                            filter: Filter
+                            clear: Clear filters
+                        commands:
+                            register_for_event_block:
+                                errors:
+                                    missing_parameters: Missing required parameters
+                                    registration_not_open: Registration for this event is not yet open or has already closed
+                                    already_registered: You are already registered for this event block
+                                    event_block_already_started: Event block has already started - registration is not possible
+                                    capacity_full: No available spots in this event block
+                                    access_denied: Access denied
+                                    general_error: An error occurred while registering for the event
+                            unregister_from_event_block:
+                                errors:
+                                    missing_parameters: Missing required parameters
+                                    not_registered: You are not registered for this event block
+                                    access_denied: Access denied
+                                    event_block_already_started: Event block has already started - unregistration is not possible
+                                    general_error: An error occurred while unregistering from the event
+                    offer_events:
+                        block_end_in_past: The block end date cannot be earlier than the current date
+                        block_end_before_block_start: The block end date cannot be earlier than the block start date
+                        block_start_in_past: The block start date cannot be earlier than the current date
+                        open_for_registration: Open for registration
+                        more: More
+                        view: Details
+                        delete: Delete
+                        manage_blocks: Manage blocks
+                        confirm_delete: Are you sure you want to delete this event?
+                        calendar_module_not_enabled: The calendar module is not enabled for this offer.
+                        cannot_edit_ongoing_event: Cannot edit an event that is already in progress. Only signup end date editing is allowed.
+                        cannot_add_blocks_to_ongoing_event: Cannot add blocks to an event that is already in progress.
+                        dates_cannot_be_in_past: Event dates cannot be in the past.
+                        blocks_must_be_within_event_dates: Event blocks must be within the event date range.
+                        index:
+                            title: Events
+                            search: Search
+                            filter: Filter
+                            new_event: New event
+                            empty_list: No events
+                            empty_list_description: No events have been created for this offer yet.
+                            add_event: Add event
+                            search_placeholder: Search
+                            without_blocks: Without blocks
+                            with_blocks: With blocks
+                            no_events: No events found
+                        filters:
+                            filter: Filter
+                            clear_filters: Clear filters
+                            with_blocks: With blocks
+                            without_blocks: Without blocks
+                            status: Status
+                            blocks: Blocks
+                            date_range: Event date range
+                            start_date_from: From
+                            start_date_to: To
+                            positions: Positions
+                            tags: Tags
+                            task_teams: Task teams
+                            no_task_teams: No task teams
+                        filter_placeholders:
+                            status: Select status
+                            tags: Select tags
+                            position: Select positions
+                            task_teams: Select task teams
+                            tag: Select tags
+                            task_team: Select task teams
+                        events_table:
+                            no_events: No events
+                            create_first_event: Create the first event
+                            name: Name
+                            status: Status
+                            creation_date: Creation date
+                            event_date: Event date
+                            registration_from: From %{date}
+                            registration_period: Registration period
+                            registration_to: To %{date}
+                            registered_count: Registered count
+                            available_places: Available places
+                            actions: Actions
+                            title: Title
+                        statuses:
+                            upcoming: Upcoming
+                            in_progress: In progress
+                            finished: Finished
+                        actions:
+                            more: More
+                            show: Show details
+                            edit: Edit
+                            export_registered: Export registered users
+                            destroy: Delete
+                            message_to_registered: Message to signed users
+                            send_message_to_registered: Send message to signed users
+                            send_notification: Send notification
+                            back: Back
+                            close_registration: Close registration
+                        new:
+                            title: Add new event
+                        form:
+                            base_info: Base information
+                            title: Event title
+                            description: Event description
+                            place: Place
+                            event_date: Event date
+                            start_date: From
+                            end_date: To
+                            status: Event status
+                            signup_period: Signup period
+                            sign_up_start_date: Signup start date
+                            sign_up_end_date: Signup end date
+                            target_group:
+                                title: Target group
+                                subtitle: Specify who will be able to register for this event.<br />You can filter recipients by their status, positions, task teams and tags.<br />You can select multiple different criteria at once.
+                            event_division:
+                                block_division_legend: Do you want to divide the event into smaller time slots so that volunteers can choose their preferred time?
+                                block_division_legend_helper_text: (Useful, for example, for recruitment or training sessions held in multiple rounds.)
+                                multiple_blocks_join_legend: Do you want to allow a single volunteer to sign up for multiple time slots within one event?
+                                title: Event divided into time slots
+                            event_duration: Event duration
+                            no_blocks: No blocks
+                            with_blocks: With blocks
+                            start_time: Start time
+                            end_time: End time
+                            total_capacity: Total capacity
+                            block_capacity: Block capacity
+                            blocks_management:
+                                add_block: Add block
+                                block: Block
+                                block_capacity: Block capacity
+                                block_end_at: Block end time
+                                block_start_at: Block start time
+                                block_title: Block title
+                                duplicate_block: Duplicate block
+                                remove_block: Remove block
+                                title: Blocks management
+                            positions: "Positions:"
+                            statuses: "Statuses:"
+                            tags: "Tags:"
+                            task_teams: "Task teams:"
+                            block_capacity_placeholder: Enter number of places
+                            block_time_placeholder: Enter time, e.g. 09:00
+                        create:
+                            submit: Create event
+                            error: An error occurred while creating the event
+                            success: Event has been created
+                        destroy:
+                            confirm: Are you sure you want to delete this event?
+                            success: Event has been deleted
+                            error: An error occurred while deleting the event
+                            cannot_delete_finished: Cannot delete a finished event
+                            cannot_delete_with_work_cards: Cannot delete an event with generated work cards
+                        edit:
+                            blocks_division_not_editable: It is not possible to change the division of an event that someone has already registered for
+                            title: Edit event
+                            not_editable: This event is already finished and cannot be edited.
+                            error: An error occurred while updating the event
+                            submit: Update event
+                        update:
+                            submit: Update event
+                            error: An error occurred while updating the event
+                            success: Event has been successfully updated
+                            changed_event_with_registrations_dialog:
+                                with_blocks:
+                                    message_row_1: "The duration of one or more blocks, for which someone has already registered, has been changed:"
+                                    message_row_2: If you save the changes, please inform the registered volunteers about the schedule changes.
+                                with_no_blocks:
+                                    message_row_1: The duration of the event, for which someone has already registered, has been changed.
+                                    message_row_2: If you save the changes, please inform the registered volunteers about the change of date.
+                                title: Confirmation of changes
+                            removed_block_with_registrations_dialog:
+                                message: Are you sure you want to remove the event block that has registered users?
+                                title: Block Deletion Confirmation
+                        show:
+                            title: Event details
+                            basic_info: Basic information
+                            description: Description
+                            event_dates: Event date
+                            registration_period: Registration period
+                            event_name: Name
+                            event_division: Event division
+                            multiple_block_registrations: Multiple block registrations allowed
+                            event_structure: Event structure
+                            without_blocks: Without blocks
+                            event_time: Event time
+                            registered_count: Registered count
+                            total_capacity: Total capacity
+                            targeting_settings: Target group settings
+                            allowed_application_statuses: Allowed application statuses
+                            all_statuses_allowed: All statuses allowed
+                            targeting: Targeting
+                            targeted_positions: "Positions:"
+                            targeted_statuses: "Statuses:"
+                            targeted_tags: "Tags:"
+                            targeted_task_teams: "Task teams:"
+                            statistics: Statistics
+                            total: Total
+                            total_registrations: Total registrations
+                            available_capacity: Available capacity
+                            capacity_usage: Capacity usage
+                            with_blocks: With blocks
+                            multiple_registrations_allowed: Multiple registrations allowed
+                            event_block_start_date: Block start date
+                            event_block_time: Time
+                            event_blocks: Event blocks
+                            block_title: Title
+                            block_time: Time
+                            block_capacity: Capacity
+                            block_capacity_placeholder: Enter capacity
+                            block_time_placeholder: Enter time, e.g. 09:00
+                            registrations: Registrations
+                            usage: Usage
+                            back: Back to list
+                            blocks: Blocks
+                            capacity_info: Capacity information
+                            registration_stats: Registration statistics
+                            targeting_info: Targeting
+                        registrations:
+                            index:
+                                view_registrations: View registrations
+                                no_registrations: No registered volunteers
+                                registered_count: Number of registered participants
+                                block: Block number
+                                actions: Actions
+                        send_message:
+                            send_to_all_registrations: Send message to all registered
+                            no_registrations: No registered participants
+                        target_group:
+                            all: Send to everyone
+                            narrow: Narrow the target group
+                        close_registration:
+                            confirm: Are you sure you want to close registration for this event? This action cannot be undone.
+                            error: Failed to close event registration
+                            success: Event registration has been closed
+                    offer_surveys:
+                        actions:
+                            confirm_delete: "Are you sure you want to delete the survey: %{name}?"
+                            duplicate: Duplicate
+                            edit: Edit
+                            export_answers: Export results
+                            finish_survey: Finish collecting responses
+                            new_survey: New survey
+                            publish: Publish
+                            show_answers: Show answers
+                            show_results: Show results
+                            survey_preview: Survey preview
+                            remove: Delete
+                        create:
+                            error: An error occurred while creating the survey
+                            success: The survey has been created
+                        destroy:
+                            error: An error occurred while deleting the survey
+                            success: The survey has been deleted
+                        edit:
+                            already_answered_warning: It is not possible to edit the survey after at least one submission has been received.
+                            title: Edit survey
+                            update: Update
+                        finish:
+                            error: An error occurred while attempting to close the survey
+                            success: The survey has been closed
+                        form:
+                            positions: Positions
+                            publish_status: Publication status
+                            questions: Questions
+                            survey_type: Survey type
+                            target_group: Target group
+                            task_teams: Task teams
+                        index:
+                            finished: Finished
+                            published: Published
+                            search_placeholder: Search surveys by title
+                            title: Survey list
+                            unpublished: Unpublished
+                        new:
+                            create: Create
+                            title: New survey
+                        notifications:
+                            new_survey: A new survey %{survey_title} has been added to the offer %{offer_title}
+                        preview_questionnaire:
+                            title: Survey questions
+                        publish:
+                            error: An error occurred while attempting to publish the survey
+                            success: The survey has been published
+                        survey_publish_option:
+                            published: Published
+                            unpublished: Unpublished
+                        target_group:
+                            all: Send to everyone
+                            narrow: Narrow the target group
+                        survey_types:
+                            anonymous: Anonymous
+                            personal: Personal
+                        update:
+                            error: An error occurred while updating the survey
+                            success: The survey has been updated
+                    offer_survey_answers:
+                        actions:
+                            next: Next
+                            previous: Previous
+                        index:
+                            title: Survey answers
+                        show:
+                            answer: Answer
+                            title: Survey answers
+                    offer_survey_cloning:
+                        create:
+                            error: An error occurred while duplicating the survey
+                            success: The survey has been successfully duplicated
+                        clone_and_move_to_offer_x: "Clone and move to offer \"%{title}\""
+                        clone_within_current_offer: Do not move
+                        message: Do you want to move the duplicated survey to another offer?
+                        title: Survey duplication
+                    offer_survey_questions:
+                        show:
+                            answer_options: Answer options
+                            mandatory: (mandatory)
+                            question_type: "Question type:"
+                            title: Survey preview
+                    offer_verifications:
+                        institution_data_modal:
+                            institution_email: Email
+                            institution_full_name: Full name
+                            institution_phone_number: Phone number
+                            institution_short_name: Short name
+                            title: Organizer data
+                    tutorial:
+                        link_label: Use the tutorial
+                        title: Want to learn how to create an offer?
+                    tutorial_sr_title: Tutorial
+                admin_note_title: Administrator's note
+                contact: Contact
+                description: Description
+                details: Details
+                duration: Duration
+                email: Email
+                gallery: Gallery
+                location: Location
+                minimal_volunteer_age: Minimum volunteer age
+                offer_details: Offer details
+                offer_valid:
+                    days:
+                        one: Offer valid for %{count} more day until %{date}
+                        other: Offer valid for %{count} more days until %{date}
+                    expired: Offer ended on %{date}
+                    today: Offer valid until end of day
+                offers_unsubscribe:
+                    success:
+                        message: You will no longer receive email notifications about new volunteering offers.
+                        title: Successfully unsubscribed from notifications
+                phone: Phone
+                recommended_offers: Recommended offers
+                requirements: Requirements
+                share: Share
+                show_on_map: Show on map
+                tasks: Tasks
+                tasks_performing_place: Task performance location
+                to_download: Download
+                type_of_offers_description:
+                    once: If you need volunteers for a specific date - e.g. festival, sports event, etc.
+                    permanent: If you are looking for longer-term support from volunteers
+                volunteer_benefits: Volunteer benefits
+            admin:
+                offers_list:
+                    offer_name: Offer name
+                    individual_offer: For individuals
+                    group_offer: For groups
+                    organizer: Organizer
+                    created_at: Created at
+                    visibility_end_date: Vis. end date
+                    offer_type: Type
+                    registration_method: Reg. method
+                    visits: Visits
+                    status_label: Status
+                    decidim_form: Przez formularz na portalu
+                    external: External form
+                    email: Email
+                    individuals: Individuals
+                    employees_groups: For companies
+                    family_groups: For families
+                    scholar_groups: For schools
+                    no_offers: No offers
+                    request_changes:
+                        title: Request changes
+                    tooltips:
+                        active: Published offer - is visible to users. Users can sign up.
+                        revision: Offer is being edited by the administrator, not visible to users.
+                        archived: Offer has been archived, not visible to users.
+                        changes_required: Changes required in offer - has been requested by the administrator, it is not visible to users. You can edit the offer.
+                        published_changes_required: Changes required in offer - changes have been requested by the administrator after publishing, it is not visible to users. You can edit the offer.
+                        deleted: All data related to the offer has been deleted, it is not visible to users.
+                        expired: Application collection completed - offer has expired, it is not visible to users.
+                        verifying: Verification in progress - offer has been sent for verification after changes, it is not visible to users.
+                        published_verifying: Verification in progress - offer has been sent for verification after publishing.
+                        draft: Draft - the offer has not been published yet and is not publicly visible.
+                    filter_labels:
+                        all: All offers
+                        status: Status
+                        registration_method: Registration method
+                        institution: Organization
+                        created_at_dtgteq: Created at (from)
+                        created_at_dtgteq_time: Create time (from)
+                        created_at_dtlteq: Created at (to)
+                        created_at_dtlteq_time: Create time (to)
+                        offer_search: Search offers
+                        position: Position
+                        tags: Tags
+                        task_team: Task team
+                    actions:
+                        admin:
+                            offers: Offers
+                        categories: Categories
+                        my_offers: My offers
+                        filters: Filter
+                        add_new_offer: Add new offer
+                        more: More
+                        edit: Edit
+                    institution_status:
+                        new: Organization not yet verified
+                        rejected: Organization rejected
+                        deleted: Organization deleted
+                work_cards:
+                    information_message_1: "This tool allows you to create documents summarizing the hours worked by individual volunteers - manually or based on participation in events (when the “Events” module is enabled)."
+                    information_message_2: "To add a work card, select the “Add work card” action for a specific volunteer on the list of accepted volunteers or use the group actions."
+                    redirect_message: "To add a work card, select the “Add work card” action for a specific volunteer on the list of accepted volunteers or use the group actions."
+                    reports_message: "Generate a report to download containing a limited range of hours completed by the volunteer."
+                    date_range: Date range
+                    report_format: Report format
+                    end_date_in_the_future: End date and time cannot be in the future
+                    start_date_greater_than_end_date: Start date and time must be before end date and time
+                    leader: Leader status
+                    draft: Save as draft
+                    final: Final
+                    name_header: Name
+                    date_from: Date from
+                    date_to: Date to
+                    position_header: Positions
+                    task_team_header: Task teams
+                    generate_report: Generate report
+                    download_card: Download card in PDF
+                    work_card_not_ready: Work card is not ready for download (must be approved and contain entries)
+                    work_card_pdf_error: Error generating work card PDF
+                    time_summary: Time summary
+                    publish_label: Publish
+                    publish_confirm_label: Yes, publish
+                    bulk_edit_title: Bulk edit
+                    first_name: First name
+                    last_name: Last name
+                    position: Position
+                    task_team: Task team
+                    number_of_hours: Number of hours
+                    created_at: Created at
+                    card_status: Card status
+                    actions: Actions
+                    show: Show
+                    edit: Edit
+                    delete_label: Delete
+                    add_entry_label: Add entry
+                    yes_delete: Yes, delete
+                    delete_entry_confirmation: Are you sure you want to delete the entry?
+                    create:
+                        success: Work card has been created
+                        error: An error occurred while creating the work card
+                        exists: Work card already exists
+                    delete_confirm:
+                        title: Delete work card
+                        question: "This work card has been shared with the volunteer. After deleting it, if you want to add a new work card, it will be necessary to approve and share the next version with the volunteer again."
+                        question_with_events: "This work card has been shared with the volunteer. After deleting it, in order to add a new work card, it will be necessary to resynchronize with the calendar, approve and share the next version with the volunteer."
+                        confirmation: Are you sure you want to delete the work card?
+                    add_entry:
+                        success: Entry has been added
+                        error: An error occurred while adding the entry
+                    delete_entry:
+                        success: Entry has been deleted
+                        error: An error occurred while deleting the entry
+                    edit_entry:
+                        date_placeholder: "Enter a date, e.g. %{date}"
+                        end_date: End date
+                        end_time: End time
+                        entry: Entry
+                        entry_time: Entry time
+                        start_date: Start date
+                        start_time: Start time
+                        time_placeholder: "Enter a time, e.g. 09:00"
+                    update:
+                        success: Work card has been updated
+                        error: An error occurred while updating the work card
+                    delete:
+                        success: Work card has been deleted
+                        error: An error occurred while deleting the work card
+                    bulk_edit:
+                        has_entries: Work card contains entries. To edit the work card, you need to delete the entries.
+                    final_save_confirm:
+                        title: Saving work card
+                        question: "After saving the work card, it will no longer be editable. If you need to make changes, you will need to resynchronize with the calendar, approve and share the next version with the volunteer."
+                        confirmation: Are you sure you want to save the work card and share it with the volunteer?
+                        question_with_events: After approval, the work card becomes non-editable. If changes are needed, re-synchronization with the calendar, approval and sharing of a new version to the volunteer will be required.
+                    notifications:
+                        work_card_name: "Work card"
+                        work_card_created:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "New file shared with you"
+                            body: "The organizer has shared a new file or document: %{file_name} with you as part of volunteering: %{offer_title}. Check the details in your panel."
+                        work_card_updated:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "New file shared with you"
+                            body: "The organizer has shared a new file or document: %{file_name} with you as part of volunteering: %{offer_title}. Check the details in your panel."
+                        work_card_deleted: The work card for the offer %{offer_title} has been deleted
+                        new_offer_file:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "New file shared with you"
+                            body: "The organizer has shared a new file or document: %{file_name} with you as part of volunteering: %{offer_title}. Check the details in your panel."
+                    add_work_card: Add work card
+                    reports:
+                        generation_error: 'Error generating report: %{error}'
+                        invalid_date_range: Invalid date range - start date must be earlier than end date
+                        invalid_form: The form contains errors
+                        no_approved_work_cards: No approved work cards in the selected range
+                        no_entries_in_date_range: 'No entries in approved work cards in the selected date range for users: %{user_names}'
+                        no_work_cards_selected: No work cards selected for the report
+                accepted_volunteers:
+                    first_name: First name
+                    last_name: Last name
+                    positions: Positions
+                    task_teams: Task teams
+                    tags: Tags
+                    acceptance_date: Acceptance date
+                    actions: Actions
+                    mass_actions: Manage selected
+                    mass_actions_tooltip: Select at least one person to see available options
+                    assign_position: Assign position
+                    remove_position: Remove position
+                    assign_tag: Assign tag
+                    remove_tag: Remove tag
+                    send_message: Send message
+                    add_work_card: Add work card
+                    profile_details: View profile details
+                    work_card_details: View work card details
+                    adding_work_card: Adding work card
+                    adding_work_cards: Adding work cards
+                    work_card_exists: Selected person already has a work card that could have been shared with the volunteer.
+                    work_card_exists_subtext: "Do you want to delete the available work card and generate a new one?"
+                    delete_make_new: Yes, delete and generate new
+                    checkbox_tooltip: "Select at least two people to show available bulk actions."
+                    delete_position: Remove position
+                    delete_tag: Remove tag
+                    overwriting_work_card: Some of the selected people already have work cards that could have been shared with volunteers.
+                    overwriting_work_card_subtext: "Do you want to delete the available work cards and generate new ones?"
+                    bulk_create_message: "After creating work cards, it is necessary to fill them with entries, and then share them with volunteers. You can fill each card individually or enter the same entries into all selected cards."
+                    bulk_create_subtext: "How do you want to edit the cards after generating them?"
+                    edit_single: Edit individually
+                    edit_group: Edit in bulk
+                    export_data: Export data
+                    filters: Filters
+                    export:
+                        no_data: No data to export
+                        error: An error occurred while exporting data
+                        invalid: Invalid export parameters
+                    bulk_overwrite:
+                        success: Work cards have been created
+                        error: An error occurred while creating work cards
+                    bulk_create:
+                        success: Work cards have been created
+                        error: An error occurred while creating work cards
+                    volunteer_details:
+                        note_update:
+                            success: Note has been updated
+                            error: An error occurred while updating the note
+                        data_update:
+                            success: Data has been updated
+                            error: An error occurred while updating the data
+                        volunteer_activity: Volunteer activity
+                        volunteer_data: Volunteer data
+                        volunteer_note: Volunteer note
+                        volunteer_note_subtext: Volunteer note - not visible to the volunteer
+                        edit: Edit
+                        save: Save
+                        status: Status
+                        positions: Positions
+                        task_teams: Task teams
+                        tags: Tags
+                        first_and_last_name: First and last name
+                        first_name: First name
+                        last_name: Last name
+                        email: Email
+                        phone_number: Phone number
+                        birth_date: Birth date
+                        pesel: PESEL
+                        residential_address: Residential address
+                        language_knowledge: Language knowledge
+                        no_note: No note
+                        recruitment_form: Recruitment form
+                        recruitment_form_title: Additional questions from the recruitment form
+                        export_volunteer_data: Export volunteer data
+                        format_selection: Select export format
+                catalogs:
+                    title: Catalogs
+                    catalog: Catalog
+                    catalogs_tab: Catalogs
+                    files_tab: All files
+                    added_by: Added by
+                    created_at: Created at
+                    name: Name
+                    new: Add catalog
+                    search_placeholder: Search catalog
+                    edit:
+                        title: Edit catalog
+                        error: An error occurred while updating the catalog
+                        submit: Update catalog
+                    delete: Delete catalog
+                    delete_confirm: Are you sure you want to delete the catalog?
+                    delete_confirm_question: "This action will delete all files from the catalog. Are you sure you want to continue?"
+                    help_text: "Catalogs help you organize files into groups that can be shared with volunteers."
+                    actions: Actions
+                    update:
+                        success: Catalog has been updated
+                        error: An error occurred while updating the catalog
+                    create:
+                        success: Catalog has been created
+                        error: An error occurred while creating the catalog
+                    destroy:
+                        success: Catalog has been deleted
+                        error: An error occurred while deleting the catalog
+                    delete_confirm_message1: Are you sure you want to delete the catalog
+                    delete_confirm_message2: 'The number of files in this catalog is:'
+                    delete_label: Delete catalog
+                    edit_label: Edit catalog
+                    files_number: Number of files
+                    yes_delete: Yes, delete
+                files:
+                    title: Files
+                    help_text: "Files can be shared with accepted volunteers in task teams or positions."
+                    new: Add file
+                    search_placeholder: Search file
+                    delete: Delete file
+                    delete_confirm: Are you sure you want to delete the file?
+                    delete_confirm_question: "This action will delete the file. Are you sure you want to continue?"
+                    files_warning: "The file cannot be more than: "
+                    replace: "Replace file"
+                    no_file: "No file"
+                    replace_file_info: "Select a new file to replace the current one."
+                    name: File name
+                    name_placeholder: Enter title
+                    catalog: Catalog
+                    catalog_placeholder: Select catalog
+                    share: Share
+                    share_information: All files added to the directory will be shared with volunteers according to the sharing option selected in the directory configuration.
+                    share_options_label: Share options
+                    task_team: Task team
+                    task_team_placeholder: Select task team(s)
+                    position: Position
+                    position_placeholder: Select position(s)
+                    create:
+                        success: File has been created
+                        error: An error occurred while creating the file
+                    destroy:
+                        success: File has been deleted
+                        error: An error occurred while deleting the file
+                    update:
+                        success: File has been updated
+                        error: An error occurred while updating the file
+                    edit:
+                        title: Edit file
+                        submit: Update file
+                        error: An error occurred while updating the file
+                    share_options:
+                        none: Not shared
+                        all: Shared with all accepted volunteers
+                        task_team_share: Shared with accepted volunteers in task teams
+                        position_share: Shared with accepted volunteers in positions
+                    delete_confirm_message: Are you sure you want to delete the file?
+                    edit_label: Edit file
+                    file: File
+                    share_all: Shared with all accepted volunteers
+                    share_none: Not shared
+                actions:
+                    title: Actions
+                models:
+                    offer_survey:
+                        fields:
+                            actions: Actions
+                            author: Author
+                            created_at: Created at
+                            status: Status
+                            title: Survey name
+                    offer_survey_participants:
+                        fields:
+                            actions: Actions
+                            first_and_last_name: First and last name
+                            order_number: Order number
+                            submit_date: Submission date and time
+                    offer_survey_answers:
+                        fields:
+                            participant_number: Participant number
+                            submitted_at: Submission date and time
+                            first_name: First name
+                            last_name: Last name
+                            email: Email
+                    offer_survey_answer:
+                        fields:
+                            question: Question
+                            answer: Answer
+                            participant_name: Participant name
+                            participant_email: Participant email
+                            submitted_at: Submission date and time
+                    offers:
+                        fields:
+                            title: Title
+                            description: Description
+                            created_at: Created at
+                            status: Status
+                    offer_task_team_members:
+                        actions:
+                            export_members_list: Export assigned members list
+                            send_message_to_selected: Send message to selected
+                            send_message: Send message
+                            profile_details: Profile details
+                            close: Close
+                        fields:
+                            actions: Actions
+                            check_all: Check all members
+                            email: Email address
+                            first_name: First name
+                            last_name: Last name
+                            leader: Leader
+                            phone_number: Phone number
+                            positions: Positions
+                            tags: Tags
+                        placeholders:
+                            name: Enter title
+                    offer_task_teams:
+                        fields:
+                            actions: Actions
+                            leader: Team leader
+                            members_count: Number of assigned members
+                            name: Team name
+                    categories:
+                        fields:
+                            title: Title
+                            created_at: Created at
+                    offer_event_blocks:
+                        dates_cannot_be_in_past: Block dates cannot be in the past.
+                        dates_must_be_within_event_dates: Block dates must be within the event date range.

@@ -1,0 +1,140 @@
+pl:
+  decidim:
+    volunteering:
+      offers:
+        user_messages:
+          page_title: "Moje oferty wolontariatu - Wiadomości"
+          messages: "Wiadomości"
+          unread_count:
+            one: "%{count} nieprzeczytana wiadomość"
+            few: "%{count} nieprzeczytane wiadomości"
+            many: "%{count} nieprzeczytanych wiadomości"
+            other: "%{count} nieprzeczytanych wiadomości"
+          
+          tabs:
+            received: "Odebrane"
+            sent: "Wysłane"
+          
+          table:
+            subject: "Temat"
+            sender: "Nadawca"
+            scope: "Zakres"
+            date: "Data"
+            status: "Status"
+            read: "Przeczytana"
+            unread: "Nieprzeczytana"
+            volunteering_organizer: Organizator wolontariatu
+          
+          show:
+            title: "Szczegóły wiadomości"
+            back_to_messages: Wróć do listy wiadomości
+            from: "Od"
+            date: "Data"
+            scope: "Zakres"
+            context: "W ramach"
+            content: "Treść"
+            reply: "Odpowiedz"
+            reply_allowed: "Odpowiedzi dozwolone"
+            reply_not_allowed: "Wiadomość bez możliwości odpowiedzi."
+            cannot_reply:
+              leader_cannot_reply_to_organizer: "Jako lider zespołu zadaniowego nie możesz odpowiadać na wiadomości od koordynatora."
+              leader_available: "Nie można odpowiadać na wiadomości od koordynatora gdy zespół ma lidera. Skontaktuj się z liderem zespołu."
+              sender_not_in_team: "Nie można odpowiedzieć na tę wiadomość, ponieważ nadawca nie jest już członkiem zespołu zadaniowego."
+              former_leader_cannot_reply: "Nie możesz odpowiadać na tę wiadomość z powodu zmiany Twojej roli w zespole. Skontaktuj się z obecnym liderem zespołu."
+              former_leader_message: "Nie można odpowiedzieć na wiadomość od byłego lidera. Wyślij nową wiadomość do aktualnego lidera lub koordynatora."
+              not_team_member: "Nie możesz odpowiedzieć na tę wiadomość, ponieważ nie jesteś już członkiem zespołu zadaniowego."
+            sender: Nadawca
+            sent_at: Wysłane
+            new_badge: "NOWA"
+          
+          reply:
+            content: Treść
+            context: "W ramach"
+            title: "Tytuł"
+            reply_to_message: Odpowiedź na wiadomość
+            original_message: "Oryginalna wiadomość"
+            recipient: Odbiorca
+            content_placeholder: "Wpisz treść odpowiedzi..."
+            content_help: "Maksymalnie 5000 znaków"
+            send_email_notification: "Wyślij powiadomienie email"
+            send_email_notification_help: "Odbiorca otrzyma powiadomienie email o Twojej odpowiedzi"
+            cancel: "Anuluj"
+            success: "Odpowiedź została wysłana"
+            error: "Nie udało się wysłać odpowiedzi"
+            not_allowed: "Nie możesz odpowiedzieć na tę wiadomość"
+            not_allowed_membership: "Nie możesz odpowiedzieć na tę wiadomość, ponieważ nie jesteś już członkiem zespołu zadaniowego"
+            leader_removed: "Nie można odpowiedzieć na wiadomość od usuniętego lidera. Wyślij nową wiadomość do koordynatora."
+            former_leader_cannot_reply: "Nie możesz odpowiadać na wiadomości od wolontariuszy, ponieważ nie jesteś już liderem zespołu. Skontaktuj się z obecnym liderem zespołu."
+            leader_available: "Nie można odpowiadać na wiadomości od koordynatora gdy zespół ma lidera. Skontaktuj się z liderem zespołu."
+            leader_cannot_reply_to_organizer: "Jako lider zespołu nie możesz odpowiedzieć na wiadomość od koordynatora."
+            sender_not_in_team: "Nie można odpowiedzieć na wiadomość, ponieważ nadawca nie jest już członkiem zespołu."
+            redirected_to_current_leader: "Nadawca nie jest już liderem zespołu. Skontaktuj się z aktualnym liderem zespołu."
+            redirected_to_organizer: "Nadawca nie jest już liderem zespołu i nie ma aktualnego lidera zespołu. Skontaktuj się z organizatorem."
+            back_to_message: "Powrót do wiadomości"
+            send: Wyślij
+          actions:
+            open: Otwórz
+            title: "Akcje"
+            show: "Zobacz"
+            reply: "Odpowiedz"
+          
+          empty:
+            received: "Brak odebranych wiadomości"
+            sent: "Brak wysłanych wiadomości"
+          
+          errors:
+            reply_not_allowed: "Odpowiedź na tę wiadomość nie jest dozwolona"
+            invalid_inputs: "Nieprawidłowe dane wiadomości lub użytkownika"
+            user_cannot_reply: "Nie masz uprawnień do odpowiedzi na tę wiadomość"
+            message_no_replies: "Ta wiadomość nie pozwala na odpowiedzi"
+            outside_offer_scope: "Wiadomość jest poza zakresem aktualnej oferty"
+            invalid_recipient: "Nieprawidłowy odbiorca"
+
+          # Task team messaging
+          new_task_team_message:
+            title: "Wyślij wiadomość do członków zespołu: %{team_name}"
+            back_to_team: Powrót do zespołu
+            recipients_section: Odbiorcy
+            message_section: Treść wiadomości
+            message_title: Tytuł wiadomości
+            title_placeholder: Wprowadź tytuł wiadomości...
+            message_content: Treść wiadomości
+            content_placeholder: Wprowadź treść wiadomości...
+            options_section: Opcje
+            send_email_notification: Wyślij powiadomienie email
+            allow_reply: Pozwól na odpowiedź
+            leader_badge: Lider
+            institution_badge: Organizacja
+            specific_recipient_info: Wiadomość zostanie wysłana tylko do wybranego odbiorcy
+            recipient_not_found_info: Wybrany odbiorca nie został znaleziony w tym zespole zadaniowym. Wiadomość zostanie wysłana do wszystkich członków zespołu.
+            recipient_not_available_for_task_team_info: Nie ma dostępnych odbiorców dla tego zespołu zadaniowego.
+            cancel: Anuluj
+            send: Wyślij wiadomość
+          message_task_team_leader:
+            contact_with_organizer: Skontaktuj się z organizatorem
+            context: W ramach
+            title: Napisz do lidera zespołu
+            subtitle: "Wyślij wiadomość do lidera zespołu: %{team_name}"
+            back_to_team: Powrót do zespołu
+            back_to_my_teams: Powrót do moich zespołów
+            recipients_section: Odbiorca
+            recipient_info: Wiadomość zostanie wysłana do organizatora oferty
+            message_section: Treść
+            message_title: Tytuł
+            title_placeholder: Wprowadź tytuł wiadomości
+            message_content: Treść
+            content_placeholder: Wprowadź treść wiadomości
+            options_section: Opcje
+            allow_reply: Pozwól na odpowiedź
+            cancel: Anuluj
+            send: Wyślij
+            send_message_to_leader: Wyślij wiadomość do lidera zespołu
+            task_team_x: Zespół zadaniowy "%{team_name}"
+            task_team_x_has_no_leader: Zespół "%{team_name}" nie ma jeszcze lidera. Twoja wiadomość zostanie przekazana do organizatora oferty.
+          task_team_message:
+            success: Wiadomość została wysłana pomyślnie
+            error: Wystąpił błąd podczas wysyłania wiadomości
+            not_allowed: Nie masz uprawnień do wysyłania wiadomości do tego zespołu zadaniowego
+            leader_not_in_team: Lider zespołu zadaniowego nie jest już członkiem tego zespołu i nie może otrzymywać wiadomości
+            leader_only_member: Pełnisz rolę lidera i jesteś jedyną osobą w zespole zadaniowym. Możesz wysłać wiadomość do członków zespołu dopiero po dodaniu innych wolontariuszy do zespołu.
+            no_recipients_error: Nie można załadować odbiorców dla tego zespołu zadaniowego. Skontaktuj się z obsługą techniczną.

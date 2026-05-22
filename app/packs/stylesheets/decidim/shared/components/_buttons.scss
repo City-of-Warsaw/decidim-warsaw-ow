@@ -1,0 +1,92 @@
+.ow-button {
+    @apply rounded inline-flex items-center justify-center px-6 py-3 font-medium leading-snug outline-2 outline-offset-2 outline-primary-800 no-underline text-center disabled:cursor-not-allowed;
+}
+
+.ow-button-primary {
+    @apply bg-primary-800 border border-none text-white hover:bg-primary-400 hover:text-white focus:outline-primary-600 disabled:bg-primary-100 disabled:text-neutral-50 disabled:border-primary-100;
+}
+
+.ow-button-secondary {
+    @apply bg-secondary-800 border-secondary-800 text-neutral-800 hover:bg-secondary-400 hover:border-secondary-400 focus:outline-primary-600 disabled:bg-secondary-100 disabled:text-neutral-200 disabled:border-secondary-100;
+}
+
+.ow-button-tertiary {
+    @apply bg-tertiary-800 border-tertiary-800 text-neutral-800 hover:bg-tertiary-400 hover:border-tertiary-400 focus:outline-primary-600 disabled:bg-tertiary-100 disabled:text-neutral-200 disabled:border-tertiary-100;
+}
+
+.ow-button-success {
+    @apply bg-success-800 text-white hover:bg-success-400 hover:text-white focus:outline-success-600 disabled:bg-success-100 disabled:text-neutral-50 disabled:border-success-100;
+}
+
+.ow-button-warning {
+    @apply bg-warning-800 text-white hover:bg-warning-400 hover:text-white focus:outline-warning-600 disabled:bg-warning-100 disabled:text-neutral-50 disabled:border-warning-100;
+}
+
+.ow-button-danger {
+    @apply bg-error-800 text-white hover:bg-error-400 hover:text-white focus:outline-error-600 disabled:bg-error-100 disabled:text-neutral-50 disabled:border-error-100;
+}
+
+.ow-button-outline {
+    @apply border border-neutral-400 text-neutral-800 outline-offset-2 hover:border-neutral-800 hover:bg-neutral-50 focus:outline-none focus:outline-primary-600 disabled:border-neutral-200 disabled:bg-transparent disabled:text-neutral-200;
+}
+
+.ow-button-outline-primary {
+    @apply bg-transparent;
+}
+
+.ow-button-outline-neutral {
+    @apply border-neutral-800 bg-transparent;
+}
+
+.ow-button-outline-secondary {
+    @apply border-secondary-800 bg-transparent text-white hover:text-white hover:border-secondary-400 hover:bg-secondary-800/20 focus:outline-white disabled:border-neutral-200 disabled:text-neutral-200 disabled:hover:bg-transparent;
+}
+
+.ow-link,
+.ow-button-link {
+    @apply inline-block rounded-lg px-1.5 font-medium text-primary-800 underline underline-offset-2 hover:text-primary-400 focus:outline-primary-600 disabled:cursor-not-allowed disabled:text-primary-200;
+}
+
+.ow-button-icon {
+    @apply inline-flex items-center gap-3;
+}
+
+.ow-button-icon-outline {
+    @apply bg-transparent;
+}
+
+.ow-button-icon svg {
+    @apply shrink-0 fill-current;
+}
+
+.ow-link {
+    @apply p-0;
+
+    [data-external-link="true"] {
+        @apply text-current;
+
+        svg {
+            @apply size-3.5 p-0.5 ml-0.5;
+        }
+    }
+}
+
+.ow-link-unstyled {
+    @apply text-neutral-800 no-underline;
+}
+
+.button__secondary {
+    @apply bg-primary-800 text-white;
+
+    &:not([disabled]):not([class*=button__text]):not(label):hover {
+        @apply bg-primary-800 text-neutral-50;
+    }
+}
+
+.button__transparent-secondary {
+    @apply border-primary-800 text-primary-800;
+
+    &:not([disabled]):not([class*=button__text]):not(label):hover {
+        @apply text-primary-800 bg-neutral-50;
+    }
+}

@@ -1,0 +1,11 @@
+#show-location-preview-btn {
+    &.spinner-container {
+        &:before {
+            @apply m-0 mr-4;
+        }
+
+        &:after {
+            @apply bg-transparent;
+        }
+    }
+}

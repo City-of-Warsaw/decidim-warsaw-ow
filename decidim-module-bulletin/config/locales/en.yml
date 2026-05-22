@@ -1,0 +1,373 @@
+en:
+  true: True
+  false: False
+
+  errors:
+    messages:
+      list_name_not_unique: A list with this name already exists
+      template_name_not_unique: A template with this name already exists
+      required: Field is required
+  decidim:
+    bulletin:
+      admin_log:
+        campaign:
+          create: "%{user_name} has created the email campaign %{resource_name}"
+          delete: "%{user_name} has deleted the email campaign %{resource_name}"
+          update: "%{user_name} has updated the email campaign %{resource_name}"
+        email_server:
+          create: "%{user_name} has created the email server configuration %{resource_name}"
+          delete: "%{user_name} has deleted the email server configuration %{resource_name}"
+          update: "%{user_name} has updated the email server configuration %{resource_name}"
+        email_template:
+          create: "%{user_name} has created the email template %{resource_name}"
+          delete: "%{user_name} has deleted the email template %{resource_name}"
+          update: "%{user_name} has updated the email template %{resource_name}"
+        list:
+          create: "%{user_name} has created the subscription list %{resource_name}"
+          delete: "%{user_name} has deleted the subscription list %{resource_name}"
+          update: "%{user_name} has updated the subscription list %{resource_name}"
+      content_blocks:
+        bulletin_subscription:
+          name: "Newsletter Subscription"
+          email_label: "Email"
+          email_placeholder: "address@domain.com"
+
+          missing_bulletin_list: "Subscription list configuration is missing"
+          gdpr_accepted: "I consent to the processing of my e-mail address for the purpose of sending the newsletter in accordance with %{privacy_policy_link}"
+          privacy_policy: "privacy policy"
+          subscribe: "Subscribe"
+          submitting: "Subscribing"
+          settings:
+            bulletin_list: "Bulletin List"
+            title: "Title"
+            subtitle: "Subtitle"
+            button_text: "Button Text"
+          errors:
+            email_invalid: "Invalid email address format. Please enter address in format \"name@domain.com\"."
+            email_disposable: "Disposable email addresses are not allowed"
+            gdpr_accepted: "GDPR consent is required"
+      subscription:
+        success: "Thank you! You have been successfully subscribed to our newsletter."
+        error: "There was a problem with your subscription. Please try again."
+        invalid: "The form contains errors. Please check your inputs and try again."
+        spam_detected: "Spam detected. Are you a robot? Please try again."
+        confirm:
+          success: "Subscription Confirmed, Thank You!"
+          already_confirmed: "Subscription already confirmed."
+          not_found: "Invalid confirmation link. Please try to subscribe again."
+      my_subscriptions:
+        title: "My Newsletters"
+        explanation: "You can change your newsletter preferences at any time by checking or unchecking the checkbox and saving your changes."
+        newsletter_consent_label: "I consent to the processing of my e-mail address by the President of the City of Warsaw for the purpose of receiving information about events, projects and initiatives related to volunteering, volunteer development and social activity. Consent is given on the basis of Art. 6(1)(a) GDPR."
+        save_label: "Save changes"
+        update:
+          success: "Newsletter subscription preferences updated successfully."
+          error: "An error occurred while updating your subscription preferences."
+      unsubscribe:
+        title: "Unsubscribe"
+        success_title: "Successfully Unsubscribed"
+        success_message: "You have been successfully unsubscribed from this newsletter."
+        error_title: "Invalid Link"
+        error_message: "The unsubscribe link is invalid or has expired."
+        back_to_home: "Back to Homepage"
+      email:
+        unsubscribe_text: "Don't want to receive these emails anymore?"
+        unsubscribe_link: "Unsubscribe"
+      mailer:
+        subscription_confirmation:
+          subject: "Welcome to our newsletter!"
+          greeting: "Hey, it's your Portal!"
+          intro: "If you would like to join those who want to stay up to date with volunteering opportunities in Warsaw, click the link below:"
+          body: "From time to time, I'll send you a portion of fresh offers, inspiration, and real-life volunteering stories."
+          link_text: "Confirm your subscription"
+    account:
+      menu:
+        my_subscriptions: My Newsletters
+        newsletter_lists: Newsletter Subscriptions
+    admin:
+      errors:
+        title: Error
+        close: Close
+      bulletin:
+        back: "Back"
+        menu:
+          title: "Bulletin"
+          lists: "Lists"
+          email_templates: "Email Templates"
+          email_servers: "Email Servers"
+          campaigns: "Email Campaigns"
+        campaigns:
+          send_test_email:
+            success: "Campaign draft saved and test email sent to: %{email}"
+            error: "An error occurred while sending the test message, please try again"
+            invalid: "The test email form contains errors"
+          index:
+            page_title: "Email Campaigns"
+            no_results: "No email campaigns"
+            add_campaign: "Send email campaign"
+            name: "Name"
+            subject: "Message subject"
+            created_at: "Created date"
+            actions: "Actions"
+            add_new_campaign: "Create email campaign"
+            add_new_campaign_without_template: "Create campaign without template"
+            add_new_campaign_with_template: "Create campaign from template: %{template_name}"
+            show_statistics_action: "View statistics"
+            status: "Status"
+            status_options:
+              draft: "Draft"
+              queued: "Queued for sending"
+              pending: "Sending in progress"
+              delivered: "Sent"
+              failed: "Send error"
+          show:
+            campaign_statistics: "Campaign statistics: %{campaign_name}"
+            back_to_campaigns: "Back to campaigns"
+            overview: "Overview"
+            sent_count: "Emails sent"
+            opens: "Opened"
+            clicks: "Clicked"
+            click_to_open_rate: "Click-to-open rate"
+            link_clicks: "Link clicks"
+            link_url: "Link URL"
+            unique_clicks: "Unique clicks"
+            total_clicks: "Total clicks"
+            no_link_clicks: "No link clicks recorded for this campaign."
+          form:
+            name: "Campaign name"
+            select_bulletin_list: "Select subscriber list"
+            bulletin_list: "Subscriber list"
+            subject: "Message subject"
+            body: "Message content"
+            list: "Subscriber list"
+            send_now: "Send now"
+            send_test_email: "Send test email"
+            test_email: "Test email address"
+            test_email_help: "If left empty, test message will be sent to your email address"
+            test_email_placeholder: "e.g. test@example.org"
+            variables_description: "During the email rendering, the following variables are available:"
+            variables_options:
+              unsubscribe_url: "Link to unsubscribe from the mailing list, place the variable instead of the link address"
+            errors:
+              bulletin_list_is_required: "Subscriber list is required"
+              bulletin_list_not_exist: "Selected subscriber list does not exist"
+          create:
+            save_as_draft: "Save as draft"
+            send_test_message: "Send test message"
+            send_campaign: "Send"
+            draft_saved: "Campaign draft has been saved"
+            success: "Email campaign has been created"
+            error: "An error occurred while creating the campaign, please try again"
+            invalid: "The campaign form contains errors"
+          edit:
+            edit_campaign: "Edit email campaign"
+            edit_draft: "Save draft"
+            update_and_send: "Send now"
+            send_test_message: "Send test message"
+            invalid: "The campaign edit form contains errors"
+            not_found: "Campaign with id: %{id} does not exist"
+            success: "Email campaign has been updated and sent"
+          delete:
+            success: "Email campaign has been deleted"
+            error: "An error occurred while deleting the campaign, please try again"
+            cannot_remove_campaign_in_pending_status: "Campaign in progress cannot be deleted"
+            not_found: "Campaign with id: %{id} does not exist"
+        email_servers:
+          create:
+            submit: Create
+            success: New email server has been added
+            error: An error occurred while saving the new mail server, please try again
+            invalid: Form validation error, please check field correctness
+          edit:
+            edit_email_serwer: Edit server configuration
+            submit: Save
+            not_found: "Server with id: %{id} does not exist"
+            success: Email server has been updated
+            error: An error occurred while saving the mail server, please try again
+            invalid: Form validation error, please check field correctness
+          delete:
+            success: Email server has been deleted
+            error: An error occurred while deleting the server
+            email_server_in_use: "Cannot delete email server that is in use by %{count} subscription lists"
+          form:
+            name: Name
+            server: Server Address
+            port: Port
+            domain: SMTP Domain
+            authentication: Authentication type
+            authentication_types:
+              none: None
+              login: Login
+              plain: Plain
+              cram_md5: CRAM-MD5
+            username: Username
+            password: Password
+            password_help: "Password will be encrypted and securely stored. Leave blank to keep existing password."
+            secure: Enable SSL
+            use_start_tls: Enable startTLS
+            from_name: "Sender Name"
+            from_email: "Sender Email"
+            reply_to_email: "Reply-To Email (optional)"
+            errors:
+              connection_error: "An error occurred while connecting to the email server, please check the configuration and try again, reason: %{error}"
+          index:
+            page_title: "Email Servers"
+            add_email_serwer: "Add email server"
+            no_results: "No configured email servers for sending messages"
+            title: "Name"
+            address: "Address"
+            actions: "Actions"
+        lists:
+          roles:
+            anonymous_user: Anonymous User
+            vplat_volunteer: Volunteer
+            vplat_partner: Partner
+            vplat_organizer: Coordinator
+            admin: Administrator
+          create:
+            submit: Create
+            success: New subscription list has been added
+            error: An error occurred while saving the new subscription list, please try again
+            invalid: Form validation error, please check field correctness
+          edit:
+            title: "Edit List: %{name}"
+            submit: Save
+            success: Subscription list has been updated
+            error: An error occurred while saving the subscription list, please try again
+            invalid: Form validation error, please check field correctness
+            not_found: "List with id: %{id} not found"
+          delete:
+            not_found: "List with id: %{id} not found"
+            success: "List has been deleted"
+            cannot_remove_default_list: Cannot delete system list
+            cannot_remove_list_with_references: "Cannot delete email server that is used by  %{count} campaign/campaigns"
+          form:
+            name: List Name
+            description: Description displayed in user profile / subscription form
+            default: System list
+            select_email_server: Select email server
+            email_server: Email Server
+            visible_to_roles: "Visible to users with roles"
+            visible_to_roles_help_message: To create a mailing list containing email addresses independent of user roles in the system, leave the role selection field blank, save the list, and then add email addresses manually in the list edit mode in the subscription list view.
+          index:
+            page_title: "Subscription lists"
+            add_list: "Add List"
+            no_results: "No configured subscription lists for sending messages"
+            name: "Name"
+            default: "System List"
+            active_subscriptions_count: "Active subscriptions count"
+            email_server: "Mail Server"
+            actions: "Actions"
+            show_subscriptions_action: "Go to list of subscribers"
+            delete_list_confirmation:
+                message: Are you sure you want to delete the subscription list? Once it is deleted, all active subscriptions will be removed.
+                title: List Deletion Confirmation
+          subscriptions:
+            subscription: "subscription"
+            page_title: "List Subscribers: %{list_name}"
+            first_name: "First Name"
+            last_name: "Last Name"
+            email: "Email"
+            gdpr: "GDPR Consent"
+            gdpr_accepted_at: "GDPR Acceptance Date"
+            confirmed: "Is confirmed?"
+            subscribed_at: "Subscription Date"
+            no_results: "No subscribers in list"
+            anonymous: "Anonymous user without account"
+            actions_title: "Actions"
+            actions:
+              add_subscription: "Add subscriber"
+              export_csv: "Export to CSV"
+              export_xlsx: "Export to Excel"
+              export_data: "Export data"
+              download_export: "Download list"
+              status:
+                not_found: "An error occurred, please try again"
+                queued: Waiting for export
+                working: In progress
+                complete: "Completed"
+                failed: "An error occurred, please try again"
+            export_csv: "Exporting subscriber list to CSV file"
+            export_xlsx: "Exporting subscriber list to Excel file"
+            export:
+              no_data: "No data to export"
+              error: "An error occurred while exporting data"
+              invalid_format: "Invalid export format"
+              modal:
+                title: "Export Subscribers"
+                description: "Select the format for exporting the subscriber list."
+                format_label: "Export Format"
+                csv: "CSV File"
+                excel: "Excel File (XLSX)"
+                export: "Export"
+                cancel: "Cancel"
+              headers:
+                first_name: "First Name"
+                last_name: "Last Name"
+                email: "Email Address"
+                gdpr_accepted: "GDPR Consent"
+                confirmed: "Confirmed"
+            form:
+              user_type: User type
+              existing_user: Select existing user
+              select_user: Select user
+              email: Email Address
+              gdpr_accepted: GDPR consent accepted?
+              existing_user_option: Existing user
+              external_user_option: External user (anonymous)
+              bulk_import_option: Bulk import (multiple emails)
+              user_required_when_existing_user_option_selected: Field is required when user type is "Existing user"
+              email_required_when_external_user_option_selected: Email field is required when user type is "External user"
+              email_invalid_format: has an invalid format. Email address can only contain English letters (a-z), digits (0-9), and special characters (._%+-). Example of a valid address - name@domain.com
+              bulk_emails_text: Email addresses
+              bulk_emails_text_help: Enter email addresses separated by commas or new lines
+              bulk_emails_text_placeholder: "email1@example.com, email2@example.com\nemail3@example.com"
+              bulk_emails_file: Upload file
+              bulk_emails_file_help: Upload a CSV file containing email addresses (any row with valid email will be imported)
+              bulk_gdpr_accepted: GDPR consent for all imported emails
+              bulk_emails_required: Please provide email addresses either in text field or upload a CSV file
+              bulk_gdpr_required: GDPR consent is required for bulk import
+              no_valid_emails_found: No valid email addresses found in the provided input
+              all_emails_invalid: "All %{count} email addresses have an invalid format (e.g., %{examples}). An email address may contain only Latin letters (a–z), digits (0–9), and the special characters _.%+-. Example: name@domain.com"
+              csv_encoding_error: CSV file has invalid encoding. The file must be saved in UTF-8 format. In Excel, choose "File → Save As → Tools → Web Options → Encoding → UTF-8". In Notepad, choose "Save As → Encoding → UTF-8".
+              csv_malformed_error: "CSV file is malformed: %{error}. Please ensure the file has valid CSV structure."
+              csv_parse_error: "Error while processing CSV file: %{error}. Please try saving the file again in UTF-8 format (not ANSI)."
+            create:
+              submit: Create
+              invalid: Subscription form contains errors
+              success: New subscription added
+            bulk_create:
+              total_processed: "Processed %{count} email addresses."
+              successful: "%{count} successfully added"
+              duplicates: "%{count} already subscribed"
+              errors: "%{count} errors occurred"
+              invalid_emails: "%{count} email addresses have invalid format and were skipped (e.g: %{examples}). An email address may contain only Latin letters (a–z), digits (0–9), and the special characters _.%+-. Example: name@domain.com"
+            delete:
+              success: User removed from subscription list
+              not_found: Cannot remove user from subscription list that does not exist
+        templates:
+          index:
+            page_title: "Templates"
+            name: "Template Name"
+            actions: "Actions"
+            add_template: "Add template"
+          create:
+            submit: "Create"
+            success: "Template created"
+            invalid: "Template form is invalid"
+          edit:
+            submit: "Save"
+            edit_template: "Edit template"
+            not_found: "Template with id: %{id} does not exist"
+            invalid: "Template update form is invalid"
+            success: "Template updated"
+            error: "An error occurred while saving the template, please try again"
+          delete:
+            success: "Template has been deleted"
+            error: "An error occurred while deleting the template, please try again"
+          form:
+            name: "Template Name"
+            template_content: "Template definition"
+            variables_description: "During the email template rendering, the following variables are available:"
+            variables_options:
+              unsubscribe_url: "Link to unsubscribe from the mailing list, place the variable instead of the link address"

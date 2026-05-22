@@ -1,0 +1,112 @@
+<% add_decidim_page_title(@title) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: @title } %>
+  <div class="container py-12">
+    <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-[auto_1fr] lg:gap-10 items-start">
+      <div class="lg:w-[267px]">
+        <%= render "decidim/volunteering/accounts/user_applications/details_tree" %>
+      </div>
+      <div class="grid grid-cols-1 gap-y-6">
+        <button id="manage-application-button" class="w-full bg-primary-50 rounded p-3 mb-4 flex justify-between items-center lg:hidden">
+          <%= t("manage_offer", scope: "decidim.volunteering.offers.user_applications") %>
+          <%= ow_icon "arrow-right", class: "w-3 h-3" %>
+        </button>
+        <%= render partial: "decidim/shared/user_application_header", locals: { application: } %>
+
+        <!-- Available Events Section -->
+        <div class="flex flex-col lg:border lg:border-neutral-50 rounded lg:py-6 lg:px-8 gap-y-8">
+          <div>
+            <h2 class="h5"><%= t("available_events.title", scope: "decidim.volunteering.offers.user_applications") %></h2>
+            <p class="text-gray-600 mt-4">
+              <%= t("available_events.description", scope: "decidim.volunteering.offers.user_applications") %>
+            </p>
+          </div>
+
+          <% if @available_events.any? %>
+            <!-- Events grouped by day -->
+            <% events_by_date = @available_events.group_by { |event|
+              # Handle both Date and String types
+              if event.start_date.is_a?(String)
+                Date.parse(event.start_date)
+              else
+                event.start_date.to_date
+              end
+            } %>
+            <div class="grid grid-cols-1 gap-y-6">
+              <% events_by_date.each do |date, events| %>
+                <div>
+                  <p class="font-bold text-sm text-neutral-800 mb-2">
+                    <%= t("weekdays.#{date.strftime('%A').downcase}", scope: "date") %>, <%= l(date) %>
+                  </p>
+                  <div class="grid grid-cols-1 gap-y-2">
+                    <% events.each do |event| %>
+                      <div class="resource-card resource-card-offer-event resource-card--neutral resource-card--link">
+                        <%= link_to "",
+                                    event_details_individual_user_applications_path(application_id: @application.id, event_id: event.id),
+                                    aria: { label: t("see_details", scope: "decidim.volunteering.events") },
+                                    class: "resource-card__link-area"
+                        %>
+                        <div class="resource-card__content">
+                          <div class="resource-card__column text-neutral-600">
+                            <h3 class="h5 mb-3 text-neutral-800">
+                              <%= translated_attribute(event.title) %>
+                            </h3>
+                            <div class="grid grid-cols-1 gap-y-1">
+                              <div class="flex items-center gap-1">
+                                <span class="sr-only"><%= t("hours", scope: "decidim.volunteering.offers.user_applications") %>
+                                  :</span>
+                                <% if event.has_blocks? && event.user_defined_blocks.any? %>
+                                  <span><%= t("available_events.multiple_time_slots", scope: "decidim.volunteering.offers.user_applications") %></span>
+                                <% else %>
+                                  <% time_block = event.virtual_blocks.first || event.user_defined_blocks.first %>
+                                  <% if time_block %>
+                                <span><%= l(time_block.start_at, format: "%H:%M") %>
+                                  - <%= l(time_block.end_at, format: "%H:%M") %></span>
+                                  <% end %>
+                                <% end %>
+                              </div>
+                              <div class="flex items-center gap-1">
+                                <% available_places = event.available_capacity %>
+                                <% if available_places > 0 %>
+                                  <%= t("available_events.available_places", count: available_places, scope: "decidim.volunteering.offers.user_applications") %>
+                                <% else %>
+                                  <%= t("available_events.no_places", scope: "decidim.volunteering.offers.user_applications") %>
+                                <% end %>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="resource-card__column">
+                            <% if event.available_capacity > 0 %>
+                              <%= link_to t("available_events.details_and_register", scope: "decidim.volunteering.offers.user_applications"),
+                                          event_details_individual_user_applications_path(application_id: @application.id, event_id: event.id),
+                                          class: "ow-button ow-button-primary" %>
+                            <% else %>
+                              <%= link_to t("available_events.view_details", scope: "decidim.volunteering.offers.user_applications"),
+                                          event_details_individual_user_applications_path(application_id: @application.id, event_id: event.id),
+                                          class: "ow-button ow-button-primary" %>
+                            <% end %>
+                          </div>
+                        </div>
+                      </div>
+                    <% end %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="text-center py-12">
+              <p class="text-lg font-medium text-gray-900 mb-2">
+                <%= t("available_events.no_events_title", scope: "decidim.volunteering.offers.user_applications") %>
+              </p>
+              <p class="text-gray-600 max-w-md mx-auto">
+                <%= t("available_events.no_events_description", scope: "decidim.volunteering.offers.user_applications") %>
+              </p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<%= append_javascript_pack_tag "decidim_volunteering_user_application_details" %>

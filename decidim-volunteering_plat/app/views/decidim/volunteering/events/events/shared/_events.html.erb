@@ -1,0 +1,18 @@
+<div class="flex justify-between items-center mb-8 gap-4">
+  <p class="text-lg mt-0.5"><%= t("total_results", scope: "decidim.volunteering.events") %>: <%= events.total_count %></p>
+  <button id="show-filters-btn" class="ow-button ow-button-link lg:hidden" type="button">
+    <%= t("filters", scope: "decidim.volunteering_plat.filters") %>
+  </button>
+</div>
+<% if events.total_count > 0 %>
+  <ul class="grid gap-6">
+    <% events.each do |event| %>
+      <li>
+        <%= cell "decidim/volunteering/events/event_card", event %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-center bg-neutral-5/50 p-4 rounded"><%= t("no_entries", scope: "decidim.volunteering.events") %></p>
+<% end %>
+<%= decidim_paginate events %>

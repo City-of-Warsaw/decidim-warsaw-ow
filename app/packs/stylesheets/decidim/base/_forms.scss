@@ -1,0 +1,200 @@
+.form {
+    select {
+        @apply w-full;
+    }
+}
+
+.form-error {
+    @apply text-error-800;
+}
+
+.form-group-label {
+    @apply text-lg text-primary-800 font-normal;
+}
+
+.form-defaults {
+    input[type=date]:not(.reset-defaults):focus,
+    input[type=datetime-local]:not(.reset-defaults):focus,
+    input[type=email]:not(.reset-defaults):focus,
+    input[type=month]:not(.reset-defaults):focus,
+    input[type=number]:not(.reset-defaults):focus,
+    input[type=password]:not(.reset-defaults):focus,
+    input[type=search]:not(.reset-defaults):focus,
+    input[type=tel]:not(.reset-defaults):focus,
+    input[type=text]:not(.reset-defaults):focus,
+    input[type=time]:not(.reset-defaults):focus,
+    input[type=url]:not(.reset-defaults):focus,
+    input[type=week]:not(.reset-defaults):focus,
+    select:not(.reset-defaults):focus,
+    textarea:not(.reset-defaults):focus {
+        @apply outline-primary-600;
+
+        &.is-invalid-input {
+            @apply border-error-800 focus:outline-2 focus:outline-offset-2;
+
+            &:not(:focus) {
+                @apply outline-none;
+            }
+        }
+    }
+}
+
+.ow-form,
+.layout-content .ow-form {
+    input[type=date],
+    input[type=datetime-local],
+    input[type=email],
+    input[type=month],
+    input[type=number],
+    input[type=password],
+    input[type=search],
+    input[type=tel],
+    input[type=text],
+    input[type=time],
+    input[type=url],
+    input[type=week],
+    select,
+    textarea {
+        &:not(.reset-defaults) {
+            @apply block w-full mt-2 border rounded border-neutral-100 bg-neutral-5 py-3 px-4;
+
+            &.is-invalid-input:not(:focus) {
+                @apply outline-0 outline-transparent border-error-800;
+            }
+        }
+
+        &:disabled {
+            @apply bg-neutral-50 border;
+        }
+    }
+
+    select:not(.reset-defaults) {
+        @apply pr-9;
+    }
+
+    label {
+        @apply text-neutral-600 text-sm font-normal;
+
+        &.label-md {
+            @apply text-md;
+        }
+
+        input[type=date],
+        input[type=datetime-local],
+        input[type=email],
+        input[type=month],
+        input[type=number],
+        input[type=password],
+        input[type=search],
+        input[type=tel],
+        input[type=text],
+        input[type=time],
+        input[type=url],
+        input[type=week],
+        select,
+        textarea {
+            &:not(.reset-defaults) {
+                @apply block w-full mt-2 border-neutral-100 bg-neutral-5 py-3 px-4;
+            }
+
+            &:disabled {
+                @apply bg-neutral-50 border;
+            }
+        }
+
+        select:not(.reset-defaults) {
+            @apply pr-9;
+        }
+    }
+
+    .input-group {
+        &__password {
+            button {
+                @apply top-[14px] text-2xl;
+            }
+        }
+    }
+
+    .form-label-primary {
+        @apply text-primary-800 font-normal text-lg mb-3;
+    }
+
+    .localized-form-label-primary {
+        .label--tabs > label {
+            @apply text-primary-800 font-normal text-lg mb-0;
+        }
+    }
+
+    .form-label-optional-text {
+        @apply font-normal text-neutral-600;
+    }
+
+    .form-error {
+        font-size: 11px;
+    }
+
+    .form-group {
+        @apply mb-4;
+    }
+
+    .form__wrapper {
+        @apply gap-4;
+
+        &.buttons {
+            @apply  pt-0 flex flex-row justify-between items-center;
+
+            @media (max-width: 560px) {
+                @apply flex-col;
+
+                >* {
+                    @apply w-full;
+                }
+            }
+        }
+
+        .form-label:not(.form__wrapper-checkbox-label) {
+            @apply font-normal text-lg;
+        }
+
+        .form-label-primary,
+        .form-label-primary:not(.form__wrapper-checkbox-label) {
+            @apply text-primary-800 font-normal text-lg mb-3;
+        }
+    }
+
+    .label-required {
+        @apply text-error-800;
+    }
+
+    .card-section {
+        .row {
+            >* {
+                @apply my-4;
+            }
+        }
+    }
+}
+
+.label-required {
+  @apply text-error-800;
+}
+
+.layout-content .ow-form {
+    .ow-radio {
+        @apply text-md;
+    }
+}
+
+.input-character-counter {
+    &__container {
+        @apply translate-y-0 block text-right;
+    }
+
+    &__text {
+        @apply float-none;
+    }
+}
+
+.ow-layout .item__edit-form .row {
+    @apply px-0;
+}

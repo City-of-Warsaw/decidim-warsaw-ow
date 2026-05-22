@@ -1,0 +1,26 @@
+<div class="flex items-start">
+  <%= ow_icon "location", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
+  <% if model.location_type_exact_address? %>
+    <div>
+      <span><%= formatted_street %>,</span>
+      <span><%= model.address_postal_code %> <%= model.address_city %></span>
+    </div>
+  <% elsif model.location_type_districts? %>
+    <span class="mr-3">
+      <% if model.districts.compact_blank.size > 1 %>
+        <%= t("multiple_locations", scope: "decidim.volunteering.offers.offers.show") %>
+      <% else %>
+        <%= t("decidim.volunteering_plat.districts.warsaw.#{model.districts.first}") %>
+      <% end %>
+    </span>
+    <% if model.districts.compact_blank.size > 1 %>
+      <button id="scroll-details-btn" class="ow-link">
+        <%= t("details", scope: "decidim.volunteering.offers") %>
+      </button>
+    <% end %>
+  <% elsif model.location_type_online? %>
+    <%= t("online", scope: "decidim.volunteering.offers.offers.show.location_type") %>
+  <% elsif model.location_type_away? %>
+    <%= t("away", scope: "decidim.volunteering.offers.offers.show.location_type") %>
+  <% end %>
+</div>

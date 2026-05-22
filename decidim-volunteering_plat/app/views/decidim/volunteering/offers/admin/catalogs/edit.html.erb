@@ -1,0 +1,21 @@
+<% add_decidim_page_title(t("catalogs.edit.title", scope: "decidim.volunteering.admin")) %>
+<div class="card-section p-4">
+  <div class="item_show__header justify-between flex-col lg:flex-row max-lg:!items-start">
+    <h3 class="item_show__header-title !w-fit">
+      <%= t("catalogs.edit.title", scope: "decidim.volunteering.admin") %>
+    </h3>
+  </div>
+  <div class="flex flex-col gap-4 mb-4">
+    <%= decidim_form_for(@form, url: decidim_admin_volunteering_offers.offer_catalog_path(offer_id: @offer.id), method: :put, html: { class: "ow-form form-defaults" }) do |f| %>
+      <div class="form__wrapper">
+        <%= f.text_field :name, class: "!max-w-[400px] text-neutral-800", label: t("name", scope: "decidim.volunteering.admin.catalogs"), label_options: { class: "form-label-primary" } %>
+      </div>
+      <%= render partial: "decidim/volunteering/offers/admin/shared/repository_resource_share", locals: { f: } %>
+      <div class="flex justify-end">
+        <%= f.submit t("catalogs.edit.submit", scope: "decidim.volunteering.admin"), class: "ow-button ow-button-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_offers_catalogs" %>

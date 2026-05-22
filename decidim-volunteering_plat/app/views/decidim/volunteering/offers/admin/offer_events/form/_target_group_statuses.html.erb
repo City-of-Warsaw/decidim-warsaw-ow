@@ -1,0 +1,14 @@
+<fieldset>
+  <legend class="font-medium mb-4"><%= t("offer_events.form.statuses", scope: "decidim.volunteering.offers.admin") %></legend>
+  <div class="checkbox-group">
+    <% Decidim::Volunteering::Offers::OfferEvent::ALLOWED_APPLICATION_STATUSES.each do |status| %>
+      <label class="ow-checkbox-wrapper">
+        <%= form.check_box "allowed_application_statuses",
+                           { multiple: true, checked: Array(form.object.allowed_application_statuses).include?(status), label: false },
+                           status, "" %>
+        <%= ow_icon "checkbox-checked" %>
+        <%= t("statuses.#{status}", scope: "decidim.volunteering.offers.user_applications") %>
+      </label>
+    <% end %>
+  </div>
+</fieldset>

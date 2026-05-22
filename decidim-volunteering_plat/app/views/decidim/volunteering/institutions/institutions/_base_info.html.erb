@@ -1,0 +1,30 @@
+<div class="resource-card px-8 py-6">
+  <h2 class="h5 mb-4 bolded-text-color"><%= t("base_info", scope: "decidim.volunteering.institutions.show") %></h2>
+  <dl class="grid gap-6">
+    <div>
+      <dt>
+        <h3 class="text-md mb-1 bolded-text-color"><%= t("organizer_full_name", scope: "decidim.volunteering.institutions.show") %></h3>
+      </dt>
+      <dd><%= institution.name %></dd>
+    </div>
+    <% if institution.recommendations.positive? %>
+      <div>
+        <dt class="flex gap-2 mb-1 items-center">
+          <h3 class="text-md bolded-text-color"><%= t("recommendations", scope: "decidim.volunteering.institutions.show") %></h3>
+          <%= with_tooltip t("decidim.volunteering.institutions.recommendations_tooltip_message") do %>
+            <%= ow_icon "question-mark" %>
+          <% end %>
+        </dt>
+        <dd class="flex gap-2 items-center">
+          <%= ow_icon "star" %> <%= institution.recommendations %>
+        </dd>
+      </div>
+    <% end %>
+    <div>
+      <dt>
+        <h3 class="text-md mb-1 bolded-text-color"><%= t("description", scope: "decidim.volunteering.institutions.show") %></h3>
+      </dt>
+      <dd class="whitespace-pre-line"><%= translated_attribute(institution.description) %></dd>
+    </div>
+  </dl>
+</div>

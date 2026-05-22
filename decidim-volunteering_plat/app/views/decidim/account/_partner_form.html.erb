@@ -1,0 +1,9 @@
+<div class="form__wrapper">
+  <fieldset class="form__wrapper pb-0">
+    <legend class="h3 mb-6"><%= t("partner_organization_info", scope: "decidim.volunteering.registration.partners.new") %></legend>
+    <%= form.text_field :partner_organization_name, 
+        label: t("organization_name", scope: "decidim.volunteering.registration.partners.new"),
+        placeholder: t("organization_name_placeholder", scope: "decidim.volunteering.registration.partners.new"),
+        help_text: t("partner_organization_help", scope: "decidim.volunteering.registration.partners.new") %>
+  </fieldset>
+</div>

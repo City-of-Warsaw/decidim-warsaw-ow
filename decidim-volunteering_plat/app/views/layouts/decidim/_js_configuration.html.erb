@@ -1,0 +1,86 @@
+<%
+  extra_messages = try(:extra_messages) || {}
+  character_messages = {
+    "charactersAtLeast": {
+      one: t("forms.length_validator.minimum.one", count: "%count%", default: "forms.length_validator.minimum.other"),
+      other: t("forms.length_validator.minimum.other", count: "%count%")
+    },
+    "charactersLeft": {
+      one: t("decidim.components.add_comment_form.remaining_characters_1", count: "%count%"),
+      other: t("decidim.components.add_comment_form.remaining_characters", count: "%count%")
+    }
+  }
+  js_configs = {
+    api_path: decidim_api.root_path(locale: nil),
+    default_locale: current_organization.default_locale,
+    icons_path: Decidim.cors_enabled ? "" : asset_pack_path("media/images/remixicon.symbol.svg"),
+    ow_icons_path: Decidim.cors_enabled ? "" : asset_pack_path("media/images/ow-icon.symbol.svg"),
+    messages: {
+      characterMessages: character_messages,
+      decidim: {
+        dialogs: {
+          confirmDialog: {
+            cancel: t("cancel", scope: "decidim.shared.confirm_modal"),
+            ok: t("ok", scope: "decidim.shared.confirm_modal"),
+            title: t("title", scope: "decidim.shared.confirm_modal"),
+          },
+          closed: t("decidim.accessibility.dialog_closed"),
+          opened: t("decidim.accessibility.dialog_opened"),
+        },
+        forms: {
+          errors: {
+            error: t("decidim.forms.errors.error"),
+          }
+        }
+      },
+      "selfxssWarning": I18n.t("decidim.security.selfxss_warning"),
+      "mentionsModal": {
+        "removeRecipient": t("decidim.shared.mentions_modal.remove_recipient", name: "%name%")
+      },
+      emojis: I18n.t("emojis").deep_transform_keys { |k| k.to_s.camelize(:lower) },
+      editor: I18n.t("editor"),
+      date: I18n.t("date"),
+      table: {
+        a11y: {
+          horizontalScrolling: I18n.t("horizontal_scrolling", scope: "common.table.a11y")
+        }
+      },
+      time: I18n.t("time"),
+      wc_datepicker: {
+        labels: {
+          clearButton: I18n.t("clear_button", scope: "wc_datepicker.labels"),
+          monthSelect: I18n.t("month_select", scope: "wc_datepicker.labels"),
+          nextMonthButton: I18n.t("next_month_button", scope: "wc_datepicker.labels"),
+          nextYearButton: I18n.t("next_year_button", scope: "wc_datepicker.labels"),
+          openCalendar: I18n.t("open_calendar", scope: "wc_datepicker.labels"),
+          openTimePicker: I18n.t("open_time_picker", scope: "wc_datepicker.labels"),
+          picker: I18n.t("picker", scope: "wc_datepicker.labels"),
+          previousMonthButton: I18n.t("previous_month_button", scope: "wc_datepicker.labels"),
+          previousYearButton: I18n.t("previous_year_button", scope: "wc_datepicker.labels"),
+          todayButton: I18n.t("today_button", scope: "wc_datepicker.labels"),
+          yearSelect: I18n.t("year_select", scope: "wc_datepicker.labels")
+        }
+      }
+    }.deep_merge(extra_messages.deep_symbolize_keys),
+    notifications: {
+      action_error: I18n.t("decidim.notifications.action_error")
+    },
+    external_domain_allowlist: [current_organization.host] + current_organization.external_domain_allowlist,
+    consent_cookie_name: Decidim.consent_cookie_name,
+    sign_out_path: decidim.destroy_user_session_path
+  }
+  external_link_messages = {
+    "externalLink": t("decidim.accessibility.external_link"),
+    "opensInNewTab": t("decidim.accessibility.opens_in_new_tab")
+  }
+  validator_messages = {
+    "correctErrors": t("forms.correct_errors")
+  }
+%>
+
+<script>
+    Decidim.config.set(<%== js_configs.to_json %>);
+    Decidim.InputCharacterCounter.configureMessages(<%== character_messages.to_json %>);
+    Decidim.ExternalLink.configureMessages(<%== external_link_messages.to_json %>);
+    Decidim.FormValidator.configureMessages(<%== validator_messages.to_json %>);
+</script>

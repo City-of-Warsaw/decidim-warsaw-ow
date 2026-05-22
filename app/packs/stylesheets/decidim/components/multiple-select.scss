@@ -1,0 +1,9 @@
+.ms-drop ul > {
+    li {
+        padding: 0;
+
+        label {
+            padding: var(--ms-drop-list-item-padding, 0.25rem 8px)
+        }
+    }
+}

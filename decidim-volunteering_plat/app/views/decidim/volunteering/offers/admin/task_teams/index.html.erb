@@ -1,0 +1,94 @@
+<% add_decidim_page_title(t("task_teams", scope: "decidim.admin.titles")) %>
+
+<div class="card" id="offer-task-teams">
+  <div class="item_show__header gap-4 items-center">
+    <h1 class="h3 item_show__header-title">
+      <%= t("task_teams", scope: "decidim.admin.titles") %>
+    </h1>
+
+    <% if task_teams_limit_reached? %>
+      <button disabled class="ow-button ow-button-primary inline-flex items-center gap-x-2 flex-shrink-0 opacity-50 cursor-not-allowed" title="<%= t("max_task_teams_reached", scope: "decidim.admin.volunteering.offers.task_teams", max: Decidim::Volunteering::Offers::VolunteerLimits::MAX_TASK_TEAMS_PER_OFFER) %>">
+        <%= ow_icon "plus", class: "fill-white" %>
+        <%= t("add_task_team", scope: "decidim.admin.volunteering.offers.task_teams.index") %>
+      </button>
+    <% else %>
+      <%= link_to decidim_admin_volunteering_offers.new_offer_task_team_path, class: "ow-button ow-button-primary inline-flex items-center gap-x-2 flex-shrink-0" do %>
+        <%= ow_icon "plus", class: "fill-white" %>
+        <%= t("add_task_team", scope: "decidim.admin.volunteering.offers.task_teams.index") %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <% if task_teams_limit_reached? %>
+    <div class="disclaimer disclaimer--warning mb-6">
+      <%= t("max_task_teams_reached", scope: "decidim.admin.volunteering.offers.task_teams", max: Decidim::Volunteering::Offers::VolunteerLimits::MAX_TASK_TEAMS_PER_OFFER) %>
+    </div>
+  <% end %>
+
+  <div class="disclaimer disclaimer--tertiary mb-6">
+    <%= ow_icon "info", class: "disclaimer__icon" %>
+    <p><%= t("task_teams_disclaimer", scope: "decidim.admin.volunteering.offers.task_teams.index") %></p>
+  </div>
+
+  <div class="table-scroll">
+    <table class="table-ow">
+      <thead>
+      <tr>
+        <th><%= t("name", scope: "decidim.volunteering.admin.models.offer_task_teams.fields") %></th>
+        <th><%= t("leader", scope: "decidim.volunteering.admin.models.offer_task_teams.fields") %></th>
+        <th><%= t("members_count", scope: "decidim.volunteering.admin.models.offer_task_teams.fields") %></th>
+        <th><%= t("actions", scope: "decidim.volunteering.admin.models.offer_task_teams.fields") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% task_teams.each do |task_team| %>
+        <tr>
+          <td><%= link_to task_team.name, decidim_admin_volunteering_offers.offer_task_team_path(offer, task_team) %></td>
+          <td>
+            <% if task_team.leader.present? %>
+              <%= task_team.leader.user.additional_data.first_name %> <%= task_team.leader.user.additional_data.last_name %>
+            <% else %>
+              <%= t("no_leader", scope: "decidim.admin.volunteering.offers.task_teams.index") %>
+            <% end %>
+          </td>
+          <td><%= task_team.members.count %></td>
+          <td class="table-list__actions">
+            <div class="table-list__actions__wrapper">
+              <div class="table-list__dropdown" data-dropdown>
+                <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= task_team.id %>" aria-haspopup="true" aria-expanded="false">
+                  <%= t("more", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
+                </button>
+                <div class="dropdown-pane" id="actions-dropdown-<%= task_team.id %>" data-dropdown data-auto-focus="true">
+                    <ul class="menu">
+                      <li class="!p-0">
+                        <%= link_to decidim_admin_volunteering_offers.edit_offer_task_team_path(offer, task_team), class: "font-normal p-2 w-full block" do %>
+                          <%= ow_icon "pencil", class: "mr-2 text-black" %>
+                          <%= t("edit", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
+                        <% end %>
+                      </li>
+                      <li class="!p-0">
+                        <%= button_tag data: { dialog_open: "task-team-remove-modal-#{task_team.id}" }, class: "font-normal p-2 w-full block text-left" do %>
+                          <%= ow_icon "trash", class: "mr-2 text-black" %>
+                          <%= t("delete", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
+                        <% end %>
+                        <%= render partial: "task_team_remove_modal", locals: { task_team:} %>
+                      </li>
+                      <li class="!p-0">
+                        <%= link_to decidim_admin_volunteering_offers.offer_task_team_path(offer, task_team), class: "font-normal p-2 w-full block" do %>
+                          <%= ow_icon "people", class: "mr-2 text-black" %>
+                          <%= t("show_members", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
+                        <% end %>
+                      </li>
+                    </ul>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%= decidim_paginate task_teams %>

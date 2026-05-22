@@ -1,0 +1,9 @@
+<div id="institution-group" class="<%= 'hidden' if @form.family_group_selected? || @form.application_type.blank? %>">
+  <fieldset class="mt-6">
+    <legend class="h5 text-primary-800 font-medium mb-6"><%= t("institution_name", scope:) %></legend>
+    <div class="grid md:grid-cols-2 gap-x-4 lg:gap-x-8 gap-y-6">
+      <%= form.text_field :institution_name, label: t("institution_name", scope: "activemodel.attributes.offer_application"), class: "ow-input-text", required: "" %>
+    </div>
+  </fieldset>
+  <hr class="border-top border-neutral-100 my-10" />
+</div>

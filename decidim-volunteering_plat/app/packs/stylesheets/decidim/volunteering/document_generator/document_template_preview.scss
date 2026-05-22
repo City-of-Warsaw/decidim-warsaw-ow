@@ -1,0 +1,16 @@
+.document-template-preview {
+
+    @apply border border-primary-100 rounded p-10 bg-white max-w-[748px] text-md;
+
+    p {
+        @apply mb-5;
+    }
+
+    ul {
+        @apply list-disc pl-6 mb-5;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply mb-5;
+    }
+}

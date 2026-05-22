@@ -1,0 +1,54 @@
+<%= search_form_for(query, url: url_for, html: { class: "filters ow-form" }) do |form| %>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-4 mb-4">
+    <%= cell "decidim/volunteering/shared/search", nil,
+             name: "q[title_cont]",
+             value: params.dig(:q, :title_cont),
+             placeholder: t("filters.search_placeholder", scope: "decidim.volunteering.news.admin.news")
+    %>
+    <button type="button"
+            id="filters-toggle-button"
+            class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-400 gap-2 bg-white"
+            aria-controls="filters-section"
+            aria-expanded="false"
+            aria-haspopup="true"
+    >
+      <%= ow_icon "filters", class: "w-4 h-4" %>
+      <%= t("filters", scope: "decidim.volunteering.admin.offers_list.actions") %>
+    </button>
+    <% if applied_filter? %>
+      <%= remove_all_filters_tag %>
+    <% end %>
+  </div>
+  <div id="filters-section" class="<%= "hidden" if params.dig(:q, :status_eq) == nil || params.dig(:q, :registration_method_eq) == nil || params.dig(:q, :decidim_volunteering_institution_id_eq) == nil || params.dig(:q, :created_at_dtgteq) == nil || params.dig(:q, :created_at_dtlteq) == nil %> w-full flex items-center justify-start gap-4 mt-2">
+    <div class="form__wrapper mt-2">
+      <div class="flex flex-wrap gap-x-4 [&>*:not(:last-child)]:flex-grow mb-4">
+        <div class="row column">
+          <%= form.select :decidim_author_id_eq,
+                          authors,
+                          { include_blank: t("all", scope: "decidim.volunteering.admin.offers_list.filter_labels"), label: t("author", scope: "decidim.volunteering.news.admin.news.filters") },
+                          class: "max-w-[400px]"
+          %>
+        </div>
+        <div class="row column flex items-end">
+          <button type="submit" class="button button__sm button__secondary h-9" aria-label="<%= t("decidim.search.term_input_placeholder") %>">
+            <%= icon "search-line", class: "!fill-white w-4 h-4" %>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const toggleFiltersButton = document.getElementById("filters-toggle-button")
+        const filtersSection = document.getElementById("filters-section")
+        if (toggleFiltersButton) {
+            toggleFiltersButton.addEventListener('click', function () {
+              const isExpanded = toggleFiltersButton.ariaExpanded === 'true';
+              filtersSection.classList.toggle('hidden');
+              toggleFiltersButton.ariaExpanded = (!isExpanded).toString();
+            });
+        }
+    })
+</script>

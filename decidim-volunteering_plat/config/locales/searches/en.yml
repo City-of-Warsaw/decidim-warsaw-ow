@@ -1,0 +1,19 @@
+en:
+  decidim:
+    searches:
+      reindex_success: Reindexing completed successfully
+      all: All resources
+      no_results_found_for_term: "No results found for term %{term}."
+      results:
+        view_all: View all results
+      select_resources_type: Select resource type
+      results_found_for_term: "Search results for phrase %{term}"
+      resource_types:
+        OffersIndividual: Volunteering offers for individuals
+        OffersGroup: Volunteering offers for groups
+        EventsVolunteers: Events for Volunteers
+        EventsOrganizers: Events for Organizers
+        KnowledgeBaseVolunteers: Knowledge Base for Volunteers
+        KnowledgeBaseOrganizers: Knowledge Base for Organizers
+        News: News
+        Institutions: Volunteer Organizers

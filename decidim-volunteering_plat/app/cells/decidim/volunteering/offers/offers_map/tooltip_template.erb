@@ -1,0 +1,11 @@
+<template id="marker-popup">
+  <p class="h4 tooltip-title">${title}</p>
+  <div class="mb-6">
+    ${full_street_name}<br />
+    ${address_district}<br />
+    ${address_postal_code} ${address_city}
+  </div>
+  <a href="${url}" class="ow-button ow-button-primary">
+    <%= t("see_details", scope: "decidim.volunteering.offers") %>
+  </a>
+</template>

@@ -1,0 +1,118 @@
+<div class="item_show__header flex-col md:flex-row gap-4">
+  <h1 class="item_show__header-title">
+    <%= t("decidim.admin.menu.institutions.institutions") %> (<%=
+    @institutions.total_count %>)
+  </h1>
+</div>
+
+<div class="institutions-page__list bg-white p-8">
+  <div class="card">
+    <%= render partial: "filters" %>
+    <div class="card">
+      <div class="table-scroll">
+        <table class="table-ow">
+          <thead>
+            <tr>
+              <th>
+                <%= t("activerecord.attributes.decidim/volunteering/accounts/institution.name") %>
+              </th>
+              <th>
+                <%= t("activerecord.attributes.decidim/volunteering/accounts/institution.short_name") %>
+              </th>
+              <th>
+                <%= t("activerecord.attributes.decidim/volunteering/accounts/institution.regon") %>
+              </th>
+              <th>
+                <%= t("activerecord.attributes.decidim/volunteering/accounts/institution.is_branch") %>
+              </th>
+              <th>
+                <%=  t("activerecord.attributes.decidim/volunteering/accounts/institution.status") %>
+              </th>
+              <th>
+                <%= t("decidim.admin.institutions.index.verification_date") %>
+              </th>
+              <th><%= t("decidim.admin.institutions.index.created_at") %></th>
+              <th class="table-list__actions">
+                <%= t("decidim.admin.institutions.actions.title") %>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @institutions.each do |institution| %>
+            <tr>
+              <td>
+                <strong>
+                  <%= link_to(institution.name, decidim_admin_volunteering_institutions.institution_path(institution)) %>
+                </strong>
+              </td>
+              <td><%= institution.short_name %></td>
+              <td><%= institution.regon %></td>
+              <td>
+                <%= institution.is_branch? ? t("decidim.admin.institutions.common.branch_institution") : t("decidim.admin.institutions.common.main_institution") %>
+              </td>
+              <td>
+                <%= cell "decidim/volunteering/institutions/institution_status", institution %>
+              </td>
+              <td>
+                <%= institution.verification_date.present? ? l(institution.verification_date, format: :decidim_short) : t("decidim.admin.institutions.index.never_verified") %>
+              </td>
+              <td><%= l(institution.created_at, format: :decidim_short) %></td>
+              <td class="table-list__actions">
+                <div class="table-list__actions__wrapper">
+                  <div class="table-list__dropdown" data-dropdown>
+                    <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= institution.id %>" aria-haspopup="true" aria-expanded="false" id="actions-button-<%= institution.id %>"
+                    >
+                      <%= t("decidim.admin.institutions.actions.more") %>
+                    </button>
+                    <div class="dropdown-pane" id="actions-dropdown-<%= institution.id %>" data-dropdown data-auto-focus="true">
+                      <ul class="menu">
+                        <% available_actions_for_institution(institution).each do |action| %>
+                          <% if %w[go_to_verification manage_institution].include? action[0] %>
+                            <li>
+                              <%= link_to(decidim_admin_volunteering_institutions.institution_path(institution)) do %>
+                                <%= icon "eye-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
+                                <%= action[1] %>
+                              <% end %>
+                            </li>
+                          <% elsif ["edit_institution_data"].include? action[0] %>
+                            <li>
+                              <%= link_to(decidim_admin_volunteering_institutions.edit_institution_path(institution)) do %>
+                                <%= icon "pencil-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
+                                <%= action[1] %>
+                              <% end %>
+                            </li>
+                          <% elsif ["reset_countdown"].include? action[0] %>
+                            <li>
+                              <%= link_to(decidim_admin_volunteering_institutions.reset_countdown_institution_path(institution), method: :patch, data: { confirm: t("decidim.admin.institutions.actions.reset_countdown_confirm") }) do %>
+                                <%= icon "refresh-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
+                                <%= action[1] %>
+                              <% end %>
+                            </li>
+                          <% elsif ["delete_organization"].include? action[0] %>
+                            <li>
+                              <%= link_to(decidim_admin_volunteering_institutions.institution_path(institution), method: :delete, data: { confirm: t("decidim.admin.institutions.actions.delete_organization_confirm") }) do %>
+                                <%= icon "delete-bin-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
+                                <%= action[1] %>
+                              <% end %>
+                            </li>
+                          <% end %>
+                        <% end %>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+
+      <% if @institutions.empty? %>
+      <p class="text-center bg-neutral-5/50 p-4 rounded"> <%= t("decidim.admin.institutions.index.no_institutions") %></p>
+      <% end %>
+    </div>
+
+    <%= decidim_paginate @institutions %>
+  </div>
+</div>

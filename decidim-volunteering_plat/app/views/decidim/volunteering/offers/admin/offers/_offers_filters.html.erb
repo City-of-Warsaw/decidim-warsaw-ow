@@ -1,0 +1,89 @@
+<%= search_form_for(query, url: url_for, html: { class: "filters ow-form" }) do |form| %>
+  <div class="flex flex-wrap items-center gap-x-6 justify-between">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-4 my-4 grow">
+      <%= cell "decidim/volunteering/shared/search", nil,
+               name: "q[title_or_description_cont]",
+               value: params.dig(:q, :title_or_description_cont),
+               placeholder: t("offer_search", scope: "decidim.volunteering.admin.offers_list.filter_labels")
+      %>
+      <button type="button"
+              id="filters-toggle-button"
+              class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-400 gap-2 bg-white h-[45px]"
+              aria-controls="filters-section"
+              aria-expanded="false"
+              aria-haspopup="true"
+      >
+        <%= ow_icon "filters", class: "w-4 h-4" %>
+        <%= t("filters", scope: "decidim.volunteering.admin.offers_list.actions") %>
+      </button>
+      <% if applied_filter? %>
+        <%= remove_all_filters_tag %>
+      <% end %>
+    </div>
+    <div>
+      <%= link_to(
+            t("add_new_offer", scope: "decidim.volunteering.admin.offers_list.actions"),
+            [:new, :offer],
+            class: "ow-button ow-button-primary text-sm mb-4 sm:mb-0"
+          ) %>
+    </div>
+  </div>
+  <div id="filters-section" class="<%= "hidden" if params.dig(:q, :status_eq) == nil || params.dig(:q, :registration_method_eq) == nil || params.dig(:q, :decidim_volunteering_institution_id_eq) == nil || params.dig(:q, :created_at_dtgteq) == nil || params.dig(:q, :created_at_dtlteq) == nil %> w-full flex items-center justify-start gap-4 mt-2">
+    <div class="filters__list">
+      <div class="filters__filter row column">
+        <%= form.label :status_eq, t("status", scope: "decidim.volunteering.admin.offers_list.filter_labels") %>
+        <%= form.select :status_eq, status_options, {
+          include_blank: t("all", scope: "decidim.volunteering.admin.offers_list.filter_labels"),
+          label: false
+        }, { disabled: !show_status_filter?, data: { multiple_select: true } } %>
+      </div>
+      <div class="filters__filter row column">
+        <%= form.label :registration_method_eq, t("registration_method", scope: "decidim.volunteering.admin.offers_list.filter_labels") %>
+        <%= form.select :registration_method_eq, registration_method_options, { include_blank: t("all", scope: "decidim.volunteering.admin.offers_list.filter_labels"), label: false }, { data: { multiple_select: true } } %>
+      </div>
+      <% if current_user.admin? %>
+        <div class="filters__filter row column">
+          <%= form.label :decidim_volunteering_institution_id_eq, t("institution", scope: "decidim.volunteering.admin.offers_list.filter_labels") %>
+          <%= form.select :decidim_volunteering_institution_id_eq, institution_options, { include_blank: t("all", scope: "decidim.volunteering.admin.offers_list.filter_labels"), label: false }, { data: { multiple_select: true, multiple_select_filter: true } } %>
+        </div>
+      <% end %>
+      <div class="filters__filter row column">
+        <%= form.datetime_field :created_at_dtgteq,
+                                hide_help: true,
+                                default_time: "00:00",
+                                label: t("created_at_dtgteq", scope: "decidim.volunteering.admin.offers_list.filter_labels"),
+                                data: {
+                                  time_label: t("created_at_dtgteq_time", scope: "decidim.volunteering.admin.offers_list.filter_labels")
+                                }
+        %>
+      </div>
+      <div class="filters__filter row column">
+        <%= form.datetime_field :created_at_dtlteq,
+                                hide_help: true,
+                                default_time: "23:59",
+                                label: t("created_at_dtlteq", scope: "decidim.volunteering.admin.offers_list.filter_labels"),
+                                data: {
+                                  time_label: t("created_at_dtlteq_time", scope: "decidim.volunteering.admin.offers_list.filter_labels")
+                                }
+        %>
+      </div>
+      <button type="submit" class="button button__sm button__secondary h-9">
+        <%= t("common.filters.filter") %>
+      </button>
+    </div>
+  </div>
+<% end %>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const toggleFiltersButton = document.getElementById("filters-toggle-button")
+        const filtersSection = document.getElementById("filters-section")
+        if (toggleFiltersButton) {
+            toggleFiltersButton.addEventListener('click', function () {
+                const isExpanded = toggleFiltersButton.ariaExpanded === 'true';
+                filtersSection.classList.toggle('hidden');
+                toggleFiltersButton.ariaExpanded = (!isExpanded).toString();
+            });
+        }
+    })
+</script>

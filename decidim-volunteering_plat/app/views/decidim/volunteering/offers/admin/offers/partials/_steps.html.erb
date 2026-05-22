@@ -1,0 +1,12 @@
+<div class="steps">
+  <% offer_wizard_steps.each_with_index do |step, index| %>
+    <div class="steps__step<%= index == 0 ? " active current" : nil %>">
+    <span class="steps__counter">
+      <span class="steps__step-index"><%= index + 1 %></span>
+      <span class="steps__total-steps">/<%= offer_wizard_steps.size %></span>
+    </span>
+      <p class="steps__label"><%= step %></p>
+    </div>
+  <% end %>
+  <button data-dialog-open="tutorial_modal" type="button" class="ow-button ow-button-tertiary xl:hidden !p-2"><%= ow_icon "question-mark", class: "w-[20px] h-[20px]" %></button>
+</div>

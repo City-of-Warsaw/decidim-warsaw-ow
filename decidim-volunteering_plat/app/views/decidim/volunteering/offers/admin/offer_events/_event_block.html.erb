@@ -1,0 +1,45 @@
+<div id="<%= id %>" class="event-block block-fields <%= "hidden" if form.object.deleted %>" data-event-registrations-count="<%= form.object.registrations_count %>">
+  <div class="event-block__header">
+    <h4 class="event-block__title">
+      <%= t("offer_events.form.blocks_management.block", scope: "decidim.volunteering.offers.admin") %>
+      <span class="counter">
+        <%= local_assigns.fetch(:index, nil) %>
+      </span>
+    </h4>
+    <div class="event-block__actions">
+      <button type="button" class="ow-link duplicate-block-btn">
+        <%= t("offer_events.form.blocks_management.duplicate_block", scope: "decidim.volunteering.offers.admin") %>
+      </button>
+      <button type="button" class="ow-link remove-block-btn remove-block-trigger">
+        <%= t("offer_events.form.blocks_management.remove_block", scope: "decidim.volunteering.offers.admin") %>
+      </button>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 gap-6">
+    <%= form.hidden_field :virtual_block %>
+    <%= form.hidden_field :deleted %>
+    <%= form.hidden_field :id %>
+    <%= form.hidden_field :registrations_count %>
+
+    <div class="event-block__group row grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div class="col-span-full">
+        <%= form.translated :text_field, :title, label: t("offer_events.form.blocks_management.block_title", scope: "decidim.volunteering.offers.admin"), tabs_id: id %>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 col-span-full gap-6">
+        <div class="event-block__date event-block__start-date">
+          <%= form.datetime_field :start_at, label: t("offer_events.form.blocks_management.block_start_at", scope: "decidim.volunteering.offers.admin"), hide_help: true, placeholder: t("decidim.volunteering.offers.date_input_placeholder"), data: { time_placeholder: t("offer_events.form.block_time_placeholder", scope: "decidim.volunteering.offers.admin") } %>
+          <span class="form-error" data-form-error-on="event_block_overlap">
+            <%= t("activemodel.errors.models.offer_event_block.attributes.start_at.event_block_overlap") %>
+          </span>
+        </div>
+        <div class="event-block__date event-block__end-date">
+          <%= form.datetime_field :end_at, label: t("offer_events.form.blocks_management.block_end_at", scope: "decidim.volunteering.offers.admin"), hide_help: true, placeholder: t("decidim.volunteering.offers.date_input_placeholder"), data: { time_placeholder: t("offer_events.form.block_time_placeholder", scope: "decidim.volunteering.offers.admin") } %>
+          <span class="form-error" data-form-error-on="event_block_overlap">
+            <%= t("activemodel.errors.models.offer_event_block.attributes.start_at.event_block_overlap") %>
+          </span>
+        </div>
+      </div>
+      <%= form.number_field :capacity, min: 1, label: t("offer_events.form.blocks_management.block_capacity", scope: "decidim.volunteering.offers.admin"), placeholder: t("offer_events.form.block_capacity_placeholder", scope: "decidim.volunteering.offers.admin"), data: { validator: "integer positive_number" } %>
+    </div>
+  </div>
+</div>

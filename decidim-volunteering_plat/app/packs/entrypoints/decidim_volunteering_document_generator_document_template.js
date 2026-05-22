@@ -1,0 +1,1 @@
+import 'entrypoints/decidim_volunteering_document_generator_document_template.scss'

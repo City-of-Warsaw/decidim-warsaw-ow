@@ -1,0 +1,11 @@
+<%= render layout: "decidim/shared/filters/collection", locals: { label: t("your_age", scope: "decidim.volunteering.events.filters.age"), id: "age" } do %>
+  <%= form.collection_radio_buttons :age, age_filter_options, :first, :last, radio_group: { class: "grid gap-3" } do |input| %>
+    <%= input.label class: "age_element flex cursor-pointer", data: { filter_name: input.value.to_s } do %>
+      <%= input.radio_button(checked: age_checked?(input.value)) + content_tag(:span, input.text, class: "flex-grow") %>
+      <span class="counter-label">(<span class="counter-value" data-counter-name="<%= input.value.to_s %>"><%= @age_counters[input.value.to_s] %></span>)</span>
+    <% end %>
+  <% end %>
+  <button type="button" id="show-more-btn-ages" class="hidden px-0 ow-link mt-3 lg:mt-4 w-fit" data-show="<%= t("show_more", scope: "decidim.volunteering_plat.filters") %>" data-hide="<%= t("show_less", scope: "decidim.volunteering_plat.filters") %>">
+    <span></span>
+  </button>
+<% end %>

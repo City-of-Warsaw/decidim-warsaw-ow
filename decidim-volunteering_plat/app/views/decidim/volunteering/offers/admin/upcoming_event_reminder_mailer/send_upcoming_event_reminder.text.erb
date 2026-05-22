@@ -1,0 +1,14 @@
+<%= t("greeting", scope: "decidim.volunteering.offers.mailer.upcoming_event_reminder") %>
+
+<% if @is_virtual_block %>
+<%= t("intro_event", 
+      scope: "decidim.volunteering.offers.mailer.upcoming_event_reminder",
+      event_title: translated_attribute(@offer_event.title),
+      offer_title: translated_attribute(@offer.title)) %>
+<% else %>
+<%= t("intro_block", 
+      scope: "decidim.volunteering.offers.mailer.upcoming_event_reminder",
+      block_title: translated_attribute(@offer_event_block.title),
+      event_title: translated_attribute(@offer_event.title),
+      offer_title: translated_attribute(@offer.title)) %>
+<% end %>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= yield(:title) || t('decidim.volunteering.document_generator.pdf_title') %></title>
+  
+  <!-- PDF specific styles -->
+  <style>
+    @page {
+      size: A4;
+      margin: 2cm;
+    }
+    
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 12pt;
+      line-height: 1.4;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      background: white;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      color: #2d3748;
+      margin: 0.5em 0;
+      page-break-after: avoid;
+    }
+    
+    h1 {
+      font-size: 18pt;
+      text-align: center;
+      margin-bottom: 1em;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.5em;
+    }
+    
+    h2 {
+      font-size: 16pt;
+      margin-top: 1em;
+    }
+    
+    h3 {
+      font-size: 14pt;
+      margin-top: 0.8em;
+    }
+    
+    p {
+      margin: 0.5em 0;
+      text-align: justify;
+    }
+    
+    ul, ol {
+      margin: 0.5em 0;
+      padding-left: 2em;
+    }
+    
+    li {
+      margin: 0.3em 0;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1em 0;
+      page-break-inside: avoid;
+    }
+    
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    
+    th {
+      background-color: #f8fafc;
+      font-weight: bold;
+    }
+    
+    .document-header {
+      text-align: center;
+      margin-bottom: 2em;
+      page-break-after: avoid;
+    }
+    
+    .document-footer {
+      margin-top: 2em;
+      font-size: 10pt;
+      color: #666;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1em;
+    }
+    
+    .signature-section {
+      margin-top: 3em;
+      page-break-inside: avoid;
+    }
+    
+    .signature-line {
+      border-bottom: 1px solid #333;
+      width: 200px;
+      margin: 2em 0 0.5em 0;
+      display: inline-block;
+    }
+    
+    .date-place {
+      margin-top: 2em;
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .strong, .bold {
+      font-weight: bold;
+    }
+    
+    .underline {
+      text-decoration: underline;
+    }
+    
+    .center {
+      text-align: center;
+    }
+    
+    .right {
+      text-align: right;
+    }
+    
+    .left {
+      text-align: left;
+    }
+    
+    /* Avoid page breaks inside important elements */
+    .no-break {
+      page-break-inside: avoid;
+    }
+    
+    /* Organization branding */
+    .organization-logo {
+      max-width: 150px;
+      max-height: 80px;
+      margin-bottom: 1em;
+    }
+    
+    .organization-header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 1em;
+      margin-bottom: 2em;
+    }
+    
+    /* Print optimizations */
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      
+      .page-break {
+        page-break-before: always;
+      }
+      
+      .no-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="document-content">
+    <%= yield %>
+  </div>
+  
+  <div class="document-footer no-print">
+    <small>
+      <%= t('decidim.volunteering.document_generator.generated_at') %>: 
+      <%= l(Time.current, format: :long) %>
+    </small>
+  </div>
+</body>
+</html>

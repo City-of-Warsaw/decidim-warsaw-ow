@@ -1,0 +1,73 @@
+---
+pl:
+  decidim:
+    volunteering:
+      admin:
+        export:
+          export_data: "Eksportuj dane"
+          export_selection: "Wybierz eksportowane dane"
+          export_all: "Eksportuj wszystkie dane"
+          export_filtered: "Eksportuj przefiltrowane dane"
+          export_selected: "Eksportuj zaznaczone dane"
+          export_format: "Wybierz format eksportu"
+          csv_format: "CSV"
+          excel_format: "Excel"
+          pdf_format: "PDF"
+          export: "Eksportuj"
+          cancel: "Anuluj"
+          no_items_selected: "Proszę wybrać co najmniej jeden element do eksportu"
+        accepted_volunteers:
+          export:
+            no_data: "Brak danych do eksportu"
+            error: "Wystąpił błąd podczas eksportu danych"
+            invalid_params: "Nieprawidłowe parametry eksportu"
+      accounts:
+        export:
+          first_name: "Imię"
+          last_name: "Nazwisko"
+          email: "E-mail"
+          phone: "Telefon"
+          status: "Status"
+          application_date: "Data zgłoszenia"
+        individual_applications:
+          export:
+            no_data: "Brak danych do eksportu"
+            error: "Wystąpił błąd podczas eksportu danych"
+            invalid_params: "Nieprawidłowe parametry eksportu"
+      event_registrations:
+        export:
+          no_data: "Brak danych do eksportu"
+          error: "Wystąpił błąd podczas eksportu danych"
+          invalid: "Nieprawidłowe parametry eksportu"
+      task_teams:
+        export:
+          no_data: "Brak danych do eksportu"
+          error: "Wystąpił błąd podczas eksportu danych"
+          invalid: "Nieprawidłowe parametry eksportu"
+      events:
+        participants:
+          export:
+            no_data: "Brak uczestników do eksportu"
+            error: "Wystąpił błąd podczas eksportu danych"
+            invalid: "Nieprawidłowe parametry eksportu"
+      offers:
+        admin:
+          offer_surveys:
+            export:
+              no_data: "Brak odpowiedzi do eksportu"
+              error: "Wystąpił błąd podczas eksportu danych"
+              invalid_format: "Nieprawidłowy format eksportu"
+              export_all: "Eksportuj wszystkie odpowiedzi"
+              export_answers_title: "Eksportuj wyniki ankiety"
+              export_format_label: "Format eksportu"
+          offer_survey_answers:
+            export:
+              no_data: "Brak odpowiedzi do eksportu"
+              error: "Wystąpił błąd podczas eksportu danych"
+              invalid_format: "Nieprawidłowy format eksportu"
+              export_all: "Eksportuj wszystkie odpowiedzi"
+              export_single: "Eksportuj odpowiedź"
+            error: "Wystąpił błąd podczas eksportu danych"
+            invalid: "Nieprawidłowe parametry eksportu"
+
+

@@ -1,0 +1,82 @@
+.resource-card {
+    @apply relative rounded border border-neutral-50 bg-white p-4 @container;
+
+    &--link {
+        @apply relative;
+
+        a:not(.resource-card__link-area),
+        button {
+            @apply relative;
+        }
+
+        &:hover {
+            .ow-link {
+                @apply text-primary-400;
+            }
+        }
+    }
+
+    &--neutral {
+        @apply bg-neutral-5;
+    }
+
+    &__column:last-child {
+        @apply col-span-full flex flex-col justify-center gap-4 @2xl:col-auto;
+    }
+
+    &__content {
+        @apply grid gap-6;
+    }
+
+    &__link-area {
+        @apply absolute inset-0 block rounded-[inherit] focus:outline-primary-800 cursor-pointer;
+    }
+
+    &__metadata {
+        @apply grid flex-grow grid-rows-[auto_1fr_auto];
+    }
+
+    &__remaining-join-time {
+        @apply inline-block @2xl:text-center;
+    }
+
+    &__type-image {
+        @apply flex flex-shrink-0 size-[92px] items-center justify-center justify-self-center rounded border border-neutral-50 @xs:justify-self-auto;
+    }
+
+    &__subtitle {
+        @apply inline-block mb-4 text-neutral-400;
+    }
+
+    &__tag {
+        @apply inline-flex;
+    }
+
+    &__tags {
+        @apply flex flex-wrap items-start gap-2;
+    }
+
+    &__time {
+        @apply text-sm @2xl:self-end;
+    }
+
+    &__title {
+        @apply mb-3 h5 text-neutral-800;
+    }
+
+    .badge[href] {
+        @apply z-[5];
+    }
+
+    .details-button {
+        @apply flex-grow text-center isolate outline-offset-4 @2xl:flex-grow-0;
+
+        &:after {
+            @apply content-[''] absolute inset-0;
+        }
+    }
+
+    &.hover-shadow {
+        @apply hover:shadow-[0_0_20px_0_rgba(148,152,185,0.2)] hover:border hover:border-primary-600;
+    }
+}

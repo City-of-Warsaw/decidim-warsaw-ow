@@ -1,0 +1,16 @@
+<p class="email-greeting">
+  <%= t("decidim.volunteering.admin.coordinator_invitation_mailer.greeting") %>
+</p>
+
+<p>
+  <%= t(
+        "decidim.volunteering.admin.coordinator_invitation_mailer.invitation_text",
+        institution_name: @institution_name_translated,
+        invited_by_name: @invitation.invited_by.name
+      ) %>
+</p>
+
+<div class="email-button email-button__cta">
+  <%= link_to t("decidim.volunteering.admin.coordinator_invitation_mailer.registration_link_text"), @registration_url %>
+</div>
+

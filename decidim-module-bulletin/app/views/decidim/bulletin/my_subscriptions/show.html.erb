@@ -1,0 +1,38 @@
+<% add_decidim_page_title(t("title", scope: "decidim.bulletin.my_subscriptions")) %>
+
+<%= render layout: "layouts/decidim/shared/layout_user_profile" do %>
+  <div class="form__wrapper pt-0">
+    <h3 class="heading3"><%= t("title", scope: "decidim.bulletin.my_subscriptions") %></h3>
+    <p class="mb-6"><%= t("explanation", scope: "decidim.bulletin.my_subscriptions") %></p>
+
+    <%= decidim_form_for @form, url: decidim_bulletin.my_subscriptions_path, method: :put, html: { class: "form-defaults" } do |f| %>
+      <div class="form__wrapper pt-0">
+        <div class="row column">
+          <%= f.check_box :newsletter_consent,
+                          id: "newsletter-consent-checkbox",
+                          label: t("newsletter_consent_label", scope: "decidim.bulletin.my_subscriptions"),
+                          label_options: { class: "checkbox-label" } %>
+        </div>
+
+        <div class="form__wrapper-block">
+          <%= f.submit t("save_label", scope: "decidim.bulletin.my_subscriptions"),
+                       id: "newsletter-save-btn",
+                       class: "button button__sm md:button__lg button__secondary mr-auto !ml-0 disabled:opacity-50 disabled:cursor-not-allowed",
+                       disabled: true %>
+        </div>
+      </div>
+    <% end %>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        var checkbox = document.getElementById('newsletter-consent-checkbox');
+        var saveBtn = document.getElementById('newsletter-save-btn');
+        var initialValue = checkbox.checked;
+
+        checkbox.addEventListener('change', function() {
+          saveBtn.disabled = (checkbox.checked === initialValue);
+        });
+      });
+    </script>
+  </div>
+<% end %>

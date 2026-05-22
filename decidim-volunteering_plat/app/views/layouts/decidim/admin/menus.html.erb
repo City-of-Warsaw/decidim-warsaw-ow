@@ -1,0 +1,22 @@
+<% content_for :breadcrumb_context_menu do %>
+  <% if allowed_to? :manage, :menus %>
+    <div class="process-title-content-breadcrumb-container-right">
+      <%= link_to decidim_cms_navigations_admin.menu_settings_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+        <%= icon "settings-4-line", class: "w-4 h-4" %>
+        <span>
+          <%= t("title", scope: "decidim.cms.navigations.admin.menus.menu_settings") %>
+        </span>
+      <% end %>
+      <%= link_to decidim_cms_navigations_admin.new_menu_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+        <%= icon "add-line", class: "w-4 h-4" %>
+        <span>
+          <%= t("actions.new_menu", scope: "decidim.admin") %>
+        </span>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>
+
+<%= render "layouts/decidim/admin/application" do %>
+  <%= yield %>
+<% end %>

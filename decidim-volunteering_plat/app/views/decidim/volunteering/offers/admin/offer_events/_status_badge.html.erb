@@ -1,0 +1,20 @@
+<%
+  case offer_event.status
+  when 'upcoming'
+    badge_class = 'success'
+    status_text = t("statuses.upcoming", scope: "decidim.volunteering.offers.admin.offer_events")
+  when 'in_progress'
+    badge_class = 'warning'
+    status_text = t("statuses.in_progress", scope: "decidim.volunteering.offers.admin.offer_events")
+  when 'finished'
+    badge_class = 'alert'
+    status_text = t("statuses.finished", scope: "decidim.volunteering.offers.admin.offer_events")
+  else
+    badge_class = 'secondary'
+    status_text = offer_event.status
+  end
+%>
+
+<span class="label <%= badge_class %>">
+  <%= status_text %>
+</span>

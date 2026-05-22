@@ -1,0 +1,183 @@
+<% add_decidim_page_title(t("document_generator", scope: "decidim.admin.menu.offer_submenu")) %>
+
+<div class="card" id="document-generator">
+  <div class="item_show__header gap-4 items-center flex-wrap lg:flex-nowrap">
+    <h1 class="h3 item_show__header-title">
+      <%= t("document_generator", scope: "decidim.admin.menu.offer_submenu") %>
+    </h1>
+  </div>
+
+  <p class="disclaimer disclaimer--tertiary mb-6">
+    <%= ow_icon "info", class: "disclaimer__icon" %>
+    <%= t("templates.disclaimer", scope: "decidim.admin.document_generator") %>
+  </p>
+
+  <%= render partial: "navigation_tabs" %>
+
+  <div class="flex flex-wrap gap-x-4 justify-between">
+    <%= render partial: "filters" %>
+
+    <% if @generated_documents&.any? %>
+      <%= render partial: "bulk_actions" %>
+    <% end %>
+  </div>
+
+  <%= render partial: "documents_list" %>
+
+  <%= paginate @generated_documents if respond_to?(:paginate) %>
+</div>
+
+<script>
+    // Bulk selection JavaScript
+    document.addEventListener('DOMContentLoaded', function () {
+        const masterCheckbox = document.getElementById('master-checkbox');
+        const documentCheckboxes = document.querySelectorAll('.document-checkbox');
+        const selectAllCheckbox = document.getElementById('select-all-documents');
+
+        // Master checkbox functionality
+        if (masterCheckbox) {
+            masterCheckbox.addEventListener('change', function () {
+                documentCheckboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+                updateBulkActions();
+            });
+        }
+
+        // Select all checkbox functionality
+        if (selectAllCheckbox) {
+            selectAllCheckbox.addEventListener('change', function () {
+                documentCheckboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+                if (masterCheckbox) {
+                    masterCheckbox.checked = this.checked;
+                }
+                updateBulkActions();
+            });
+        }
+
+        // Individual checkboxes
+        documentCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateBulkActions);
+        });
+
+        function updateBulkActions() {
+            const selectedCheckboxes = document.querySelectorAll('.document-checkbox:checked');
+            const selectedCount = selectedCheckboxes.length;
+            const bulkDownloadLink = document.getElementById('bulk-download-link');
+            const bulkDeleteButton = document.getElementById('bulk-delete-button');
+            const bulkDocumentIds = document.getElementById('bulk-document-ids');
+
+            if (bulkDownloadLink) {
+                if (selectedCount >= 1) {
+                    bulkDownloadLink.classList.remove('hidden')
+
+                    // Update link URL with selected document IDs
+                    const selectedIds = Array.from(selectedCheckboxes).map(cb => cb.value);
+                    let baseUrl = bulkDownloadLink.getAttribute('href').split('?')[0];
+                    const params = selectedIds.map(id => `document_ids[]=${id}`).join('&');
+                    bulkDownloadLink.href = `${baseUrl}?${params}`;
+                } else {
+                    bulkDownloadLink.classList.add('hidden');
+                }
+            }
+
+            if (bulkDeleteButton) {
+                if (selectedCount >= 1) {
+                    bulkDeleteButton.classList.remove('hidden')
+                } else {
+                    bulkDeleteButton.classList.add('hidden');
+                }
+            }
+
+            // Update hidden fields for bulk delete form
+            if (bulkDocumentIds) {
+                bulkDocumentIds.innerHTML = '';
+                const selectedIds = Array.from(selectedCheckboxes).map(cb => cb.value);
+                selectedIds.forEach(id => {
+                    const hiddenField = document.createElement('input');
+                    hiddenField.type = 'hidden';
+                    hiddenField.name = 'document_ids[]';
+                    hiddenField.value = id;
+                    bulkDocumentIds.appendChild(hiddenField);
+                });
+            }
+
+            // Update master checkbox state
+            if (masterCheckbox) {
+                masterCheckbox.checked = selectedCount === documentCheckboxes.length && selectedCount > 0;
+                masterCheckbox.indeterminate = selectedCount > 0 && selectedCount < documentCheckboxes.length;
+            }
+        }
+
+        // Initialize bulk actions visibility
+        updateBulkActions();
+
+        // Filters JavaScript - copied from work cards
+        const toggleFiltersButton = document.getElementById("filters-toggle-button");
+        const filtersSection = document.getElementById("filters-section");
+
+        const statusButton = document.getElementById('status-filter-button');
+        const statusDropdown = document.getElementById('status-filter-dropdown');
+
+        const templateTypeButton = document.getElementById('template-type-filter-button');
+        const templateTypeDropdown = document.getElementById('template-type-filter-dropdown');
+
+        if (toggleFiltersButton) {
+            toggleFiltersButton.addEventListener('click', function () {
+                const isExpanded = toggleFiltersButton.ariaExpanded === 'true';
+                filtersSection.classList.toggle('hidden');
+                toggleFiltersButton.ariaExpanded = (!isExpanded).toString();
+            });
+        }
+
+        if (statusButton) {
+            statusButton.addEventListener('click', function () {
+                statusDropdown.classList.toggle('hidden');
+            });
+        }
+
+        if (templateTypeButton) {
+            templateTypeButton.addEventListener('click', function () {
+                templateTypeDropdown.classList.toggle('hidden');
+            });
+        }
+
+        document.addEventListener('click', function (event) {
+            if (statusButton && !statusButton.contains(event.target) && !statusDropdown.contains(event.target)) {
+                statusDropdown.classList.add('hidden');
+            }
+            if (templateTypeButton && !templateTypeButton.contains(event.target) && !templateTypeDropdown.contains(
+                    event.target)) {
+                templateTypeDropdown.classList.add('hidden');
+            }
+        });
+    });
+</script>
+
+<style>
+    .search {
+        @apply hidden lg:block;
+
+        &:focus-within {
+            @apply outline outline-[2px] outline-neutral-800;
+        }
+
+        button[type=submit] {
+            @apply after:content-[''] bg-tertiary-600 ltr:right-0 rtl:left-0 top-0 p-2 rounded-r-[inherit] w-[51px] h-[51px] flex items-center justify-center text-2xl overflow-hidden;
+
+            &:after {
+                @apply absolute inset-0 z-[-1];
+            }
+        }
+
+        form {
+            @apply bg-neutral-25 isolate;
+        }
+
+        input[type=text] {
+            @apply h-[51px] outline-none;
+        }
+    }
+</style>

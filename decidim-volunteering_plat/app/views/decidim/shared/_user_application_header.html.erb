@@ -1,0 +1,38 @@
+<div class="container flex justify-between items-center px-8 py-6 border border-neutral-50 rounded">
+  <div class="flex flex-col items-start justify-start gap-4">
+    <h1 class="text-2xl"><%= translated_attribute(application.offer.title) %></h1>
+    <div class="flex flex-wrap gap-4 items-center">
+      <% if application.individual_application? %>
+        <% if application.completed? %>
+          <p class="px-2 py-1 bg-neutral-50 text-sm text-neutral-600 w-fit font-bold rounded mb-2 uppercase"><%= t("completed", scope: "decidim.volunteering.offers.user_applications.statuses") %></p>
+        <% else %>
+          <% if application.application_status == 'awaiting' %>
+            <p class="px-2 py-1 bg-warning-50 text-sm text-[#A75A01] w-fit font-bold rounded uppercase"><%= t("awaiting", scope: "decidim.volunteering.offers.user_applications.statuses") %></p>
+          <% end %>
+          <% if application.application_status == 'rejected' %>
+            <p class="px-2 py-1 bg-error-100 text-sm text-[#BD0000] w-fit font-bold rounded uppercase"><%= t("rejected", scope: "decidim.volunteering.offers.user_applications.statuses") %></p>
+          <% end %>
+          <% if application.application_status == 'accepted' %>
+            <p class="px-2 py-1 bg-success-50 text-sm text-[#217875] w-fit font-bold rounded uppercase"><%= t("accepted", scope: "decidim.volunteering.offers.user_applications.statuses") %></p>
+          <% end %>
+          <% if application.application_status == 'resignation' %>
+            <p class="px-2 py-1 bg-neutral-50 text-sm text-neutral-600 w-fit font-bold rounded uppercase"><%= t("resignation", scope: "decidim.volunteering.offers.user_applications.statuses") %></p>
+          <% end %>
+          <% if application.application_status == 'in_recruitment' %>
+            <p class="px-2 py-1 bg-primary-50 text-sm text-primary-800 w-fit font-bold rounded uppercase"><%= t("in_recruitment", scope: "decidim.volunteering.offers.user_applications.statuses") %></p>
+          <% end %>
+        <% end %>
+      <% else %>
+        <p class="inline text-[#71717A] text-xs"><%= t("processed_outside", scope: "decidim.volunteering.offers.user_applications") %></p>
+      <% end %>
+      <%= link_to decidim_volunteering_institutions.institution_path(application.offer.institution), class: "text-primary-800 underline font-medium" do %>
+        <%= application.offer.institution.name %>
+      <% end %>
+    </div>
+  </div>
+  <div class="w-20 h-20 flex-shrink-0 rounded border border-neutral-50 bg-neutral-100 flex items-center justify-center">
+    <% if application.offer.institution.attached_uploader(:logo).present? %>
+      <%= image_tag application.offer.institution.attached_uploader(:logo).variant_url(:profile).presence || "", alt: "", class: "ow-logo-img" %>
+    <% end %>
+  </div>
+</div>

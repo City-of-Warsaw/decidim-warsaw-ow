@@ -1,0 +1,17 @@
+<% add_decidim_page_title(t("new_knowledge_creating", scope: "decidim.admin.knowledge")) %>
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t ".title" %>
+  </h1>
+</div>
+<% @faq_value = @faq ? @faq : params&.dig(:knowledge_base, :faq) %>
+<div class="form__wrapper">
+  <%= decidim_form_for(@form, url: knowledge_index_path, html: { class: "ow-form form-defaults form new_area_type" }) do |form| %>
+    <%= render partial: "form", object: form, locals: { faq: @faq_value } %>
+    <div class="item__edit-sticky">
+      <div class="item__edit-sticky-container">
+        <%= form.submit t(".create"), class: "button button__sm button__secondary" %>
+      </div>
+    </div>
+  <% end %>
+</div>

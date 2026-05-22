@@ -1,0 +1,61 @@
+<div class="card" data-component="accordion" id="accordion-gallery">
+  <div class="card-divider">
+    <button class="card-divider-button" data-open="true" data-controls="panel-gallery" type="button">
+      <%= icon "arrow-right-s-line" %>
+      <h2 class="card-title" id="duration">
+        <%= t("gallery", scope: "decidim.admin.events.form") %>
+      </h2>
+    </button>
+  </div>
+
+  <div id="panel-gallery" class="card-section">
+    <div class="row column">
+      <p class="text-neutral-600"><%= t("decidim.admin.events.form.gallery_information") %></p>
+      <div class="my-4 bg-tertiary-800 bg-opacity-10 text-neutral-600 p-2 max-w-[616px]">
+        <p><%= t("decidim.volunteering.offers.gallery_info", extensions: Decidim.organization_settings(current_organization).upload_allowed_file_extensions.join(", ").upcase) %></p>
+      </div>
+      <div>
+        <fieldset>
+          <%= form.attachment :photos,
+                              multiple: true,
+                              files_limit: 3,
+                              label: false,
+                              button_label: t("decidim.admin.shared.gallery.add_images"),
+                              button_edit_label: t("decidim.admin.shared.gallery.edit_images"),
+                              button_class: "button button__sm button__transparent-secondary",
+                              help_i18n_scope: "decidim.forms.file_help.image" %>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-component="accordion" id="accordion-attachments">
+  <div class="card-divider">
+    <button class="card-divider-button" data-open="true" data-controls="panel-attachments" type="button">
+      <%= icon "arrow-right-s-line" %>
+      <h2 class="card-title" id="duration">
+        <%= t("attachments", scope: "decidim.admin.events.form") %>
+      </h2>
+    </button>
+  </div>
+
+  <div id="panel-attachments" class="card-section">
+    <div class="row column">
+      <p class="text-neutral-600"><%= t("decidim.admin.events.form.attachments_information") %></p>
+      <div class="my-4 bg-tertiary-800 bg-opacity-10 text-neutral-600 p-2 max-w-[616px]">
+        <p><%= t("decidim.volunteering.offers.downloadable_info", extensions: Decidim.organization_settings(current_organization).upload_allowed_file_extensions.join(", ").upcase) %></p>
+      </div>
+      <fieldset>
+        <%= form.attachment :documents,
+                            multiple: true,
+                            files_limit: 3,
+                            label: false,
+                            button_label: t("add_attachments", scope: "decidim.volunteering.events.admin.event.form"),
+                            button_edit_label: t("edit_attachments", scope: "decidim.volunteering.events.admin.event.form"),
+                            button_class: "button button__sm button__transparent-secondary",
+                            help_i18n_scope: "file_help.document", scope: "decidim.volunteering.events.admin.event.form" %>
+      </fieldset>
+    </div>
+  </div>
+</div>

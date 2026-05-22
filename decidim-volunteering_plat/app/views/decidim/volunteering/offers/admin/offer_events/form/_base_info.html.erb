@@ -1,0 +1,40 @@
+<section class="max-w-[740px]">
+  <h2 class="h5 text-primary-800 font-medium mb-8"><%= t("offer_events.form.base_info", scope: "decidim.volunteering.offers.admin") %></h2>
+  <div class="row">
+    <div class="columns">
+      <%= form.translated :text_field, :title, label: t("offer_events.form.title", scope: "decidim.volunteering.offers.admin"), required: true %>
+    </div>
+  </div>
+  <div class="row">
+    <p class="font-medium mb-4"><%= t("offer_events.form.event_date", scope: "decidim.volunteering.offers.admin") %></p>
+    <div class="grid gap-4 grid-cols-1 sm:grid-cols-2">
+      <div class="columns">
+        <%= form.date_field :start_date, label: t("offer_events.form.start_date", scope: "decidim.volunteering.offers.admin"), class: "icon-start", placeholder: t("decidim.volunteering.offers.date_input_placeholder"), hide_help: true %>
+      </div>
+      <div class="columns">
+        <%= form.date_field :end_date, label: t("offer_events.form.end_date", scope: "decidim.volunteering.offers.admin"), class: "icon-start", placeholder: t("decidim.volunteering.offers.date_input_placeholder"), hide_help: true %>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="columns">
+      <%= form.text_field :place, label: t("offer_events.form.place", scope: "decidim.volunteering.offers.admin") %>
+    </div>
+  </div>
+  <div class="row">
+    <div class="columns">
+      <%= form.translated :text_area, :description, rows: 6, label: t("offer_events.form.description", scope: "decidim.volunteering.offers.admin"), required: true %>
+    </div>
+  </div>
+  <div class="row">
+    <p class="font-medium mb-4"><%= t("offer_events.form.signup_period", scope: "decidim.volunteering.offers.admin") %></p>
+    <div class="grid gap-4 grid-cols-1 md:grid-cols-2 gap-y-4">
+      <div>
+        <%= form.date_field :sign_up_start_date, label: t("offer_events.form.sign_up_start_date", scope: "decidim.volunteering.offers.admin"), placeholder: t("decidim.volunteering.offers.date_input_placeholder"), hide_help: true %>
+      </div>
+      <div>
+        <%= form.date_field :sign_up_end_date, label: t("offer_events.form.sign_up_end_date", scope: "decidim.volunteering.offers.admin"), placeholder: t("decidim.volunteering.offers.date_input_placeholder"), hide_help: true %>
+      </div>
+    </div>
+  </div>
+</section>

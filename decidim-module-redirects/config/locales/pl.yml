@@ -1,0 +1,57 @@
+---
+pl:
+    activemodel:
+        attributes:
+            redirection:
+                external: Zewnętrzny
+                parameters: Parametry
+                path: Ścieżka
+                priority: Priorytet
+                target: Cel
+        errors:
+            models:
+                redirection:
+                    attributes:
+                        parameters:
+                            invalid_format_parameters: 'Nieprawidłowe parametry; format musi być jak "klucz=wartość&klucz2=wartość2"'
+                        path:
+                            invalid_format: 'Nieprawidłowy format ścieżki; musi zaczynać się od ukośnika (/) i spełniać zasady formatowania ścieżek URL'
+                        target:
+                            invalid_format_local: 'Nieprawidłowy format lokalnego celu; musi zaczynać się od ukośnika (/) i spełniać zasady formatowania ścieżek URL'
+                            invalid_format_external: 'Nieprawidłowy format zewnętrznego celu; musi być pełnym adresem URL, np. "https://www.decidim.org/blog"'
+    decidim:
+        redirects:
+            admin:
+                actions:
+                    back: Powrót
+                    cancel: Anuluj
+                    new_redirection: Nowe przekierowanie
+                models:
+                    redirections:
+                        fields:
+                            path: Ścieżka
+                            priority: Priorytet
+                            target: Cel
+                redirections:
+                    create:
+                        error: Błąd podczas tworzenia przekierowania.
+                        success: Przekierowanie zostało pomyślnie utworzone.
+                    destroy:
+                        success: Przekierowanie zostało pomyślnie usunięte.
+                    edit:
+                        save: Zapisz
+                        title: Przekierowanie
+                    form:
+                        title: Przekierowanie
+                    index:
+                        no_records_html: <p>Brak dostępnych przekierowań.</p> <p>Rozpocznij od dodania przekierowania za pomocą przycisku "<a href="%{button_link}">%{button_name}</a>".</p>
+                    new:
+                        create: Utwórz
+                        title: Przekierowanie
+                    update:
+                        error: Błąd podczas aktualizacji przekierowania.
+                        success: Przekierowanie zostało pomyślnie zaktualizowane.
+                titles:
+                    redirections: Przekierowania
+            menu:
+                redirects: Przekierowania

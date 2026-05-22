@@ -1,0 +1,22 @@
+# the following adds a rule for all bots to not index any page that contains a profile or search
+User-agent: *
+Disallow: /session/
+Disallow: /login
+Disallow: /logout
+Disallow: /register
+Disallow: /password/
+Disallow: /confirmations/
+Disallow: /decidim_*
+Disallow: /search
+Disallow: /api
+Disallow: /rejestracja
+Disallow: /subskrypcja-ofert
+
+Disallow: /*?page=
+Disallow: /*?per_page=
+Disallow: /*?filter=
+Disallow: /*?order=
+Disallow: /*?locale=
+
+# Sitemap location
+Sitemap: <%= @host %>/sitemap.xml

@@ -1,0 +1,7 @@
+<p class="email-greeting">
+  <%= t("decidim.volunteering.messaging.mailer.unread_messages_digest.greeting") %>
+</p>
+
+<p>
+  <%= t("decidim.volunteering.messaging.mailer.unread_messages_digest.intro", count: @unread_count).html_safe %>
+</p>

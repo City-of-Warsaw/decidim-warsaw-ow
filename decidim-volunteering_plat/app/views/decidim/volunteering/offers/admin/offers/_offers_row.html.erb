@@ -1,0 +1,190 @@
+<tr>
+  <td class="font-medium">
+    <%= link_to(translated_attribute(offer_display_title(offer)), details_offer_path(offer)) %>
+  </td>
+  <% if current_user.admin? %>
+    <td><%= offer.institution.display_name %></td>
+  <% end %>
+  <td class="table-list__date">
+    <%= l(offer.created_at, format: :short) %>
+  </td>
+  <td class="table-list__date">
+    <% end_date = offer_display_visibility_end_date(offer) %>
+    <%= end_date.present? ? l(end_date, format: :short) : offer_display_value(offer, nil) %>
+  </td>
+  <td>
+    <% recipients = offer_display_recipients(offer) %>
+    <% if recipients[0] == "individuals" %>
+      <%= t("individual_offer", scope: "decidim.volunteering.admin.offers_list") %>
+    <% else %>
+      <%= t("group_offer", scope: "decidim.volunteering.admin.offers_list") %>
+    <% end %>
+  </td>
+  <td>
+    <%= t(offer_display_registration_method(offer), scope: "decidim.volunteering.admin.offers_list") %>
+  </td>
+  <td>
+    <%= offer.visits %>
+  </td>
+  <td>
+    <%= cell "decidim/volunteering/offers/offer_status", offer %>
+  </td>
+  <td class="table-list__actions" id="offer-<%= offer.id %>">
+    <div class="table-list__actions__wrapper">
+      <%= icon_with_tooltip "question-line", t(offer.status, scope: "decidim.volunteering.admin.offers_list.tooltips"), class: "w-3.5 h-3.5 ml-1" %>
+      <div class="table-list__dropdown" data-dropdown>
+        <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= offer.id %>" aria-haspopup="true" aria-expanded="false">
+          <%= t("more", scope: "decidim.volunteering.admin.offers_list.actions") %>
+        </button>
+        <div class="dropdown-pane" id="actions-dropdown-<%= offer.id %>" data-dropdown data-auto-focus="true">
+          <ul class="menu">
+            <% available_actions_for(offer).each do |action| %>
+              <% if ["archive_offer"].include? action[0] %>
+                <li>
+                  <%= link_to(archive_offer_path(offer),
+                              method: :put,
+                              data: {
+                                confirm: t("actions.confirm_archive_message", scope: "decidim.volunteering.offers.admin", name: t("models.offer.name", scope: "decidim.volunteering.offers.admin")),
+                                "confirm-dialog-title": t("actions.confirm_archive", scope: "decidim.volunteering.offers.admin"),
+                                "confirm-ok-label": t("actions.confirm_archive_confirm_button", scope: "decidim.volunteering.offers.admin")
+                              }) do %>
+                    <%= ow_icon "not-allowed", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% elsif offer.individual_offer? && ["manage_volunteers"].member?(action[0]) %>
+                <li>
+                  <%= link_to(offer_accepted_volunteers_path(offer_id: offer.id)) do %>
+                    <%= ow_icon "user-edit", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% elsif ["go_to_applications"].include? action[0] %>
+                <li>
+                  <% recipients = offer_display_recipients(offer) %>
+                  <% if recipients[0] == "individuals" %>
+                    <%= link_to(offer_individual_applications_path(offer)) do %>
+                      <%= ow_icon "user-check", class: "w-[16px] h-[16px] mr-2" %>
+                      <%= action[1] %>
+                    <% end %>
+                  <% else %>
+                    <%= link_to(offer_group_applications_path(offer)) do %>
+                      <%= ow_icon "user-check", class: "w-[16px] h-[16px] mr-2" %>
+                      <%= action[1] %>
+                    <% end %>
+                  <% end %>
+                </li>
+                <li class="separator"></li>
+              <% elsif ["show_offer_details"].include? action[0] %>
+                <li>
+                  <%= link_to(details_offer_path(offer)) do %>
+                    <%= ow_icon "info", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% elsif ["edit_offer", "edit_published_offer"].include? action[0] %>
+                <li>
+                  <%= link_to(edit_offer_path(offer)) do %>
+                    <%= ow_icon "pencil", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% elsif ["request_changes"].include? action[0] %>
+                <li>
+                  <%= link_to("#", data: { dialog_open: "offer-request-changes-modal-#{offer.id}" }) do %>
+                    <%= ow_icon "pencil", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% elsif ["withdraw_verification"].include? action[0] %>
+                <li>
+                  <%= link_to(withdraw_verification_offer_path(offer), method: :put, data: { confirm: t("actions.confirm_withdraw", scope: "decidim.volunteering.offers.admin", name: t("models.offer.name", scope: "decidim.volunteering.offers.admin")) }) do %>
+                    <%= ow_icon "pencil", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% elsif ["duplicate_offer"].include? action[0] %>
+                <li>
+                  <%= link_to(clone_offer_path(offer),
+                            method: :get,
+                            data: {
+                              confirm: t("actions.confirm_clone_message", scope: "decidim.volunteering.offers.admin"),
+                              "confirm-dialog-title": t("actions.confirm_clone", scope: "decidim.volunteering.offers.admin"),
+                              "confirm-ok-label": t("actions.confirm_clone_confirm_button", scope: "decidim.volunteering.offers.admin")
+                            }) do %>
+                    <%= ow_icon "duplicate", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% elsif ["preview_offer"].include? action[0] %>
+                <li>
+                  <%= link_to(decidim_volunteering_offers.offer_path(offer), target: "_blank", data: { "external-link": false }) do %>
+                    <%= ow_icon "eye", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% elsif ["copy_offer_link"].include? action[0] %>
+                <li>
+                  <%= link_to("javascript:void(0)", data: {
+                    "clipboard-copy" => "#offer-#{offer.id}",
+                    "clipboard-content" => request.base_url + decidim_volunteering_offers.offer_path(offer),
+                    "clipboard-copy-label" => t("copied", scope: "decidim.admin.repository.files.actions.copy_link"),
+                    "clipboard-copy-message" => t("copy_message", scope: "decidim.admin.repository.files.actions.copy_link") }
+                      ) do %>
+                    <%= ow_icon "copy-link", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% elsif ["expire_offer"].include? action[0] %>
+                <li>
+                  <%= link_to(expire_offer_path(offer), method: :put,
+                              data: {
+                                confirm: t("actions.confirm_expire_message", scope: "decidim.volunteering.offers.admin"),
+                                "confirm-dialog-title": t("actions.confirm_expire", scope: "decidim.volunteering.offers.admin"),
+                                "confirm-ok-label": t("actions.confirm_expire_confirm_button", scope: "decidim.volunteering.offers.admin")
+                              }) do %>
+                    <%= ow_icon "not-allowed", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% elsif ["publish_again"].include? action[0] %>
+                <li>
+                  <%= link_to(edit_expired_offer_path(offer)) do %>
+                    <%= ow_icon "ongoing", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% elsif ["delete_offer"].include? action[0] %>
+                <li>
+                  <% if controller_name == "offers_deleted" %>
+                    <%# Hard delete deleted offers %>
+                    <%= link_to(destroy_deleted_offer_path(offer), method: :delete, data: { confirm: t("actions.confirm_permanent_destroy", scope: "decidim.volunteering.offers.admin", name: translated_attribute(offer.title)) }) do %>
+                      <%= ow_icon "trash", class: "w-[16px] h-[16px] mr-2" %>
+                      <%= t("actions.permanently_delete", scope: "decidim.volunteering.offers.admin") %>
+                    <% end %>
+                  <% else %>
+                    <%# Soft delete for active offers %>
+                    <%= link_to(delete_offer_path(offer), method: :delete, data: { confirm: t("actions.confirm_destroy", scope: "decidim.volunteering.offers.admin", name: translated_attribute(offer.title)) }) do %>
+                      <%= ow_icon "trash", class: "w-[16px] h-[16px] mr-2" %>
+                      <%= action[1] %>
+                    <% end %>
+                  <% end %>
+                </li>
+              <% elsif ["delete_draft_offer"].include? action[0] %>
+                <li>
+                  <%# Hard delete for draft offers - they are completely removed %>
+                  <%= link_to(destroy_draft_offer_path(offer), method: :delete, data: { confirm: t("actions.confirm_delete_draft", scope: "decidim.volunteering.offers.admin", name: translated_attribute(offer.title)) }) do %>
+                    <%= ow_icon "trash", class: "w-[16px] h-[16px] mr-2" %>
+                    <%= action[1] %>
+                  <% end %>
+                </li>
+              <% end %>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </td>
+</tr>
+
+<%= render "decidim/volunteering/offers/admin/offers/partials/offer_request_changes_modal", offer: offer %>

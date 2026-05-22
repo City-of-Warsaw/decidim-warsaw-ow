@@ -1,0 +1,494 @@
+---
+pl:
+  decidim:
+    volunteering:
+      document_generator:
+        admin_log:
+          document_template:
+            create: "Szablon dokumentu %{resource_name} został utworzony przez %{user_name}"
+            delete: "Szablon dokumentu %{resource_name} został usunięty przez %{user_name}"
+            update: "Szablon dokumentu %{resource_name} został zaktualizowany przez %{user_name}"
+        unknown_user: "Nieznany użytkownik"
+        unknown_recipient: "Nieznany odbiorca"
+        download_pdf: "Pobierz PDF"
+        generating_pdf: "Generowanie PDF..."
+        pdf_error: "Błąd podczas generowania PDF. Spróbuj ponownie."
+        pdf_title: "Dokument PDF"
+        generated_at: "Wygenerowano"
+        print_document: "Drukuj dokument"
+        document_generation:
+          form:
+            errors:
+              expiry_date_must_be_in_future: "Data wygaśnięcia nie może być wcześniejsza niż bieżąca."
+        admin:
+          templates:
+            administrator: "Dodany przez administratora"
+            institution: "Prywatny"
+            create:
+              success: "Szablon został pomyślnie utworzony."
+              error: "Wystąpił błąd podczas tworzenia szablonu."
+            update:
+              success: "Szablon został pomyślnie zaktualizowany."
+              error: "Wystąpił błąd podczas aktualizacji szablonu."
+              confirm: "Uwaga! Edycja tego szablonu utworzy nową wersję. Wszystkie dokumenty wygenerowane dla poprzedniej wersji szablonu powinny być ręcznie usunięte i ponownie wygenerowane dla nowej wersji szablonu, jeżeli jest to potrzebne. Czy chcesz kontynuować?"
+            destroy:
+              success: "Szablon został pomyślnie usunięty."
+              error: "Wystąpił błąd podczas usuwania szablonu."
+              confirm: "Czy na pewno chcesz usunąć ten szablon?"
+            duplicate:
+              title: "Duplikuj szablon"
+              create: "Utwórz kopię"
+              success: "Szablon został pomyślnie zduplikowany."
+              error: "Wystąpił błąd podczas duplikowania szablonu."
+            index:
+              title: "Szablony"
+              new_template: "Nowy szablon"
+              template_type: "Typ szablonu"
+              template_scope: "Zakres szablonu"
+              global: "Globalny"
+              offer_specific: "Dla konkretnej oferty"
+              all: "Wszystkie"
+              filters: "Filtry"
+              search: "Szukaj"
+              search_by_name: "Szukaj po nazwie"
+              search_placeholder: "Wpisz nazwę szablonu..."
+              name: "Nazwa"
+              type: "Typ"
+              scope: "Zakres"
+              created_at: "Data utworzenia"
+              actions: "Akcje"
+              no_templates: "Brak dostępnych szablonów"
+              tabs:
+                templates: "Szablony"
+                generated_documents: "Wygenerowane dokumenty"
+            empty: "Brak dostępnych szablonów"
+            actions:
+              preview: "Podgląd"
+              preview_pdf: "Przykładowy PDF"
+              duplicate: "Duplikuj"
+              edit: "Edytuj"
+              delete: "Usuń"
+              confirm_delete: "Czy na pewno chcesz usunąć ten szablon?"
+            table:
+              name: "Nazwa"
+              type: "Typ"
+              scope: "Zakres"
+              added_by: "Dodany przez"
+              date_added: "Data dodania"
+              actions: "Akcje"
+            show:
+              title: "Podgląd szablonu"
+              preview: "Podgląd"
+              edit: "Edytuj"
+              duplicate: "Duplikuj"
+              delete: "Usuń"
+              back: "Powrót do listy"
+              template_info: "Informacje o szablonie"
+              offer_info: "Informacje o ofercie"
+              global_template: "Szablon globalny"
+              offer_specific_template: "Szablon dla oferty: %{offer_title}"
+            new:
+              title: "Nowy szablon dokumentu"
+              create: "Utwórz szablon"
+              cancel: "Anuluj"
+            edit:
+              title: "Edytuj szablon"
+              update: "Zaktualizuj szablon"
+              cancel: "Anuluj"
+            form:
+              general_info: "Informacje ogólne"
+              name: "Nazwa szablonu"
+              name_help: "Nazwa szablonu (wymagana)"
+              description: "Opis"
+              description_help: "Opcjonalny opis szablonu"
+              template_type: "Typ szablonu"
+              template_type_help: "Wybierz typ dokumentu"
+              offer: "Oferta (opcjonalne)"
+              offer_help: "Wybierz ofertę jeśli szablon ma być dostępny tylko dla tej oferty"
+              select_offer: "-- Wybierz ofertę --"
+              global_template: "Szablon globalny (dostępny dla wszystkich)"
+              content: "Treść szablonu"
+              content_help: "Treść szablonu z możliwością użycia zmiennych"
+              variables_info: "Dostępne zmienne"
+              available_variables: "Możesz użyć następujących znaczników w szablonie:"
+              placeholders_info: "Dostępne znaczniki do użycia w szablonie:"
+              test_template: "Testowanie szablonu"
+              test_template_info: "Sprawdź jak będzie wyglądał dokument z przykładowymi danymi"
+              generate_sample_pdf: "Pobierz dokument testowy"
+              no_content_error: "Wprowadź treść szablonu przed wygenerowaniem podglądu"
+              no_name_error: "Wprowadź nazwę szablonu przed wygenerowaniem podglądu"
+            preview_pdf:
+              error: "Błąd podczas generowania przykładowego PDF"
+              no_content: "Brak treści szablonu do wygenerowania podglądu"
+          generated_documents:
+            index:
+              title: "Wygenerowane dokumenty"
+              document_name: "Nazwa dokumentu"
+              template: "Szablon"
+              generated_by: "Wygenerowany przez"
+              generated_at: "Data wygenerowania"
+              status: "Status"
+              actions: "Akcje"
+              no_documents: "Brak wygenerowanych dokumentów"
+              filters: "Filtry"
+              status_filter: "Status"
+              template_filter: "Szablon"
+              all: "Wszystkie"
+            show:
+              title: "Wygenerowany dokument"
+              download: "Pobierz"
+              back: "Powrót do listy"
+              document_info: "Informacje o dokumencie"
+              template_used: "Użyty szablon"
+              generated_by: "Wygenerowany przez"
+              generated_at: "Data wygenerowania"
+            statuses:
+              pending: "Oczekujący"
+              generated: "Wygenerowany"
+              failed: "Błąd"
+              downloading: "Pobieranie"
+        menu:
+          document_generator: "Generator dokumentów"
+          templates: "Dostępne szablony"
+          generated_documents: "Wygenerowane dokumenty"
+          admin_templates: "Szablony Dokumentów"
+          document_template:
+            name: "Szablon dokumentu"
+            fields:
+              name: "Nazwa"
+              description: "Opis"
+              template_type: "Typ"
+              content: "Treść"
+              offer: "Oferta"
+              scope: "Zakres"
+            types:
+              certificate: "Certyfikat"
+              confirmation: "Potwierdzenie"
+              invitation: "Zaproszenie"
+              report: "Raport"
+            scopes:
+              global: "Globalny"
+              offer_specific: "Specyficzny dla oferty"
+          generated_document:
+            name: "Wygenerowany dokument"
+            fields:
+              document_name: "Nazwa dokumentu"
+              template: "Szablon"
+              generated_by: "Wygenerowany przez"
+              status: "Status"
+            apply: "Zastosuj"
+          actions:
+            preview: "Podgląd"
+            edit: "Edytuj"
+            duplicate: "Duplikuj"
+            delete: "Usuń"
+            confirm_delete: "Czy na pewno chcesz usunąć ten szablon?"
+          preview:
+            title: "Podgląd szablonu"
+            subtitle: "Nieedytowalny podgląd z widocznymi znacznikami"
+            note: "To jest podgląd szablonu. Znaczniki wyróżnione kolorem zostaną zastąpione rzeczywistymi danymi podczas generowania dokumentów."
+          placeholders:
+            full_name: "Imię i nazwisko wolontariusza"
+            pesel: "Numer PESEL wolontariusza"
+            address: "Adres zamieszkania wolontariusza"
+            birth_date: "Data urodzenia wolontariusza"
+            phone: "Numer telefonu wolontariusza"
+            email: "Adres email wolontariusza"
+            position: "Aktualne stanowisko wolontariusza"
+            hours_count: "Liczba godzin zrealizowanych przez wolontariusza"
+            engagement_dates: "Przedział dat w których wolontariusz wykonywał pracę"
+            missing_data:
+              full_name: "Brak danych imienia i nazwiska"
+              pesel: "Brak danych PESEL"
+              address: "Brak danych adresowych"
+              birth_date: "Brak daty urodzenia"
+              phone: "Brak numeru telefonu"
+              email: "Brak adresu email"
+              unknown_placeholder: "Nieznany znacznik"
+              error_prefix: "Błąd"
+              no_offer: "Brak oferty"
+              no_positions: "Brak przypisanych stanowisk"
+              no_accepted_applications: "Brak zaakceptowanych aplikacji"
+              position_read_error: "Błąd odczytu stanowisk"
+              no_approved_work_cards: "Brak zatwierdzonych kart pracy"
+              work_hours_unit: "godzin"
+          create:
+            success: "Szablon dokumentu został pomyślnie utworzony"
+            error: "Nie udało się utworzyć szablonu dokumentu"
+          update:
+            success: "Szablon dokumentu został pomyślnie zaktualizowany"
+            error: "Nie udało się zaktualizować szablonu dokumentu"
+          destroy:
+            success: "Szablon dokumentu został pomyślnie usunięty"
+            error: "Nie udało się usunąć szablonu dokumentu"
+          duplicate:
+            success: "Szablon dokumentu został pomyślnie zduplikowany"
+            error: "Nie udało się zduplikować szablonu dokumentu"
+        generated_documents:
+          table:
+            template_name: "Nazwa szablonu"
+            type: "Typ"
+            generated_by: "Wygenerowany przez"
+            generated_at: "Data wygenerowania"
+            status: "Status"
+            file_size: "Rozmiar pliku"
+            actions: "Akcje"
+          empty: "Brak wygenerowanych dokumentów"
+          filters:
+            status: "Status"
+            template_type: "Typ szablonu"
+            all_statuses: "Wszystkie statusy"
+            all_types: "Wszystkie typy"
+            ready: "Gotowy"
+            generating: "Generowanie"
+            failed: "Niepowodzenie"
+            own: "Własne"
+            city_provided: "Udostępnione przez Urząd Miasta"
+            apply: "Zastosuj"
+          statuses:
+            ready: "Gotowy"
+            generating: "Generowanie"
+            failed: "Niepowodzenie"
+          actions:
+            download: "Pobierz"
+            delete: "Usuń"
+            confirm_delete: "Czy na pewno chcesz usunąć ten dokument?"
+          show:
+            no_file: "Plik dokumentu nie jest dostępny"
+          destroy:
+            success: "Dokument został pomyślnie usunięty"
+            error: "Nie udało się usunąć dokumentu"
+        actions:
+          new_template: "Dodaj szablon"
+          cancel: "Anuluj"
+          back: "Powrót"
+        templates:
+          provided_by_administrator: "Udostępniony przez Urząd Miasta"
+          institution: "Prywatny"
+        models:
+          placeholders:
+            missing_data:
+              work_hours_unit: "godzin"
+    admin:
+      menu:
+        document_generator: "Generator dokumentów"
+        document_generator_submenu:
+          generated_documents: "Wygenerowane dokumenty"
+      document_generator:
+        document_generation:
+          models:
+            fields:
+              first_name: Imię
+              last_name: Nazwisko
+              status: Status
+          new:
+            title: Wygeneruj dokumenty
+            selected_template: Wybrany szablon
+          form:
+            all_accepted: Wygeneruj dla wszystkich przyjętych wolontariuszy
+            all_rejected: Wygeneruj dla wszystkich odrzuconych wolontariuszy
+            all_within_positions: Wygeneruj dla wszystkich wolontariuszy w ramach stanowisk
+            all_within_task_teams: Wygeneruj dla wszystkich wolontariuszy w ramach zespołów zadaniowych
+            selected_volunteers: Wygeneruj dla wybranych wolontariuszy
+            recipients: Odbiorcy
+            task_teams: "Zespoły zadaniowe"
+            volunteers: "wolontariuszy"
+            positions: "Stanowiska"
+            individuals: "Indywidualni wolontariusze"
+            search_volunteers: "Szukaj wolontariuszy"
+            document_settings: "Ustawienia dokumentu"
+            expiry_date: "Data ważności"
+            expiry_date_placeholder: "Wybierz datę ważności"
+            positions_placeholder: Wybierz stanowiska
+            task_teams_placeholder: Wybierz zespoły zadaniowe
+            expiry_date_help: "Po tym czasie dokument zostanie oznaczony na liście organizatora jako po terminie."
+            visible_to_volunteers: "Widoczność dla wolontariuszy"
+            visible_to_volunteers_radio_false_additional_text: (Zapisuje dokumenty jako robocze)
+            visible_to_volunteers_help: "Wolontariuszom zostaną udostępnione dokumenty w formacie PDF."
+            generate: Wygeneruj
+            generating: "Generowanie dokumentu"
+            cancel: "Anuluj"
+            errors:
+              no_recipients: "Proszę wybrać co najmniej jedną grupę odbiorców"
+              expiry_date_must_be_in_future: "Data wygaśnięcia nie może być wcześniejsza niż bieżąca."
+          create:
+            success: "Dokumenty zostały pomyślnie wygenerowane (%{count})"
+            error: "Wystąpił błąd podczas generowania dokumentów"
+            work_card_validation_failed: "Nie można wygenerować dokumentów, ponieważ niektórzy odbiorcy nie mają zatwierdzonych kart pracy."
+            partial_success: "Generowanie dokumentów częściowo udane (%{success_count} z %{total} wygenerowanych). "
+            generated_for: "Dokumenty pomyślnie wygenerowane dla: %{names}."
+            missing_work_cards_for: "Brak zatwierdzonych kart pracy dla: %{names}. Zatwierdź ich karty pracy i spróbuj ponownie."
+        templates:
+          disclaimer: Umożliwia tworzenie i zarządzanie szablonami dokumentów oraz ich udostępnianie wybranym wolontariuszom.
+          institution: "Własny"
+          administrator: "Dodany przez administratora"
+          provided_by_administrator: "Udostępniony przez Urząd Miasta"
+          copy: "kopia"
+          index:
+            title: "Szablony dokumentów"
+            subtitle: "Zarządzaj szablonami dokumentów używanymi do generowania dokumentów dla wolontariuszy"
+          new:
+            title: "Nowy szablon"
+            create: "Utwórz szablon"
+          edit:
+            title: "Edytuj szablon"
+            update: "Zaktualizuj szablon"
+          preview:
+            title: "Podgląd szablonu"
+            subtitle: "Podgląd dokumentu"
+            note: "To jest podgląd tego, jak będzie wyglądał dokument po wygenerowaniu. Dynamiczne znaczniki zostaną zastąpione rzeczywistymi wartościami."
+          form:
+            name: "Nazwa szablonu"
+            content: "Treść szablonu"
+            content_help: "Utwórz treść i układ szablonu. Możesz użyć dynamicznych znaczników podanych poniżej, aby przy generowaniu uzupełnić dokumenty danymi wolontariuszy."
+            available_placeholders: "Dostępne znaczniki"
+          create:
+            success: "Szablon został pomyślnie utworzony"
+            error: "Wystąpił błąd podczas tworzenia szablonu"
+          update:
+            success: "Szablon został pomyślnie zaktualizowany"
+            error: "Wystąpił błąd podczas aktualizacji szablonu"
+            confirm: "Uwaga! Edycja tego szablonu utworzy nową wersję. Wszystkie dokumenty wygenerowane dla poprzedniej wersji szablonu powinny być ręcznie usunięte i ponownie wygenerowane dla nowej wersji szablonu, jeżeli jest to potrzebne. Czy chcesz kontynuować?"
+          destroy:
+            success: "Szablon został pomyślnie usunięty"
+            error: "Wystąpił błąd podczas usuwania szablonu"
+          duplicate:
+            success: "Szablon został pomyślnie zduplikowany"
+            error: "Wystąpił błąd podczas duplikowania szablonu"
+            title: "Duplikuj szablon"
+            create: "Utwórz kopię"
+          types:
+            own: "Szablon własny"
+          placeholders:
+            full_name: "Imię i nazwisko wolontariusza"
+            pesel: "Numer PESEL wolontariusza"
+            address: "Adres zamieszkania wolontariusza"
+            birth_date: "Data urodzenia wolontariusza"
+            phone: "Numer telefonu wolontariusza"
+            email: "Adres email wolontariusza"
+            position: "Aktualne stanowiska wolontariusza rozdzielone przecinkami (jeśli dostępne)"
+            hours_count: "Liczba godzin zrealizowanych przez wolontariusza (według zatwierdzonej karty pracy)"
+            engagement_dates: "Przedział dat w których wolontariuszy wykonywał pracę (według zatwierdzonej karty pracy)"
+          table:
+            name: "Nazwa"
+            type: "Typ"
+            scope: "Zakres"
+            added_by: "Dodany przez"
+            date_added: "Data dodania"
+            actions: "Akcje"
+          empty: "Brak dostępnych szablonów"
+          actions:
+            more: Więcej
+            preview: "Podgląd"
+            duplicate: "Duplikuj"
+            edit: "Edytuj"
+            delete: "Usuń"
+            generate_documents: "Generuj dokumenty"
+            confirm_delete: "Czy na pewno chcesz usunąć ten szablon?"
+            new_template: "Dodaj nowy szablon"
+        errors:
+          messages:
+            template_missing_or_deleted: "Szablon został usunięty lub nie istnieje"
+            administrator_templates_admin_only: "Szablony administratora mogą być tworzone tylko przez administratorów"
+            must_be_in_future: "musi być datą w przyszłości"
+            must_be_valid_json: "musi być prawidłowym formatem JSON"
+            cannot_edit_ready_document: "Nie można edytować gotowych dokumentów"
+        generated_documents:
+          index:
+            title: "Wygenerowane dokumenty"
+            subtitle: "Zarządzaj wygenerowanymi dokumentami dla wolontariuszy"
+          table:
+            document_name: "Nazwa dokumentu"
+            volunteer_name: "Imię i nazwisko wolontariusza"
+            valid_until: "Data ważności"
+            status: "Status"
+            created_at: "Data utworzenia"
+            actions: "Akcje"
+            template_name: "Nazwa szablonu"
+            type: "Typ"
+            generated_by: "Wygenerowany przez"
+            generated_at: "Data wygenerowania"
+            file_size: "Rozmiar pliku"
+          empty: "Brak wygenerowanych dokumentów"
+          filters:
+            volunteer_name: "Wyszukaj po nazwisku"
+            search_placeholder: "Szukaj dokumentów"
+            status: "Status"
+            template_type: "Typ szablonu"
+            all_statuses: "Wszystkie statusy"
+            all_types: "Wszystkie typy"
+            draft: "Wersja robocza"
+            published: "Udostępniony"
+            ready: "Gotowy"
+            generating: "Generowanie"
+            failed: "Niepowodzenie"
+            own: "Własne"
+            city_provided: "Udostępnione przez Urząd Miasta"
+            apply: "Zastosuj"
+          sorting:
+            sort_by: "Sortuj według"
+            direction: "Kierunek"
+            created_at: "Data utworzenia"
+            valid_until: "Data ważności"
+            document_name: "Nazwa dokumentu"
+            volunteer_name: "Nazwisko wolontariusza"
+            asc: "Rosnąco (A-Z, 1-9)"
+            desc: "Malejąco (Z-A, 9-1)"
+          status:
+            draft: "Wersja robocza"
+            published: "Udostępniony"
+            expired_tooltip_message: Minęła data ważności wyznaczona dla tego dokumentu. Możesz usunąć go i utworzyć nowy.
+            no_expiry: "Bez terminu ważności"
+          actions:
+            download: "Pobierz"
+            edit_parameters: "Edytuj parametry"
+            make_draft: "Ukryj przed wolontariuszami"
+            publish: "Pokaż wolontariuszom"
+            delete: "Usuń"
+            confirm_delete: "Czy na pewno chcesz usunąć ten dokument?"
+          bulk_actions:
+            select_all: "Zaznacz wszystkie"
+            download_selected: "Pobierz zaznaczone"
+            delete_selected: "Usuń zaznaczone"
+            confirm_delete: "Czy na pewno chcesz usunąć zaznaczone dokumenty?"
+            deleting: "Usuwanie..."
+          edit:
+            title: "Edycja parametrów dokumentu"
+          form:
+            custom_name: "Niestandardowa nazwa"
+            draft: Wersja robocza
+            published: Udostępniony
+            valid_until: "Data ważności"
+            valid_until_help: "Pozostaw puste jeśli dokument nie ma daty ważności"
+            visible_to_volunteers: "Widoczny dla wolontariuszy"
+            visible_to_volunteers_help: "Gdy odznaczone, dokument będzie dostępny tylko dla organizatorów"
+            update: "Zaktualizuj"
+          update:
+            success: "Parametry dokumentu zostały pomyślnie zaktualizowane"
+            error: "Wystąpił błąd podczas aktualizacji parametrów dokumentu"
+          toggle_visibility:
+            success: "Widoczność dokumentu została zmieniona"
+            error: "Wystąpił błąd podczas zmiany widoczności dokumentu"
+          bulk_destroy:
+            success: "Pomyślnie usunięto %{count} dokumentów"
+            error: "Wystąpił błąd podczas usuwania dokumentów"
+          bulk_download:
+            no_files: "Wybrane dokumenty nie mają załączonych plików"
+            error: "Wystąpił błąd podczas generowania archiwum ZIP z dokumentami"
+            success: "Pomyślnie wygenerowano archiwum ZIP z %{count} dokumentami"
+          show:
+            no_file: "Plik dokumentu nie jest dostępny"
+          destroy:
+            success: "Dokument został pomyślnie usunięty"
+            error: "Nie udało się usunąć dokumentu"
+        admin_log:
+          document_template:
+            create: "Szablon dokumentu %{resource_name} został utworzony przez %{user_name}"
+            publish: "Szablon dokumentu %{resource_name} został utworzony przez %{user_name}"
+            update: "Szablon dokumentu %{resource_name} został utworzony przez %{user_name}"
+            unpublish: "Publikacja szablonu dokumentu %{resource_name} został cofnięta przez %{user_name}"
+          generated_document:
+            create: "Dokument %{resource_name} został utworzony przez %{user_name}"
+            delete: "Dokument %{resource_name} został usunięty przez %{user_name}"
+            generate: "Dokument %{resource_name} został wygenerowany przez %{user_name}"
+            update_status: "Status dokumentu %{resource_name} został zaktualizowany przez %{user_name}"

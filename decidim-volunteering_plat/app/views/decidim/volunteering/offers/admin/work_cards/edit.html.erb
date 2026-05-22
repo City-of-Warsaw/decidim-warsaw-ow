@@ -1,0 +1,62 @@
+<% add_decidim_page_title(t("work_card", scope: "decidim.admin.titles")) %>
+
+<div class="card">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t("work_cards", scope: "decidim.admin.titles") %>
+    </h1>
+  </div>
+  <% @application = Decidim::Volunteering::Offers::OfferApplication.find_by(decidim_user_id: @work_card.user.id, decidim_volunteering_offer_id: @work_card.offer.id) %>
+
+  <div class="flex flex-col gap-4 mb-4">
+    <span class="inline-flex"><h6 class="text-neutral-400 mr-2"><%= t("work_cards.name_header", scope: "decidim.volunteering.admin") %>
+      :</h6></br>
+      <h6><%= @work_card.user.additional_data.first_name %> <%= @work_card.user.additional_data.last_name %></h6></span>
+    <span class="inline-flex"><h6 class="text-neutral-400 mr-2"><%= t("work_cards.position_header", scope: "decidim.volunteering.admin") %>
+      :</h6></br>
+      <h6><%= positions_for_work_card(@work_card).present? ? positions_for_work_card(@work_card).map { |position| translated_attribute(position.title) }.join(", ") : "-" %></h6></span>
+    <span class="inline-flex"><h6 class="text-neutral-400 mr-2"><%= t("work_cards.task_team_header", scope: "decidim.volunteering.admin") %>
+      :</h6></br>
+      <h6>
+        <%= task_teams_for_work_card(@work_card).present? ? task_teams_for_work_card(@work_card).map { |task_team| translated_attribute(task_team.name) + (check_if_leader(task_team, @work_card.user) ? " (#{t("work_cards.leader", scope: "decidim.volunteering.admin")})" : "") }.join(", ") : "-" %>
+      </h6></span>
+  </div>
+  <%= decidim_form_for(@form, url: offer_work_card_path(offer_id: @work_card.offer.id, id: @work_card.id), method: :patch, html: { id: "work-card-form", class: "form form-defaults ow-form" }) do |f| %>
+    <div class="bg-white pb-4 max-w-[740px]">
+      <%= render "work_card_entries", form: f, id: tabs_id_for_work_card_entry(blank_work_card_entry) %>
+
+
+      <div class="flex justify-end mt-4 gap-4">
+        <%= hidden_field_tag "status", "", id: "work-card-status" %>
+        <%= button_tag t("work_cards.draft", scope: "decidim.volunteering.admin"),
+                       id: "draft-button",
+                       class: "ow-button ow-button-outline",
+                       type: "button" %>
+        <button class="ow-button ow-button-primary" type="button" data-dialog-open="confirm-final-save-dialog">
+          <%= t("work_cards.publish_label", scope: "decidim.volunteering.admin") %>
+        </button>
+      </div>
+    </div>
+  <% end %>
+  <%= decidim_modal id: "confirm-final-save-dialog", class: "modal advantages_modal border-t-8 border-primary-800 rounded-b-md w-[60%] md:w-[632px] p-6" do %>
+    <h2 id="dialog-title-advantages" class="text-lg text-black font-medium mb-4"><%= t("work_cards.final_save_confirm.title", scope: "decidim.volunteering.admin") %></h2>
+    <% if has_offer_events?(@work_card) %>
+      <p class="text-sm text-neutral-400 mb-2"><%= t("work_cards.final_save_confirm.question_with_events", scope: "decidim.volunteering.admin") %></p>
+    <% else %>
+      <p class="text-sm text-neutral-400 mb-2"><%= t("work_cards.final_save_confirm.question", scope: "decidim.volunteering.admin") %></p>
+    <% end %>
+    <p class="text-sm text-neutral-400"><%= t("work_cards.final_save_confirm.confirmation", scope: "decidim.volunteering.admin") %></p>
+    <div class="flex justify-end mt-10 gap-4">
+      <button type="button" class="ow-button ow-button-outline" data-dialog-close="confirm-final-save-dialog">
+        <%= t("offer_events.actions.back", scope: "decidim.volunteering.offers.admin") %>
+      </button>
+      <%= button_tag t("work_cards.publish_confirm_label", scope: "decidim.volunteering.admin"),
+                     id: "final-button",
+                     class: "ow-button ow-button-primary",
+                     type: "button" %>
+    </div>
+  <% end %>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_offers_work_cards_form" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_offers_work_cards_form" %>

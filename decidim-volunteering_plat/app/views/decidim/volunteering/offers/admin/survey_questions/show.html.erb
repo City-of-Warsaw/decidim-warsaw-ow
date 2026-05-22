@@ -1,0 +1,77 @@
+<div class="item_show__header">
+  <div class="flex flex-wrap gap-x-6 gap-y-4 items-center">
+    <h1 class="item_show__header-title w-auto">
+      <%= t("title", scope: "decidim.volunteering.offers.admin.offer_survey_questions.show") %>
+    </h1>
+  </div>
+</div>
+<div class="card">
+  <div class="table-scroll">
+    <table class="table-ow table-striped">
+      <tbody>
+      <tr>
+        <td class="font-medium w-[1%] min-w-60"><%= t("activemodel.attributes.offer_survey.title") %></td>
+        <td class="min-w-[400px]"><%= translated_attribute(questionnaire.title) %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("decidim.volunteering.offers.admin.offer_surveys.form.survey_type") %></td>
+        <td><%= t(survey.metadata["survey_type"], scope: "decidim.volunteering.offers.admin.offer_surveys.survey_types") %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("decidim.volunteering.offers.admin.offer_surveys.form.target_group") %></td>
+        <td>
+          <% if survey.for_all_users? %>
+            <%= t("decidim.volunteering.offers.admin.offer_surveys.target_group.all") %>
+          <% else %>
+            <% if survey.positions.any? %>
+              <div><%= t("decidim.volunteering.offers.admin.offer_surveys.form.positions") %></div>
+              <ul class="list-disc list-inside pl-4">
+                <% survey.positions.each do |position| %>
+                  <li><%= translated_attribute(position.title) %></li>
+                <% end %>
+              </ul>
+            <% end %>
+            <% if survey.task_teams.any? %>
+              <div><%= t("decidim.volunteering.offers.admin.offer_surveys.form.task_teams") %></div>
+              <ul class="list-disc list-inside pl-4">
+                <% survey.task_teams.each do |task_team| %>
+                  <li><%= task_team.name %></li>
+                <% end %>
+              </ul>
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("decidim.volunteering.offers.admin.offer_surveys.form.publish_status") %></td>
+        <td><%= questionnaire.published? ? t("activemodel.attributes.offer_survey.published") : t("activemodel.attributes.offer_survey.not_unpublished") %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("decidim.volunteering.offers.admin.offer_surveys.form.questions") %></td>
+        <td>
+          <ol class="list-decimal pl-4">
+            <% questionnaire.questions.each do |question| %>
+              <li class="mb-2">
+                <span class="font-bold"><%= translated_attribute(question.body) %></span>
+                <span class="text-sm"><%= t("mandatory", scope: "decidim.volunteering.offers.admin.offer_survey_questions.show") if question.mandatory? %></span>
+                <span class="text-sm text-neutral-400 block mb-1"><%= t("question_type", scope: "decidim.volunteering.offers.admin.offer_survey_questions.show") %> <%= t(question.question_type, scope: "decidim.admin.forms.field_type") %></span>
+                <% if translated_attribute(question.description).present? %>
+                  <p class="mb-2"><%= translated_attribute(question.description) %></p>
+                <% end %>
+                <% if question.answer_options.any? %>
+                  <span id="<%= "question-#{question.id}-answer-options" %>"><%= t("decidim.volunteering.offers.admin.offer_survey_questions.show.answer_options") %></span>
+                  <ul class="list-disc list-inside pl-4" aria-describedby="<%= "question-#{question.id}-answer-options" %>">
+                    <% question.answer_options.each do |answer_option| %>
+                      <li><%= translated_attribute(answer_option.body) %></li>
+                    <% end %>
+                  </ul>
+                <% end %>
+              </li>
+            <% end %>
+          </ol>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

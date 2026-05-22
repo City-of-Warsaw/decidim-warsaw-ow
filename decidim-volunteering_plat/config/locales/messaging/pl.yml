@@ -1,0 +1,228 @@
+pl:
+  errors:
+    messages:
+      recipients_required: "Musisz wybrać co najmniej jednego odbiorcę wiadomości"
+      invalid_recipient: "Jeden z wybranych odbiorców jest nieprawidłowy"
+      
+  activemodel:
+    attributes:
+      volunteering_message:
+        title: "Tytuł"
+        content: "Treść"
+        scope: "Zasięg"
+        metadata: "Metadane"
+        allow_reply: "Zezwól na odpowiedź"
+        send_email_notification: "Wyślij powiadomienie email"
+        sender: "Nadawca"
+        recipients_count: "Liczba odbiorców"
+        read_count: "Liczba przeczytanych"
+        unread_count: "Liczba nieprzeczytanych"
+      message:
+        title: "Tytuł"
+        content: "Treść"
+        recipient_ids: "Odbiorcy"
+        allow_reply: "Zezwól na odpowiedź"
+        send_email_notification: "Wyślij powiadomienie email"
+    
+    errors:
+      models:
+        message:
+          attributes:
+            title:
+              blank: "Tytuł nie może być pusty"
+              too_long: "Tytuł jest za długi (maksymalnie 500 znaków)"
+            content:
+              blank: "Treść nie może być pusta"
+              too_long: "Treść jest za długa (maksymalnie 5000 znaków)"
+            recipient_ids:
+              blank: "Musisz wybrać co najmniej jednego odbiorcę"
+              invalid_recipient: "Wybrany odbiorca jest nieprawidłowy"
+
+  decidim:
+    admin:
+      menu:
+        offer_submenu:
+          messages: "Wiadomości"
+    block_user_mailer:
+      notify:
+        body: "Administrator zawiesił Twoje konto, podając następujący powód: %{justification}. W razie pytań skontaktuj się z nami pod adresem: ochotnicy@um.warszawa.pl."
+        hello: Dzień dobry,
+        subject: Twoje konto zostało zawieszone
+    volunteering:
+      offers:
+        admin:
+          messages:
+            tabs:
+              navigation: "Nawigacja wiadomości"
+              received: "Odebrane"
+              sent: "Wysłane"
+            send_new_message: "Wyślij nową wiadomość"
+            table:
+              content: "Treść wiadomości"
+              subject: "Temat"
+              sender: "Nadawca"
+              event: "Wydarzenie"
+              date: "Data"
+              scope: "Zakres"
+              status: "Status"
+              read_status: "Status odczytu"
+              event_not_found: "Wydarzenie nie znalezione"
+            status:
+              read: "Przeczytana"
+              unread: "Nieprzeczytana"
+            read_status:
+              count: "%{read}/%{total} przeczytanych"
+            messages:
+              no_recipients_selected: "Nie wybrano żadnych odbiorców"
+            actions:
+              view: "Wyświetl"
+              reply: "Odpowiedz"
+              back_to_list: "Powrót"
+              back_to_message: "Powrót do wiadomości"
+              cancel: "Anuluj"
+            show:
+              title: "Szczegóły wiadomości"
+              subject: "Tytuł wiadomości"
+              content: "Treść wiadomości"
+              recipients: "Odbiorcy"
+              scope: "Typ wiadomości"
+              scope_item: "Dotyczy"
+              attachments: "Załączniki"
+              unknown_institution: "Nieznana organizacja"
+            new:
+              title: "Nowa wiadomość"
+              title_global: "Nowa wiadomość do wydarzeń"
+            form:
+              title: "Tytuł wiadomości"
+              title_placeholder: "Wprowadź tytuł wiadomości..."
+              content: "Treść wiadomości"
+              content_placeholder: "Wpisz treść swojej wiadomości..."
+              content_hint: "Maksymalnie 5000 znaków"
+              recipients: "Odbiorcy"
+              recipients_section: "Odbiorcy"
+              recipient_groups: "Grupy odbiorców (według statusu aplikacji)"
+              individual_recipients: "Indywidualni odbiorcy"
+              content_section: "Treść wiadomości"
+              options_section: "Opcje wiadomości"
+              events_section: "Wybierz wydarzenia"
+              select_events: "Wybierz wydarzenia do których chcesz wysłać wiadomość"
+              participants_count: "%{count} uczestników"
+              no_events_available: "Brak dostępnych wydarzeń"
+              selected_recipients: "Wybrani odbiorcy"
+              preselected_recipients: "Wybrani odbiorcy"
+              preselected_hint: "Ta wiadomość zostanie wysłana do wybranych odbiorców."
+              recipients_hint: "Wybierz osoby, które mają otrzymać tę wiadomość."
+              no_recipients_available: "Brak dostępnych odbiorców dla tej oferty."
+              allow_reply: "Zezwól odbiorcom na odpowiedź"
+              send_email_notification: "Wyślij powiadomienie email"
+              options_hint: "Konfiguruj dodatkowe opcje dla tej wiadomości."
+              send_message: "Wyślij wiadomość"
+              sending: "Wysyłanie..."
+            create:
+              success: "Wiadomość została wysłana!"
+              error: "Wystąpił błąd podczas wysyłania wiadomości."
+              success_multiple: "Wiadomości zostały wysłane do %{count} wydarzeń!"
+              partial_success: "Wysłano %{success_count} wiadomości. Błędy w wydarzeniach: %{failed_events}"
+              no_events_selected: "Musisz wybrać co najmniej jedno wydarzenie."
+              no_recipients_selected: "Nie wybrano żadnych odbiorców"
+            reply:
+              title: "Odpowiedź na wiadomość"
+              original_message: "Oryginalna wiadomość"
+              content: "Treść odpowiedzi"
+              content_placeholder: "Wpisz treść swojej odpowiedzi..."
+              send_reply: "Wyślij odpowiedź"
+              success: "Odpowiedź została pomyślnie wysłana"
+              error: "Wystąpił błąd podczas wysyłania odpowiedzi"
+              not_allowed: "Nie możesz odpowiedzieć na tę wiadomość"
+            errors:
+              reply_not_allowed: "Odpowiedź na tę wiadomość nie jest dozwolona"
+            not_authorized: "Nie masz uprawnień do dostępu do wiadomości w ofercie. Funkcja dostępna tylko dla organizatorów."
+            empty:
+              received: "Brak odebranych wiadomości"
+              sent: "Brak wysłanych wiadomości"
+
+      messaging:
+        admin_log:
+          message:
+            create: "Wiadomość %{resource_name} została utworzona przez %{user_name}."
+            update: "Wiadomość %{resource_name} została zaktualizowana przez %{user_name}."
+            delete: "Wiadomość %{resource_name} została usunięta przez %{user_name}."
+            send: "Wiadomość %{resource_name} została wysłana przez %{user_name}."
+        mailer:
+          new_message_notification:
+            subject: "Masz nową wiadomość!"
+            greeting: "Hej, tu Twój Portal!"
+            intro: "Tak tylko wpadam powiedzieć Ci, że masz wiadomość od %{sender}:"
+            reply_cta_html: "Jeśli chcesz odpowiedzieć, zaloguj się na swoje konto <a href=\"%{login_link}\" style=\"color: #0066cc; text-decoration: none;\">klikając tutaj</a> i do dzieła"
+          unread_messages_digest:
+            subject: "Odczytane? Czy nieodczytane. Oto jest pytanie!"
+            greeting: "Hej, tu Twój Portal!"
+            intro:
+              one: "Czeka na Ciebie %{count} nowa wiadomość. Zajrzyj do panelu, aby sprawdzić szczegóły."
+              few: "Czekają na Ciebie %{count} nowe wiadomości. Zajrzyj do panelu, aby sprawdzić szczegóły."
+              many: "Czeka na Ciebie %{count} nowych wiadomości. Zajrzyj do panelu, aby sprawdzić szczegóły."
+              other: "Czeka na Ciebie %{count} nowych wiadomości. Zajrzyj do panelu, aby sprawdzić szczegóły."
+          from: "Od"
+          reply_info: "Możesz odpowiedzieć na tę wiadomość logując się na platformę."
+          footer_text: "To jest automatyczna wiadomość. Prosimy nie odpowiadać na ten email."
+        messages:
+          scopes:
+            offer: "Oferta"
+            offer_event: "Wydarzenie w ramach oferty"
+            event: "Wydarzenie"
+            task_team: "Zespół zadaniowy"
+            system: "System"
+            general: "Ogólne"
+
+          statuses:
+            sent: "Wysłane"
+            read: "Przeczytane"
+            unread: "Nieprzeczytane"
+        events:
+          new_message:
+            title: "Nowa wiadomość czeka!"
+            body: "Czeka na Ciebie nowa wiadomość w ramach Twojego %{scope_type}: %{scope_name}. Sprawdź szczegóły w swoim panelu."
+            scope_types:
+              offer: "wolontariatu"
+              event: "wydarzenia"
+              volunteering: "wolontariatu"
+            notification_title: "Nowa wiadomość od %{sender_name} w %{scope_identifier}"
+            email_subject: "[%{organization_name}] Nowa wiadomość od %{sender_name} w %{scope_identifier}"
+            email_intro: "Masz nową wiadomość od %{sender_name} w %{scope_identifier}: '%{message_title}'"
+            email_outro: "Możesz przeczytać pełną wiadomość logując się na platformę."
+            email_sign_in_link: "Dostęp do wiadomości"
+            view_message_link: "Zobacz wiadomość"
+        forms:
+          messaging_notification_settings:
+            title: "Ustawienia powiadomień o wiadomościach"
+            description: "Skonfiguruj sposób otrzymywania powiadomień email o wiadomościach wolontariackich"
+            email_notifications_enabled: "Otrzymuj powiadomienia email o wiadomościach"
+            submit: "Zapisz ustawienia"
+            success: "Ustawienia powiadomień zostały zaktualizowane"
+            error: "Wystąpił błąd podczas aktualizacji ustawień powiadomień"
+            email_intro: "Masz nową wiadomość od %{sender_name} w %{scope_identifier}: '%{message_title}'"
+            email_outro: "Możesz przeczytać i odpowiedzieć na tę wiadomość logując się na platformę."
+
+        scopes:
+          offer: "Oferta"
+          event: "Wydarzenie"
+          offer_event: "Wydarzenie oferty"
+          task_team: "Zespół zadaniowy"
+          general: "Wiadomości ogólne"
+          system: "System"
+
+        reply:
+          prefix: "Odp: "
+
+        service:
+          errors:
+            message_not_found_email: "Wiadomość ID %{id} nie została znaleziona podczas próby wysłania powiadomień email"
+            message_not_found_system: "Wiadomość ID %{id} nie została znaleziona podczas próby wysłania powiadomień systemowych"
+            failed_create_traceability: "Nie udało się utworzyć rekordu śledzenia: %{error}"
+            failed_create_message: "Nie udało się utworzyć wiadomości: %{error}"
+            validation_errors: "Błędy walidacji: %{errors}"
+            failed_send_email: "Nie udało się wysłać powiadomień email: %{error}"
+            failed_send_system: "Nie udało się wysłać powiadomień systemowych: %{error}"
+            cannot_send_email_unpersisted: "Nie można wysłać powiadomienia email dla niezapisanej wiadomości"
+          info:
+            traceability_created: "Rekord śledzenia utworzony dla wiadomości ID: %{id}"

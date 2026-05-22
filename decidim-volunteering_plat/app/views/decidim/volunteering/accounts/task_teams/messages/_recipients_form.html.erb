@@ -1,0 +1,45 @@
+<!-- Recipients selection form -->
+<div class="bg-neutral-50 border border-neutral-200 rounded-lg p-6">
+  <h3 class="text-lg font-medium text-neutral-900 mb-4">
+    <%= t("new.recipients_section", scope: "decidim.volunteering.accounts.task_teams.messages") %>
+  </h3>
+  
+  <div class="field">
+    <%= form.label :recipient_ids, t("new.select_recipients", scope: "decidim.volunteering.accounts.task_teams.messages"), class: "label" %>
+    
+    <div class="space-y-3 mt-2">
+      <% if available_recipients.any? %>
+        <% available_recipients.each do |recipient| %>
+          <div class="flex items-center">
+            <%= form.check_box :recipient_ids, 
+                { multiple: true, checked: @form.recipient_ids.include?(recipient[:id].to_s) }, 
+                recipient[:id], 
+                "" %>
+            <%= form.label "recipient_ids_#{recipient[:id]}", class: "ml-2 text-sm font-medium text-neutral-700" do %>
+              <%= recipient[:name] %>
+              <% if recipient[:role].present? %>
+                <span class="ml-1 px-2 py-1 text-xs bg-primary-100 text-primary-800 rounded">
+                  <%= recipient[:role] %>
+                </span>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="text-neutral-500 text-sm">
+          <%= t("new.no_recipients_available", scope: "decidim.volunteering.accounts.task_teams.messages") %>
+        </p>
+      <% end %>
+    </div>
+    
+    <div class="help-text mt-2">
+      <%= t("new.recipients_help", scope: "decidim.volunteering.accounts.task_teams.messages") %>
+    </div>
+    
+    <% if form.object.errors[:recipient_ids].any? %>
+      <div class="form-error">
+        <%= form.object.errors[:recipient_ids].first %>
+      </div>
+    <% end %>
+  </div>
+</div>

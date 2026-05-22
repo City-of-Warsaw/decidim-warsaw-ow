@@ -1,0 +1,71 @@
+<% add_decidim_page_title(t("work_card_details", scope: "decidim.admin.titles")) %>
+
+<div class="card">
+  <div class="item_show__header justify-between flex-col lg:flex-row max-lg:!items-start">
+    <h3 class="item_show__header-title !w-fit">
+      <%= t("work_card_details", scope: "decidim.admin.titles") %>
+    </h3>
+    <div class="flex flex-col lg:flex-row gap-4 max-lg:items-start">
+      <%= link_to new_offer_work_cards_report_path(ids: [@work_card.id]), class: "ow-button ow-button-outline" do %>
+        <%= t("work_cards.generate_report", scope: "decidim.volunteering.admin") %>
+      <% end %>
+      <%= link_to offer_work_card_path(offer_id: @work_card.offer.id, id: @work_card.id, format: :pdf), class: "ow-button ow-button-primary" do %>
+        <%= t("work_cards.download_card", scope: "decidim.volunteering.admin") %>
+      <% end %>
+    </div>
+  </div>
+  <% @application = Decidim::Volunteering::Offers::OfferApplication.find_by(decidim_user_id: @work_card.user.id, decidim_volunteering_offer_id: @work_card.offer.id) %>
+
+  <div class="flex flex-col gap-4 mb-4">
+    <span class="inline-flex"><h6 class="text-neutral-400 mr-2"><%= t("work_cards.name_header", scope: "decidim.volunteering.admin") %>:</h6></br>
+      <h6><%= @work_card.user.additional_data.first_name %> <%= @work_card.user.additional_data.last_name %></h6></span>
+    <span class="inline-flex"><h6 class="text-neutral-400 mr-2"><%= t("work_cards.position_header", scope: "decidim.volunteering.admin") %>:</h6></br>
+      <h6><%= positions_for_work_card(@work_card).present? ? positions_for_work_card(@work_card).map { |position| translated_attribute(position.title) }.join(", ") : "-" %></h6></span>
+    <span class="inline-flex"><h6 class="text-neutral-400 mr-2"><%= t("work_cards.task_team_header", scope: "decidim.volunteering.admin") %>:</h6></br><h6>
+      <%= task_teams_for_work_card(@work_card).present? ? task_teams_for_work_card(@work_card).map { |task_team| translated_attribute(task_team.name) + (check_if_leader(task_team, @work_card.user) ? " (#{t("work_cards.leader", scope: "decidim.volunteering.admin")})" : "") }.join(", ") : "-" %>
+    </h6></span>
+  </div>
+
+  <div class="table-scroll mt-8">
+    <table class="table-ow">
+      <thead>
+          <tr>
+              <th>
+                  <%= t("event_name", scope: "decidim.admin.titles") %>
+              </th>
+              <th>
+                  <%= t("date_from", scope: "decidim.admin.titles") %>
+              </th>
+              <th>
+                  <%= t("hour_from", scope: "decidim.admin.titles") %>
+              </th>
+              <th>
+                  <%= t("date_to", scope: "decidim.admin.titles") %>
+              </th>
+              <th>
+                  <%= t("hour_to", scope: "decidim.admin.titles") %>
+              </th>
+              <th>
+                  <%= t("time", scope: "decidim.admin.titles") %>
+              </th>
+          </tr>
+      </thead>
+      <tbody>
+          <% @work_card.work_card_entries.each do |work_card_entry| %>
+              <tr>
+                  <td><%= translated_attribute(work_card_entry.event_name) %></td>
+                  <td><%= work_card_entry.start_date.strftime("%d.%m.%Y") %></td>
+                  <td><%= work_card_entry.start_date.strftime("%H:%M") %></td>
+                  <td><%= work_card_entry.end_date.strftime("%d.%m.%Y") %></td>
+                  <td><%= work_card_entry.end_date.strftime("%H:%M") %></td>
+                  <td><%= format_work_hours(work_card_entry.hours) %></td>
+              </tr>
+          <% end %>
+      </tbody>
+    </table>
+      <div class="flex justify-end my-4 px-4">
+        <h3 class="text-neutral-600 text-md"><%= t("work_cards.time_summary", scope: "decidim.volunteering.admin") %>: <%= format_work_hours(@work_card.work_card_entries.sum(&:hours)) %></h3>
+      </div>
+  </div>
+</div>
+

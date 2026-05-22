@@ -1,0 +1,15 @@
+.edit_institution {
+
+    &.ow-form label {
+        input[type=text]:not(select):read-only,
+        textarea:not(select):read-only {
+            @apply bg-neutral-50 border-neutral-100 border;
+        }
+    }
+
+    .upload-modal__files {
+        img {
+            @apply aspect-square border border-neutral-50 rounded;
+        }
+    }
+}

@@ -1,0 +1,153 @@
+<!-- Recipients selection partial -->
+<div class="field">
+  <% if local_assigns[:preselected_recipients].present? && preselected_recipients.any? %>
+    <!-- Show preselected recipients -->
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+      <h4 class="text-sm font-medium text-blue-900 mb-2">
+        <%= t("messages.form.preselected_recipients", scope: "decidim.volunteering.offers.admin") %>
+      </h4>
+      <div class="space-y-2">
+        <% preselected_recipients.each do |recipient| %>
+          <div class="flex items-center text-sm text-blue-800">
+            <%= recipient.name %>
+            <%= form.hidden_field :recipient_ids, value: recipient.id, multiple: true %>
+          </div>
+        <% end %>
+      </div>
+      <div class="text-xs text-blue-600 mt-2">
+        <%= t("messages.form.preselected_hint", scope: "decidim.volunteering.offers.admin") %>
+      </div>
+    </div>
+  <% elsif local_assigns[:available_recipients].present? && available_recipients.any? %>
+    <!-- Recipients selection with groups and individuals -->
+    <div class="space-y-4">
+      <!-- Groups section -->
+      <% errors = @form.errors.delete(:recipient_ids) %>
+      <% groups = available_recipients.select { |r| r[:type] == :group } %>
+      <% if groups.any? %>
+        <div class="row column">
+          <fieldset>
+            <legend class="font-medium">
+              <%= t("messages.form.recipient_groups", scope: "decidim.volunteering.offers.admin") %>
+            </legend>
+            <% if errors.present? %>
+              <span class="form-error is-visible mt-1"><%= errors.first %></span>
+            <% end %>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
+              <% groups.each do |group| %>
+                <label class="ow-checkbox-wrapper flex-nowrap">
+                  <%= form.check_box "recipient_ids",
+                                     { multiple: true, checked: false, class: "group-checkbox", label: false, data: { group_id: group[:id], user_ids: group[:user_ids].join(',') } },
+                                     group[:id], "" %>
+                  <%= ow_icon "checkbox-checked" %>
+                  <%= group[:name] %>
+                </label>
+              <% end %>
+            </div>
+          </fieldset>
+        </div>
+      <% end %>
+
+      <!-- Individual recipients section -->
+      <% individuals = available_recipients.select { |r| r[:type] == :user } %>
+      <% if individuals.any? %>
+        <div class="row column">
+          <fieldset>
+            <legend class="font-medium">
+              <%= t("messages.form.individual_recipients", scope: "decidim.volunteering.offers.admin") %>
+            </legend>
+            <% if errors.present? %>
+              <span class="form-error is-visible mt-1"><%= errors.first %></span>
+            <% end %>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
+              <% individuals.each do |recipient| %>
+                <label class="ow-checkbox-wrapper flex-nowrap">
+                  <%= form.check_box :recipient_ids,
+                                     { multiple: true, checked: form.object.recipient_ids&.include?(recipient[:id]), class: "individual-checkbox", label: false, data: { user_id: recipient[:id] } }, recipient[:id], "" %>
+                  <%= ow_icon "checkbox-checked" %>
+                  <%= recipient[:name] %>
+                </label>
+              <% end %>
+            </div>
+          </fieldset>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <!-- No recipients available -->
+    <p class="my-4 p-4 bg-warning-50 border border-warning-800 rounded-md text-warning-800">
+      <%= t("messages.form.no_recipients_available", scope: "decidim.volunteering.offers.admin") %>
+    </p>
+  <% end %>
+  <% if form.object.errors[:recipient_ids].any? %>
+    <div class="form-error">
+      <%= form.object.errors[:recipient_ids].first %>
+    </div>
+  <% end %>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Handle group checkbox selection
+  const groupCheckboxes = document.querySelectorAll('.group-checkbox');
+  const individualCheckboxes = document.querySelectorAll('.individual-checkbox');
+  console.log('DOMContentLoaded', groupCheckboxes, individualCheckboxes)
+  
+  groupCheckboxes.forEach(groupCheckbox => {
+    console.log('groupCheckbox', groupCheckbox)
+    groupCheckbox.addEventListener('change', function() {
+      console.log('change')
+      if (this.checked) {
+        // When group is selected, add all user IDs from this group
+        const userIds = this.dataset.userIds.split(',');
+        userIds.forEach(userId => {
+          const individualCheckbox = document.querySelector(`.individual-checkbox[data-user-id="${userId}"]`);
+          if (individualCheckbox) {
+            individualCheckbox.checked = true;
+          }
+        });
+      } else {
+        // When group is deselected, remove all user IDs from this group
+        const userIds = this.dataset.userIds.split(',');
+        userIds.forEach(userId => {
+          const individualCheckbox = document.querySelector(`.individual-checkbox[data-user-id="${userId}"]`);
+          if (individualCheckbox) {
+            individualCheckbox.checked = false;
+          }
+        });
+      }
+    });
+  });
+  
+  // Handle individual checkbox changes to update group states
+  individualCheckboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+      updateGroupCheckboxStates();
+    });
+  });
+  
+  function updateGroupCheckboxStates() {
+    groupCheckboxes.forEach(groupCheckbox => {
+      const userIds = groupCheckbox.dataset.userIds.split(',');
+      const checkedCount = userIds.filter(userId => {
+        const individualCheckbox = document.querySelector(`.individual-checkbox[data-user-id="${userId}"]`);
+        return individualCheckbox && individualCheckbox.checked;
+      }).length;
+      
+      if (checkedCount === userIds.length) {
+        groupCheckbox.checked = true;
+        groupCheckbox.indeterminate = false;
+      } else if (checkedCount > 0) {
+        groupCheckbox.checked = false;
+        groupCheckbox.indeterminate = true;
+      } else {
+        groupCheckbox.checked = false;
+        groupCheckbox.indeterminate = false;
+      }
+    });
+  }
+  
+  // Initial state update
+  updateGroupCheckboxStates();
+});
+</script>

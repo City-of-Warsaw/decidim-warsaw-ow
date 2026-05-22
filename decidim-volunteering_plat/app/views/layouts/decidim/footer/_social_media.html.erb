@@ -1,0 +1,39 @@
+<div>
+  <p class="font-bold text-sm mb-2 leading-relaxed">
+    <%= raw t('decidim.volunteering.layout.footer.follow_project', name: translated_attribute(current_organization.name)) %>
+  </p>
+  <ul class="flex flex-wrap gap-6">
+    <% if current_organization.facebook_handler.present? %>
+      <li>
+        <a target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://www.facebook.com/<%= current_organization.facebook_handler %>">
+          <%= ow_icon "facebook", class: "size-6", "aria-label": "Facebook" %>
+          <span class="sr-only"><%= t("layouts.decidim.social_media_links.facebook", organization: current_organization_name) %></span>
+        </a>
+      </li>
+    <% end %>
+    <% if current_organization.instagram_handler.present? %>
+      <li>
+        <a target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://www.instagram.com/<%= current_organization.instagram_handler %>">
+          <%= ow_icon "instagram", class: "size-6", "aria-label": "Instagram" %>
+          <span class="sr-only"><%= t("layouts.decidim.social_media_links.instagram", organization: current_organization_name) %></span>
+        </a>
+      </li>
+    <% end %>
+    <% if current_organization.twitter_handler.present? %>
+      <li>
+        <a target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://twitter.com/<%= current_organization.twitter_handler %>">
+          <%= ow_icon "twitter", class: "size-6", "aria-label": "X" %>
+          <span class="sr-only"><%= t("layouts.decidim.social_media_links.x", organization: current_organization_name) %></span>
+        </a>
+      </li>
+    <% end %>
+    <% if current_organization.youtube_handler.present? %>
+      <li>
+        <a target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://www.youtube.com/<%= current_organization.youtube_handler %>">
+          <%= ow_icon "youtube", class: "size-6", "aria-label": "YouTube" %>
+          <span class="sr-only"><%= t("layouts.decidim.social_media_links.youtube", organization: current_organization_name) %></span>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</div>

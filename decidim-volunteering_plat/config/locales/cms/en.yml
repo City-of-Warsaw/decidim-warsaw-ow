@@ -1,0 +1,266 @@
+---
+en:
+    activemodel:
+        errors:
+            models:
+                language:
+                    attributes:
+                        language:
+                            duplicated_language: Languages cannot be repeated
+                user:
+                    passwords_mismatch: The passwords do not match
+                    attributes:
+                        base:
+                            identification_data_required: "One of the fields: %{fields} must be filled up"
+        attributes:
+            knowledge_item:
+                body: Content
+                slug: Friendly URL
+                title: Title
+                visibility_end_date: Visible until
+                visibility_start_date: Visible from
+            partner_organization:
+                name: Organization name
+    decidim:
+        admin:
+            breadcrumb:
+                home: Home
+            volunteers_data:
+                title: Volunteers data
+            tutorial:
+                title: Instructions and tips
+                private: Administrator did not publish this material or it is intended for volunteers
+                title_column: Title
+                category_column: Category
+                actions: Actions
+                open: Open
+                helper_text: Materials supporting the organization of volunteering and system operation.
+            filters:
+                blocked_at_null:
+                    label: User status
+                    values:
+                        'false': Blocked
+                        'true': Unblocked
+                officialized:
+                    label: Officialization
+                    values:
+                        'false': No
+                        'true': Yes
+                with_role:
+                    label: Role
+                    values:
+                        admin: Administrators
+                        vplat_organizer: Coordinators
+                        vplat_partner: Partners
+                        vplat_volunteer: Volunteers
+                search_placeholder:
+                    email_or_additional_data_first_name_or_additional_data_last_name_cont: Search by email address, first name or last name
+            officializations:
+                account_deleted: User account has been deleted successfully
+                account_unlocked:
+                    error: An error occurred while unlocking the account
+                    success: User account has been unlocked successfully
+                account_update:
+                    error: Wystąpił błąd podczas aktualizacji konta
+                    success: Konto zostało zaktualizowane
+                blocked_at: Blocked at
+                confirm_delete: Are you sure you want to delete this user?
+                confirm_unlock: Are you sure you want to unlock this user account? This will remove locks from failed login attempts and failed two-factor verification (MFA) attempts.
+                delete: Delete user account
+                edit: Edit user account
+                unlock: Unlock account
+                edit_account:
+                    select_partner_organization: Select partner organization
+                    title: User's account editing
+                    update: Update
+                email: Email
+                first_name: Name
+                last_name: Surname
+                role: Role
+            organization:
+                partner_organizations:
+                    actions:
+                        edit: Edit
+                        delete: Delete
+                    create:
+                        error: An error occurred while creating the partner organization
+                        success: Partner organization has been created
+                    delete:
+                        confirm_delete: Are you sure you want to delete the partner organization?
+                    destroy:
+                        error: An error occurred while deleting the partner organization
+                        success: Partner organization has been deleted
+                    index:
+                        title: List of partner organizations
+                    edit:
+                        title: Edit partner organization
+                        update: Update
+                    new:
+                        create: Create
+                        title: Create partner organization
+                    update:
+                        error: An error occurred while updating the partner organization
+                        success: Partner organization has been updated
+            actions:
+                confirm_restore_knowledge_version: Are you sure you want to restore the selected content version?
+                new_menu: New menu
+                new_knowledge_base: New knowledge base entry
+                knowledge_base_categories: Categories
+                new_knowledge_base_category: New category
+                partner:
+                    new: Add partner
+            menu:
+                edit: Edit menu
+                delete: Delete menu
+                menu: Menus configuration
+                new_menu_creating: Creating new navigation menu
+                partners: Partner organizations
+            knowledge:
+                edit: Edit knowledge base entry
+                delete: Delete knowledge base entry
+                title: Knowledge Base
+                new_knowledge_creating: Creating new knowledge base entry
+                knowledge_base_visibility: Knowledge base entry visibility period
+                tutorial: Visibility in the organizer's tutorial
+                end_date_too_early: End date must be after the start date
+                knowledge_base_submenu:
+                    active_knowledge_base: Active
+                    archived_knowledge_base: Archived
+                    deleted_knowledge_base: Trash
+                organizers: Organizers
+                volunteers: Volunteers
+                no_knowledge_items: No knowledge base items
+                add_category: Add category
+                move_up: Move up
+                move_down: Move down
+                show: Show
+                archive: Archive
+                restore: Restore
+                publish: Publish
+                knowledge_versions:
+                    page:
+                        title: Previous version of the article
+                    previous_version: Previous version
+                    restore_knowledge_version: Restore version
+                restore_version:
+                    error: An error occurred while restoring the previous version of the article
+                    success: The previous version of the article was successfully restored
+                titles:
+                    knowledge_versions_previous_version: Previous version of the article
+                unpublish: Unpublish
+                fields:
+                    actions: Actions
+                    category: Category
+                    created_at: Created at
+                    title: Title
+                    status: Status
+                status:
+                    published: Published
+                    unpublished: Unpublished
+                form:
+                    title: Title
+                    base: Content
+                    slug: Friendly URL
+                    viewers: Audience
+                    private: Private
+                    category: Category
+                viewers_types:
+                    organizers: Organizers
+                    volunteers: Volunteers
+                private_options:
+                    "true": "Yes"
+                    "false": "No"
+                categories:
+                    title: Knowledge Base Categories
+                    new_knowledge_category_creating: Creating new category
+                    edit: Edit category
+                    delete: Delete category
+            models:
+                partner_organization:
+                    fields:
+                        actions: Actions
+                        created_at: Creation date
+                        name: Name
+        cms:
+            navigations:
+                admin:
+                    menus:
+                        add_menu_item: Add menu item
+                        create:
+                            error: An error occurred while creating navigation menu
+                            success: Navigation menu has been created successfully
+                        destroy:
+                            success: Navigation menu has been deleted successfully
+                        edit:
+                            title: Navigation menu editing
+                            update: Update
+                        menu_settings:
+                            choose_menu: Choose menu
+                            site_footer_menu: Site footer menu
+                            site_header_menu: Site header menu
+                            title: Menu settings
+                        new:
+                            create: Create
+                            title: New navigation menu
+                        update:
+                            error: An error occurred while updating navigation menu
+                            success: Navigation menu has been updated successfully
+                    knowledge:
+                        form:
+                            slug_help_html: Enter the URL ending. Only letters, numbers, and dashes are allowed, and must start with a letter, e.g., "new-edition-2026".
+                        edit:
+                            title: Edit Knowledge Base Entry
+                            update: Update
+                        create:
+                            error: Failed to create knowledge base entry
+                            success: Successfully created knowledge base entry
+                        destroy:
+                            success: Successfully deleted knowledge base entry
+                            error: Failed to delete knowledge base entry
+                        new:
+                            title: New Knowledge Base Entry
+                            create: Create
+                        update:
+                            error: Failed to update knowledge base entry
+                            success: Successfully updated knowledge base entry
+                            slug_already_used: Friendly URL is already used
+                        bulk_destroy:
+                            success: Successfully deleted selected entries
+                            error: An error occurred while deleting selected entries
+                        categories:
+                            organizers:
+                                faq_o: Frequently asked questions
+                                organization: Organization
+                                legal: Legal environment
+                                workers: Employee Volunteering
+                                psychological_support: Psychological support
+                                school: School and Youth Volunteering
+                                promotion_o: Promotion of Volunteering Ideas
+                            volunteers:
+                                faq_v: Frequently asked questions
+                                rights_and_obligations: Rights and obligations
+                                psychological_support: Psychological support
+                                tutorial: Tutorials
+                                promotion_v: Promotion of Volunteering Ideas
+                                inspirations: Inspirations
+                        knowledge_categories:
+                            create:
+                                error: Failed to create knowledge base category
+                                success: Successfully created knowledge base category
+                            destroy:
+                                success: Successfully deleted knowledge base category
+                                error: Failed to delete category
+                            new:
+                                title: New Category
+                                create: Create
+                            edit:
+                                title: Edit Category
+                                update: Update
+        volunteering:
+            sr_empty_heaeder: Empty header
+            partners:
+                admin_log:
+                    partner_organization:
+                        create: "%{user_name} created the partner organization %{resource_name}"
+                        delete: "%{user_name} deleted the partner organization %{resource_name}"
+                        update: "%{user_name} updated the partner organization %{resource_name}"

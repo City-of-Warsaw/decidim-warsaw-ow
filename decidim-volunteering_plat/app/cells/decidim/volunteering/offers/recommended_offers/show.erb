@@ -1,0 +1,16 @@
+<div class="mt-12 xl:mt-0 offer__recommended-offers font-medium sticky">
+  <h2 class="h5 mb-4 bolded-text-color"><%= t("recommended_offers", scope: "decidim.volunteering.offers") %></h2>
+  <% if recommended_offers.any? %>
+    <ul class="grid grid-cols-1 gap-6">
+      <% recommended_offers.each do |offer| %>
+        <li>
+          <%= cell "decidim/volunteering/offers/recommended_offer", offer %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="offer__card offer__card-content">
+      <%= t("no_offers", scope: "decidim.volunteering.offers") %>
+    </p>
+  <% end %>
+</div>

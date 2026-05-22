@@ -1,0 +1,22 @@
+@import "stylesheets/decidim/admin/_tabs.scss";
+
+.registration-type-selection {
+  .registration-type-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    
+    &:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+      
+      .button {
+        background-color: var(--primary-700, #1d4ed8);
+        border-color: var(--primary-700, #1d4ed8);
+      }
+    }
+    
+    .button {
+      transition: all 0.3s ease;
+    }
+  }
+}

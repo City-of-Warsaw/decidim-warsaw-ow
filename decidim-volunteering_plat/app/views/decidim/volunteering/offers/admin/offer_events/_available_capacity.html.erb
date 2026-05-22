@@ -1,0 +1,7 @@
+<% if offer_event.blocks_disabled? && offer_event.total_capacity %>
+  <%= offer_event.available_capacity %>
+<% elsif offer_event.blocks_enabled? %>
+  <%= offer_event.available_capacity %>
+<% else %>
+  <span class="text-muted">-</span>
+<% end %>

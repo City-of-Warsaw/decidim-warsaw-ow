@@ -1,0 +1,15 @@
+<div class="resource-card px-8 py-6">
+  <h2 class="h5 mb-4 bolded-text-color"><%= t("additional_organizer_info", scope: "decidim.volunteering.institutions.show") %></h2>
+  <ul class="flex flex-wrap gap-x-4 gap-y-2">
+    <% if institution.website.present? %>
+      <li>
+        <%= link_to t("show.website", scope: "decidim.volunteering.institutions"), institution.website, class: "ow-link", target: "_blank" %>
+      </li>
+    <% end %>
+    <% institution.social_media.each do |label, url| %>
+      <li>
+        <%= link_to label, url, class: "ow-link", target: "_blank" %>
+      </li>
+    <% end %>
+  </ul>
+</div>

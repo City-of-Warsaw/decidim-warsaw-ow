@@ -1,0 +1,14 @@
+<div class="resource-card px-8 py-6">
+  <h2 class="h5 mb-4 bolded-text-color"><%= t("faq", scope: "decidim.volunteering.institutions.show") %></h2>
+  <dl class="grid gap-y-3">
+    <% faq.each do |item| %>
+      <div>
+        <dt class="flex gap-x-2 mb-2">
+          <%= ow_icon "checkmark", class: "text-secondary-800 text-lg fill-current" %>
+          <span class="font-medium bolded-text-color"><%= item[:label] %></span>
+        </dt>
+        <dd class="whitespace-pre-line"><%= translated_attribute(item[:value]) %></dd>
+      </div>
+    <% end %>
+  </dl>
+</div>

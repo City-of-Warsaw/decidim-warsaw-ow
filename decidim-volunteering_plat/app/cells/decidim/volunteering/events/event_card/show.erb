@@ -1,0 +1,28 @@
+<article class="resource-card resource-card-event resource-card--neutral hover-shadow">
+  <div class="resource-card__content">
+    <div class="resource-card__column">
+      <div class="resource-card__type-image">
+        <%= cell "decidim/volunteering/events/event_type_icon", model %>
+      </div>
+      <h2 id="event-<%= model.id %>-title" class="resource-card__title"><%= translated_attribute(model.title) %></h2>
+      <ul class="resource-card__tags">
+        <% categories.each do |category| %>
+          <li><%= link_to category[:label], category_link(category[:name], event), class: "badge badge--tertiary" %></li>
+        <% end %>
+        <li>
+          <%= link_to t(model.event_format, scope: "decidim.volunteering.events.format_type"), event_format_link(model.event_format, event), class: "badge badge--tertiary" %>
+        </li>
+      </ul>
+    </div>
+    <div class="resource-card__column">
+      <time class="resource-card__remaining-join-time" datetime="<%= model.event_start_date.to_time.iso8601 %>">
+        <%= l(model.event_start_date.to_date) %>
+        <span class="resource-card__remaining-join-time-weekday">(<%= l(model.event_start_date, format: "%A") %>)</span>
+      </time>
+      <%= link_to t("see_details", scope: "decidim.volunteering.events"), event_path(event),
+                  class: "details-button ow-button ow-button-primary",
+                  aria: { describedby: "event-#{model.id}-title" }
+      %>
+    </div>
+  </div>
+</article>

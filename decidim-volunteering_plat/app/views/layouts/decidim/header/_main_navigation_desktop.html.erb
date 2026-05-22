@@ -1,0 +1,5 @@
+<% if header_navigation.present? %>
+  <nav class="main-nav desktop-main-nav">
+    <%= render partial: "layouts/decidim/header/menu_list", locals: { items: header_navigation, level: 0 } %>
+  </nav>
+<% end %>

@@ -1,0 +1,29 @@
+@import "../../questionnaire_form_creator";
+
+.item__edit {
+    &.item__edit-1col {
+        @apply max-lg:grid-cols-1;
+    }
+}
+
+.form {
+    .datepicker__datepicker-row {
+        @apply flex-wrap items-start;
+
+        > * {
+            @apply flex-1 min-w-[275px];
+        }
+    }
+}
+
+.districts-checkboxes {
+    label:first-of-type {
+        @apply col-span-full;
+    }
+}
+
+.location-address {
+    .input-character-counter {
+        @apply mt-0;
+    }
+}

@@ -1,0 +1,23 @@
+<tr>
+  <th>
+    <%= sort_link(query, :title, t("models.event.fields.title", scope: "decidim.admin")) %>
+  </th>
+  <th>
+    <%= sort_link(query, :recipients, t("models.event.fields.recipients", scope: "decidim.admin")) %>
+  </th>
+  <th>
+    <%= sort_link(query, :registration_method, t("models.event.fields.registration_method", scope: "decidim.admin")) %>
+  </th>
+  <th>
+    <%= sort_link(query, :created_at, t("models.event.fields.created_at", scope: "decidim.admin")) %>
+  </th>
+  <th>
+    <%= sort_link(query, :event_start_date, t("models.event.fields.event_start_date", scope: "decidim.admin")) %>
+  </th>
+  <th>
+    <%= t("models.event.fields.application_count", scope: "decidim.admin") %>
+  </th>
+  <th class="table-list__actions">
+    <%= t("models.event.fields.actions", scope: "decidim.admin") %>
+  </th>
+</tr>

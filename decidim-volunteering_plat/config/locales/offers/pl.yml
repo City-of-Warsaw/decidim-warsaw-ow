@@ -1,0 +1,2059 @@
+---
+pl:
+    activemodel:
+        attributes:
+            volunteering_offer:
+                additional_requirements: Dodatkowe wymagania
+                address_city: Miejscowość
+                address_district: Dzielnica
+                address_number: Numer budynku
+                address_street: Ulica
+                address_postal_code: Kod pocztowy
+                categories: Kategorie
+                contact_email: Email kontaktowy
+                contact_phone: Telefon kontaktowy
+                contact_phone_number: Telefon kontaktowy
+                address_premises: Lokal
+                description: Opis
+                districts: Dzielnice
+                engagement_time: Czas zaangażowania
+                extra_benefits: Dodatkowe świadczenia dla wolontariusza
+                engagement_time_guidelines: Szczegóły zaangażowania
+                group_max_size: Maksymalna ilość osób w grupie
+                group_min_size: Minimalna ilość osób w grupie
+                location_type: Miejsce wykonywania wolontariatu
+                modules: Moduły
+                offer_types: Rodzaj oferty
+                place_name: Nazwa miejsca
+                positions: Stanowiska
+                positions_enabled: Stanowiska włączone
+                recipients: Odbiorcy
+                registration_extra_data: Email/link do zbierania zgłoszeń
+                registration_method: Sposób zgłoszenia
+                tasks: Zadania
+                title: Tytuł
+                visibility_end_date: Oferta widoczna do
+                visibility_start_date: Oferta widoczna od
+                volunteer_age: Minimalny wiek wolontariusza
+                volunteer_benefits: Świadczenia dla wolontariusza
+            category:
+                title: Tytuł
+            offer:
+                place_name: Nazwa miejsca
+                visibility_end_date: Czas widoczności oferty do
+                visibility_start_date: Czas widoczności oferty od
+            offer_survey:
+                not_unpublished: Nieopublikowana
+                published: Opublikowana
+                survey_type: Rodzaj ankiety
+                title: Tytuł
+            questionnaire_question:
+                mandatory: Pytanie obowiązkowe
+                max_characters: Maksymalna liczba znaków
+            reject_offer:
+                reject_reason: Powód wstrzymania
+                admin_note: Notatka administratora (opcjonalnie)
+            remove_offer:
+                admin_note: Notatka administratora (opcjonalnie)
+            offer_task_team:
+                leader: Lider
+                members: Członkowie
+                name: Nazwa zespołu
+            work_card_entry:
+                event_name: Nazwa wydarzenia
+            work_card_report_form:
+                format:
+                    pdf: PDF
+                    xlsx: Excel
+                    csv: CSV
+        errors:
+            models:
+                offer_group_registration:
+                    attributes:
+                        group_volunteer_min_age:
+                            positive_number: Wiek musi być większy od zera
+                offer:
+                    attributes:
+                        contact_phone_number:
+                            phone: Wprowadzony numer telefonu może zawierać maksymalnie 15 znaków
+                        group_max_size:
+                            lower_than_group_min_size: Nie może być mniejsze od minimalnej liczby osób
+                        group_min_size:
+                            greater_than_group_max_size:  Nie może być większe od maksymalnej liczby osób
+                offer_event:
+                    attributes:
+                        blocks_attributes:
+                            block_start_outside_event_dates: Data rozpoczęcia bloku nie może wykraczać poza datę rozpoczęcia i zakończenia wydarzenia
+                            block_end_outside_event_dates: Data zakończenia bloku nie może wykraczać poza datę rozpoczęcia i zakończenia wydarzenia
+                        end_date:
+                            end_date_before_start_date: Data zakończenia wydarzenia nie może być wcześniejsza od daty rozpoczęcia
+                            event_duration:
+                                one: Wydarzenie może trwać maksymalnie %{count} dzień
+                                other: Wydarzenie może trwać maksymalnie %{count} dni
+                            end_date_in_past: Data zakończenia wydarzenia nie może być wcześniejsza od aktualnej daty
+                        end_time:
+                            must_be_after_start_time: Czas zakończenia musi być późniejszy niż czas rozpoczęcia
+                        sign_up_end_date:
+                            end_date_after_event_end_date: Data zakończenia zapisów nie może być późniejsza od daty zakończenia wydarzenia
+                            end_date_before_start_date: Data zakończenia zapisów nie może być wcześniejsza od daty rozpoczęcia
+                        sign_up_start_date:
+                            start_date_after_event_end_date: Data rozpoczęcia zapisów nie może być późniejsza od daty zakończenia wydarzenia
+                        start_date:
+                            start_date_in_past: Data rozpoczęcia wydarzenia nie może być wcześniejsza od aktualnej daty
+                        target_group:
+                            position_or_task_team_or_tag_or_status_required: Należy wybrać co najmniej jedno stanowisko, zespół zadaniowy, tag lub status
+                offer_event_block:
+                    attributes:
+                        capacity:
+                            integer: Dozwolone są tylko liczby całkowite
+                            positive_number: Dozwolone są tylko liczby większe lub równe 1
+                        end_at:
+                            event_block_overlap: Bloki wydarzeń nie mogą się pokrywać
+                            event_block_date_range: Zakres dat bloku wydarzenia jest nieprawidłowy
+                            block_end_in_past: Data zakończenia bloku nie może być wcześniejsza od aktualnej daty
+                            block_end_before_block_start: Data zakończenia bloku nie może być wcześniejsza od daty rozpoczęcia bloku
+                        start_at:
+                            event_block_overlap: Bloki wydarzeń nie mogą się pokrywać
+                            event_block_date_range: Zakres dat bloku wydarzenia jest nieprawidłowy
+                            block_end_in_past: Data rozpoczęcia bloku nie może być wcześniejsza od aktualnej daty
+                            block_start_in_past: Data rozpoczęcia bloku nie może być wcześniejsza od aktualnej daty
+                        title:
+                            required: Tytuł bloku wydarzenia nie może być pusty
+                offer_survey:
+                    position_or_task_team_required: Należy wybrać co najmniej jedno stanowisko lub zespół zadaniowy
+                    attributes:
+                        questionnaire:
+                            invalid: Ta sekcja zawiera błędy
+                offers_subscription:
+                    category_or_district_required: Należy wybrać co najmniej jedną kategorię lub dzielnicę.
+                    attributes:
+                        email:
+                            already_subscribed: Użyty adres email znajduje się już na liście subskrypcji. Wypisz się z poprzedniej subskrypcji, aby włączyć powiadomienia dla nowych kryteriów.
+                        offer_type:
+                            blank: Typ oferty musi być wybrany
+                decidim/volunteering/offers/admin/offer_tag_form:
+                    attributes:
+                        name:
+                            taken: "Tag o tej nazwie już istnieje w tej ofercie. Wybierz inną nazwę."
+    decidim:
+        forms:
+            upload:
+                labels:
+                    validation_error: Błąd walidacji! Sprawdź, czy plik ma dozwolone rozszerzenie lub rozmiar.
+            admin:
+                questionnaires:
+                    question:
+                        statement: Nagłówek
+                        description: Dodatkowy opis (opcjonalnie)
+                    answer_option:
+                        statement: Odpowiedź
+        admin:
+            select_all: Zaznacz wszystkie
+            select_item: Zaznacz element
+            titles:
+                group_application_details: Szczegóły aplikacji
+                recruitment: Rekrutacja
+                group_applications: Lista zapisanych
+                volunteering_offers: Lista ofert
+                volunteering_offers_categories: Lista kategorii
+                volunteering_offers_verifications: Oferty do weryfikacji
+                categories: Kategorie
+                offer_changes: Zmiany wprowadzone w ofercie
+                offer_verification: Weryfikowanie oferty
+                offer_version_comparison: Porównanie wersji oferty
+                tags: Tagi
+                positions: Stanowiska
+                new_position: Dodaj stanowisko
+                edit_position: Edytuj stanowisko
+                new_tag: Dodaj tag
+                edit_tag: Edytuj tag
+                position_details: Lista zapisanych
+                tag_details: Lista przypisanych
+                task_teams: Zespoły zadaniowe
+                task_teams_assigned_members: Lista zapisanych
+                work_card: Karta pracy
+                accepted_volunteers: Lista przyjętych
+                volunteer_details: Szczegóły wolontariusza
+                work_cards: Karty pracy
+                catalogs_and_files: Katalogi i pliki
+                catalog: "Katalog:"
+                new_catalog: Dodaj katalog
+                new_file: Dodaj plik
+                work_card_details: Karta pracy
+                work_cards_reports: Wygeneruj raport z kart pracy
+                event_name: Nazwa wydarzenia
+                date_from: Data od
+                date_to: Data do
+                time_from: Od
+                time_to: Do
+                hour_from: Godzina od
+                hour_to: Godzina do
+                time: Czas [h]
+                actions: Akcje
+                functionalities: Zarządzanie dodatkowymi narzędziami
+            actions:
+                new_offer: Nowa oferta
+                destroy: Usuń
+                back: Powrót
+                new_category: Nowa kategoria
+                categories: Kategorie
+                offer_verifications:
+                    show_changes: Pokaż zmiany
+                    show_organizer_data: Pokaż dane organizatora
+            menu:
+                events:
+                    events: Wydarzenia
+                offer_submenu:
+                    offer_details: Szczegóły oferty
+                    edit_offer: Edytuj ofertę
+                    user_applications: Rekrutacja
+                    group_applications: Lista zapisanych
+                    tags: Tagi
+                    positions: Stanowiska
+                    task_teams: Zespoły zadaniowe
+                    offer_events: Wydarzenia
+                    work_cards: Karty pracy
+                    offer_catalogs_and_files: Katalogi i pliki
+                    accepted_volunteers: Lista przyjętych
+                    functionalities: Zarządzanie dodatkowymi funkcjonalnościami
+                    document_generator: Generator dokumentów
+                    surveys: Ankiety
+                offers: Oferty
+                offers_verification: Weryfikacja ofert
+            offers:
+                create:
+                    institution_not_verified: "Nie można tworzyć ofert - Twoja organizacja oczekuje na weryfikację. Proszę czekać na zatwierdzenie przez administratora."
+                    institution_new_status: "Nie można tworzyć ofert - Twoja organizacja oczekuje na weryfikację. Proszę czekać na zatwierdzenie przez administratora."
+                    institution_rejected_status: "Nie można tworzyć ofert - Twoja organizacja została odrzucona. Proszę skontaktować się z administratorem."
+                    institution_not_organizer: "Nie można tworzyć ofert - Twoja orgnizacja została odrzucona. Proszę skontaktować się z administratorem."
+                update:
+                    success: Zmiany zapisane. Po weryfikacji administratora pojawią się na stronie.
+            volunteering:
+                offer_version_comparison:
+                    comparison_subtitle: "Porównanie między aktualnie opublikowaną wersją a nową wersją oczekującą na weryfikację"
+                    previous_version: "Poprzednia wersja"
+                    new_version: "Nowa wersja"
+                    currently_published: "Aktualnie opublikowana"
+                    awaiting_verification: "Oczekuje na weryfikację"
+                    no_additional_form: "Brak dodatkowego formularza"
+                    empty_field: "Pole puste"
+                    no_changes_found: "Nie znaleziono zmian"
+                    no_changes_description: "Nie wykryto żadnych różnic między wersjami oferty."
+                    additional_form_questions: "Pytania w formularzu"
+                    photos_count:
+                        one: "%{count} zdjęcie"
+                        few: "%{count} zdjęcia"
+                        many: "%{count} zdjęć"
+                        other: "%{count} zdjęć"
+                    and_more_photos:
+                        one: "i %{count} dodatkowe zdjęcie"
+                        few: "i %{count} dodatkowe zdjęcia"
+                        many: "i %{count} dodatkowych zdjęć"
+                        other: "i %{count} dodatkowych zdjęć"
+                offers:
+                    offer_surveys:
+                        notifications:
+                            new_survey:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "Ankieta czeka na Ciebie"
+                                body: "Czeka na Ciebie ankieta! Przygotował ją Organizator Twojego wolontariatu: %{offer_title}. Wypełnij ankietę w wolnej chwili."
+                    notifications:
+                        archive_offer:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "Ukończony projekt! Oferta zarchiwizowana"
+                            body: "Działania w ramach oferty: %{offer_title} zostały zakończone. Dzięki za Twój udział. Mam nadzieję, że wkrótce znajdziesz nową ofertę! Powodzenia."
+                        new_offer_application:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "Nowe zgłoszenie do oferty już czeka!"
+                            body: "Masz nowe zgłoszenie do swojej oferty: %{offer_title}. Fajnie, że się dzieje! Sprawdź szczegóły w panelu."
+                        new_organizer_praise: "Masz nową pochwałę w wolontariacie %{offer_title}!"
+                        offer_resignation_notify:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "Wolontariusz zrezygnował"
+                            body: "Niestety jdna z osób biorących udział w Twoim wolontariacie zrezygnowała z dalszego udziału."
+                        volunteer_status_update:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "Aktualizacja Twojego statusu"
+                            body: "Wiesz, że Twój status w wybranej przez Ciebie ofercie %{offer_title} został zmieniony? Sprawdź szczegóły w swoim panelu."
+                    task_team_members:
+                        actions:
+                            volunteer_details: Szczegóły wolontariusza
+                            profile_details: Otwórz szczegóły profilu
+                            send_message: Wyślij wiadomość
+                    actions:
+                        edit:
+                            error:
+                                offer_archived: Oferta została zarchiwizowana i nie może być edytowana
+                                offer_deleted: Oferta została usunięta i nie może być edytowana
+                    archive:
+                        success: Oferta została zarchiwizowana
+                        error:
+                            invalid_status: Oferta w tym statusie nie może być zarchiwizowana
+                            already_archived: Oferta została już zarchiwizowana
+                            cannot_archive_draft: Oferta robocza nie może być zarchiwizowana. Usuń ją lub wyślij do weryfikacji.
+                    expire:
+                        success: Zakończono zbieranie zgłoszeń w ramach oferty
+                        error:
+                            invalid_status: Nie można zakończyć zbierania zgłoszeń w tym statusie oferty
+                            already_expired: Zbieranie zgłoszeń zostało już zakończone
+                    delete:
+                        success: Oferta została usunięta
+                        error:
+                            invalid_status: Oferta w tym statusie nie może być usunięta
+                            already_deleted: Oferta została już usunięta
+                    withdraw_verification:
+                        success: Oferta została wycofana z weryfikacji
+                        error:
+                            invalid_status: Oferta w tym statusie nie może być wycofana z weryfikacji
+                    group_applications:
+                        index:
+                            actions: Akcje
+                            created_at: Data i godzina zgłoszenia
+                            group_age_range: Przedział wieku uczestników
+                            group_size: Liczebność grupy
+                            institution: Organizator
+                            institution_name_lack: brak
+                            representative: Przedstawiciel
+                            status: Status
+                            statuses:
+                                new: Nowy
+                                read: Odczytany
+                        show:
+                            application_details: Szczegóły aplikacji
+                            application_type: Rodzaj wolontariatu
+                            created_at: Data i godzina zgłoszenia
+                            group_size: Liczebność grupy
+                            group_age_range: Przedział wieku uczestników
+                            institution_name: Organizator
+                            representative: Przedstawiciel
+                            representative_email: Email kontaktowy
+                            representative_phone: Telefon kontaktowy
+                            status_update_error: Nie udało się oznaczyć zgłoszenia jako odczytane
+                    tags:
+                        more: Więcej
+                        remove_tag_assignment: Usuń przypisanie do tagu
+                        name: Nazwa
+                        participants_assigned: Liczba przypisanych
+                        actions: Akcje
+                        edit: Edytuj
+                        delete: Usuń
+                        participants_list: Lista przypisanych
+                        empty_list: Brak tagów
+                        empty_list_description: Nie dodano jeszcze żadnych tagów do tej oferty.
+                        add_first_tag: Dodaj pierwszy tag
+                        put_tag_name: Wpisz nazwę tagu
+                        create_tag: Utwórz tag
+                        edit_tag: Edytuj tag
+                        tag_info: Informacje o tagu
+                        name_surname: Imię i nazwisko
+                        email: Adres email
+                        save_button: Zapisz zmiany
+                        registration_date: Data zgłoszenia
+                        status: Status
+                        events_using_tag: Wydarzenia, w których użyto tego tagu
+                        tag: Tag
+                        first_name: Imię
+                        last_name: Nazwisko
+                        task_teams: Zespoły zadaniowe
+                        positions: Stanowiska
+                        phone: Numer telefonu
+                        edit_button: Edytuj tag
+                        delete_button: Usuń tag
+                        empty_assigned_list: Brak przypisanych zgłoszeń
+                        helper_text: Tagi to oznaczenia niewidoczne dla wolontariuszy. Twórz własne tagi, by oznaczać osoby istotnymi dla Ciebie informacjami, np. "Zna niemiecki", "Doświadczenie liderskie". Jedna osoba może mieć przypisanych kilka tagów
+                        confirm_delete: Czy na pewno chcesz usunąć ten tag?
+                        members: Przypisania
+                        members_helper_text: Spośród osób w trakcie rekrutacji lub przyjętych do oferty wybierz te, którym chcesz przypisać ten tag
+                        max_tags_reached: "Osiągnięto maksymalną liczbę tagów dla oferty (%{max}). Nie można dodać nowego tagu."
+                        max_volunteer_tags_reached: "Osiągnięto maksymalną liczbę przypisanych tagów: %{max}"
+                        create:
+                            success: Tag został utworzony pomyślnie
+                            success_with_skipped: "Tag został utworzony. Przypisano do %{assigned} wolontariuszy. %{skipped} wolontariuszy pominięto (przekroczono limit tagów)"
+                            error: Nie udało się utworzyć tagu
+                        update:
+                            success: Tag został zaktualizowany pomyślnie
+                            error: Nie udało się zaktualizować tagu
+                        destroy:
+                            success: Tag został usunięty pomyślnie
+                            error: Nie udało się usunąć tagu
+                        remove_assignment:
+                            confirmation_message: Czy na pewno chcesz usunąć przypisanie tagu %{tag} od wolontariusza %{user}?
+                            error: Wystąpił błąd podczas usuwania przypisania tagu do wolontariusza
+                            success: Pomyślnie usunięto przypisanie tagu do wolontariusza
+                    positions:
+                        more: Więcej
+                        remove_position_assignment: Usuń przypisanie do stanowiska
+                        title: Nazwa
+                        add_position: Dodaj stanowisko
+                        description: Opis
+                        name: Nazwa
+                        assigned_count: Liczba przypisanych
+                        actions: Akcje
+                        assigned_list: Lista przypisanych
+                        edit: Edytuj
+                        edit_button: Edytuj stanowisko
+                        delete: Usuń
+                        confirm_delete: Czy na pewno chcesz usunąć to stanowisko?
+                        helper_text: Twórz, edytuj i dodawaj stanowiska w ramach tego wolontariatu. Jednego wolontariusza możesz przypisać do więcej niż jednego stanowiska.
+                        position: Stanowisko
+                        first_name: Imię
+                        surname: Nazwisko
+                        phone: Numer telefonu
+                        email: Adres email
+                        tags: Tagi
+                        task_teams: Zespoły zadaniowe
+                        positions: Stanowiska
+                        status: Status
+                        account_details: Otwórz szczegóły profilu
+                        create_button: Dodaj stanowisko
+                        save_button: Zapisz zmiany
+                        members: Członkowie
+                        members_helper_text: Spośród osób oczekujących, w trakcie rekrutacji lub przyjętych do oferty wybierz te, które chcesz przypisać do tego stanowiska.
+                        max_positions_reached: "Osiągnięto maksymalną liczbę stanowisk dla oferty (%{max}). Nie można dodać nowego stanowiska."
+                        max_volunteer_positions_reached: "Osiągnięto maksymalną liczbę przypisanych stanowisk: %{max_positions}"
+                        create:
+                            error: Wystąpił błąd podczas tworzenia stanowiska
+                            success: Stanowisko zostało utworzone
+                            success_with_skipped: "Stanowisko zostało utworzone. Przypisano do %{assigned} wolontariuszy. %{skipped} wolontariuszy pominięto (przekroczono limit stanowisk)"
+                        update:
+                            error: Wystąpił błąd podczas aktualizowania stanowiska
+                            success: Stanowisko zostało zaktualizowane
+                            success_with_skipped: "Stanowisko zostało zaktualizowane. Przypisano do %{assigned} wolontariuszy. %{skipped} wolontariuszy pominięto (przekroczono limit stanowisk)"
+                        destroy:
+                            success: Stanowisko zostało usunięte
+                            error: Wystąpił błąd podczas usuwania stanowiska
+                        notifications:
+                            user_assigned_to_position:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "Masz nowe stanowisko!"
+                                body: "Masz przypisane nowe stanowisko %{position_name} w ramach swojego wolontariatu %{offer_title}. Sprawdź szczegóły w swoim panelu."
+                            user_removed_from_position:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "Usunięcie Twojego przypisania do stanowiska"
+                                body: "Twoje przypisanie do stanowiska %{position_name} w ramach wolontariatu: %{offer_title} zostało usunięte. Jeśli masz pytania, skontaktuj się ze swoim organizatorem."
+                        remove_assignment:
+                            confirmation_message: Czy na pewno chcesz usunąć przypisanie stanowiska %{position} od wolontariusza %{user}?
+                            error: Wystąpił błąd podczas usuwania przypisania stanowiska do wolontariusza
+                            success: Pomyślnie usunięto przypisanie stanowiska do wolontariusza
+                    functionalities:
+                        name: Nazwa
+                        description: Opis
+                        status_column: Status
+                        actions: Akcje
+                        edit: Edytuj
+                        delete: Usuń
+                        helper_text: Dodatkowe narzędzia są rekomendowane przy większych, złożonych wolontariatach powyżej 10 osób, wymagających grupowania wolontariuszy, prowadzenia złożonej rekrutacji, generowania wielu dokumentów lub utworzenia dłuższego harmonogramu prac.
+                        modules:
+                            enable: Włącz
+                            calendars: Wydarzenia
+                            calendars_description: Pozwala tworzyć wydarzenia z możliwością zapisu w ramach oferty wolontariatu.
+                            task_teams: Zespoły zadaniowe
+                            task_teams_description: Pozwala grupować przyjętych wolontariuszy na zespoły, np. działających w różnych lokalizacjach czy obszarach.
+                            work_card: Karty pracy
+                            work_card_description: Pozwala sumować godziny pracy wolontariuszy.
+                            document_generator: Generator dokumentów
+                            document_generator_description: Umożliwia tworzenie i zarządzanie szablonami dokumentów (np. porozumienie, zaświadczenie) oraz ich udostępnianie wybranym wolontariuszom.
+                            document_register: Katalogi i pliki
+                            document_register_description: Pozwala dodawać i kategoryzować pliki w ramach oferty oraz udostępniać je wybranym grupom wolontariuszy.
+                        status:
+                            active: Włączony
+                            disabled: Wyłączony
+                        update:
+                            success: Funkcjonalność została zaktualizowana
+                            error: Wystąpił błąd podczas aktualizowania funkcjonalności
+                    task_teams:
+                        max_task_teams_reached: "Osiągnięto maksymalną liczbę zespołów zadaniowych dla oferty (%{max}). Nie można dodać nowego zespołu."
+                        actions:
+                            show_members: Otwórz listę przypisanych
+                            edit: Edytuj
+                            delete: Usuń
+                            more: Więcej
+                            remove_assignment: Usuń z zespołu
+                            send_message: Wyślij wiadomość
+                            volunteer_details: Szczegóły wolontariusza
+                        max_volunteer_task_teams_reached: "Osiągnięto maksymalną liczbę przypisanych zespołów zadaniowych: %{max_task_teams}"
+                        create:
+                            error: Wystąpił błąd podczas tworzenia zespołu zadaniowego
+                            success: Zespół zadaniowy został utworzony
+                            success_with_skipped: "Zespół zadaniowy został utworzony. Przypisano %{assigned} wolontariuszy. %{skipped} wolontariuszy pominięto (przekroczono limit zespołów)"
+                        update:
+                            error: Wystąpił błąd podczas aktualizowania zespołu zadaniowego
+                            success: Zespół zadaniowy został zaktualizowany
+                            success_with_skipped: "Zespół zadaniowy został zaktualizowany. Przypisano %{assigned} wolontariuszy. %{skipped} wolontariuszy pominięto (przekroczono limit zespołów)"
+                        destroy:
+                            confirm:
+                                cancel_button: Wróć
+                                confirm_button: Tak, usuń
+                                message_row_1: W momencie usunięcia zespołu zadaniowego usunięte zostaną także wydarzenia, pliki oraz ankiety, których jedyną grupą odbiorców byli członkowie tego zespołu.
+                                message_row_2: Czy na pewno chcesz usunąć zespół zadaniowy %{name} i powiązane z nim elementy?
+                                title: Usuwanie zespołu zadaniowego
+                            error: Wystąpił błąd podczas usuwania zespołu zadaniowego
+                            success: Zespół zadaniowy został usunięty
+                        edit:
+                            save_team: Zapisz zespół
+                            title: Edycja zespołu zadaniowego
+                        index:
+                            add_task_team: Dodaj zespół zadaniowy
+                            task_teams_disclaimer: To narzędzie pozwala grupować przyjętych wolontariuszy na zespoły działające w różnych lokalizacjach.
+                            no_leader: Brak
+                        form:
+                            members_helper_text: Spośród osób przyjętych do oferty wybierz te, które chcesz przypisać do tego zespołu zadaniowego.
+                            leader_helper_text: Spośród wolontariuszy przypisanych do zespołu możesz wskazać jedną osobę do pełnienia roli lidera. Lider może wyświetlać listę przypisanych osób oraz kontaktować się z nimi.
+                            select_leader: Wybierz lidera
+                        notifications:
+                            task_team_deleted: Zespół zadaniowy %{name}, do którego Cię przypisano, został usunięty.
+                            user_added_to_task_team:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "Witamy w nowym zespole zadaniowym"
+                                body: "Organizator dodał Cię do nowego zespołu zadaniowego w ramach swojego wolontariatu %{offer_title}. Tak trzymaj! Szczegóły możesz sprawdzić w panelu."
+                            user_removed_from_task_team:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "Usunięcie z zespołu"
+                                body: "Nie jesteś już członkiem zespołu zadaniowego w ramach swojego wolontariatu %{offer_title}. Jeśli masz pytania, zadaj je swojemu organizatorowi."
+                            user_assigned_as_team_leader:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "Mamy lidera! Kogo? Ciebie!"
+                                body: "Jesteś świeżo mianowanym liderem zespołu zadaniowego %{task_team_name} w ramach swojego wolontariatu: %{offer_title}. Gratuluję! Jeśli masz pytania, zadaj je swojemu organizatorowi."
+                            user_removed_as_team_leader:
+                                title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                                title: "Pozycja lidera zespołu zmieniona"
+                                body: "Twoje przypisanie do funkcji lidera %{task_team_name} w ramach oferty: %{offer_title} zostało usunięte. Jeśli masz pytania, zadaj je swojemu organizatorowi."
+                        new:
+                            save_team: Zapisz zespół
+                            title: Dodaj zespół zadaniowy
+                        remove_assignment:
+                            confirm:
+                                message: Czy na pewno chcesz usunąć przypisanie wolontariusza %{user} do zespołu zadaniowego %{task_team}?
+                            error: Wystąpił błąd podczas usuwania przypisania zespołu zadaniowego do wolontariusza
+                            success: Pomyślnie usunięto przypisanie zespołu zadaniowego do wolontariusza
+                        show:
+                            edit_task_team: Edytuj zespół
+                        task_team_x: Zespół zadaniowy %{name}
+                    files:
+                        new: Dodaj plik
+                        edit: Edytuj plik
+                        file_upload: Prześlij plik
+                        no_members_selected: Nie wybrano żadnych członków zespołu
+                    type_of_offers:
+                        once: Jednorazowa
+                        permanent: Stała
+                    type_of_recipients:
+                        group: Grupowa
+                        individuals: Indywidualna
+                        individual: Indywidualna
+                        family_groups: Grupowa - Dla rodzin
+                        scholar_groups: Grupowa - Dla szkół
+                        employees_groups: Grupowa - Dla pracowników
+                offer_changes:
+                    after: Obecna wersja
+                    before: Poprzednia wersja
+                    with_date: (z dnia %{date})
+                offer_details:
+                    categories: Kategorie
+                    engagement_time: Czas zaangażowania
+                    institution_name: Nazwa organizatora
+                    minimum_volunteer_age: Minimalny wiek wolontariusza
+                    offer_description: Opis oferty
+                    offer_recipients: Rodzaj wolontariatu
+                    offer_title: Tytuł oferty
+                    offer_type: Typ oferty
+                    page:
+                        title: Szczegóły oferty
+                    registration_method: Format zapisu
+                    section:
+                        attachments_and_gallery: Załączniki i galeria
+                        base_information: Podstawowe informacje
+                        registration_additional_form: Dodatkowe pytania w formularzu zgłoszeniowym
+                        time_and_place: Czas i miejsce
+                        admin_note: Notatka administratora
+                    tasks: Zadania
+                offer_verification:
+                    compare_changes: Podgląd zmian
+                    no_changes_to_compare: Brak zmian do porównania
+                    action:
+                        accept: Akceptuj
+                        remove: Odrzuć
+                        suspend: Wstrzymaj
+                    approve:
+                        title: Zatwierdzenie oferty
+                        error:
+                            already_approved: Oferta została już zatwierdzona
+                        success: Oferta została potwierdzona
+                    delete:
+                        title: Usunięcie oferty
+                        error:
+                            already_deleted: Oferta została już usunięta
+                        success: Oferta została usunięta
+                    reject:
+                        title: Wstrzymanie oferty
+                        error:
+                            already_rejected: Oferta została już wstrzymana
+                        success: Oferta wstrzymana - uwagi zostały przesłane do organizatora
+                    remove:
+                        title: Usunięcie oferty
+                        confirm:
+                            message: Czy na pewno odrzucić ofertę?
+                            title: Potwierdzenie odrzucenia oferty
+                        error:
+                            already_removed: Oferta została już usunięta
+                        success: Oferta została usunięta
+                offers_verifications:
+                    actions: Akcje
+                    institution_name: Organizator
+                    offer_recipients: Dla kogo?
+                    offer_type: Typ oferty
+                    registration_method:
+                        decidim_form: Wewnętrzna
+                        email: Email
+                        external: Zewnętrzna
+                        registration_method: Metoda zapisu
+                    submission_date: Ostatnia aktualizacja zgłoszenia
+                    submission_reason: Powód zgłoszenia
+                    submission_reason_after_admin_feedback_submission: Po uwagach administratora
+                    submission_reason_new_organizer_submission: Nowe zgłoszenie organizatora
+                    title: Tytuł
+        sort:
+            published_at_asc:
+                label: Data publikacji (rosnąco)
+            published_at_desc:
+                label: Data publikacji (malejąco)
+            title_asc:
+                label: Tytuł (A-Z)
+            title_desc:
+                label: Tytuł (Z-A)
+            visibility_end_date_asc:
+                label: Data zakończenia (rosnąco)
+            visibility_end_date_desc:
+                label: Data zakończenia (malejąco)
+            joined_at_asc:
+                label: Od najstarszych
+            joined_at_desc:
+                label: Od najnowszych
+        offer_events:
+            title_asc:
+                label: Nazwa (A-Z)
+            title_desc:
+                label: Nazwa (Z-A)
+            status_asc:
+                label: Status (rosnąco)
+            status_desc:
+                label: Status (malejąco)
+            created_at_asc:
+                label: Data utworzenia (najstarsze)
+            created_at_desc:
+                label: Data utworzenia (najnowsze)
+            start_date_asc:
+                label: Data wydarzenia (najwcześniejsze)
+            start_date_desc:
+                label: Data wydarzenia (najpóźniejsze)
+            registrations_asc:
+                label: Liczba zapisanych (rosnąco)
+            registrations_desc:
+                label: Liczba zapisanych (malejąco)
+            capacity_asc:
+                label: Liczba miejsc (rosnąco)
+            capacity_desc:
+                label: Liczba miejsc (malejąco)
+        volunteering:
+            offers:
+                content_blocks:
+                    group_offers:
+                        name: Oferty grupowe
+                        subtitle: Zaangażuj rodzinę, znajomych, klasę, zespół z pracy.
+                        title: Oferty wolontariatu dla grup
+                    individual_offers:
+                        name: Oferty indywidualne
+                        subtitle: Działaj samodzielnie, w dogodnym dla siebie czasie.
+                        title: Oferty wolontariatu dla osób indywidualnych
+                    offer_categories:
+                        group_offers: Dla grup
+                        individual_offers: Dla osób indywidualnych
+                        name: Kategorie tematyczne
+                        subtitle: Wybierz interesujący Cię temat i sprawdź dostępne oferty
+                        title: Kategorie tematyczne
+                admin_log:
+                    offer:
+                        archive: "Oferta wolontariatu %{resource_name} została zarchiwizowana przez %{user_name}"
+                        approve: "Oferta wolontariatu %{user_name} została zaakceptowana przez %{resource_name}"
+                        clone: "Oferta wolontariatu %{resource_name} została zduplikowana przez %{user_name}"
+                        create: "Oferta wolontariatu %{resource_name} została utworzona przez %{user_name}"
+                        delete: "Oferta wolontariatu %{resource_name} została usunięta przez %{user_name}"
+                        expire: "Oferta wolontariatu %{resource_name} została zakończona przez %{user_name}"
+                        suspend: "Oferta wolontariatu %{resource_name} została wstrzymana przez %{user_name}"
+                        update: "Oferta wolontariatu %{resource_name} została zaktualizowana przez %{user_name}"
+                    offer_application:
+                        create: "Zgłoszenie do oferty wolontariatu %{offer_title} zostało złożone przez %{user_name}."
+                        delete: "Zgłoszenie do oferty wolontariatu %{offer_title} zostało usunięte przez %{user_name}."
+                        read: "Zgłoszenie do oferty wolontariatu %{offer_title} zostało odczytane przez %{user_name}."
+                    offer_catalog:
+                        create: "Katalog %{resource_name} w ramach oferty %{offer_title} został utworzony przez %{user_name}"
+                        delete: "Katalog %{resource_name} w ramach oferty %{offer_title} został usunięty przez %{user_name}"
+                        update: "Katalog %{resource_name} w ramach oferty %{offer_title} został zaktualizowany przez %{user_name}"
+                    offer_file:
+                        create: "Plik %{resource_name} w ramach oferty %{offer_title} został utworzony przez %{user_name}"
+                        delete: "Plik %{resource_name} w ramach oferty %{offer_title} został usunięty przez %{user_name}"
+                        update: "Plik %{resource_name} w ramach oferty %{offer_title} został zaktualizowany przez %{user_name}"
+                    offer_event:
+                        create: "Wydarzenie %{resource_name} w ramach oferty %{offer_title} zostało utworzone przez %{user_name}"
+                        delete: "Wydarzenie %{resource_name} w ramach oferty %{offer_title} zostało usunięte przez %{user_name}"
+                        update: "Wydarzenie %{resource_name} w ramach oferty %{offer_title} zostało zaktualizowane przez %{user_name}"
+                    offer_position:
+                        create: "Stanowisko %{resource_name} w ramach oferty %{offer_title} zostało utworzone przez %{user_name}"
+                        delete: "Stanowisko %{resource_name} w ramach oferty %{offer_title} zostało usunięte przez %{user_name}"
+                        update: "Stanowisko %{resource_name} w ramach oferty %{offer_title} zostało zaktualizowane przez %{user_name}"
+                    offer_survey:
+                        create: "Ankieta %{resource_name} w ramach oferty %{offer_title} została utworzona przez %{user_name}"
+                        delete: "Ankieta %{resource_name} w ramach oferty %{offer_title} została usunięta przez %{user_name}"
+                        finish: "Ankieta %{resource_name} w ramach oferty %{offer_title} została zakończona przez %{user_name}"
+                        publish: "Ankieta %{resource_name} w ramach oferty %{offer_title} została opublikowana przez %{user_name}"
+                        update: "Ankieta %{resource_name} w ramach oferty %{offer_title} została zaktualizowana przez %{user_name}"
+                    offer_task_team:
+                        create: "Zespół zadaniowy %{resource_name} w ramach oferty %{offer_title} został utworzony przez %{user_name}"
+                        delete: "Zespół zadaniowy %{resource_name} w ramach oferty %{offer_title} został usunięty przez %{user_name}"
+                        update: "Zespół zadaniowy %{resource_name} w ramach oferty %{offer_title} został zaktualizowany przez %{user_name}"
+                    offer_work_card:
+                        create: "Karta pracy wolontariusza %{volunteer_user} w ramach oferty %{offer_title} została utworzona przez %{user_name}"
+                        delete: "Karta pracy wolontariusza %{volunteer_user} w ramach oferty %{offer_title} została usunięta przez %{user_name}"
+                        update: "Karta pracy wolontariusza %{volunteer_user} w ramach oferty %{offer_title} została zaktualizowana przez %{user_name}"
+                    offer_work_card_entry:
+                        create: "Wpis z karty pracy wolontariusza %{volunteer_user} w ramach oferty %{offer_title} został utworzony przez %{user_name}"
+                        delete: "Wpis z karty pracy wolontariusza %{volunteer_user} w ramach oferty %{offer_title} został usunięty przez %{user_name}"
+                        update: "Wpis z karty pracy wolontariusza %{volunteer_user} w ramach oferty %{offer_title} został zaktualizowany przez %{user_name}"
+                additional_requirements: Dodatkowe wymagania
+                offers:
+                    show:
+                        categories: "Kategorie:"
+                        location_type:
+                            away: "Wyjazd"
+                            online: "Zdalnie"
+                        multiple_locations: "Kilka lokalizacji"
+                category: Kategoria
+                banner1: Twoja oferta zostanie opublikowana po zatwierdzeniu przez administratora. Jeśli będzie wymagała uzupełnienia, skontaktujemy się z Tobą.
+                banner2: Oferty weryfikujemy zwykle dwa razy dziennie w dni robocze.
+                edit_published_offer_banner: Pola wpływające na strukturę oferty i zarządzanie wolontariuszami nie są możliwe do edycji po opublikowaniu oferty.
+                banner1_reject-reason: Oferta została odesłana do poprawy przez administratora.
+                banner2_reject-reason: Komentarz od administratora
+                date_input_placeholder: dd/mm/rrrr
+                disabled_field_explanation: Brak możliwości edycji pola wpływającego na strukturę oferty po jej opublikowaniu
+                for_individuals: Dla osób indywidualnych
+                leave: Zrezygnuj
+                offer_title: Tytuł oferty
+                offer_subtitle: Wpisz tytuł Twojej oferty. Unikaj używania wyłącznie wielkich liter.
+                offer_title_placeholder: Wpisz tytuł
+                registration_method_title: Sposób zgłoszenia
+                registration_method_subtitle: Wybierz sposób przyjmowania zgłoszeń do Twojej oferty. Jeśli wybierzesz opcję przyjmowanie zgłoszeń przez formularz na portalu, będziesz mieć możliwość zarządzania wolontariatem poprzez portal.
+                recommended: Polecane
+                recommended_link: Poznaj zalety
+                categories_title: Kategorie
+                categories_subtitle: Wybierz od 1 do 5 kategorii tematycznych, w których Twoja oferta ma zostać opublikowana na portalu.
+                number_of_people_in_group: Liczba osób w grupie
+                number_of_people_in_group_min_max: Od %{min} do %{max}
+                offer_type_title: Typ oferty
+                offers_type_title: Typ ofert
+                offer_type_subtitle: Wybierz, jakiego typu zaangażowania oczekujesz. Możesz zaznaczyć oba pola, jeśli Twoja oferta jest elastyczna.
+                visibility_time_title: Czas widoczności oferty
+                visibility_time_subtitle: Wskaż dni, w których Twoja oferta ma być widoczna na portalu. Przez ten czas będziesz mieć możliwość zbierania zgłoszeń.
+                admin_note_title: Notatka administratora
+                admin_note: Notatka administratora
+                reject_reason: Powód wstrzymania
+                groups_volunteering_title: Formy wolontariatu grupowego
+                groups_volunteering_subtitle: Wybierz formy wolontariatu grupowego, które są akceptowane w tej ofercie.
+                registration_extra_email: Podaj adres email, poprzez który powinni zgłaszać się zainteresowani.
+                registration_extra_email_placeholder: Wpisz adres email
+                registration_extra_link: Wybierz, w jaki sposób będziesz zarządzać zgłoszeniami na ofertę.
+                registration_extra_link_placeholder: Wpisz link do formularza
+                recipients_title: Dla kogo?
+                recipients_subtitle: Zaznacz, kto będzie mógł zgłaszać się do Twojej oferty.
+                address_place_name: Nazwa miejsca (opcjonalnie)
+                address_district: Dzielnica
+                address_street: Ulica
+                address_number: Budynek
+                address_premises: Lokal (opcjonalnie)
+                address_postal_code: Kod pocztowy
+                address_city: Miejscowość
+                age_disabled_disclaimer: Brak możliwości nałożenia ograniczenia wiekowego dla wolontariatu rodzinnego.
+                place_name_placeholder: Wpisz nazwę obiektu
+                address_street_placeholder: Wpisz ulicę
+                address_number_placeholder: Wpisz numer budynku
+                address_premises_placeholder: Wpisz lokal
+                address_postal_code_placeholder: xx-xxx
+                address_city_placeholder: Wpisz miasto
+                districts_subtitle: Wybierz dzielnice
+                engagement_time_subtitle: Określ, ile czasu wolontariusze powinni przeznaczyć na udział w Twojej ofercie.
+                engagement_time_guidelines_placeholder: Wpisz szczegóły
+                requirements_title: Zakres działań i wymagania
+                offer_description_label: Opis oferty
+                offer_description_subtitle: Podaj informacje kontekstowe, które mogą pomóc wolontariuszowi w podjęciu decyzji o dołączeniu, np. opis odbiorców i cel działań.
+                volunteer_age_title: Minimalny wiek wolontariusza
+                volunteer_age_subtitle: Zaznacz limit wieku pasujący do Twojej oferty.
+                volunteers_organisation: Zgłoszenie i organizacja wolontariuszy
+                positions_add_position_disabled_tooltip_message: Dodano maksymalną liczbę stanowisk. Usuń jedno z istniejących, aby dodać nowe.
+                positions_label: Stanowiska
+                positions_subtitle: Czy w ramach oferty planujesz rekrutację wolontariuszy na kilka różnych stanowisk?
+                positions_enabled_options:
+                    true: "Tak"
+                    false: "Nie"
+                registration_form_label: Formularz zgłoszeniowy
+                registration_form_subtitle: Domyślnie formularz zapisu zawiera podstawowe pytania wymagane dla wszystkich zgłoszeń. Możesz dodać dodatkowe pytania, jeśli chcesz uzyskać więcej informacji od wolontariuszy.
+                questions_count:
+                    one: "%{count} pytanie"
+                    few: "%{count} pytania"
+                    many: "%{count} pytań"
+                    other: "%{count} pytań"
+                questions_modified_info:
+                    one: "Zmodyfikowano formularz (%{count} pytanie)"
+                    few: "Zmodyfikowano formularz (%{count} pytania)"
+                    many: "Zmodyfikowano formularz (%{count} pytań)"
+                    other: "Zmodyfikowano formularz (%{count} pytań)"
+                volunteers_management_label: Zaawansowane zarządzanie wolontariuszami
+                volunteers_management_subtitle: Czy chcesz korzystać z dodatkowych narzędzi do zarządzania uczestnikami?
+                volunteers_management_info: Dodatkowe narzędzia są rekomendowane przy złożonych wolontariatach powyżej 10 osób, wymagających grupowania wolontariuszy, prowadzenia złożonej rekrutacji, generowania wielu dokumentów lub utworzenia dłuższego harmonogramu prac. Jeśli zmienisz zdanie, narzędziami możesz zarządzać w panelu oferty.
+                volunteer_benefits_title: Świadczenia i korzyści
+                volunteer_benefits_subtitle: Wskaż, jakie korzyści i świadczenia zapewnisz wolontariuszom. Wybierz z dostępnych elementów lub dodaj własne.
+                contact_info_label: Dane kontaktowe
+                contact_info_subtitle: Podaj dane kontaktowe widoczne w ofercie, pod którymi zainteresowani mogą zadawać dodatkowe pytania.
+                contact_info_email: Adres email
+                contact_info_email_placeholder: Wpisz adres email
+                contact_info_telephone_number: Numer telefonu
+                contact_info_telephone_number_placeholder: Wpisz numer telefonu
+                downloadable_label: Do pobrania
+                downloadable_subtitle: Dodaj dodatkowe dokumenty możliwe do pobrania przez wolontariuszy, np. zgodę dla rodzica/opiekuna, broszurę informacyjną.
+                downloadable_info: "Możesz dodać maksymalnie 3 pliki. Jeden plik nie może ważyć więcej niż 5MB. Akceptowane formaty plików: %{extensions}."
+                gallery_label: Galeria
+                gallery_subtitle: Dodaj grafikę promocyjną, plakat lub zdjęcie zachęcające do udziału w wolontariacie.
+                gallery_info: "Możesz dodać maksymalnie 3 pliki. Jeden plik nie może ważyć więcej niż 5MB. Akceptowane formaty plików: %{extensions}."
+                additional_req_label: Dodatkowe wymagania
+                additional_req_subtitle: Wypisz wszystkie dodatkowe wymagania, które muszą być spełnione przez wolontariusza (np. komunikatywny język obcy, doświadczenie w pracy z seniorami, kurs wychowawcy kolonijnego itp.).
+                positions_add_subtitle: Dla każdego stanowiska podaj krótką nazwę i szczegółowy opis zadań. Na podstawie tego opisu zapisujący się wolontariusze wybiorą preferowane stanowiska.
+                tasks_add_task_disabled_tooltip_message: Dodano maksymalną liczbę zadań. Usuń jedno z istniejących, aby dodać nowe.
+                tasks_label: Zadania
+                tasks_subtitle: Wypisz czynności, które będą wykonywane przez wolontariusza.
+                basic_section_label: Podstawowe informacje
+                time_place_label: Czas i miejsce
+                details_label: Szczegóły oferty i zgłoszenia
+                additional_info_label: Dodatkowe informacje
+                categories: Kategorie
+                contact: Kontakt
+                description: Opis
+                details: Szczegóły
+                duration: Czas trwania
+                display_count: Liczba wyświetleń
+                email: Email
+                questionnaire_edit_disabled_tooltip: Brak możliwości edycji formularza zapisu od momentu opublikownia oferty.
+                advantages_modal:
+                    title: Zyskaj pełną kontrolę nad swoim wolontariatem!
+                    ad_1: Rekrutacja w jednym miejscu
+                    ad_2: Sprawna komunikacja poprzez portal
+                    ad_3: Kompleksowe zarządzanie wolontariuszami i ich zadaniami
+                    footer: Zgłoszenia przez formularz na portalu są dostępne tylko dla zalogowanych użytkowników.
+                engagement_times:
+                    provide_guidelines: Chcę podać szczegóły
+                    determined_individually: Do ustalenia indywidualnie
+                filters:
+                    headings:
+                        age: Twój wiek
+                        category: Tematy ofert
+                        districts: Dzielnice
+                        offer_type: Typ zaangażowania
+                        min_age_in_group: Wiek najmłodszej osoby
+                        recipient: Dla kogo?
+                    recipients:
+                        individuals: Indywidualnie
+                        employees_groups: Dla firm
+                        family_groups: Dla rodzin
+                        scholar_groups: Dla szkół
+                engagement_time: Czas zaangażowania
+                gallery: Galeria
+                group_offer: Oferta dla grup
+                join: Zgłoś się
+                location: Lokalizacja
+                no_offers: Brak ofert
+                offer_details: Szczegóły oferty
+                offers_layout_variant:
+                    list: Lista
+                    table: Tabela
+                offers_map_dialog:
+                    description: Mapa pokazuje tylko oferty na terenie Warszawy z podanym dokładnym adresem miejsca działań. Oferty zdalne, wyjazdowe oraz bez dokładnego adresu nie są widoczne na mapie.
+                    title: Podgląd ofert na mapie
+                offer_recipients_type:
+                    groups: Oferta dla grup
+                    individuals: Oferta dla osób indywidualnych
+                offer_status:
+                    active: Oferta opublikowana
+                    archived: Zarchiwizowana
+                    changes_required: Wymagane zmiany w ofercie
+                    deleted: Usunięta
+                    draft: Wersja robocza
+                    expired: Zbieranie zgłoszeń zakończone
+                    verifying: W trakcie weryfikacji
+                    published_changes_required: Wymagane zmiany w ofercie
+                    published_verifying: W trakcie weryfikacji
+                    revision: W rewizji
+                offers_subscription:
+                    message: Podaj adres email i wskaż kryteria, dla których chcesz otrzymywać powiadomienia. Otrzymasz powiadomienie, gdy pojawi się nowa oferta spełniająca wybrane kryteria.
+                    editing_subscription_info: Masz aktywną subskrypcję powiadomień. Możesz edytować swoje preferencje poniżej.
+                    subscription_updated: Twoje preferencje subskrypcji zostały zaktualizowane.
+                    offer_type:
+                        groups: Dla grup
+                        individuals: Dla osób indywidualnych
+                    title: Otrzymuj powiadomienia o nowych ofertach
+                    turn_on_alerts: Włącz alerty
+                    update_alerts: Zaktualizuj alerty
+                    offers_subscription_consent: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych w zakresie adresu e-mail w celu otrzymywania powiadomień o wybranych ofertach wolontariatu. Zgody udzielam na podstawie art. 6 ust. 1 lit a Rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 z 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu tych danych oraz uchylenia dyrektywy 95/46/WE, który dotyczy przetwarzania danych osobowych na podstawie dobrowolnej zgody."
+                    unsubscribe_information: W każdej chwili możesz zrezygnować z otrzymywania powiadomień, klikając link w e-mailu.
+                    success_modal:
+                        back_to_offers: Wróć do listy ofert
+                        message_row_1: Wysłaliśmy do Ciebie wiadomość z linkiem potwierdzającym subskrypcję.
+                        message_row_2: Kliknij go, aby zacząć otrzymywać powiadomienia o nowych ofertach.
+                        title: Sprawdź swoją skrzynkę e-mail
+                    success_modal_logged:
+                        back_to_offers: Wróć do listy ofert
+                        message_row_1: Subskrypcja została aktywowana. Będziesz otrzymywać powiadomienia o nowych ofertach dopasowanych do wybranych kryteriów.
+                        message_row_2: Możesz zmienić swoje preferencje w każdej chwili w ustawieniach powiadomień.
+                        settings_link: Przejdź do ustawień powiadomień
+                        title: Subskrypcja aktywowana
+                offers_subscription_error:
+                    title: Wystąpił błąd podczas potwierdzania subskrypcji
+                    errors:
+                        confirmation_token_expired: Link potwierdzający stracił ważność
+                offers_subscription_success:
+                    message: Będziesz otrzymywać wiadomości e-mail o nowych ofertach wolontariatu, dopasowanych do wybranych przez Ciebie kryteriów.
+                    title: Zapisano do powiadomień o nowych ofertach
+                offers_unsubscribe:
+                    success:
+                        message: Nie będziesz już otrzymywać wiadomości e-mail o nowych ofertach wolontariatu.
+                        title: Pomyślnie wypisano z otrzymywania powiadomień
+                print: Drukuj
+                schema_org:
+                    incentive_compensation: "Brak wynagrodzenia – praca wolontariacka."
+                    minimum_volunteer_age: "Minimalny wiek wolontariusza: %{age}"
+                see_details: Sprawdź szczegóły
+                see_offer_x_details: Sprawdź szczegóły oferty %{name}
+                share: Udostępnij
+                minimal_volunteer_age: Minimalny wiek wolontariusza
+                remaining_time_to_join:
+                    text:
+                        one: Na zgłoszenie został
+                        other: Na zgłoszenie zostało
+                    time:
+                        one: " %{count} dzień"
+                        other: " %{count} dni"
+                offer_valid:
+                    days:
+                        one: Oferta ważna jeszcze %{count} dzień do %{date}
+                        other: Oferta ważna jeszcze %{count} dni do %{date}
+                    expired: Ofert zakończona w dniu %{date}
+                    today: Oferta ważna do końca dnia
+                show_offers_on_map: Pokaż oferty na mapie
+                page:
+                    groups:
+                        title: Oferty wolontariatu dla grup
+                    individuals:
+                        title: Oferty wolontariatu dla osób indywidualnych
+                participate_type:
+                    once: Jednorazowy udział
+                    permanent: Stały udział
+                phone: Telefon
+                recommended_offers: Polecane oferty
+                registration_form:
+                    basic_informations: Podstawowe informacje
+                    organizational_informations: Informacje organizacyjne
+                    registration:
+                        address_data_required: "Aby zapisać się na ofertę wolontariatu, musisz najpierw uzupełnić swoje dane."
+                registration_method:
+                    decidim_form: Zgłoszenia przez formularz na portalu
+                    email: Zgłoszenia przez adres email
+                    external: Zgłoszenia przez formularz zewnętrzny
+                registration_modal:
+                    back_to_offer: Wróć do oferty
+                    already_registered:
+                        message: Twoje zgłoszenie do tej oferty zostało już wcześniej wysłane. Dziękujemy za zaangażowanie!
+                        title: Zgłoszenie już wysłane
+                    email:
+                        description: "Aby dołączyć, skontaktuj się z organizatorem poprzez poniższy adres email:"
+                        title: Zapisy na ten wolontariat odbywają się poprzez email
+                    external:
+                        action_button_label: Przejdź do formularza
+                        help_message: Klikając "Przejdź do formularza" lub wklejając skopiowany link w przeglądarce, opuszczasz portal.
+                        title: Zapisy na ten wolontariat odbywają się poprzez formularz na stronie organizatora
+                    minimum_age:
+                        find_matching_offers: Znajdź pasujące oferty
+                        message_row_1: Niestety, ta oferta jest przeznaczona tylko osób, które ukończyły %{age} lat.
+                        message_row_2: Wróć do ofert i skorzystaj z filtru wieku, aby znaleźć ofertę dla siebie.
+                        title: Nie spełniasz wymaganego wieku
+                    incomplete_profile:
+                        complete_profile: Uzupełnij profil
+                        message: Aby zapisać się na ofertę, uzupełnij brakujące dane w profilu. Po zapisaniu zmian zostaniesz przekierowany do formularza zgłoszeniowego oferty.
+                        title: Uzupełnij dane w profilu
+                    not_allowed:
+                        title: Oferta tylko dla wolontariuszy
+                        message: Zaloguj się jako wolontariusz lub załóż konto wolontariusza, aby zgłosić się do tej oferty.
+                    sign_in_or_create_account: Zaloguj się lub załóż konto
+                requirements: Wymagania
+                show_on_map: Zobacz na mapie
+                tasks: Zadania
+                tasks_performing_place: Miejsce wykonywania zadań
+                to_download: Do pobrania
+                turn_on_offer_alerts: Włącz alerty o podobnych ofertach
+                type_of_location:
+                    away: Wolontariat wyjazdowy
+                    districts: Jedna lub wiele dzielnic
+                    exact_address: Dokładny adres
+                    online: Wolontariat zdalny
+                type_of_location_description:
+                    away: Konieczność wskazania lokalizacji poza Warszawą
+                    districts: Jeśli miejsce obejmuje większy obszar, np. marsz, bieg
+                    exact_address: Jeśli wolontariat obejmuje jedną, konkretną lokalizację w Warszawie
+                    online: Brak konieczności podania adresu
+                recipients_types:
+                    individuals: Osoby indywidualne
+                    groups: Grupy
+                type_of_recipients:
+                    individuals: Wolontariat indywidualny
+                    individual: Wolontariat indywidualny
+                    family_groups: Wolontariat rodzinny
+                    scholar_groups: Wolontariat szkolny
+                    employees_groups: Wolontariat firmowy
+                type_of_benefits:
+                    agreement: Porozumienie
+                    certificate: Zaświadczenie o zrealizowanym wolontariacie
+                    free_public_transport: Darmowe przejazdy komunikacją miejską
+                    insurance: Ubezpieczenie
+                    integration_meetings: Spotkania integracyjne
+                    meals: Wyżywienie
+                    other: Inne
+                    training: Szkolenia
+                    travel_reimbursement: Zwrot kosztów za podróże
+                    uniform: Strój
+                    personal_accident_insurance: Ubezpieczenie NNW
+                type_of_offers:
+                    once: Wolontariat jednorazowy
+                    permanent: Wolontariat stały
+                type_of_offers_description:
+                    once: 'Jeśli potrzebujesz wolontariuszy w konkretnym terminie - np. festiwal, zawody sportowe itp.'
+                    permanent: 'Jeśli poszukujesz dłuższego wsparcia ze strony wolontariuszy'
+                type_of_modules:
+                    calendars: Wydarzenia
+                    files: Pliki
+                    task_teams: Zespoły zadaniowe
+                    work_card: Karta pracy
+                    document_generator: Generator dokumentów
+                    document_register: Katalogi i pliki
+                modules_descriptions:
+                    calendars: Pozwala tworzyć wydarzenia z możliwością zapisu w ramach oferty wolontariatu.
+                    task_teams: Pozwala grupować przyjętych wolontariuszy na zespoły, np. działających w różnych lokalizacjach czy obszarach.
+                    work_card: Pozwala sumować godziny pracy wolontariuszy.
+                    document_generator: Umożliwia tworzenie i zarządzanie szablonami dokumentów (np. porozumienie, zaświadczenie) oraz ich udostępnianie wybranym wolontariuszom.
+                    document_register: Pozwala dodawać i kategoryzować pliki w ramach oferty oraz udostępniać je wybranym grupom wolontariuszy
+                volunteer_age:
+                    lt_13: Brak limitu wieku (poniżej 13 roku życia wymagane uczestnictwo z opiekunem)
+                    bt_13_15: Co najmniej 13 lat
+                    bt_16_17: Co najmniej 16 lat
+                    gt_18: Co najmniej 18 lat
+                volunteer_benefits: Świadczenia dla wolontariusza
+                publication_methods:
+                    automatically: Automatycznie
+                    manual: Ręcznie
+                volunteers_management:
+                    yes_key:
+                        title: Tak
+                        desc: Chcę wybrać narzędzia
+                    no_key:
+                        title: Nie
+                        desc: Nie potrzebuję dodatkowych narzędzi
+                districts:
+                    warsaw:
+                        all: Wszystkie dzielnice
+                        city_name: Warszawa
+                        mokotov: Mokotów
+                        praga_south: Praga-Południe
+                        ursynow: Ursynów
+                        wola: Wola
+                        bielany: Bielany
+                        targowek: Targówek
+                        downtown: Śródmieście
+                        bemowo: Bemowo
+                        bialoleka: Białołęka
+                        ochota: Ochota
+                        wawer: Wawer
+                        praga_north: Praga-Północ
+                        ursus: Ursus
+                        zoliborz: Żoliborz
+                        wlochy: Włochy
+                        wilanow: Wilanów
+                        rembertow: Rembertów
+                        wesola: Wesoła
+                notifications:
+                    offer_resignation_notify:
+                        title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                        title: "Wolontariusz zrezygnował"
+                        body: "Niestety jedna z osób biorących udział w Twoim wolontariacie zrezygnowała z dalszego udziału."
+                    application_acceptance_notify: "Zostałeś przyjęty jako wolontariusz do oferty %{offer_title}"
+                    volunteer_account_deleted:
+                        title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                        title: "Jeden z wolontariuszy usunął swoje konto"
+                        body: "Wolontariusz, który zgłosił się na Twój wolontariat, niestety usunął swoje konto."
+                    archive_offer:
+                        title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                        title: "Ukończony projekt! Oferta zarchiwizowana"
+                        body: "Działania w ramach oferty: %{offer_title} zostały zakończone. Dzięki za Twój udział. Mam nadzieję, że wkrótce znajdziesz nową ofertę! Powodzenia."
+                    new_organizer_praise:
+                        title: "Dobra robota, nowa pochwała"
+                        body: "Masz nową pochwałę! Gratuluję i tak trzymaj."
+                files:
+                    search_placeholder: Wyszukaj plik
+                    next_page: Następna
+                    previous_page: Poprzednia
+                admin:
+                    select_all: Zaznacz wszystkie
+                    select_item: Zaznacz element
+                    tutorial_sr_title: Samouczek
+                    tutorial:
+                        link_label: Skorzystaj z samouczka
+                        title: Chcesz się dowiedzieć, jak założyć ofertę?
+                    offer_verifications:
+                        institution_data_modal:
+                            institution_email: Email
+                            institution_full_name: Pełna nazwa
+                            institution_phone_number: Numer telefonu
+                            institution_short_name: Skrócona nazwa
+                            title: Dane organizatora
+                    actions:
+                        confirm_destroy: Czy na pewno chcesz usunąć ofertę %{name}?
+                        confirm_archive: Czy na pewno zarchiwizować ofertę?
+                        confirm_archive_message: Oferta zostanie zamknięta i przeniesiona do archiwum. Dalsze działania w ramach tej oferty nie będą możliwe.
+                        confirm_archive_confirm_button: Zarchiwizuj
+                        confirm_expire: Zakończyć zbieranie zgłoszeń?
+                        confirm_expire_message: Zamknięcie zbierania zgłoszeń sprawi, że Twoja oferta nie będzie już publiczna na portalu. Nadal będzie można zarządzać osobami, które już się na nią zgłosiły. Jeśli w przyszłości zechcesz ponownie opublikować tę ofertę, będzie musiała ona przejść ponowną weryfikację.
+                        confirm_expire_confirm_button: Zamknij zbieranie zgłoszeń
+                        confirm_clone: Zduplikować ofertę?
+                        confirm_clone_message: Utworzona zostanie kopia tej oferty z całą jej treścią w wersji do edycji. Przed publikacją zostanie wysłana do weryfikacji przez administratora.
+                        confirm_clone_confirm_button: Duplikuj
+                        confirm_permanent_destroy: Czy na pewno chcesz DEFINITYWNIE usunąć ofertę %{name}? Ta akcja jest nieodwracalna!
+                        permanently_delete: "Usuń definitywnie"
+                        confirm_withdraw: "Oferta zostanie wycofana z weryfikacji przez administratora i trafi do edycji."
+                        select_action: "Wybierz akcję"
+                        archive: "Zarchiwizuj ofertę"
+                        reactivate: "Reaktywuj ofertę"
+                        approve: "Zatwierdź ofertę"
+                        delete: "Usuń ofertę"
+                        restore: "Przywróć ofertę"
+                        approve_changes: "Zatwierdź zmiany"
+                        request_changes: "Poproś o zmiany"
+                        withdraw_verification: "Wycofaj z weryfikacji i edytuj"
+                        show_details: "Pokaż szczegóły"
+                        details_and_verification: "Szczegóły i weryfikacja"
+                        edit: "Edytuj ofertę"
+                        preview: "Podgląd oferty"
+                        copy_link: "Kopiuj link do oferty"
+                        expire: "Zakończ zbieranie zgłoszeń"
+                        edit_published_offer: "Edytuj ofertę"
+                        manage_volunteers: "Zarządzaj wolontariuszami"
+                        publish_again: "Opublikuj ponownie"
+                        duplicate: "Duplikuj ofertę"
+                        edit_published: "Edytuj opublikowaną ofertę"
+                        delete_offer: "Usuń ofertę"
+                        go_to_applications: "Przejdź do rekrutacji"
+                        confirm_delete_draft: "Czy na pewno chcesz usunąć wersję roboczą %{name}? Ta akcja jest nieodwracalna."
+                    models:
+                        offer:
+                            name: Nazwa
+                    errors:
+                        categories:
+                            max: Możliwe jest wybranie maksymalnie %{max} kategorii
+                            min: Należy wybrać co najmniej jedną kategorię
+                        tasks:
+                            min_max: Minimum %{min} i maksimum %{max}
+                        positions:
+                            max: Maksymalna liczba stanowisk dla jednej oferty to %{max}
+                            min: Dodaj przynajmniej jedno stanowisko
+                        tags:
+                            max: Maksymalna liczba tagów dla jednej oferty to %{max}
+                        task_teams:
+                            max: Maksymalna liczba zespołów zadaniowych dla jednej oferty to %{max}
+                        volunteer:
+                            max_tags: Maksymalna liczba tagów dla jednego wolontariusza to %{max}
+                            max_positions: Maksymalna liczba stanowisk dla jednego wolontariusza to %{max}
+                            max_task_teams: Maksymalna liczba zespołów zadaniowych dla jednego wolontariusza to %{max}
+                        volunteer_benefits:
+                            required: Wybierz jedną z dostępnych opcji lub dodaj własną
+                        recipients_type:
+                            not_selected: Co najmniej jeden odbiorca musi zostać wybrany
+                        visibility_dates:
+                            end_date_before_start_date: Data zakończenia oferty nie może być wcześniej niż data rozpoczęcia
+                            end_date_in_past: Data zakończenia oferty nie może być przeszła
+                            max_duration: Maksymalny czas trwania oferty to 365 dni
+                            max_delay: Maksymalne opóźnienie daty rozpoczęcia to 90 dni
+                            start_date_after_end_date: Data rozpoczęcia oferty nie może być późniejsza niż data zakończenia
+                        offer_types: Wybierz przynajmniej jeden typ oferty
+                        positions_enabled: Nie może być puste
+                    draft:
+                        default_title: "Oferta robocza %{timestamp}"
+                        institution_required: "Wybierz organizatora, aby zapisać wersję roboczą."
+                        saved: "Wersja robocza została zapisana."
+                        no_fields_filled: "Aby zapisać wersję roboczą, wypełnij co najmniej jedno pole."
+                        not_draft: "Ta oferta nie jest wersją roboczą i nie może być edytowana w tym trybie."
+                        cannot_save_verified: "Nie można zapisać wersji roboczej dla oferty, która była już weryfikowana."
+                        missing_value: "brak"
+                        reverted_to_draft: "Oferta została wycofana z weryfikacji i zapisana jako wersja robocza."
+                        not_verifying: "Tylko oferty w trakcie weryfikacji lub rewizji mogą zostać wycofane do wersji roboczej."
+                        not_authorized: "Nie masz uprawnień do wycofania tej oferty do wersji roboczej."
+                    categories:
+                        new:
+                            title: Nowa kategoria
+                            create: Utwórz
+                        edit:
+                            title: Edytuj kategorię
+                            update: Aktualizuj
+                        destroy:
+                            success: Kategoria została usunięta
+                            error: Kategoria nie może być usunięta
+                            category_in_use: Kategoria jest używana w jednej lub więcej ofertach
+                    offers:
+                        form:
+                            field_change_confirmation:
+                                message: Zmiana wyboru w tym polu spowoduje usunięcie danych w kolejnych polach, które są od niego zależne. Czy mimo to chcesz kontynuować?
+                                title: Potwierdzenie zmiany
+                            next: Następny krok
+                            prev: Poprzedni krok
+                            save_draft: Zapisz wersję roboczą
+                            save_draft_tooltip: Aby zapisać wersję roboczą, wypełnij co najmniej jedno pole.
+                        tags:
+                            create:
+                                success: Tag został utworzony pomyślnie
+                                success_with_skipped: "Tag został utworzony. Przypisano do %{assigned} wolontariuszy. %{skipped} wolontariuszy pominięto (przekroczono limit tagów)"
+                                error: Nie udało się utworzyć tagu
+                            update:
+                                success: Tag został zaktualizowany pomyślnie
+                                error: Nie udało się zaktualizować tagu
+                            destroy:
+                                success: Tag został usunięty pomyślnie
+                                error: Nie udało się usunąć tagu
+                        positions:
+                            create:
+                                success: Stanowisko zostało utworzone pomyślnie
+                                success_with_skipped: "Stanowisko zostało utworzone. Przypisano do %{assigned} wolontariuszy. %{skipped} wolontariuszy pominięto (przekroczono limit stanowisk)"
+                                error: Nie udało się utworzyć stanowiska
+                            update:
+                                success: Stanowisko zostało zaktualizowane pomyślnie
+                                error: Nie udało się zaktualizować stanowiska
+                            destroy:
+                                success: Stanowisko zostało usunięte pomyślnie
+                                error: Nie udało się usunąć stanowiska
+                            add_position: Dodaj kolejną pozycję
+                            title: Stanowiska
+                        group_task:
+                            task: Zadanie
+                            engagement_time: Przewidywany czas potrzebny na zadanie
+                            max_volunteers: Maksymalna liczba wolontariuszy
+                            min_volunteers: Minimalna liczba wolontariuszy
+                            title: Zadania grupowe
+                        registration_form:
+                            birth_date: Data urodzenia
+                            first_name: Imię
+                            fixed_fields: Stałe pola
+                            groups:
+                                email: Adres e-mail osoby kontaktowej
+                                first_name_and_last_name: Imię i nazwisko osoby kontaktowej
+                                group_age_range: Przedział wieku osób w grupie
+                                group_size: Liczebność grupy
+                                institution_name: Nazwa instytucji biorącej udział (w przypadku wolontariatu szkolnego i firmowego)
+                            information_message: Domyślny formularz zawiera stałe pola wymagane do zgłoszenia. Możesz pozostawić go w tej formie lub dodać dodatkowe pytania, jeśli potrzebujesz więcej informacji od wolontariuszy.
+                            known_languages: Znajomość języków
+                            last_name: Nazwisko
+                            pesel: Numer PESEL
+                            phone_number: Numer telefonu osoby kontaktowej
+                            registration_form: Formularz zapisu
+                            residential_address: Adres zamieszkania
+                        index:
+                            actions:
+                                registrations: Formularz rejestracji
+                        edit:
+                            publish: Opublikuj
+                            title: Edytuj ofertę
+                            update: Zaktualizuj
+                            update_disabled_tooltip_message: Wprowadź zmiany w ofercie, aby ją zaktualizować.
+                            submit_for_verification: Prześlij do weryfikacji
+                            tutorial: Samouczek
+                        tasks:
+                            title: Zadania
+                            add_task: Dodaj kolejne zadanie
+                        task:
+                            task: Zadanie
+                            up: W górę
+                            down: W dół
+                            remove: Usuń
+                            title: Zadanie
+                        additional_requirements:
+                            additional_requirements: Dodatkowe wymagania dla wolontariuszy
+                            add_additional_requirement: Dodaj kolejne wymaganie
+                        additional_requirement:
+                            additional_requirement: Dodatkowe wymaganie
+                            up: W górę
+                            down: W dół
+                            remove: Usuń
+                            title: Wymaganie
+                        extra_benefits:
+                            title: Inne korzyści
+                            add_extra_benefit: Dodaj punkt
+                        extra_benefit:
+                            extra_benefit: Korzyść
+                            up: W górę
+                            down: W dół
+                            remove: Usuń
+                            title: Inne
+                        group_offer:
+                            title: Liczba osób w grupie
+                            help_message: Podaj minimalną i maksymalną liczbę osób w grupie.
+                            from: Od
+                            to: Do
+                            placeholder_from: np. 3
+                            placeholder_to: np. 15
+                        new:
+                            organizer: Organizator
+                            select_organizer: Wybierz organizatora z listy
+                            title: Nowa oferta
+                            create: Prześlij do weryfikacji
+                            tutorial: Samouczek
+                        place_name: Nazwa miejsca (opcjonalnie)
+                        position:
+                            description: Opis zadań
+                            down: W dół
+                            remove: Usuń
+                            title: Stanowisko
+                            title_field: Nazwa stanowiska
+                            up: W górę
+                        steps:
+                            additional_information:
+                                add_documents: Dodaj pliki
+                                documents_legend: Dodaj kilka dokumentów
+                                edit_documents: Edytuj dokumenty
+                                title: Dodatkowe informacje
+                            basic_information:
+                                title: Podstawowe informacje
+                            offer_parameters:
+                                volunteering_location: Miejsce wykonywania wolontariatu
+                                engagement_time: Czas zaangażowania
+                                provide_guidelines_1_1: Dla
+                                provide_guidelines_1_2: oferty jednorazowej
+                                provide_guidelines_1_3: podaj daty i liczbę lub przedział godzin (np. 23-24 grudnia od 16:00 do 18:00, 21 maja przez 4 godziny).
+                                provide_guidelines_2_1: Dla
+                                provide_guidelines_2_2: oferty stałej
+                                provide_guidelines_2_3: podaj dni i godziny lub częstotliwość (np. poniedziałek-piątek od 15:30 do 16:30, 2 godziny tygodniowo).
+                                select_district: Wybierz dzielnicę
+                                select_a_location_type: Wybierz typ lokalizacji
+                                title: Parametry oferty
+                                visibility_dates: Okres widoczności oferty
+                            requirements:
+                                title: Wymagania
+                    offer_event_registrations:
+                        index:
+                            title: Lista zapisanych wolontariuszy
+                            volunteer: Wolontariusz
+                            contact: Kontakt
+                            tags: Tagi
+                            application_status: Status aplikacji
+                            block: Blok
+                            registration_date: Data zapisu
+                            status: Status zapisu
+                            actions: Akcje
+                            export_csv: Eksportuj listę zapisanych
+                            export_data: Eksportuj dane
+                            send_message_to_all: Wyślij wiadomość do wszystkich
+                            send_message_to_all_in_block: Wyślij wiadomość do wszystkich w bloku
+                            send_message_to_selected: Wyślij wiadomość do zaznaczonych
+                            back_to_event: Powrót do wydarzenia
+                            view_profile: Otwórz szczegóły profilu
+                            active: Aktywna
+                            withdrawn: Wycofana
+                            withdrawn_at: Wycofano
+                            virtual_block: Blok wirtualny
+                            no_registrations: Brak zapisanych wolontariuszy
+                            first_name: Imię
+                            last_name: Nazwisko
+                            email: Adres email
+                            phone: Numer telefonu
+                            all_registrations: Zarejestrowani
+                        send_message:
+                            no_recipients_selected: Nie wybrano żadnych odbiorców
+                        filters:
+                            all_statuses: Wszystkie statusy zapisu
+                            active: Aktywne zapisy
+                            withdrawn: Wycofane zapisy
+                            all_application_statuses: Wszystkie statusy aplikacji
+                            all_blocks: Wszystkie bloki
+                            filter: Filtry
+                            clear: Wyczyść filtry
+                        commands:
+                            register_for_event_block:
+                                errors:
+                                    missing_parameters: Brak wymaganych parametrów
+                                    registration_not_open: Zapisy na to wydarzenie nie są jeszcze otwarte lub już się zakończyły
+                                    already_registered: Masz już zgłoszenie na ten blok.
+                                    event_block_already_started: Blok wydarzenia już się rozpoczął - zapisy nie są możliwe
+                                    capacity_full: Brak dostępnych miejsc w tym bloku wydarzenia
+                                    access_denied: Dostęp zabroniony
+                                    general_error: Wystąpił błąd podczas zapisywania na wydarzenie
+                            unregister_from_event_block:
+                                errors:
+                                    missing_parameters: Brak wymaganych parametrów
+                                    not_registered: Nie masz zgłoszenia na ten blok.
+                                    access_denied: Dostęp zabroniony
+                                    event_block_already_started: Blok wydarzenia już się rozpoczął - wypisanie nie jest możliwe
+                                    general_error: Wystąpił błąd podczas wypisywania z wydarzenia
+                    offer_events:
+                        open_for_registration: Otwarte do zapisów
+                        more: Więcej
+                        view: Szczegóły wydarzenia
+                        delete: Usuń wydarzenie
+                        manage_blocks: Zarządzaj blokami
+                        confirm_delete: Czy na pewno usunąć to wydarzenie?
+                        calendar_module_not_enabled: Moduł kalendarza nie jest włączony dla tej oferty.
+                        cannot_edit_ongoing_event: Nie można edytować wydarzenia, które już trwa. Możliwa jest tylko edycja końca zapisów.
+                        cannot_add_blocks_to_ongoing_event: Nie można dodawać bloków do wydarzenia, które już trwa.
+                        dates_cannot_be_in_past: Daty wydarzenia nie mogą być w przeszłości.
+                        blocks_must_be_within_event_dates: Bloki wydarzeń muszą znajdować się w ramach dat wydarzenia.
+                        index:
+                            title: Wydarzenia
+                            search: Szukaj wydarzeń
+                            filter: Filtruj wydarzenia
+                            new_event: Nowe wydarzenie
+                            empty_list: Brak wydarzeń
+                            empty_list_description: Nie dodano jeszcze żadnych wydarzeń do tej oferty.
+                            add_event: Dodaj wydarzenie
+                            search_placeholder: Wyszukaj
+                            without_blocks: Bez bloków
+                            with_blocks: Z blokami
+                            no_events: Brak wydarzeń
+                        filters:
+                            filter: Filtruj wydarzenia
+                            clear_filters: Wyczyść filtry
+                            with_blocks: Z blokami
+                            without_blocks: Bez bloków
+                            status: Status
+                            blocks: Bloki
+                            date_range: Zakres dat wydarzenia
+                            start_date_from: Od
+                            start_date_to: Do
+                            positions: Stanowiska
+                            tags: Tagi
+                            task_teams: Zespoły zadaniowe
+                            no_task_teams: Brak zespołów zadaniowych
+                        filter_placeholders:
+                            status: Wybierz status
+                            tag: Wybierz tagi
+                            position: Wybierz stanowiska
+                            task_team: Wybierz zespoły zadaniowe
+                        events_table:
+                            no_events: Brak wydarzeń
+                            create_first_event: Utwórz pierwsze wydarzenie
+                            name: Nazwa
+                            status: Status
+                            creation_date: Data utworzenia
+                            event_date: Data wydarzenia
+                            registration_from: Od %{date}
+                            registration_period: Czas na zapisy
+                            registration_to: Do %{date}
+                            registered_count: Liczba zapisanych
+                            available_places: Liczba miejsc
+                            actions: Akcje
+                            title: Tytuł wydarzenia
+                        statuses:
+                            upcoming: Nadchodzące
+                            in_progress: W trakcie
+                            finished: Zakończone
+                        actions:
+                            more: Więcej
+                            show: Szczegóły wydarzenia
+                            edit: Edytuj
+                            export_registered: Eksport zapisanych osób
+                            destroy: Usuń
+                            close_registration: Zakończ zapisy
+                            message_to_registered: Wiadomość do zapisanych
+                            send_message_to_registered: Wyślij wiadomość do zapisanych
+                            send_notification: Wyślij notyfikację
+                            back: Powrót
+                        close_registration:
+                            success: Zapisy do wydarzenia zostały zakończone
+                            error: Nie udało się zakończyć zapisów do wydarzenia
+                            confirm: Czy na pewno chcesz zakończyć zapisy do tego wydarzenia? Tej operacji nie można cofnąć.
+                        new:
+                            title: Dodaj nowe wydarzenie
+                        form:
+                            base_info: Podstawowe informacje
+                            title: Nazwa wydarzenia
+                            description: Opis wydarzenia
+                            place: Miejsce
+                            event_date: Data wydarzenia
+                            start_date: Od
+                            end_date: Do
+                            status: Status wydarzenia
+                            signup_period: Czas na zapis
+                            sign_up_start_date: Data rozpoczęcia zapisów
+                            sign_up_end_date: Data zakończenia zapisów
+                            event_division:
+                                block_division_legend: Czy chcesz podzielić wydarzenie na mniejsze przedziały czasowe, z których wolontariusze będą mogli wybrać preferowany termin?
+                                block_division_legend_helper_text: (Przydatne np. przy rekrutacjach lub szkoleniach prowadzonych w kilku turach.)
+                                multiple_blocks_join_legend: Czy chcesz umożliwić jednemu wolontariuszowi na zapis na kilka przedziałów  czasowych w ramach jednego wydarzenia?
+                                title: Podział wydarzenia na bloki czasowe
+                            event_duration: Czas trwania wydarzenia
+                            no_blocks: Brak bloków
+                            with_blocks: Z blokami
+                            start_time: Czas rozpoczęcia
+                            end_time: Czas zakończenia
+                            total_capacity: Łączna liczba miejsc
+                            block_capacity: Liczba miejsc
+                            block_capacity_placeholder: Wpisz liczbę miejsc
+                            block_time_placeholder: "Wpisz godzinę, np. 09:00"
+                            blocks_management:
+                                add_block: Dodaj blok
+                                block: Blok
+                                block_capacity: Liczba miejsc w bloku
+                                block_end_at: Zakończenie bloku
+                                block_start_at: Rozpoczęcie bloku
+                                block_title: Tytuł bloku
+                                duplicate_block: Duplikuj
+                                remove_block: Usuń
+                                title: Zarządzanie blokami
+                            positions: "Stanowiska:"
+                            statuses: "Statusy:"
+                            tags: "Tagi:"
+                            task_teams: "Zespoły zadaniowe:"
+                            target_group:
+                                subtitle: Wskaż kto będzie mógł zapisać się na to wydarzenie.<br />Możesz filtrować odbiorców po ich statusach, stanowiskach, grupach zadaniowych oraz tagach.<br />Masz możliwość zaznaczenia wielu różnych kryteriów jednocześnie.
+                                title: Grupa docelowa
+                        create:
+                            submit: Utwórz wydarzenie
+                            error: Wystąpił błąd podczas tworzenia wydarzenia
+                            success: Wydarzenie zostało pomyślnie utworzone
+                        update:
+                            submit: Zaktualizuj wydarzenie
+                            error: Wystąpił błąd podczas aktualizacji wydarzenia
+                            success: Wydarzenie zostało pomyślnie zaktualizowane
+                            changed_event_with_registrations_dialog:
+                                with_blocks:
+                                    message_row_1: "Zmieniono czas trwania bloku lub bloków, na które ktoś zdążył się już zapisać:"
+                                    message_row_2: Jeżeli zapiszesz zmiany, poinformuj zapisanych wolontariuszy o zmianie terminów.
+                                with_no_blocks:
+                                    message_row_1: Zmieniono czas trwania wydarzenia, na które ktoś zdążył się już zapisać.
+                                    message_row_2: Jeżeli zapiszesz zmiany, poinformuj zapisanych wolontariuszy o zmianie terminu.
+                                title: Potwierdzenie zmian
+                            removed_block_with_registrations_dialog:
+                                message: Czy na pewno chcesz usunąć blok wydarzenia, na który są zapisani użytkownicy?
+                                title: Potwierdzenie usunięcia bloku
+                        destroy:
+                            confirm: Czy na pewno chcesz usunąć to wydarzenie?
+                            success: Wydarzenie zostało pomyślnie usunięte
+                            error: Wystąpił błąd podczas usuwania wydarzenia
+                            cannot_delete_finished: Nie można usunąć zakończonego wydarzenia
+                            cannot_delete_with_work_cards: Nie można usunąć wydarzenia, dla którego wygenerowano karty pracy
+                        edit:
+                            blocks_division_not_editable: Brak możliwości zmiany podziału wydarzenia, na które ktoś już się zapisał
+                            title: Edytuj wydarzenie
+                            submit: Zaktualizuj wydarzenie
+                            error: Wystąpił błąd podczas aktualizacji wydarzenia
+                            not_editable: To wydarzenie nie może być edytowane, ponieważ zostało już zakończone.
+                        show:
+                            blocks: Bloki
+                            title: Szczegóły wydarzenia
+                            basic_info: Podstawowe informacje
+                            description: Opis
+                            event_dates: Data wydarzenia
+                            registration_period: Czas na zapis
+                            event_name: Nazwa
+                            event_division: Podział wydarzenia na bloki
+                            multiple_block_registrations: Możliwość zapisu na wiele bloków
+                            capacity_info: Informacje o miejscach
+                            targeting_info: Targeting
+                            registration_stats: Statystyki rejestracji
+                            back: Powrót do listy
+                            with_blocks: Z blokami
+                            without_blocks: Bez bloków
+                            multiple_registrations_allowed: Dozwolone wielokrotne zapisy
+                            event_block_start_date: Data startu bloku
+                            event_block_time: Czas
+                            event_time: Godziny wydarzenia
+                            registered_count: Liczba zapisanych osób
+                            total: Łącznie
+                            total_capacity: Łączna liczba miejsc
+                            targeting_settings: Grupy docelowe
+                            allowed_application_statuses: Dozwolone statusy aplikacji
+                            all_statuses_allowed: Wszystkie statusy dozwolone
+                            targeted_positions: "Stanowiska:"
+                            targeted_statuses: "Statusy:"
+                            targeted_tags: "Tagi:"
+                            targeted_task_teams: "Zespoły zadaniowe:"
+                        registrations:
+                            index:
+                                view_registrations: Otwórz listę zapisanych
+                                no_registrations: Brak zapisanych wolontariuszy
+                                registered_count: Liczba osób zapisanych
+                                block: Nr bloku
+                                actions: Akcje
+                        send_message:
+                            send_to_all_registrations: Wyślij wiadomość do wszystkich zapisanych
+                            no_registrations: Brak zapisanych uczestników
+                        target_group:
+                            all: Wyślij do wszystkich
+                            narrow: Wybierz odbiorców
+                    offer_surveys:
+                        actions:
+                            confirm_delete: "Czy na pewno chcesz usunąć ankietę: %{name}?"
+                            duplicate: Duplikuj
+                            edit: Edytuj
+                            export_answers: Eksportuj wyniki
+                            finish_survey: Zakończ zbieranie odpowiedzi
+                            new_survey: Nowa ankieta
+                            survey_preview: Podgląd ankiety
+                            publish: Publikuj
+                            show_answers: Wyświetl odpowiedzi
+                            show_results: Wyświetl wyniki
+                            remove: Usuń
+                        create:
+                            error: Wystąpił błąd podczas tworzenia ankiety
+                            success: Ankieta została utworzona
+                        destroy:
+                            error: Wystąpił błąd podczas usuwania ankiety
+                            success: Ankieta została usunięta
+                        finish:
+                            error: Wystąpił błąd podczas próby zakończenia ankiety
+                            success: Ankieta została zakończona
+                        edit:
+                            already_answered_warning: Brak możliwości edycji ankiety po wpłynięciu przynajmniej jednego zgłoszenia.
+                            title: Edytuj ankietę
+                            update: Aktualizuj
+                        form:
+                            positions: Stanowiska
+                            publish_status: Status publikacji
+                            questions: Pytania
+                            survey_type: Rodzaj ankiety
+                            target_group: Grupa docelowa
+                            task_teams: Zespoły zadaniowe
+                        index:
+                            finished: Zakończona
+                            published: Opublikowana
+                            search_placeholder: Szukaj ankiety po tytule
+                            title: Lista ankiet
+                            unpublished: Nieopublikowana
+                        new:
+                            create: Utwórz
+                            title: Nowa ankieta
+                        notifications:
+                            new_survey: W ramach oferty %{offer_title} pojawiła się nowa ankieta %{survey_title}
+                        preview_questionnaire:
+                            title: Pytania ankiety
+                        publish:
+                            error: Wystąpił błąd podczas próby opublikowania ankiety
+                            success: Ankieta została opublikowana
+                        survey_publish_option:
+                            published: Opublikowana
+                            unpublished: Nieopublikowana
+                        target_group:
+                            all: Wyślij do wszystkich
+                            narrow: Wybierz odbiorców
+                        survey_types:
+                            anonymous: Anonimowa
+                            personal: Imienna
+                        update:
+                            error: Wystąpił błąd podczas aktualizowania ankiety
+                            success: Ankieta została zaktualizowana
+                    offer_survey_answers:
+                        actions:
+                            next: Następna
+                            previous: Poprzednia
+                        index:
+                            title: Wyniki ankiety
+                        show:
+                            answer: Odpowiedź
+                            title: Odpowiedzi do ankiety
+                    offer_survey_cloning:
+                        create:
+                            error: Wystąpił błąd podczas duplikowania ankiety
+                            success: Ankieta została pomyślnie zduplikowana
+                        clone_and_move_to_offer_x: "Zduplikuj i przenieś do oferty \"%{title}\""
+                        clone_within_current_offer: Zduplikuj w ramach tej samej oferty
+                        message: Wybierz, czy chcesz wykorzystać duplikowaną ankietę w tej samej ofercie, czy przenieść ją do innej.
+                        title: Duplikowanie ankiety
+                    offer_survey_questions:
+                        show:
+                            answer_options: Opcje odpowiedzi
+                            mandatory: (wymagane)
+                            question_type: "Rodzaj pytania:"
+                            title: Podgląd ankiety
+            admin:
+                offers_list:
+                    offer_name: Nazwa oferty
+                    individual_offer: Dla osób indywidualnych
+                    group_offer: Dla grup
+                    organizer: Organizator
+                    created_at: Data utworz.
+                    visibility_end_date: Data zakoń.
+                    offer_type: Typ oferty
+                    registration_method: Sposób zapisu
+                    visits: Wyświetl.
+                    status_label: Status oferty
+                    decidim_form: Przez portal
+                    external: Przez link zewnętrzny
+                    email: Przez e-mail
+                    individuals: Indywidualnie
+                    employees_groups: Dla firm
+                    family_groups: Dla rodzin
+                    scholar_groups: Dla szkół
+                    no_offers: Brak ofert na liście
+                    request_changes:
+                        title: Poproś o zmiany
+                    tooltips:
+                        active: Oferta opublikowana - jest widoczna publicznie. Użytkownicy mogą się zapisywać.
+                        revision: Oferta opublikowana - jest widoczna publicznie. Użytkownicy mogą się zapisywać.
+                        archived: Wszystkie działania zostały zakończone.
+                        changes_required: Wymagane zmiany w ofercie - oferta została wstrzymana przez administratora przed publikacją.
+                        published_changes_required: Wymagane zmiany w ofercie - zmiany zostały odrzucone przez administratora, wymaga ona poprawek. Oferta nie jest widoczna publicznie.
+                        deleted: Wszystkie działania zostały zakończone.
+                        draft: Szkic - oferta nie została jeszcze opublikowana i nie jest widoczna publicznie.
+                        expired: Zbieranie zgłoszeń zakończone - oferta została zakończona i nie można już się do niej zapisywać, nie jest widoczna publicznie. Możliwe dalsze zarządzanie wolontariuszami.
+                        verifying: W trakcie weryfikacji - nowa oferta oczekuje na akceptację administratora, nie jest jeszcze widoczna publicznie.
+                        published_verifying: W trakcie weryfikacji - po wprowadzeniu zmian oferta została wysłana do weryfikacji. Nie jest widoczna publicznie.
+                    filter_labels:
+                        all: Wszystkie
+                        status: Status
+                        registration_method: Sposób zapisu
+                        institution: Organizator
+                        created_at_dtgteq: Data utworzenia (od)
+                        created_at_dtgteq_time: Czas utworzenia (od)
+                        created_at_dtlteq: Data utworzenia (do)
+                        created_at_dtlteq_time: Czas utworzenia (do)
+                        offer_search: Szukaj ofert
+                        position: Stanowisko
+                        tags: Tagi
+                        task_team: Zespół zadaniowy
+                    actions:
+                        admin:
+                            offers: Oferty
+                        categories: Kategorie
+                        my_offers: Moje oferty
+                        filters: Filtry
+                        add_new_offer: Dodaj nową ofertę
+                        more: Więcej
+                        edit: Edytuj
+                    institution_status:
+                        new: Organizator nie został jeszcze zweryfikowany
+                        rejected: Rejestracja Organizatora wstrzymana
+                        deleted: Organizator usunięty
+                work_cards:
+                    information_message_1: "To narzędzie pozwala tworzyć dokumenty podsumowujące godziny przepracowane przez poszczególnych wolontariuszy - manualnie lub na bazie uczestnictwa w wydarzeniach (kiedy moduł “Wydarzenia” jest włączony)."
+                    information_message_2: "Aby dodać kartę pracy, wybierz akcję “Dodaj kartę pracy” przy konkretnej osobie na liście przyjętych wolontariuszy lub użyj akcji grupowych."
+                    redirect_message: Aby dodać kartę pracy, wybierz akcję “Dodaj kartę pracy” przy konkretnej osobie na liście przyjętych wolontariuszy lub użyj akcji grupowych.
+                    reports_message: "Wygeneruj raport do pobrania zawierający zawężony zakres godzin zrealizowanych przez wolontariuszy."
+                    date_range: Zakres dat
+                    report_format: Format raportu
+                    end_date_in_the_future: Data i godzina zakończenia nie mogą być w przyszłości
+                    start_date_greater_than_end_date: Data i godzina rozpoczęcia musi być przed datą i godziną zakończenia
+                    leader: Status lidera
+                    draft: Zapisz jako wersję roboczą
+                    final: Zatwierdzona
+                    name_header: Imię i nazwisko
+                    position_header: Stanowiska
+                    task_team_header: Zespoły zadaniowe
+                    date_from: Data od
+                    date_to: Data do
+                    generate_report: Wygeneruj raport
+                    reports:
+                        invalid_form: Formularz zawiera błędy
+                        no_work_cards_selected: Nie wybrano kart pracy do raportu
+                        invalid_date_range: Nieprawidłowy zakres dat - data początkowa musi być wcześniejsza niż końcowa
+                        no_approved_work_cards: Brak zatwierdzonych kart pracy w wybranym zakresie
+                        no_entries_in_date_range: "Brak wpisów w zatwierdzonych kartach pracy w wybranym zakresie dat dla użytkowników: %{user_names}"
+                        generation_error: "Błąd podczas generowania raportu: %{error}"
+                    add_work_card: Dodaj kartę pracy
+                    download_card: Pobierz kartę w PDF
+                    work_card_not_ready: Karta pracy nie jest gotowa do pobrania (musi być zatwierdzona i zawierać wpisy)
+                    work_card_pdf_error: Błąd podczas generowania PDF karty pracy
+                    time_summary: Czas łącznie
+                    publish_label: Zatwierdź i opublikuj
+                    publish_confirm_label: Tak, zatwierdź
+                    bulk_edit_title: Edycja grupowa
+                    first_name: Imię
+                    last_name: Nazwisko
+                    position: Stanowisko
+                    task_team: Zespół zadaniowy
+                    number_of_hours: Liczba godzin
+                    created_at: Data utworzenia
+                    card_status: Status karty
+                    actions: Akcje
+                    show: Podgląd
+                    edit: Edytuj
+                    delete_label: Usuń
+                    add_entry_label: Dodaj wiersz
+                    yes_delete: Tak, usuń
+                    delete_entry_confirmation: Czy na pewno chcesz usunąć wpis?
+                    create:
+                        success: Karta pracy została utworzona
+                        error: Wystąpił błąd podczas tworzenia karty pracy
+                        exists: Karta pracy już istnieje
+                    delete_confirm:
+                        title: Usuwanie karty pracy
+                        question: "Ta karta pracy została udostępniona wolontariuszowi. Po jej usunięciu, w przypadku chęci dodania nowej karty pracy konieczne będzie ponowna zatwierdzenie i udostępnienie wolontariuszowi kolejnej wersji."
+                        question_with_events: "Ta karta pracy została udostępniona wolontariuszowi. Po jej usunięciu, w przypadku chęci dodania nowej karty pracy konieczna będzie ponowna synchronizacja z kalendarzem, zatwierdzenie i udostępnienie wolontariuszowi kolejnej wersji."
+                        confirmation: Czy na pewno chcesz usunąć kartę pracy?
+                    add_entry:
+                        success: Wpis został dodany
+                        error: Wystąpił błąd podczas dodawania wpisu
+                    delete_entry:
+                        success: Wpis został usunięty
+                        error: Wystąpił błąd podczas usuwania wpisu
+                    edit_entry:
+                        date_placeholder: "Wprowadź datę, np. %{date}"
+                        end_date: Data zakończenia
+                        end_time: Godzina zakończenia
+                        entry: Wpis
+                        entry_time: Czas trwania
+                        start_date: Data rozpoczęcia
+                        start_time: Godzina rozpoczęcia
+                        time_placeholder: "Wpisz godzinę, np. 09:00"
+                    update:
+                        success: Karta pracy została zaktualizowana
+                        error: Wystąpił błąd podczas aktualizacji karty pracy
+                    delete:
+                        success: Karta pracy została usunięta
+                        error: Wystąpił błąd podczas usuwania karty pracy
+                    bulk_edit:
+                        has_entries: Karta pracy zawiera wpisy. Aby edytować kartę pracy, należy usunąć wpisy.
+                    final_save_confirm:
+                        title: Zatwierdzanie karty pracy
+                        question: "Po zatwierdzeniu karta pracy przestaje być edytowalna. W przypadku konieczności wprowadzenia zmian konieczne będzie ponowne zatwierdzenie i udostępnienie wolontariuszowi kolejnej wersji."
+                        question_with_events: "Po zatwierdzeniu karta pracy przestaje być edytowalna. W przypadku konieczności wprowadzenia zmian konieczna będzie ponowna synchronizacja z kalendarzem, zatwierdzenie i udostępnienie wolontariuszowi kolejnej wersji."
+                        confirmation: Czy na pewno chcesz zatwierdzić kartę pracy i udostępnić ją wolontariuszowi?
+                    notifications:
+                        work_card_name: "Karta pracy"
+                        work_card_created:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "Udostępniono Ci nowy plik"
+                            body: "Organizator udostępnił Ci nowy plik lub dokument: %{file_name} w ramach wolontariatu: %{offer_title}. Sprawdź szczegóły w swoim panelu."
+                        work_card_updated:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "Udostępniono Ci nowy plik"
+                            body: "Organizator udostępnił Ci nowy plik lub dokument: %{file_name} w ramach wolontariatu: %{offer_title}. Sprawdź szczegóły w swoim panelu."
+                        work_card_deleted: Karta pracy dla oferty %{offer_title} została usunięta
+                        new_offer_file:
+                            title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                            title: "Udostępniono Ci nowy plik"
+                            body: "Organizator udostępnił Ci nowy plik lub dokument: %{file_name} w ramach wolontariatu: %{offer_title}. Sprawdź szczegóły w swoim panelu."
+                accepted_volunteers:
+                    first_name: Imię
+                    last_name: Nazwisko
+                    positions: Stanowiska
+                    task_teams: Zespoły zadaniowe
+                    tags: Tagi
+                    acceptance_date: Data przyjęcia
+                    actions: Akcje
+                    mass_actions: Zarządzaj zaznaczonymi
+                    mass_actions_tooltip: Zaznacz co najmniej jedną osobę, aby sprawdzić dostępne opcje
+                    assign_position: Przypisz stanowisko
+                    remove_position: Usuń stanowisko
+                    assign_tag: Przypisz tag
+                    remove_tag: Usuń tag
+                    send_message: Wyślij wiadomość
+                    add_work_card: Dodaj kartę pracy
+                    profile_details: Wyświetl szczegóły profilu
+                    work_card_details: Podgląd karty pracy
+                    adding_work_card: Dodawanie karty pracy
+                    adding_work_cards: Dodawanie kart pracy
+                    work_card_exists: Wybrana osoba posiada już kartę pracy, która mogła zostać udostępniona wolontariuszowi.
+                    work_card_exists_subtext: "Czy chcesz usunąć dostępną kartę pracy i wygenerować nową?"
+                    delete_make_new: Tak, usuń i wygeneruj nową
+                    checkbox_tooltip: "Zaznacz przynajmniej jedną osobę, aby wyświetlić dostępne akcje grupowe."
+                    delete_position: Usuń stanowisko
+                    delete_tag: Usuń tag
+                    overwriting_work_card: Niektóre z wybranych osób posiadają już karty pracy, które mogły zostać udostępnione wolontariuszom.
+                    overwriting_work_card_subtext: "Czy chcesz usunąć dostępne karty pracy i wygenerować nowe?"
+                    bulk_create_message: "Po utworzeniu kart pracy konieczne jest uzupełnienie ich o wpisy, a następnie udostępnienie wolontariuszom. Możesz uzupełnić każdą kartę oddzielnie lub wprowadzić te same wpisy do wszystkich wybranych kart."
+                    bulk_create_subtext: "W jaki sposób chcesz edytować karty po wygenerowaniu?"
+                    edit_single: Edytuj pojedynczo
+                    edit_group: Edytuj grupowo
+                    export_data: Eksportuj dane
+                    filters: Filtry
+                    export:
+                        no_data: Brak danych do eksportu
+                        error: Wystąpił błąd podczas eksportu danych
+                        invalid: Nieprawidłowe parametry eksportu
+                    bulk_overwrite:
+                        success: Karty pracy zostały utworzone
+                        error: Wystąpił błąd podczas tworzenia kart pracy
+                    bulk_create:
+                        success: Karty pracy zostały utworzone
+                        error: Wystąpił błąd podczas tworzenia kart pracy
+                    volunteer_details:
+                        note_update:
+                            success: Notatka została zaktualizowana
+                            error: Wystąpił błąd podczas aktualizacji notatki
+                        data_update:
+                            success: Dane zostały zaktualizowane
+                            error: Wystąpił błąd podczas aktualizacji danych
+                        volunteer_activity: Działalność w wolontariacie
+                        volunteer_data: Dane wolontariusza
+                        volunteer_note: Notatka o wolontariuszu
+                        volunteer_note_subtext: Notatka robocza - nie jest widoczna dla wolontariusza
+                        edit: Edytuj
+                        save: Zapisz zmiany
+                        status: Status
+                        positions: Stanowiska
+                        task_teams: Zespoły zadaniowe
+                        tags: Tagi
+                        first_and_last_name: Imię i nazwisko
+                        first_name: Imię
+                        last_name: Nazwisko
+                        email: Adres e-mail
+                        phone_number: Numer telefonu
+                        birth_date: Data urodzenia
+                        pesel: PESEL
+                        residential_address: Adres zamieszkania
+                        language_knowledge: Znajomość języków
+                        no_note: Brak notatki
+                        recruitment_form: Formularz rekrutacji
+                        recruitment_form_title: Odpowiedzi na dodatkowe pytania z formularza rekrutacji
+                        export_volunteer_data: Eksport danych wolontariusza
+                        format_selection: Wybierz format eksportu
+                catalogs:
+                    title: Katalogi
+                    catalog: Katalog
+                    help_text: "Pozwala dodawać i katalogować pliki oraz udostępniać je wolontariuszom z możliwością pobrania."
+                    catalogs_tab: Katalogi
+                    files_tab: Wszystkie pliki
+                    name: Nazwa
+                    new: Dodaj katalog
+                    search_placeholder: Wyszukaj katalog
+                    edit_label: Edytuj katalog
+                    delete: Usuń katalog
+                    delete_confirm_message1: "Czy na pewno chcesz usunąć katalog"
+                    delete_confirm_message2: "Liczba plików w tym katalogu to:"
+                    files_number: Liczba plików
+                    added_by: Dodany przez
+                    created_at: Data dodania
+                    delete_label: Usuń katalog
+                    actions: Akcje
+                    yes_delete: Tak, usuń
+                    create:
+                        success: Katalog został utworzony
+                        error: Wystąpił błąd podczas tworzenia katalogu
+                    destroy:
+                        success: Katalog został usunięty
+                        error: Wystąpił błąd podczas usuwania katalogu
+                    update:
+                        success: Katalog został zaktualizowany
+                        error: Wystąpił błąd podczas aktualizacji katalogu
+                    edit:
+                        title: Edytuj katalog
+                        submit: Zaktualizuj katalog
+                        error: Wystąpił błąd podczas aktualizacji katalogu
+                files:
+                    title: Pliki
+                    share_all: Udostępnione wszystkim przyjętym wolontariuszom
+                    share_none: Nieudostępnione
+                    help_text: "Pozwala dodawać i katalogować pliki oraz udostępniać je wolontariuszom z możliwością pobrania."
+                    file: Plik
+                    new: Dodaj plik
+                    search_placeholder: Wyszukaj plik
+                    edit_label: Edytuj plik
+                    delete: Usuń plik
+                    delete_confirm_message: Czy na pewno chcesz usunąć plik?
+                    name: Nazwa pliku
+                    name_placeholder: Wpisz tytuł
+                    catalog: Katalog
+                    catalog_placeholder: Brak katalogu
+                    share: Udostępnienie
+                    share_information: Wszystkie pliki dodane do katalogu zostaną udostępniane wolontariuszom zgodnie z opcją udostępnienia wybraną w konfiguracji katalogu.
+                    share_options_label: Opcje udostępnienia
+                    files_warning: "Plik nie może ważyć więcej niż: "
+                    replace: "Zastąp plik"
+                    no_file: "Brak pliku"
+                    replace_file_info: "Wybierz nowy plik aby zastąpić obecny."
+                    task_team: Zespół zadaniowy
+                    task_team_placeholder: Wybierz zespół lub zespoły
+                    position: Stanowisko
+                    position_placeholder: Wybierz stanowisko lub stanowiska
+                    create:
+                        success: Plik został utworzony
+                        error: Wystąpił błąd podczas tworzenia pliku
+                    destroy:
+                        success: Plik został usunięty
+                        error: Wystąpił błąd podczas usuwania pliku
+                    update:
+                        success: Plik został zaktualizowany
+                        error: Wystąpił błąd podczas aktualizacji pliku
+                    edit:
+                        title: Edytuj plik
+                        submit: Zaktualizuj plik
+                        error: Wystąpił błąd podczas aktualizacji pliku
+                    share_options:
+                        none: Nieudostępnione
+                        all: Udostępnione wszystkim przyjętym wolontariuszom
+                        task_team_share: Udostępnione przyjętym wolontariuszom w ramach zespołów zadaniowych
+                        position_share: Udostępnione przyjętym wolontariuszom w ramach stanowisk
+                actions:
+                    title: Akcje
+                models:
+                    offer_survey:
+                        fields:
+                            actions: Akcje
+                            author: Autor
+                            created_at: Data utworzenia
+                            status: Status
+                            title: Nazwa ankiety
+                    offer_survey_participants:
+                        fields:
+                            actions: Akcje
+                            first_and_last_name: Imię i nazwisko
+                            order_number: Numer porządkowy
+                            submit_date: Data i godzina przesłania
+                    offer_survey_answers:
+                        fields:
+                            participant_number: Numer uczestnika
+                            submitted_at: Data i godzina przesłania
+                            first_name: Imię
+                            last_name: Nazwisko
+                            email: E-mail
+                    offer_survey_answer:
+                        fields:
+                            question: Pytanie
+                            answer: Odpowiedź
+                            participant_name: Imię i nazwisko uczestnika
+                            participant_email: E-mail uczestnika
+                            submitted_at: Data i godzina przesłania
+                    offers:
+                        fields:
+                            created_at: Utworzono
+                            description: Opis
+                            status: Status
+                            title: Tytuł
+                    offer_task_team_members:
+                        actions:
+                            export_members_list: Eksportuj listę przypisanych
+                            send_message_to_selected: Wyślij wiadomość wybranym
+                            send_message: Wyślij wiadomość
+                            profile_details: Szczegóły profilu
+                            close: Zamknij
+                        fields:
+                            actions: Akcje
+                            check_all: Zaznaczy wszystkich uczestników
+                            email: Adres email
+                            first_name: Imię
+                            last_name: Nazwisko
+                            leader: Lider
+                            phone_number: Numer telefonu
+                            positions: Stanowiska
+                            tags: Tagi
+                        placeholders:
+                            name: Wpisz tytuł
+                    offer_task_teams:
+                        fields:
+                            actions: Akcje
+                            leader: Lider zespołu
+                            members_count: Liczba przypisanych osób
+                            name: Nazwa zespołu
+                    categories:
+                        fields:
+                            title: Tytuł
+                            created_at: Data utworzenia
+                    offer_event_blocks:
+                        dates_cannot_be_in_past: Daty bloków nie mogą być w przeszłości.
+                        dates_must_be_within_event_dates: Daty bloków muszą znajdować się w ramach dat wydarzenia.

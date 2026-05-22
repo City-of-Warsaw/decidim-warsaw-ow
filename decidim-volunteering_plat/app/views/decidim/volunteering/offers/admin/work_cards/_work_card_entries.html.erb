@@ -1,0 +1,36 @@
+<div class="work-card-entries">
+  <script type="text/template" class="decidim-template">
+    <%= fields_for "work_card[work_card_entries][#{blank_work_card_entry.to_param}]", blank_work_card_entry do |entry_form| %>
+      <%= render "decidim/volunteering/offers/admin/work_cards/work_card_entry",
+                 form: entry_form,
+                 index: 0,
+                 id: tabs_id_for_work_card_entry(blank_work_card_entry),
+                 work_card_entry: blank_work_card_entry
+      %>
+    <% end %>
+  </script>
+  <div class="grid grid-cols-1 gap-4 work-card-entries__list">
+    <% form.object.work_card_entries.each_with_index do |work_card_entry, index| %>
+      <%= fields_for "work_card[work_card_entries][]", work_card_entry do |entry_form| %>
+        <%= render "decidim/volunteering/offers/admin/work_cards/work_card_entry",
+                   form: entry_form,
+                   index:,
+                   id: tabs_id_for_work_card_entry(work_card_entry),
+                   work_card_entry:
+        %>
+      <% end %>
+    <% end %>
+  </div>
+  <div class="flex justify-end my-4">
+    <h3 class="text-neutral-600 text-md">
+      <%= t("work_cards.time_summary", scope: "decidim.volunteering.admin") %>:
+      <span id="work-card-entries-total-time"><%= format_work_hours(@work_card.work_card_entries.sum(&:hours)) %></span>
+    </h3>
+  </div>
+  <div class="flex justify-end mt-4">
+    <button id="add-work-card-entry-button" class="ow-button ow-button-link add-work-card-entry !flex !px-0 items-center gap-2" type="button">
+      <%= ow_icon "plus", class: "w-3.5 h-3.5" %>
+      <%= t("work_cards.add_entry_label", scope: "decidim.volunteering.admin") %>
+    </button>
+  </div>
+</div>

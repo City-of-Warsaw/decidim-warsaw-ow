@@ -1,0 +1,30 @@
+<% add_decidim_page_title(@title) %>
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: @title } %>
+  <div class="container py-12">
+    <div class="grid grid-cols lg:grid-cols-[auto_1fr] lg:gap-10">
+      <div class="lg:w-[267px]">
+        <%= render "decidim/volunteering/accounts/user_applications/filters" %>
+      </div>
+      <div id="user_applications">
+        <div id="user_applications_heading" class="mb-4 w-full lg:w-[80%]">
+          <h2 class="text-2xl text-neutral-800 mb-2 font-medium"><%= t("groups_title", scope: "decidim.volunteering.offers.user_applications") %></h2>
+          <p class="text-neutral-600 text-lg"><%= t("groups_subtitle", scope: "decidim.volunteering.offers.user_applications") %></p>
+        </div>
+        <div class="flex w-full items-center justify-between mb-4 mt-10">
+          <p class="text-lg text-neutral-800 font-medium"><%= t("groups_counter_title", scope: "decidim.volunteering.offers.user_applications") %> (<%= @groups_count %>)</p>
+          <%= sort_dropdown %>
+        </div>
+        <ul id="user-applications-list" class="flex flex-col gap-4">
+          <% @applications.each do |application| %>
+            <%= cell "decidim/volunteering/accounts/user_application_card", application %>
+          <% end %>
+        </ul>
+        <% if @applications.length == 0 %>
+          <p class="text-xl"><%= t("no_applications", scope: "decidim.volunteering.offers.user_applications") %></p>
+        <% end %>
+      </div>
+    </div>
+    <%= cell "decidim/volunteering/offers/offers_map", @map_offers %>
+  </div>
+</main>

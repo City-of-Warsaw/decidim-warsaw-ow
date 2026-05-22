@@ -1,0 +1,22 @@
+<tr>
+  <td><%= item.name %></td>
+  <td><%= t(item.status, scope: "decidim.admin.bulletin.campaigns.index.status_options") %></td>
+  <td><%= item.subject %></td>
+  <td><%= l(item.created_at) %></td>
+  <td class="table-list__actions">
+    <% if item.status == "delivered" %>
+      <%= icon_link_to "bar-chart-2-line", campaign_path(item), t("show_statistics_action", scope: "decidim.admin.bulletin.campaigns.index"), class: "action-icon--preview" %>
+    <% end %>
+    <% if item.can_edit == true %>
+      <%= icon_link_to "pencil-line", edit_campaign_path(item), t("actions.edit", scope: "decidim.admin"), class: "action-icon--new" %>
+    <% end %>
+    <% if item.can_delete == true %>
+      <%= icon_link_to "delete-bin-line", campaign_path(item),
+                       t("actions.destroy", scope: "decidim.admin"),
+                       method: :delete,
+                       data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") },
+                       class: "action-icon--remove"
+      %>
+    <% end %>
+  </td>
+</tr>

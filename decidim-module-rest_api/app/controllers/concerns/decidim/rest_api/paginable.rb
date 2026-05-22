@@ -1,0 +1,38 @@
+# frozen_string_literal: true
+
+require "active_support/concern"
+
+module Decidim
+  module RestApi
+  # Common logic to paginate resources
+    module Paginable
+      extend ActiveSupport::Concern
+
+      OPTIONS = [25, 50, 100].freeze
+
+      included do
+        helper_method :per_page, :page_offset
+        helper Decidim::PaginateHelper
+
+        def paginate(resources)
+          resources.page(params[:page]).per(per_page)
+        end
+
+        def per_page
+          if OPTIONS.include?(params[:page_size])
+            params[:page_size].to_i
+          elsif params[:page_size]
+            sorted = OPTIONS.sort
+            params[:page_size].to_i.clamp(sorted.first, sorted.last)
+          else
+            OPTIONS.first
+          end
+        end
+
+        def page_offset
+          [params[:page].to_i - 1, 0].max * per_page
+        end
+      end
+    end
+  end
+end

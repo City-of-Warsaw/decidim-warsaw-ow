@@ -1,0 +1,7 @@
+.sidebar-menu {
+    a {
+        > svg {
+            @apply text-primary-800;
+        }
+    }
+}

@@ -1,0 +1,47 @@
+<div class="form__wrapper">
+  <div class="pt-4">
+    <div class="row column">
+      <%= f.text_field :name, label: t("name", scope: "decidim.admin.bulletin.email_servers.form") %>
+    </div>
+    <div class="row column">
+      <%= f.text_field :server, label: t("server", scope: "decidim.admin.bulletin.email_servers.form") %>
+    </div>
+    <div class="row column">
+      <%= f.number_field :port, label: t("port", scope: "decidim.admin.bulletin.email_servers.form") %>
+    </div>
+    <div class="row column">
+      <%= f.text_field :domain, label: t("domain", scope: "decidim.admin.bulletin.email_servers.form") %>
+    </div>
+    <div class="row column">
+      <%= f.select :authentication,
+                   options_for_select(
+                     f.object.authentication_types.map {|key, value| [ t(key, scope: "decidim.admin.bulletin.email_servers.form.authentication_types"), key]},
+                     f.object.authentication
+                   ),
+                   { label: t("authentication", scope: "decidim.admin.bulletin.email_servers.form") }
+      %>
+    </div>
+    <div class="row column">
+      <%= f.text_field :username, label: t("username", scope: "decidim.admin.bulletin.email_servers.form"), autocomplete: "off" %>
+    </div>
+    <div class="row column">
+      <%= f.password_field :password,
+                           label: t("password", scope: "decidim.admin.bulletin.email_servers.form"),
+                           help_text: t("password_help", scope: "decidim.admin.bulletin.email_servers.form"),
+                           autocomplete: "off"
+      %>
+    </div>
+    <div class="row column">
+      <%= f.check_box :use_start_tls, label: t("use_start_tls", scope: "decidim.admin.bulletin.email_servers.form") %>
+    </div>
+    <div class="row column">
+      <%= f.text_field :from_name, label: t("from_name", scope: "decidim.admin.bulletin.email_servers.form") %>
+    </div>
+    <div class="row column">
+      <%= f.email_field :from_email, label: t("from_email", scope: "decidim.admin.bulletin.email_servers.form") %>
+    </div>
+    <div class="row column">
+      <%= f.email_field :reply_to_email, label: t("reply_to_email", scope: "decidim.admin.bulletin.email_servers.form") %>
+    </div>
+  </div>
+</div>

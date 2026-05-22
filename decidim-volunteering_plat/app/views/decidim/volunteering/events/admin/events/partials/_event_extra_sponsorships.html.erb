@@ -1,0 +1,27 @@
+<div class="event-extra-sponsorships row column">
+  <script id="sponsorship-template" type="text/template" class="decidim-template">
+    <%= fields_for "event[extra_sponsorships][#{blank_event_sponsorship.to_param}]", blank_event_sponsorship do |sponsorship_form| %>
+      <%= render "decidim/volunteering/events/admin/events/partials/event_extra_sponsorship", form: sponsorship_form, id: tabs_id_for_event_sponsorship(blank_event_sponsorship) %>
+    <% end %>
+  </script>
+
+  <%= form.label :sponsorships %>
+  <div class="mb-6">
+    <%= form.collection_radio_buttons :sponsorships,
+                                      sponsorship_options,
+                                      :first,
+                                      :last do |builder|
+      builder.label(for: nil, class: "form__wrapper-radio-label") { builder.radio_button(id: nil, checked: @form.sponsorship_checked?(builder.value)) + builder.text }
+    end %>
+  </div>
+
+  <div id="event-extra-sponsorships-list">
+    <% form.object.extra_sponsorships.each do |sponsorship| %>
+      <%= fields_for "event[extra_sponsorships][]", sponsorship do |sponsorship_form| %>
+        <%= render "decidim/volunteering/events/admin/events/partials/event_extra_sponsorship", form: sponsorship_form, id: tabs_id_for_event_sponsorship(sponsorship) %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <button id="add-sponsorship-btn" class="button button__sm button__transparent-secondary" type="button"><%= t("add_event_sponsorship", scope: "decidim.volunteering.events.admin.event.form") %></button>
+</div>

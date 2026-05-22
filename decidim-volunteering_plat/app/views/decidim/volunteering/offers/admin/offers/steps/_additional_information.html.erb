@@ -1,0 +1,71 @@
+<section class="additional-information">
+  <h2 class="sr-only"><%= t("decidim.volunteering.offers.details_label") %></h2>
+  <div class="card-section divide-y-2 divide-neutral-100">
+    <div class="row column form-group benefits" data-invalid-group="<%= form.object.errors.include?(:volunteer_benefits) %>">
+      <%= form.label :volunteer_benefits, "#{t("decidim.volunteering.offers.volunteer_benefits_title")} <span class='inline text-alert'>*</span>".html_safe %>
+      <%= field_errors_block(form, :extra_benefits) %>
+      <p class="text-neutral-600 my-3 w-full restricted-controls-width"><%= t("decidim.volunteering.offers.volunteer_benefits_subtitle") %></p>
+      <div class="form-error" data-form-error-on="required"><%= t("decidim.volunteering.offers.admin.errors.volunteer_benefits.required") %></div>
+      <div class="benefits mb-3 checkbox-group">
+        <%= form.collection_check_boxes :volunteer_benefits, @form.type_of_benefits_select, :first, :last do |option| %>
+          <%= option.label class: "form__wrapper-checkbox-label" do %>
+              <span class="ow-checkbox-wrapper">
+                <%= option.check_box(checked: @form.benefit_checked?(option.value), required: true, data: { validator: "checkboxGroupChecked" }) %>
+                <%= ow_icon "checkbox-checked" %>
+              </span>
+            <%= option.text %>
+          <% end %>
+        <% end %>
+      </div>
+      <%= render "extra_benefits", form:, id: tabs_id_for_extra_benefit(blank_extra_benefit) %>
+    </div>
+
+
+    <div class="row column form-group restricted-controls-width">
+      <%= form.label :contact_email, "#{t("decidim.volunteering.offers.contact_info_label")} <span class='inline text-alert'>*</span>".html_safe %>
+      <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.contact_info_subtitle") %></p>
+      <div class="w-full">
+        <p class="text-neutral-600 mb-2 mt-3 text-sm"><%= t("decidim.volunteering.offers.contact_info_email") %></p>
+        <%= form.text_field :contact_email, label: false, placeholder: t("decidim.volunteering.offers.contact_info_email_placeholder"), class: "py-4", pattern: "email" %>
+      </div>
+      <div class="w-full">
+        <p class="text-neutral-600 mb-2 mt-3 text-sm"><%= t("decidim.volunteering.offers.contact_info_telephone_number") %></p>
+        <%= form.text_field :contact_phone_number, label: false, placeholder: t("decidim.volunteering.offers.contact_info_telephone_number_placeholder"), data: { validator: "phone" } %>
+      </div>
+    </div>
+
+    <div class="row column form-group mt-3 w-full restricted-controls-width">
+      <%= form.label :documents, t("decidim.volunteering.offers.downloadable_label") %>
+      <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.downloadable_subtitle") %></p>
+      <div class="my-3 bg-tertiary-800 bg-opacity-10 text-neutral-600 p-2">
+        <p><%= t("decidim.volunteering.offers.downloadable_info", extensions: Decidim.organization_settings(current_organization).upload_allowed_file_extensions.join(", ").upcase) %></p>
+      </div>
+      <%= form.attachment :documents,
+                          multiple: true,
+                          label: false,
+                          files_limit: 3,
+                          max_file_size: Decidim::Volunteering::Offer::FILE_UPLOAD_SIZE_LIMIT,
+                          button_label: t(".add_documents"),
+                          button_edit_label: t(".edit_documents"),
+                          button_class: "ow-button ow-button-outline !border-primary-800 !text-primary-800",
+                          help_i18n_scope: ".file_help.document" %>
+    </div>
+
+    <div class="row column form-group mt-3 w-full restricted-controls-width">
+      <%= form.label :photos, t("decidim.volunteering.offers.gallery_label") %>
+      <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.gallery_subtitle") %></p>
+      <div class="my-3 bg-tertiary-800 bg-opacity-10 text-neutral-600 p-2">
+        <p><%= t("decidim.volunteering.offers.gallery_info", extensions: Decidim.organization_settings(current_organization).upload_allowed_file_extensions.join(", ").upcase) %></p>
+      </div>
+      <%= form.attachment :photos,
+                          multiple: true,
+                          label: false,
+                          files_limit: 3,
+                          max_file_size: Decidim::Volunteering::Offer::FILE_UPLOAD_SIZE_LIMIT,
+                          button_label: t(".add_documents"),
+                          button_edit_label: t(".edit_documents"),
+                          button_class: "ow-button ow-button-outline !border-primary-800 !text-primary-800",
+                          help_i18n_scope: ".file_help.document" %>
+    </div>
+  </div>
+</section>

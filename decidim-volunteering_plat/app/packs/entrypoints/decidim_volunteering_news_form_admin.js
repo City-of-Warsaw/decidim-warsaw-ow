@@ -1,0 +1,1 @@
+import "src/decidim/volunteering/news/admin/news_form"

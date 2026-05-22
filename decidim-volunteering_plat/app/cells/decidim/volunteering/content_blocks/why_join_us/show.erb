@@ -1,0 +1,16 @@
+<section class="why-join bg-neutral-50/10">
+  <div class="home__section">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-20 gap-y-6">
+      <div class="flex flex-col gap-4 max-w-[462px]">
+        <h2 class="text-xl font-bold lg:font-medium lg:text-4xl text-neutral-800"><%= t("name", scope:) %></h2>
+        <p class="text-lg"><%= t("encouraging_text", scope:) %></p>
+      </div>
+      <div class="grid grid-cols-1 xs:grid-cols-2 gap-4">
+        <%= cell "decidim/volunteering/shared/why_join_us/active_offers", nil %>
+        <%= cell "decidim/volunteering/shared/why_join_us/active_organizers", nil %>
+        <%= cell "decidim/volunteering/shared/why_join_us/knowledge_base_resources", nil %>
+        <%= cell "decidim/volunteering/shared/why_join_us/completed_events", nil, { completed_events: } %>
+      </div>
+    </div>
+  </div>
+</section>

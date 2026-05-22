@@ -1,0 +1,31 @@
+<section id="blocks-section" class="max-w-[740px] <%= "hidden" if form.object.has_blocks.blank? %>">
+  <script type="text/template" class="decidim-template" id="block-template">
+    <%= fields_for "offer_event[blocks_attributes][#{blank_event_block.to_param}]", blank_event_block do |block_form| %>
+      <%= render partial: "decidim/volunteering/offers/admin/offer_events/event_block", locals: { form: block_form, id: "offer_event_block-#{blank_event_block.to_param}" } %>
+    <% end %>
+  </script>
+  <div class="mb-3">
+    <h2 class="h5 text-primary-800 font-medium mb-3"><%= t("offer_events.form.blocks_management.title", scope: "decidim.volunteering.offers.admin") %></h2>
+    <% if form.object.blocks_empty? %>
+      <span class="form-error is-visible"><%= t("errors.required") %></span>
+    <% end %>
+  </div>
+  <div class="row">
+    <div id="blocks-container" class="grid grid-cols-1 gap-6">
+      <% if form.object.blocks_attributes.any? %>
+        <% form.object.blocks_attributes.each_with_index do |block_attribute, index| %>
+          <%= fields_for "offer_event[blocks_attributes][#{block_attribute.to_param}]", block_attribute do |block_form| %>
+            <%= render partial: "decidim/volunteering/offers/admin/offer_events/event_block", locals: { form: block_form, id: "offer_event_block#{block_attribute.to_param}", index: index + 1, block_attribute: } %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="button-bar mt-6">
+      <button id="add-block-button" class="ow-link ow-button-icon" type="button">
+        <%= ow_icon "plus", class: "mr-2 rounded-full bg-neutral-50 text-2xl p-1" %>
+        <%= t("offer_events.form.blocks_management.add_block", scope: "decidim.volunteering.offers.admin") %>
+      </button>
+    </div>
+  </div>
+</section>

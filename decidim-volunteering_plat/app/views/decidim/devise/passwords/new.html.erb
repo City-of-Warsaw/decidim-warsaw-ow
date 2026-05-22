@@ -1,0 +1,27 @@
+<% add_decidim_page_title(t("devise.passwords.new.forgot_your_password")) %>
+
+<%= render layout: "layouts/decidim/shared/layout_center", locals: { columns: 10 } do %>
+<div class="user-registration ow-card mt-10 layout-1col cols-6">
+  <div class="flex justify-center">
+    <h1 class="user-registration__title my-8"><%= t("devise.passwords.new.forgot_your_password") %></h1>
+  </div>
+
+  <%= decidim_form_for(resource, namespace: "password", as: resource_name, url: password_path(resource_name), html: { method: :post, class: "ow-form" }) do |f| %>
+
+    <div class="form__wrapper">
+      <%= f.email_field :email, required: true, autofocus: true, autocomplete: "email", placeholder: t("placeholder_email", scope: "decidim.devise.shared"), pattern: "email" %>
+    </div>
+
+    <div class="form__wrapper buttons">
+      <div></div>
+      <button type="submit" class="ow-button ow-button-primary">
+        <%= t("devise.passwords.new.send_me_reset_password_instructions") %>
+      </button>
+    </div>
+
+    <div class="login__links">
+      <%= render "decidim/devise/shared/links" %>
+    </div>
+  <% end %>
+</div>
+<% end %>

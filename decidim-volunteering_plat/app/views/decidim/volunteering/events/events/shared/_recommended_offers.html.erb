@@ -1,0 +1,16 @@
+<% if offers.any? %>
+  <aside id="recommended-offers" class="mt-[72px]" aria-labelledby="recommended-offers-heading">
+    <div class="flex justify-between items-start gap-4 mb-8">
+      <h2 id="recommended-offers-heading" class="font-normal h3">
+        <%= t("recommended_offers", scope: "decidim.volunteering.events") %>
+      </h2>
+    </div>
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <% offers.each do |offer| %>
+        <li class="grid">
+          <%= cell "decidim/volunteering/offers/recommended_offer", offer %>
+        </li>
+      <% end %>
+    </ul>
+  </aside>
+<% end %>

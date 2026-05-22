@@ -1,0 +1,15 @@
+<ul class="flex flex-wrap lg:justify-end gap-x-8 gap-y-6 text-sm my-6 [&_a]:underline">
+  <% if privacy_policy_page %>
+    <li>
+      <%= link_to translated_attribute(privacy_policy_page.title), decidim.page_path(privacy_policy_page), class: "ow-link" %>
+    </li>
+  <% end %>
+  <% if terms_of_service_page %>
+    <li>
+      <%= link_to translated_attribute(terms_of_service_page.title), decidim.page_path(terms_of_service_page), class: "ow-link" %>
+    </li>
+  <% end %>
+  <li>
+    <a href="#" class="ow-link" data-dialog-open="dc-modal"><%= t("layouts.decidim.footer.data_consent_settings") %></a>
+  </li>
+</ul>

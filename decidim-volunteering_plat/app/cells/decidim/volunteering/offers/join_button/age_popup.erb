@@ -1,0 +1,17 @@
+<%= decidim_modal id: "minimum-age-dialog", class: "modal minimum-age-modal max-w-[547px]" do %>
+  <div>
+    <h3 id="dialog-title-minimum-age" id="dialog-title-minimum-age" class="h3 mb-6">
+      <%= t("title", scope: "decidim.volunteering.offers.registration_modal.minimum_age") %>
+    </h3>
+    <p class="text-neutral-400 text-sm">
+      <%= t("message_row_1", scope: "decidim.volunteering.offers.registration_modal.minimum_age", age: model.volunteer_age) %>
+      <br />
+      <br />
+      <%= t("message_row_2", scope: "decidim.volunteering.offers.registration_modal.minimum_age") %>
+    </p>
+    <div class="flex flex-wrap gap-4 mt-8 justify-end">
+      <button class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="minimum-age-dialog"><%= t("back_to_offer", scope: "decidim.volunteering.offers.registration_modal") %></button>
+      <%= link_to t("find_matching_offers", scope: "decidim.volunteering.offers.registration_modal.minimum_age"), individuals_offers_path, class: "ow-button ow-button-primary" %>
+    </div>
+  </div>
+<% end %>

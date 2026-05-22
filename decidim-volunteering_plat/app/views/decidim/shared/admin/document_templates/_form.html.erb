@@ -1,0 +1,122 @@
+<div class="card-section">
+  <div class="row column localized-form-label-primary">
+    <%= form.translated :text_field, :name,
+                        label: t("templates.form.name", scope: "decidim.admin.document_generator"), maxlength: 100 %>
+  </div>
+  <div class="row column localized-form-label-primary">
+    <%= form.translated :editor, :content,
+                        rows: 15,
+                        label: t("templates.form.content", scope: "decidim.admin.document_generator"),
+                        help_text: t("templates.form.content_help", scope: "decidim.admin.document_generator"),
+                        maxlength: 10000,
+                        data: { init_editor: false }
+    %>
+  </div>
+  <div class="card-section mt-8 mb-10">
+    <button type="button"
+            id="preview-pdf-btn"
+            class="ow-link ow-button-icon"
+            onclick="generatePreviewPDF()">
+      <%= ow_icon "download" %>
+      <%= t("templates.form.generate_sample_pdf", scope: "decidim.volunteering.document_generator.admin") %>
+    </button>
+  </div>
+  <div>
+    <h3 class="h5 form-label-primary"><%= t("templates.form.available_placeholders", scope: "decidim.admin.document_generator") %></h3>
+    <div class="border border-primary-100 rounded p-3">
+      <dl class="grid grid-cols-[auto_auto] gap-x-6 gap-y-2 justify-start">
+        <dt>[Imię_i_nazwisko]</dt>
+        <dd><%= t("templates.placeholders.full_name", scope: "decidim.admin.document_generator") %></dd>
+        <dt>[PESEL]</dt>
+        <dd><%= t("templates.placeholders.pesel", scope: "decidim.admin.document_generator") %></dd>
+        <dt>[Adres_zamieszkania]</dt>
+        <dd><%= t("templates.placeholders.address", scope: "decidim.admin.document_generator") %></dd>
+        <dt>[Data_urodzenia]</dt>
+        <dd><%= t("templates.placeholders.birth_date", scope: "decidim.admin.document_generator") %></dd>
+        <dt>[Numer_telefonu]</dt>
+        <dd><%= t("templates.placeholders.phone", scope: "decidim.admin.document_generator") %></dd>
+        <dt>[Adres_email]</dt>
+        <dd><%= t("templates.placeholders.email", scope: "decidim.admin.document_generator") %></dd>
+        <dt>[Stanowiska]</dt>
+        <dd><%= t("templates.placeholders.position", scope: "decidim.admin.document_generator") %></dd>
+        <dt>[Liczba_godzin]</dt>
+        <dd><%= t("templates.placeholders.hours_count", scope: "decidim.admin.document_generator") %></dd>
+        <dt>[Daty_zaangażowania]</dt>
+        <dd><%= t("templates.placeholders.engagement_dates", scope: "decidim.admin.document_generator") %></dd>
+      </dl>
+    </div>
+  </div>
+</div>
+
+
+<script>
+function generatePreviewPDF() {
+
+  const content = getEditorContent();
+  if (!content || content.trim() === '') {
+    alert('<%= t("templates.form.no_content_error", scope: "decidim.volunteering.document_generator.admin") %>');
+    return;
+  }
+
+  const name = getTemplateNameContent();
+  if (!name || name.trim() === '') {
+    alert('<%= t("templates.form.no_name_error", scope: "decidim.volunteering.document_generator.admin") %>');
+    return;
+  }
+
+
+  // Create a temporary form to submit the current template content
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = '<%= defined?(preview_pdf_path) ? preview_pdf_path : "#" %>';
+  form.target = '_blank';
+
+
+  // Add CSRF token
+  const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+  const csrfInput = document.createElement('input');
+  csrfInput.type = 'hidden';
+  csrfInput.name = 'authenticity_token';
+  csrfInput.value = csrfToken;
+  form.appendChild(csrfInput);
+
+  // Add template content
+  const contentInput = document.createElement('input');
+  contentInput.type = 'hidden';
+  contentInput.name = 'preview_content';
+  contentInput.value = content;
+  form.appendChild(contentInput);
+
+  // Add template name
+  const nameInput = document.createElement('input');
+  nameInput.type = 'hidden';
+  nameInput.name = 'preview_name';
+  nameInput.value = name;
+  form.appendChild(nameInput);
+
+  document.body.appendChild(form);
+  form.submit();
+  document.body.removeChild(form);
+}
+
+function getEditorContent() {
+  const hiddenInputs = document.querySelectorAll('input[type="hidden"]');
+  for (let input of hiddenInputs) {
+    if (input.name && input.name.includes('content') && input.value && input.value.trim() !== '') {
+      return input.value;
+    }
+  }
+  return '';
+}
+
+function getTemplateNameContent() {
+  const nameField = document.querySelector('input[name*="[name_pl]"]') ||
+                   document.querySelector('input[name*="[name]"]');
+
+  if (nameField && nameField.value && nameField.value.trim() !== '') {
+    return nameField.value;
+  }
+
+  return '';
+}
+</script>

@@ -1,0 +1,77 @@
+update_events_status:
+  cron: "5 * * * *"
+  class: "Decidim::Volunteering::Events::Admin::EventsStatusUpdateJob"
+  queue: "default"
+
+update_offers_expired_status:
+  cron: "10 * * * *"
+  class: "Decidim::Volunteering::Offers::Admin::OffersExpiredStatusUpdateJob"
+  queue: "default"
+
+offer_update_reminder:
+  cron: "0 8 * * *"
+  class: "Decidim::Volunteering::Offers::Admin::OfferUpdateReminderJob"
+  queue: "default"
+
+recruitment_ending_reminder:
+  cron: "0 0 * * *"
+  class: "Decidim::Volunteering::Offers::Admin::RecruitmentEndingReminderJob"
+  queue: "default"
+
+daily_offer_subscription_digest:
+  cron: "0 18 * * *"
+  class: "Decidim::Volunteering::Offers::DailyOfferSubscriptionDigestJob"
+  queue: "offers_subscription"
+
+rate_organizer_reminder:
+  cron: "0 9 * * *"
+  class: "Decidim::Volunteering::Offers::Admin::RateOrganizerReminderJob"
+  queue: "default"
+
+update_offer_events_status:
+  cron: "*/5 * * * *"
+  class: "Decidim::Volunteering::Offers::Admin::OfferEventsStatusUpdateJob"
+  queue: "default"
+
+upcoming_event_reminder:
+  cron: "0 * * * *"
+  class: "Decidim::Volunteering::Offers::Admin::UpcomingEventReminderJob"
+  queue: "default"
+
+partner_event_reminder:
+  cron: "0 8 * * *"
+  class: "Decidim::Volunteering::Events::Admin::Events::PartnerEventReminderJob"
+  queue: "default"
+
+news_trash_cleanup:
+  cron: "5 * * * *"
+  class: "Decidim::Volunteering::News::Admin::NewsTrashCleanUpJob"
+  queue: "default"
+knowledge_trash_cleanup:
+  cron: "5 * * * *"
+  class: "Decidim::Volunteering::Knowledge::Admin::KnowledgeTrashCleanUpJob"
+  queue: "default"
+unconfirmed_users_cleanup:
+  cron: "35 * * * *"
+  class: "Decidim::Volunteering::Users::UnconfirmedUsersCleanupJob"
+  queue: "default"
+update_adult_status:
+  cron: "15 0 * * *"
+  class: "Decidim::Volunteering::Users::UpdateAdultStatusJob"
+  queue: "default"
+cyclic_institution_verification:
+  cron: "20 0 * * *"
+  class: "Decidim::Volunteering::Institutions::Admin::InstitutionCyclicVerificationJob"
+  queue: "default"
+generate_sitemap:
+  cron: "0 2 * * *"
+  class: "GenerateSitemapJob"
+  queue: "default"
+unread_messages_digest:
+  cron: "0 22 * * *"
+  class: "Decidim::Volunteering::Messaging::UnreadMessagesDigestJob"
+  queue: "default"
+weekly_summary:
+  cron: "0 9 * * 1"
+  class: "Decidim::Volunteering::Admin::WeeklySummaryJob"
+  queue: "default"

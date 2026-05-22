@@ -1,0 +1,33 @@
+<% add_decidim_page_title(t("devise.passwords.edit.title")) %>
+
+<%= render layout: "layouts/decidim/shared/layout_center", locals: { columns: 10 } do %>
+  <div class="user-registration ow-card mt-10 layout-1col cols-6">
+    <div class="flex justify-center">
+      <h1 class="user-registration__title my-8"><%= t("devise.passwords.edit.title") %></h1>
+    </div>
+
+    <% if flash[:alert] %>
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6" role="alert">
+        <span class="block sm:inline"><%= flash[:alert] %></span>
+      </div>
+    <% end %>
+
+    <%= decidim_form_for(resource, namespace: "password", as: resource_name, url: @send_path || password_path(resource_name), html: { method: :put, class: "ow-form" }) do |f| %>
+
+      <div class="form__wrapper">
+        <%= f.hidden_field :reset_password_token %>
+        <%= render partial: "decidim/account/password_fields", locals: { form: f, user: current_user || params["reset_password_token"], show_help_text: true } %>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="submit" class="ow-button ow-button-primary">
+          <%= t("devise.passwords.edit.change_my_password") %>
+        </button>
+      </div>
+
+      <div class="login__links">
+        <%= render "decidim/devise/shared/links" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

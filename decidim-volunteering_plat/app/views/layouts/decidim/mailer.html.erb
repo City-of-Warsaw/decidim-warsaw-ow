@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <%= stylesheet_pack_tag "decidim_volunteering_mailer" %>
+  </head>
+
+  <body>
+    <div class="email-wrapper">
+      <div class="email-header">
+        <%= link_to decidim.root_url(host: @organization.host), class: "organization-link", "aria-label": t("front_page_link", scope: "decidim.accessibility") do %>
+          <% if @organization.logo.attached? %>
+            <%= image_tag asset_pack_path("media/images/ow_white.png"),
+                          alt: t("logo", scope: "decidim.accessibility", organization: organization_name(@organization).html_safe),
+                          class: "organization-logo",
+                          width: 150,
+                          height: 40
+            %>
+          <% else %>
+            <h1 class="organization-name">
+              <%= organization_name(@organization).html_safe %>
+            </h1>
+          <% end %>
+        <% end %>
+      </div>
+      <main>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tbody>
+          <tr>
+            <td class="email-content">
+              <%= yield %>
+              <p class="email-visit-us">
+                - <%= t("decidim.volunteering.mailer.municipal_volunteering_portal") %> - <%= link_to("ochotnicy.waw.pl", decidim.root_url(host: @organization.host), aria_label: t("decidim.volunteering.mailer.visit_us"), class: "organization-link") %>
+              </p>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </main>
+      <div class="email-footer">
+        <div>
+          <%= image_tag asset_pack_path("media/images/city_hall_vertical_logo_pl.svg"),
+                        height: 110,
+                        alt: t("city_hall_logo_alternative_text") %>
+        </div>
+        <%= render partial: "layouts/decidim/mailer/social_media" %>
+        <% if contact_page_url.present? %>
+          <%= link_to t("decidim.volunteering.mailer.contact_us"),
+                      contact_page_url,
+                      class: "contact-us-link",
+                      target: "_blank",
+                      rel: "noopener noreferrer"
+          %>
+        <% end %>
+      </div>
+    </div>
+  </body>
+</html>

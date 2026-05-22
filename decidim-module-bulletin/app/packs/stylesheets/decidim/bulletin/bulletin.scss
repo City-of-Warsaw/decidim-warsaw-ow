@@ -1,0 +1,225 @@
+// Variables
+$color-primary-text: rgb(62 76 92 / var(--tw-text-opacity, 1));
+$color-logo-bg: #5a606d;
+
+// CodeMirror Material Theme Variables
+$cm-material-bg: #263238;
+$cm-material-text: rgba(233, 237, 237, 1);
+$cm-material-gutter: rgb(83, 127, 126);
+$cm-material-cursor: #f8f8f0;
+$cm-material-selected: rgba(255, 255, 255, 0.15);
+$cm-material-selected-focused: rgba(255, 255, 255, 0.10);
+
+// CodeMirror syntax colors
+$cm-colors: (
+  keyword: rgba(199, 146, 234, 1),
+  operator: rgba(233, 237, 237, 1),
+  variable-2: #80CBC4,
+  variable-3: #82B1FF,
+  builtin: #DECB6B,
+  atom: #F77669,
+  number: #F77669,
+  def: rgba(233, 237, 237, 1),
+  string: #C3E88D,
+  string-2: #80CBC4,
+  comment: #546E7A,
+  variable: #82B1FF,
+  tag: rgba(255, 83, 112, 1),
+  meta: #80CBC4,
+  attribute: #FFCB6B,
+  property: #80CBAE,
+  qualifier: #DECB6B,
+  error-bg: #EC5F67
+);
+
+// Form styles
+.form {
+  &.templates {
+    .form__wrapper {
+      padding-bottom: 5px;
+    }
+  }
+}
+.item__edit.item__edit.newsletter_templates {
+    grid-template-columns: 90% 10%;
+}
+
+
+// GrapesJS editor styles
+.grapejs-editor-container {
+  padding: 0 16px;
+
+  .spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #333;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 100px auto 20px;
+  }
+  
+  label {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 600;
+    color: $color-primary-text;
+  }
+  div.gjs-am-assets-footer-pagination {
+    margin-top: 15px;
+    button {
+      background-color: hsla(0, 0%, 100%, .15);
+      border-radius: 2px;
+      padding: 6px;
+      margin-right: 3px;
+      border: 1px solid rgba(0, 0, 0, .15);
+      box-sizing: border-box;
+      cursor: pointer;
+      &.gjs-am-assets-next-page {
+        float: right;
+      }
+    }
+  }
+  .gjs-am-meta {
+    padding: 1rem;
+    box-sizing: border;
+    font-size: 1rem;
+  }
+}
+
+// Newsletter link styles
+.nl-link {
+  color: inherit;
+}
+
+// GrapesJS logo
+.gjs-logo-version {
+  background-color: $color-logo-bg;
+}
+
+// CKEditor toolbar
+.cke_toolbar {
+  &.cke_toolbar {
+    min-height: 33px;
+  }
+}
+
+// CodeMirror Material theme
+.cm-s-material {
+  background-color: $cm-material-bg;
+  color: $cm-material-text;
+  
+  .CodeMirror-gutters {
+    background: $cm-material-bg;
+    color: $cm-material-gutter;
+    border: none;
+  }
+  
+  .CodeMirror-guttermarker,
+  .CodeMirror-guttermarker-subtle,
+  .CodeMirror-linenumber {
+    color: $cm-material-gutter;
+  }
+  
+  .CodeMirror-cursor {
+    border-left: 1px solid $cm-material-cursor;
+  }
+  
+  div.CodeMirror-selected {
+    background: $cm-material-selected;
+  }
+  
+  &.CodeMirror-focused {
+    div.CodeMirror-selected {
+      background: $cm-material-selected-focused;
+    }
+  }
+  
+  .CodeMirror-line {
+    &::selection,
+    > span::selection,
+    > span > span::selection {
+      background: $cm-material-selected-focused;
+    }
+    
+    &::-moz-selection,
+    > span::-moz-selection,
+    > span > span::-moz-selection {
+      background: $cm-material-selected-focused;
+    }
+  }
+  
+  .CodeMirror-activeline-background {
+    background: rgba(0, 0, 0, 0);
+  }
+  
+  // Syntax highlighting using map
+  @each $class, $color in $cm-colors {
+    @if $class == 'error-bg' {
+      .cm-error {
+        color: rgba(255, 255, 255, 1.0);
+        background-color: $color;
+      }
+    } @else if $class == 'variable-2' or $class == 'variable-3' {
+      .cm-#{$class} {
+        color: $color;
+      }
+    } @else if $class == 'string-2' {
+      .cm-#{$class} {
+        color: $color;
+      }
+    } @else {
+      .cm-#{$class} {
+        color: $color;
+      }
+    }
+  }
+  
+  // Special case for tag (appears twice with different colors)
+  .cm-variable-3 {
+    color: map-get($cm-colors, builtin);
+  }
+  
+  .CodeMirror-matchingbracket {
+    text-decoration: underline;
+    color: white !important;
+  }
+}
+span[data-dropdown] {
+  button.dropdown__button {
+    &[aria-expanded=true]:after {
+      content: " ▴";
+    }
+    &[aria-expanded=false]:after {
+      content: " ▾";
+    }
+  }
+  .dropdown-pane {
+    font-size: 0.875rem;
+    line-height: 1rem;
+    width: 350px;
+  }
+}
+
+.newsletter_campaigns {
+  form {
+    .form__wrapper {
+      margin-bottom: 0;
+    }
+  }
+  .dropdown-pane {
+    top: 50px !important;
+    ul {
+      li {
+        height: 70px;
+        padding: 0;
+        a {
+          display: flex;
+          height: 100%;
+          padding: 1rem;
+          align-items: center;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+.ms-parent {
+    --ms-checkbox-icon-container-border: transparent;
+
+    @apply block;
+
+    .ms-drop {
+        label {
+            @apply text-md;
+        }
+    }
+
+    .icon-checkbox-container {
+        @apply w-4 h-4 relative shrink-0;
+
+        &::before {
+            @apply content-[""] absolute inset-0 border-2 rounded border-neutral-400;
+        }
+
+        svg {
+            @apply relative w-full h-full invisible rounded;
+        }
+
+        input[type="checkbox"]:checked + svg {
+            @apply visible;
+        }
+    }
+}
+
+.ms-parent-open {
+
+    svg.ms-icon-caret {
+        @apply rotate-180;
+    }
+
+    .ms-choice {
+        @apply border border-primary-800 bg-neutral-5 shadow-[0_0_4px_0_#4d548b];
+    }
+
+    .ms-drop-wrapper {
+        @apply z-50;
+    }
+}
+
+.ms-choice {
+    --ms-choice-height: auto;
+    --ms-choice-line-height: 22px;
+    --ms-choice-disabled-bgcolor: theme("colors.neutral.50");
+    --ms-choice-disabled-border: theme("colors.neutral.50");
+
+    @apply min-h-[46px] mt-2 w-full p-1 border rounded border-neutral-100 bg-neutral-5 text-md font-normal text-black;
+
+    &:focus {
+        @apply border border-neutral-400 bg-neutral-5 shadow-none;
+    }
+
+    &:disabled {
+        @apply text-neutral-400;
+    }
+
+    > span {
+        @apply gap-1 px-3;
+
+        &.ms-multiple-choices {
+            @apply px-0;
+        }
+    }
+
+    svg.ms-icon-caret {
+        height: var(--ms-chevron-icon-size, theme("size.2"));
+        width: var(--ms-chevron-icon-size);
+        --ms-icon-caret-icon-svg: "";
+
+        @apply block bg-transparent ml-7 mr-4;
+
+        &.open {
+            @apply scale-y-[-1];
+        }
+    }
+
+    .ms-option-wrapper {
+        @apply p-2 rounded bg-primary-50;
+    }
+}
+
+.ms-drop-wrapper {
+    @apply absolute w-full;
+}
+
+.ms-drop {
+    --ms-drop-hide-radio-hover-bgcolor: theme("colors.primary.50");
+    --ms-drop-hide-radio-label-padding: 0;
+
+    @apply border-none my-2 static;
+
+    ul > li {
+        label {
+            @apply basis-full rounded text-md whitespace-normal;
+            word-break: break-word;
+        }
+
+        &.highlighted {
+            @apply bg-primary-50 rounded;
+        }
+
+        &.hide-radio {
+            &.selected {
+                @apply bg-neutral-25 text-neutral-800;
+            }
+
+            span {
+                @apply flex-1 p-2;
+            }
+        }
+    }
+
+    .ms-no-results {
+        @apply px-4 py-1;
+    }
+
+    .ms-select-all {
+        label {
+            @apply text-neutral-600 p-2 border-none hover:border-none;
+        }
+
+        &.highlighted {
+            @apply bg-transparent;
+
+            label {
+                @apply bg-primary-50 rounded;
+            }
+        }
+    }
+}
+
+.ms-list {
+    --ms-drop-list-padding: 0.25rem;
+    --ms-label-padding: 0.5rem;
+
+    @apply shadow-[0_0_4px_0_#9498B933];
+}
+
+.ms-placeholder {
+    --ms-placeholder-color: theme("colors.neutral.400");
+
+    @apply p-0 text-neutral-400;
+}
+
+.ms-search {
+    input {
+        @apply font-[inherit];
+    }
+}
+
+select {
+    &[aria-invalid="true"] + .ms-parent .ms-choice {
+        @apply border-error-800;
+    }
+
+    &:not([multiple]) + .ms-parent {
+        .ms-option-wrapper {
+            @apply bg-transparent px-0;
+        }
+    }
+}

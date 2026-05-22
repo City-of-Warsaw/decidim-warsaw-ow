@@ -1,0 +1,133 @@
+<%= decidim_modal id: "questionnaire-form-creator-preview-modal", class: "modal questionnaire-form-creator-preview-modal flex flex-col" do %>
+  <div id="fixed-fields">
+    <fieldset id="individual-fixed-fields" class="<%= 'hidden' if @form.group_offer? %>" disabled>
+      <legend id="dialog-title-questionnaire-form-creator-preview" class="text-primary-800 mb-6 text-lg font-medium">
+        <%= t("basic_informations", scope: "decidim.volunteering.offers.registration_form") %>
+      </legend>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("first_name", scope: "activemodel.attributes.user") %>
+        </p>
+        <%= text_field_tag :first_name, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("last_name", scope: "activemodel.attributes.user") %>
+        </p>
+        <%= text_field_tag :last_name, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("birth_date", scope: "activemodel.attributes.user") %>
+        </p>
+        <%= text_field_tag :birth_date, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("street_name", scope: "activemodel.attributes.user") %>
+        </p>
+        <%= text_field_tag :street_name, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("building_no", scope: "activemodel.attributes.user") %>
+        </p>
+        <%= text_field_tag :building_no, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("apartment_no", scope: "activemodel.attributes.user") %>
+        </p>
+        <%= text_field_tag :apartment_no, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("postal_code", scope: "activemodel.attributes.user") %>
+        </p>
+        <%= text_field_tag :postal_code, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("city", scope: "activemodel.attributes.user") %>
+        </p>
+        <%= text_field_tag :city, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+    </fieldset>
+
+    <fieldset id="group-fixed-fields" class="grid grid-cols-1 gap-4 <%= 'hidden' unless @form.group_offer? %>" disabled>
+      <fieldset>
+        <legend class="h5 text-primary-800 font-medium mb-4"><%= t("decidim.volunteering.offers.registration_form.institution_name") %></legend>
+        <div class="question form-group grid mb-4">
+          <p class="font-medium">
+            <%= t("institution_name", scope: "activemodel.attributes.offer_application") %>
+          </p>
+          <%= text_field_tag :institution_name, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="h5 text-primary-800 font-medium my-4"><%= t("decidim.volunteering.offers.registration_form.contact_person_data") %></legend>
+        <div class="question form-group grid mb-4">
+          <p class="font-medium">
+            <%= t("first_name", scope: "activemodel.attributes.user") %>
+          </p>
+          <%= text_field_tag :first_name, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+        </div>
+        <div class="question form-group grid mb-4">
+          <p class="font-medium">
+            <%= t("last_name", scope: "activemodel.attributes.user") %>
+          </p>
+          <%= text_field_tag :last_name, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+        </div>
+        <div class="question form-group grid mb-4">
+          <p class="font-medium">
+            <%= t("phone_number", scope: "activemodel.attributes.user") %>
+          </p>
+          <%= text_field_tag :phone_number, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+        </div>
+        <div class="question form-group grid mb-4">
+          <p class="font-medium">
+            <%= t("email", scope: "activemodel.attributes.user") %>
+          </p>
+          <%= text_field_tag :email, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="h5 text-primary-800 font-medium mb-4">
+          <%= t("decidim.volunteering.offers.registration_form.organizational_information") %>
+        </legend>
+        <div class="question form-group grid mb-4">
+          <p class="font-medium">
+            <%= t("group_size", scope: "activemodel.attributes.offer_application") %>
+          </p>
+          <%= text_field_tag :group_size, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+        </div>
+        <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-x-6">
+          <legend class="font-medium"><%= t("decidim.volunteering.offers.registration_form.group_age_range") %></legend>
+          <div class="question form-group grid mb-4">
+            <p class="font-medium">
+              <%= t("group_volunteer_min_age", scope: "activemodel.attributes.offer_application") %>
+            </p>
+            <%= text_field_tag :group_size, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+          </div>
+          <div class="question form-group grid mb-4">
+            <p class="font-medium">
+              <%= t("group_volunteer_max_age", scope: "activemodel.attributes.offer_application") %>
+            </p>
+            <%= text_field_tag :group_size, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+          </div>
+        </fieldset>
+      </fieldset>
+    </fieldset>
+    <div>
+      <p class="text-primary-800 mb-6 text-lg font-medium">
+        <%= t("organizational_informations", scope: "decidim.volunteering.offers.registration_form") %>
+      </p>
+      <fieldset id="form-creator-fields" disabled></fieldset>
+    </div>
+    <div class="flex justify-center">
+      <button id="questionnaire-preview-modal-close-btn" class="rounded px-6 py-3 font-medium leading-snug outline-2 outline-offset-2 outline-primary-800 bg-primary-800 text-white hover:bg-primary-400 focus:outline-primary-600">
+        <%= t("close") %>
+      </button>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,34 @@
+.latest-news {
+
+    .swiper {
+        @apply p-1 -m-1;
+    }
+
+    .swiper-slide {
+        @apply last:!mr-0 flex flex-col h-auto;
+    }
+
+    .swiper-navigation-button {
+        @apply lg:hidden;
+    }
+
+    .resource-card {
+        @apply flex-grow;
+    }
+
+    .swiper:not(.swiper-initialized) {
+        .latest-news {
+            &__news-list {
+                @apply gap-4;
+
+                .swiper-slide {
+                    @apply flex-shrink-0 basis-[calc(90%+0.5rem)] sm:basis-[calc(45%+0.5rem)] lg:basis-0;
+                }
+            }
+        }
+    }
+
+    &__news-list {
+        @apply flex *:flex-grow text-neutral-600;
+    }
+}

@@ -1,0 +1,106 @@
+<% add_decidim_page_title(t("message_task_team_leader.title", scope: "decidim.volunteering.offers.user_messages")) %>
+<% add_decidim_page_title(t("page_title", scope: "decidim.volunteering.offers.user_applications")) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: t("page_title", scope: "decidim.volunteering.offers.user_applications") } %>
+  <div class="container py-12">
+    <div class="grid grid-cols gap-y-6 lg:grid-cols-[auto_1fr] lg:gap-10 items-start">
+      <div class="lg:w-[267px]">
+        <% if current_user.is_task_team_leader?(@task_team) %>
+          <%= link_to individual_task_team_path(application_id: params[:application_id], id: @task_team.id),
+                      class: "ow-link ow-button-icon" do %>
+            <%= ow_icon "arrow-left", class: "w-3 h-3" %>
+            <%= t("message_task_team_leader.back_to_team", scope: "decidim.volunteering.offers.user_messages") %>
+          <% end %>
+        <% else %>
+          <%= link_to individual_task_teams_path(application_id: params[:application_id]),
+                      class: "ow-link ow-button-icon" do %>
+            <%= ow_icon "arrow-left", class: "w-3 h-3" %>
+            <%= t("message_task_team_leader.back_to_my_teams", scope: "decidim.volunteering.offers.user_messages") %>
+          <% end %>
+        <% end %>
+      </div>
+      <div class="grid grid-cols-1 gap-y-6">
+        <%= render partial: "decidim/shared/user_application_header", locals: { application: application } %>
+        <section id="task-team-leader-message-form" class="flex flex-col lg:border lg:border-neutral-50 rounded-md lg:py-6 lg:px-8 gap-8">
+          <h2 class="h5">
+            <% if @task_team.leader.present? %>
+              <%= t("message_task_team_leader.send_message_to_leader", scope: "decidim.volunteering.offers.user_messages") %>
+            <% else %>
+              <%= t("message_task_team_leader.contact_with_organizer", scope: "decidim.volunteering.offers.user_messages") %>
+            <% end %>
+          </h2>
+
+          <!-- Message Form -->
+          <%= form_with(model: @form,
+                        url: send_message_individual_task_team_path(application_id: params[:application_id], id: @task_team.id),
+                        local: true,
+                        html: { class: "ow-form form-defaults" }) do |form| %>
+
+            <!-- Recipients Section (Read-only for leader messaging) -->
+            <div class="row column mb-6">
+              <p class="font-medium text-neutral-600 mb-3">
+                <%= t("message_task_team_leader.recipients_section", scope: "decidim.volunteering.offers.user_messages") %>
+              </p>
+              <p class="text-sm">
+                <%= @recipients.first[:name] %>
+              </p>
+            </div>
+            <div class="row column mb-6">
+              <p class="font-medium text-neutral-600 mb-3">
+                <%= t("message_task_team_leader.context", scope: "decidim.volunteering.offers.user_messages") %>
+              </p>
+              <p class="text-sm">
+                <%= t("task_team_x", scope: "decidim.volunteering.offers.user_applications.my_task_teams", name: @task_team.name) %>
+              </p>
+            </div>
+
+            <!-- Message Content -->
+            <fieldset class="grid grid-cols-1 gap-y-6">
+              <!-- Message title -->
+              <div class="row column">
+                <%= form.text_field :title,
+                                    class: "w-full border border-neutral-300 rounded-md px-3 py-2 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500",
+                                    placeholder: t("message_task_team_leader.title_placeholder", scope: "decidim.volunteering.offers.user_messages"),
+                                    label: t("message_task_team_leader.message_title", scope: "decidim.volunteering.offers.user_messages"),
+                                    label_options: { class: "!font-medium" }
+                %>
+                <% if @form.errors[:title].any? %>
+                  <div class="form-error">
+                    <%= @form.errors[:title].first %>
+                  </div>
+                <% end %>
+              </div>
+
+              <!-- Message content -->
+              <div class="row column">
+                <%= form.text_area :content,
+                                   rows: 8,
+                                   class: "w-full border border-neutral-300 rounded-md px-3 py-2 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500",
+                                   placeholder: t("message_task_team_leader.content_placeholder", scope: "decidim.volunteering.offers.user_messages"),
+                                   label: t("message_task_team_leader.message_content", scope: "decidim.volunteering.offers.user_messages"),
+                                   label_options: { class: "!font-medium" }
+                %>
+                <% if @form.errors[:content].any? %>
+                  <div class="form-error">
+                    <%= @form.errors[:content].first %>
+                  </div>
+                <% end %>
+              </div>
+            </fieldset>
+
+            <%= hidden_field_tag "message[recipient_ids][]", @recipients.first[:id] %>
+            <%= form.hidden_field :allow_reply, value: true %>
+            <%= form.hidden_field :send_email_notification, value: false %>
+
+            <div class="flex justify-end mt-8">
+              <%= form.submit t("message_task_team_leader.send", scope: "decidim.volunteering.offers.user_messages"),
+                              class: "ow-button ow-button-primary" %>
+            </div>
+          <% end %>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<%= append_javascript_pack_tag "decidim_volunteering_user_application_details" %>

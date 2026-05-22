@@ -1,0 +1,110 @@
+<% add_decidim_page_title(t("messages.reply.title", scope: "decidim.volunteering.offers.admin")) %>
+
+<div class="card" id="reply-message-form">
+  <!-- Header -->
+  <div class="item_show__header">
+   <div class="w-full flex items-center justify-end">
+      <h1 class="item_show__header-title">
+        <%= t("messages.reply.title", scope: "decidim.volunteering.offers.admin") %>
+      </h1>
+    </div>
+  </div>
+
+  <!-- Original message context -->
+  <div class="flex flex-col lg:border lg:border-neutral-50 rounded-md lg:py-6 lg:px-8 gap-8">
+    <h2 class="h5">
+      <%= t("messages.reply.original_message", scope: "decidim.volunteering.offers.admin") %>
+    </h2>
+    <dl class="key-value-list">
+      <div class="key-value-list__row">
+        <dt class="key-value-list__label">
+          <%= t("messages.table.subject", scope: "decidim.volunteering.offers.admin") %>:
+        </dt>
+        <dd class="key-value-list__value"><%= @original_message.title %></dd>
+      </div>
+      <div class="key-value-list__row">
+        <dt class="key-value-list__label">
+          <%= t("messages.table.sender", scope: "decidim.volunteering.offers.admin") %>:
+        </dt>
+        <dd class="key-value-list__value"><%= @original_message.sender&.full_name %></dd>
+      </div>
+      <div class="key-value-list__row">
+        <dt class="key-value-list__label">
+          <%= t("messages.table.date", scope: "decidim.volunteering.offers.admin") %>:
+        </dt>
+        <dd class="key-value-list__value"><%= l(@original_message.created_at) %></dd>
+      </div>
+      <div class="key-value-list__row">
+        <dt class="key-value-list__label">
+          <%= t("messages.table.content", scope: "decidim.volunteering.offers.admin") %>:
+        </dt>
+        <dd class="key-value-list__value"><%= simple_format(@original_message.content) %></dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- Reply form -->
+  <div class="w-full">
+    <%= decidim_form_for(@form, url: reply_offer_message_path(offer, @original_message, tab: current_tab), method: :post, html: { class: "space-y-6 ow-form" }) do |form| %>
+      
+      <!-- Reply title (read-only display) -->
+      <div class="field">
+        <%= form.label :title, t("messages.form.title", scope: "decidim.volunteering.offers.admin") %>
+        <div class="p-4 my-1 bg-neutral-25/40 break-all">
+          <%= @form.title %>
+        </div>
+      </div>
+
+      <!-- Reply content -->
+      <div class="field">
+        <%= form.label :content, t("messages.reply.content", scope: "decidim.volunteering.offers.admin") %>
+        <%= form.text_area :content, 
+            label: false,
+            rows: 8,
+            class: "form-control",
+            placeholder: t("messages.reply.content_placeholder", scope: "decidim.volunteering.offers.admin") %>
+        <% if form.object.errors[:content].any? %>
+          <div class="form-error">
+            <%= form.object.errors[:content].first %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Options -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-medium text-neutral-900 mb-4">
+          <%= t("messages.form.options_section", scope: "decidim.volunteering.offers.admin") %>
+        </h3>
+        
+        <!-- Send email notification -->
+        <div class="field">
+          <div class="check_boxes_tree">
+            <%= form.check_box :send_email_notification, 
+                label: t("messages.form.send_email_notification", scope: "decidim.volunteering.offers.admin"),
+                checked: @original_message.send_email_notification,
+                class: "form-checkbox mr-2" %>
+          </div>
+        </div>
+
+        <!-- Allow reply -->
+        <div class="field">
+          <div class="check_boxes_tree">
+            <%= form.check_box :allow_reply, 
+                label: t("messages.form.allow_reply", scope: "decidim.volunteering.offers.admin"),
+                checked: true,
+                class: "form-checkbox mr-2" %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit buttons -->
+      <div class="flex flex-wrap items-center justify-end mt-8 gap-4">
+        <%= link_to t("messages.actions.cancel", scope: "decidim.volunteering.offers.admin"), offer_message_path(offer, @original_message, tab: current_tab), class: "ow-button ow-button-outline ow-button-outline-primary" %>
+        <%= form.submit t("messages.reply.send_reply", scope: "decidim.volunteering.offers.admin"),
+            class: "ow-button ow-button-primary" %>
+      </div>
+
+
+    <% end %>
+  </div>
+</div>

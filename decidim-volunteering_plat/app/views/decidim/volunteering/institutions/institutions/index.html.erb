@@ -1,0 +1,17 @@
+<% add_decidim_meta_tags(title: t("volunteering.institutions.index.title", scope: "decidim")) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: t("decidim.volunteering.institutions.index.title") } %>
+  <div class="container py-12">
+    <div class="grid grid-cols lg:grid-cols-[auto_1fr] gap-6">
+      <div>
+        <%= render partial: "filters" %>
+      </div>
+      <div id="institutions">
+        <%= render partial: "institutions" %>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%= append_javascript_pack_tag "decidim_volunteering_institutions" %>

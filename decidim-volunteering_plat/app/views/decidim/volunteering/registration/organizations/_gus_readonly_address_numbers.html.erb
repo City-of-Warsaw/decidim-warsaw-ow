@@ -1,0 +1,17 @@
+<% if local_assigns.has_key?(:f) %>
+    <div class="flex gap-8 flex-row">
+        <%= f.hidden_field "building_no" %>
+        <label>
+            <%= t("building_no", scope: "decidim.volunteering.registration.organizations.labels") %>
+            <input autocomplete="off" placeholder="" type="text" name="user[institution][building_no_readonly]" readonly />
+        </label>
+        <label>
+            <%= t("apartment_no", scope: "decidim.volunteering.registration.organizations.labels") %>
+            <input autocomplete="off" placeholder="" type="text" name="user[institution][apartment_no_readonly]" readonly />
+        </label>
+    </div>
+    <span class="help-text">
+        <%= ow_icon "info", class: "inline-block -mt-[2px]" %>
+        <%= t("gus_readonly", scope: "decidim.volunteering.registration.organizations.labels") %>
+    </span>
+<% end %>

@@ -1,0 +1,10 @@
+<p class="email-greeting">
+  <%= t("greeting", scope: "decidim.volunteering.events.mailer.resignation_notify_mailer") %>
+</p>
+
+<p>
+  <%= t("intro", scope: "decidim.volunteering.events.mailer.resignation_notify_mailer",
+        user: "#{@application.first_name} #{@application.last_name}",
+        event_name: translated_attribute(@application.event.title))
+  %>
+</p>

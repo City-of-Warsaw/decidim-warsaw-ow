@@ -1,0 +1,54 @@
+<section class="home__banner">
+  <div class="home__banner-inner">
+    <picture class="h-[300px] lg:h-full">
+      <source srcset="<%= image_pack_path("media/images/volunteering_banner_768w.webp") %>" type="image/webp" media="(max-width: 768px)">
+      <source srcset="<%= image_pack_path("media/images/volunteering_banner_1200w.webp") %>" type="image/webp" media="(max-width: 1200px)">
+      <source srcset="<%= image_pack_path("media/images/volunteering_banner_1920w.webp") %>" type="image/webp" media="(max-width: 1920px)">
+      <source srcset="<%= image_pack_path("media/images/volunteering_banner_2560w.webp") %>" type="image/webp">
+      <img
+        src="<%= image_pack_path("media/images/volunteering_banner_1920w.jpg") %>"
+        alt=""
+        class="w-full h-full object-cover object-[right_-20px] xs:object-[right_85%] lg:object-[right_57%]"
+        fetchpriority="high"
+        srcset="
+        <%= image_pack_path("media/images/volunteering_banner_768w.jpg") %> 768w,
+        <%= image_pack_path("media/images/volunteering_banner_1200w.jpg") %> 1200w,
+        <%= image_pack_path("media/images/volunteering_banner_1920w.jpg") %> 1920w,
+        <%= image_pack_path("media/images/volunteering_banner_2560w.jpg") %> 2560w
+      "
+        sizes="(max-width: 768px) 768px,
+              (max-width: 1200px) 1200px,
+              (max-width: 1920px) 1920px,
+              2560px"
+        />
+    </picture>
+    <div class="home__banner-background">
+      <div class="grid grid-cols-1 gap-6 items-center md:grid-cols-2 lg:grid-cols-1 lg:items-end z-20">
+        <div class="flex flex-col">
+          <h1 class="text-3xl flex flex-col font-bold leading-[1.40277778] max-w-[479px] lg:text-[72px]">
+            <span class="lg:font-normal"><%= t("title_row_1", scope:) %></span>
+            <span class="text-tertiary-800"><%= t("title_row_2", scope:) %></span>
+          </h1>
+          <p class="font-medium text-lg max-w-[461px] mt-6 lg:font-normal"><%= t("subtitle", scope:) %></p>
+        </div>
+        <div class="flex flex-col text-center gap-x-6 gap-y-3 lg:flex-row lg:items-center">
+          <%= link_to t("individual_offers_button", scope:), decidim_volunteering_offers.individuals_offers_path, class: "ow-button ow-button-secondary" %>
+          <span><%= t("or", scope:) %></span>
+          <%= link_to t("group_offers_button", scope:), decidim_volunteering_offers.groups_offers_path, class: "ow-button ow-button-outline ow-button-outline-secondary" %>
+        </div>
+      </div>
+      <div class="shapes-layer" role="presentation">
+        <%= cell "decidim/volunteering/shared/shape", :dots, { class: "upper-dots" } %>
+        <%= cell "decidim/volunteering/shared/shape", :rectangle %>
+        <%= cell "decidim/volunteering/shared/shape", :triangle %>
+        <%= cell "decidim/volunteering/shared/shape", :ribbon %>
+      </div>
+    </div>
+    <div role="presentation">
+      <%= cell "decidim/volunteering/shared/shape", :circle %>
+    </div>
+  </div>
+  <div class="shapes-layer static" role="presentation">
+    <%= cell "decidim/volunteering/shared/shape", :dots, { class: "lower-dots" } %>
+  </div>
+</section>

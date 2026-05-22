@@ -1,0 +1,159 @@
+# Files in the config/locales directory are used for internationalization
+# and are automatically loaded by Rails. If you want to use locales other
+# than English, add the necessary files in this directory.
+#
+# To use the locales, use `I18n.t`:
+#
+#     I18n.t "hello"
+#
+# In views, this is aliased to just `t`:
+#
+#     <%= t("hello") %>
+#
+# To use a different locale, set it with `I18n.locale`:
+#
+#     I18n.locale = :es
+#
+# This would use the information in config/locales/es.yml.
+#
+# The following keys must be escaped otherwise they will not be retrieved by
+# the default I18n backend:
+#
+# true, false, on, off, yes, no
+#
+# Instead, surround them with single quotes.
+#
+# en:
+#   "true": "foo"
+#
+# To learn more, please read the Rails Internationalization guide
+# available at https://guides.rubyonrails.org/i18n.html.
+
+pl:
+    date:
+        formats:
+            default: "%d.%m.%Y"
+    devise:
+        confirmations:
+            confirmed_please_sign_in: "Twoje konto zostało pomyślnie potwierdzone. Możesz się teraz zalogować."
+            new:
+                resend_confirmation_help_text: "Podaj adres e-mail użyty do rejestracji konta"
+                resend_confirmation_instructions: "Wyślij instrukcje ponownie"
+                title: "Wyślij ponownie instrukcje dotyczące potwierdzenia adresu e-mail"
+        failure:
+            guardian_consent_pending: "Nie możesz się zalogować, dopóki opiekun nie potwierdzi Twojej rejestracji."
+            migrated_password_change_required: "Twoje konto zostało zmigrowane z poprzedniej platformy. Aby się zalogować, musisz najpierw zmienić hasło. Skorzystaj z opcji 'Nie pamiętasz hasła?' aby ustawić nowe hasło."
+            locked: "Twoje konto zostało zablokowane z powodu zbyt wielu nieudanych prób logowania."
+            locked_with_time: "Twoje konto zostało zablokowane z powodu zbyt wielu nieudanych prób logowania. Spróbuj ponownie za %{time} minut."
+            last_attempt: "Masz jeszcze jedną próbę zanim Twoje konto zostanie zablokowane."
+        passwords:
+            edit:
+                expired_token: "Link do resetowania hasła wygasł lub jest nieprawidłowy. Poproś o nowy link."
+            updated_please_sign_in: "Twoje hasło zostało pomyślnie zmienione. Możesz się teraz zalogować."
+        mailer:
+            unlock_instructions:
+                subject: "Instrukcje odblokowania konta"
+        unlocks:
+            send_instructions: "Za kilka minut otrzymasz e-mail z instrukcjami odblokowania konta."
+            send_paranoid_instructions: "Jeśli Twoje konto istnieje, otrzymasz e-mail z instrukcjami odblokowania."
+            unlocked: "Twoje konto zostało pomyślnie odblokowane. Zalogowano Cię."
+    decidim:
+        admin:
+            actions:
+                user:
+                    new: Nowy użytkownik
+            dashboard:
+                pending_moderations:
+                    announcement:
+                        one: Masz %{count} oczekującą moderację
+                        other: Masz %{count} oczekujących moderacji
+            menu:
+                see_site: Powrót do portalu
+            table:
+                actions: Akcje
+            titles:
+                participant_details: Szczegóły uczestnika
+            users:
+                new:
+                    title: Tworzenie nowego użytkownika
+        admin_log:
+            user:
+                update: "Konto użytkownika %{resource_title} (%{email}) zostało zaktualizowane przez %{user_name}."
+                self_update: "Konto użytkownika %{resource_title} (%{email}) zostało zaktualizowane."
+                delete: "Konto użytkownika %{resource_title} (%{email}) zostało usunięte przez %{user_name}."
+                self_destroy: "Konto użytkownika %{resource_title} (%{email}) zostało usunięte."
+                self_destroy_with_reason: "Konto użytkownika %{resource_title} (%{email}) zostało usunięte. Powód: %{delete_reason}"
+        core:
+            actions:
+                unauthorized: Nie masz uprawnień do wykonania tej akcji
+        pages:
+            terms_of_service:
+                refuse:
+                    modal_body: Jeśli odmówisz, utracisz możliwość korzystania z platformy. Nadal możesz <a href="%{download_your_data_path}">pobrać swoje dane</a> i/lub <a href="%{delete_path}">usunąć konto</a>.
+    editor:
+        repositoryDialog:
+            title: Wybierz plik z repozytorium
+            files_without_folder: Pliki bez folderu
+        toolbar:
+            control:
+                float:
+                    clear: Wyczyść opływanie
+                    left: Wyrównaj do lewej (opływanie z prawej)
+                    right: Wyrównaj do prawej (opływanie z lewej)
+                history:
+                    redo: Ponów
+                    undo: Cofnij
+                horizontalRule: Linia pozioma
+                letterSpacing: Odstęp między znakami
+                lineHeight:
+                    lineHeight: Wysokość linii
+                repository: Repozytorium plików
+                sourceCode: Kod źródłowy
+                table:
+                    add_table: Dodaj tabelę
+                    add_column_after: Dodaj kolumnę po
+                    add_column_before: Dodaj kolumnę przed
+                    add_row_after: Dodaj wiersz pod
+                    add_row_before: Dodaj wiersz nad
+                    delete_column: Usuń kolumnę
+                    delete_row: Usuń wiersz
+                    merge_cells: Połącz komórki
+                    split_cell: Rozdziel komórkę
+                textAlign:
+                    center: Wyśrodkuj
+                    justify: Wyjustuj
+                    left: Wyrównaj do lewej
+                    right: Wyrównaj do prawej
+            letterSpacing:
+                options:
+                    letterSpacingDefault: Domyślny
+                    letterSpacing1px: 1px
+                    letterSpacing2px: 2px
+                    letterSpacing3px: 3px
+                    letterSpacing4px: 4px
+                    letterSpacing5px: 5px
+                    letterSpacing6px: 6px
+                    letterSpacing7px: 7px
+                    letterSpacing8px: 8px
+                    letterSpacing9px: 9px
+                    letterSpacing10px: 10px
+            lineHeight:
+                options:
+                    lineHeight100: 100%
+                    lineHeight125: 125%
+                    lineHeight150: 150% (domyślne)
+                    lineHeight200: 200%
+                    lineHeight250: 250%
+                    lineHeight300: 300%
+    form:
+        labels:
+            date: Data
+            time: Czas
+    time:
+        formats:
+            default: "%d.%m.%Y %H:%M"
+    layout:
+        header:
+            a11y:
+                label: Informacje o dostępności cyfrowej
+    sign_up: "Zarejestruj się"

@@ -1,0 +1,49 @@
+<div class="work-card-entry">
+  <div class="work-card-entry__header">
+    <h4 class="work-card-entry__title">
+      <%= t("work_cards.edit_entry.entry", scope: "decidim.volunteering.admin") %>
+      <span class="counter"><%= index + 1 %></span>
+    </h4>
+    <div class="work-card-entry__actions">
+      <button type="button" class="ow-link remove-work-card-entry">
+        <%= t("offer_events.form.blocks_management.remove_block", scope: "decidim.volunteering.offers.admin") %>
+      </button>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 gap-6">
+    <%= form.hidden_field :id, value: work_card_entry.id %>
+    <div class="row column">
+      <%= form.translated :text_field, :event_name, required: true, tabs_id: id %>
+    </div>
+    <div class="row column work-card-entry__start-date">
+      <%= form.datetime_field :start_date,
+                                    label: t("work_cards.edit_entry.start_date", scope: "decidim.volunteering.admin"),
+                                    hide_help: true,
+                                    required: true,
+                                    placeholder: t("work_cards.edit_entry.date_placeholder", scope: "decidim.volunteering.admin", date: Time.zone.today.strftime("%d/%m/%Y")),
+                                    data: {
+                                      time_label: t("work_cards.edit_entry.start_time", scope: "decidim.volunteering.admin"),
+                                      time_placeholder: t("work_cards.edit_entry.time_placeholder", scope: "decidim.volunteering.admin")
+                                    } %>
+    </div>
+    <div class="row column work-card-entry__end-date">
+      <%= form.datetime_field :end_date,
+                                    label: t("work_cards.edit_entry.end_date", scope: "decidim.volunteering.admin"),
+                                    hide_help: true,
+                                    required: true,
+                                    placeholder: t("work_cards.edit_entry.date_placeholder", scope: "decidim.volunteering.admin", date: Time.zone.today.strftime("%d/%m/%Y")),
+                                    data: {
+                                      time_label: t("work_cards.edit_entry.end_time", scope: "decidim.volunteering.admin"),
+                                      time_placeholder: t("work_cards.edit_entry.time_placeholder", scope: "decidim.volunteering.admin")
+                                    } %>
+    </div>
+    <div class="row column">
+      <span class="block text-sm text-neutral-600 mb-2">
+        <%= t("work_cards.edit_entry.entry_time", scope: "decidim.volunteering.admin") %>
+      </span>
+      <span class="work-card-entry__entry-time">
+        <%= format_work_hours(work_card_entry.hours || 0) %>
+      </span>
+    </div>
+  </div>
+</div>

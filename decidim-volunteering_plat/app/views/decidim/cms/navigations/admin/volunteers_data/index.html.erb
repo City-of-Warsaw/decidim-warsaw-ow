@@ -1,0 +1,78 @@
+<% content_for :title, t("volunteers_data.index.title", scope: "decidim.volunteering.admin") %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_admin_volunteers_data" %>
+
+<div class="volunteers-data-container">
+  <div class="card">
+    <div class="card-divider">
+      <h2 class="card-title">
+        <%= t("volunteers_data.index.title", scope: "decidim.volunteering.admin") %>
+      </h2>
+      <p class="helper-text">
+        <%= t("volunteers_data.index.helper_text", scope: "decidim.volunteering.admin") %>
+      </p>
+    </div>
+
+    <div class="card-section search-section">
+      <%= form_with url: decidim_cms_navigations_admin.volunteers_data_path, method: :get, local: true, class: "search-form" do |form| %>
+        <div class="search-input-group">
+          <label class="search-label"><%= t("volunteers_data.index.search.label", scope: "decidim.volunteering.admin") %></label>
+          <%= form.search_field :q, 
+                                placeholder: t("volunteers_data.index.search.placeholder", scope: "decidim.volunteering.admin"), 
+                                value: params[:q], 
+                                class: "search-input",
+                                label: false %>
+        </div>
+        <div class="search-actions">
+          <%= form.submit t("volunteers_data.index.search.submit", scope: "decidim.volunteering.admin"), class: "button button--sc" %>
+          <%= link_to t("volunteers_data.index.search.clear", scope: "decidim.volunteering.admin"), 
+                      decidim_cms_navigations_admin.volunteers_data_path, class: "button hollow" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="card-section data-table-section">
+      <div class="table-scroll">
+        <table class="table-list">
+          <thead>
+            <tr>
+              <th><%= t("volunteers_data.index.table.user_id", scope: "decidim.volunteering.admin") %></th>
+              <th><%= t("volunteers_data.index.table.first_name", scope: "decidim.volunteering.admin") %></th>
+              <th><%= t("volunteers_data.index.table.last_name", scope: "decidim.volunteering.admin") %></th>
+              <th><%= t("volunteers_data.index.table.email", scope: "decidim.volunteering.admin") %></th>
+              <th><%= t("volunteers_data.index.table.created_at", scope: "decidim.volunteering.admin") %></th>
+              <th><%= t("volunteers_data.index.table.actions", scope: "decidim.volunteering.admin") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if @volunteers.any? %>
+              <% @volunteers.each do |volunteer| %>
+                <tr>
+                  <td><%= volunteer.id %></td>
+                  <td><%= volunteer.additional_data&.first_name %></td>
+                  <td><%= volunteer.additional_data&.last_name %></td>
+                  <td><%= volunteer.email %></td>
+                  <td><%= l(volunteer.created_at, format: :short) %></td>
+                  <td>
+                    <%= link_to t("volunteers_data.index.table.open_register", scope: "decidim.volunteering.admin"),
+                                decidim_cms_navigations_admin.volunteers_datum_path(volunteer),
+                                class: "!text-sm" %>
+                  </td>
+                </tr>
+              <% end %>
+            <% else %>
+              <tr>
+                <td colspan="6" class="text-center">
+                  <%= t("volunteers_data.index.no_volunteers", scope: "decidim.volunteering.admin") %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <%= decidim_paginate @volunteers %>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_admin_volunteers_data" %>

@@ -1,0 +1,25 @@
+<%= t("greeting", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_confirmed_mailer") %>
+
+<%= t("intro", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_confirmed_mailer") %>
+
+<%= t("preferences_header", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_confirmed_mailer") %>
+
+- <%= t("offer_type_label", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_confirmed_mailer") %>: <%= t(@subscription.offer_type, scope: "decidim.volunteering.offers.offers_subscription.offer_type") %>
+
+<% if @subscription.categories.any? %>
+- <%= t("categories_label", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_confirmed_mailer") %>:
+<% @subscription.categories.each do |category| %>
+  * <%= translated_attribute(category.title) %>
+<% end %>
+<% end %>
+
+<% if @subscription.districts.any? %>
+- <%= t("districts_label", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_confirmed_mailer") %>:
+<% @subscription.districts.each do |district| %>
+  * <%= t(district, scope: "decidim.volunteering_plat.districts.warsaw") %>
+<% end %>
+<% end %>
+
+<%= t("unsubscribe_info_1", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_confirmed_mailer") %>
+<%= t("unsubscribe_link", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_confirmed_mailer") %>: <%= @unsubscribe_url %>
+<%= t("unsubscribe_info_2", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_confirmed_mailer") %>

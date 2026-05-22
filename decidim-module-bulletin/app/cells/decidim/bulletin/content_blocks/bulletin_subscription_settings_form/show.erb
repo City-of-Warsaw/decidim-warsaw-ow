@@ -1,0 +1,8 @@
+
+
+<% form.fields_for :settings, form.object.settings do |settings_fields| %>
+    <%= settings_fields.translated :text_field, :title, label: t("title", scope: "decidim.bulletin.content_blocks.bulletin_subscription.settings") %>
+    <%= settings_fields.translated :text_field, :subtitle, label: t("subtitle", scope: "decidim.bulletin.content_blocks.bulletin_subscription.settings") %>
+    <%= settings_fields.translated :text_field, :button_text, label: t("button_text", scope: "decidim.bulletin.content_blocks.bulletin_subscription.settings") %>
+    <%= settings_fields.select :bulletin_list_id, options_for_select(bulletin_lists_for_select, form.object.settings.bulletin_list_id), label: t("bulletin_list", scope: "decidim.bulletin.content_blocks.bulletin_subscription.settings") %>
+<% end %>

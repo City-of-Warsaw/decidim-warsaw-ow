@@ -1,0 +1,28 @@
+<% add_decidim_page_title(t(".title")) %>
+<section class="w-full flex justify-center">
+  <h1 class="sr-only"><%= t(".title") %></h1>
+  <div class="item__edit-form w-full max-w-[1146px]">
+    <%= render partial: "decidim/volunteering/offers/admin/offers/partials/steps" %>
+    <%= decidim_form_for(@form, html: { id: "offer-form", class: "form-defaults form offers_form new_offer ow-form" }) do |f| %>
+      <%= render partial: "form", object: f, locals: { mode: params[:action] }%>
+      <div class="form-actions">
+        <div class="form-actions__inner">
+          <%= previous_step_button %>
+          <%= save_draft_button(draft_url: save_draft_offers_path) %>
+          <div class="button-wrapper">
+            <%= f.submit t(".create"), class: "ow-button ow-button-primary !hidden", id: "create_button" %>
+            <%= next_step_button %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <div class="px-[1rem] flex items-center max-xl:hidden h-fit">
+    <button data-dialog-open="tutorial_modal" type="button" class="ow-button ow-button-tertiary tutorial-btn"><%= ow_icon "question-mark", class: "w-[20px] h-[20px] mr-2" %><%= t(".tutorial") %></button>
+  </div>
+  <%= render partial: "decidim/volunteering/offers/admin/offers/tutorial_modal" %>
+  <%= render partial: "decidim/shared/admin/forms/questionnaire_creator_modal" %>
+</section>
+
+<%= append_javascript_pack_tag "decidim_volunteering_offers_admin" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_plat" %>

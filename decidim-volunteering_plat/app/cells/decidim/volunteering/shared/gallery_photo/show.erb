@@ -1,0 +1,11 @@
+<button class="photo" data-dialog-open="media-picture-<%= index %>">
+  <span class="block photo__img h-[180px] rounded w-auto object-cover"><%= image_thumb %></span>
+</button>
+
+<%= decidim_modal id: "media-picture-#{index}", class: "modal photo-modal" do %>
+  <div data-dialog-container>
+    <div class="photo-modal__img">
+      <%= image_big %>
+    </div>
+  </div>
+<% end %>

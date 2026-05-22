@@ -1,0 +1,14 @@
+<p class="email-greeting">
+  <%= t("decidim.volunteering.offers.mailer.organizer_offer_suspended.greeting") %>
+</p>
+
+<p>
+  <%= t("decidim.volunteering.offers.mailer.organizer_offer_suspended.intro", offer_name: translated_attribute(@offer.title)) %>
+</p>
+
+<% if @offer.reject_reason.present? %>
+  <p>
+    <%= t("decidim.volunteering.offers.mailer.organizer_offer_suspended.admin_notes") %>
+  </p>
+  <blockquote><%= @offer.reject_reason %></blockquote>
+<% end %>

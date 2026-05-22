@@ -1,0 +1,19 @@
+<%= decidim_modal id: "location-map-dialog", class: "modal map-modal" do %>
+  <h3 id="dialog-title-location" class="h5 mb-6">
+    <%= t("title", scope: "decidim.admin.shared.location_preview") %>
+  </h3>
+  <%= dynamic_map_for({ markers: [] }, { id: "location-preview-map", class: "h-[500px]" }) do %>
+    <template id="marker-popup">
+      <div>
+        ${street} ${buildingNumber}<br />
+        ${postalCode}, ${city}<br />
+        ${district}
+      </div>
+    </template>
+
+    <div class="offers-map h-[578px] rounded overflow-hidden"></div>
+  <% end.html_safe %>
+  <div class="flex justify-center mt-6">
+    <button class="ow-button ow-button-primary" data-dialog-close="location-map-dialog"><%= t("close") %></button>
+  </div>
+<% end %>

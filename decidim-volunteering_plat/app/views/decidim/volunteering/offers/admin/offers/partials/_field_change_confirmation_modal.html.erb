@@ -1,0 +1,14 @@
+<%= decidim_modal id: "field-change-confirm-modal", class: "modal confirm-modal" do %>
+  <div>
+    <h3 id="dialog-title-field-change-confirm" class="confirm-modal__title h5" id="dialog-title-request-changes-modal">
+      <%= t("field_change_confirmation.title", scope: "decidim.volunteering.offers.admin.offers.form") %>
+    </h3>
+    <p>
+      <%= t("field_change_confirmation.message", scope: "decidim.volunteering.offers.admin.offers.form") %>
+    </p>
+    <div data-dialog-actions class="confirm-modal__actions">
+      <button id="cancel-field-change-button" type="button" class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="field-change-confirm-modal"><%= t("common.no") %></button>
+      <button id="confirm-field-change-button" type="button" class="ow-button ow-button ow-button-primary"><%= t("common.yes") %></button>
+    </div>
+  </div>
+<% end %>

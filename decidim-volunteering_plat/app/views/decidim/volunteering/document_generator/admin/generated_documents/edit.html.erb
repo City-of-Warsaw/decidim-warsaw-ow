@@ -1,0 +1,55 @@
+<% add_decidim_page_title(t("edit.title", scope: "decidim.admin.document_generator.generated_documents")) %>
+
+<div class="reset-item-show-wrapper">
+  <div class="ow-layout">
+    <div class="ow-layout__content mx-auto">
+      <div class="card">
+        <div class="item__edit-form">
+          <%= decidim_form_for(@form, url: generated_document_path(generated_document), method: :patch, html: { class: "ow-form form-defaults" }) do |form| %>
+            <div class="form__wrapper">
+              <div class="max-w-[748px]">
+                <h1 class="h3 mb-10">
+                  <%= t("edit.title", scope: "decidim.admin.document_generator.generated_documents") %>
+                </h1>
+                <div class="card-section">
+                  <div class="row column localized-form-label-primary">
+                    <%= form.translated :text_field, :custom_name,
+                                        label: t("form.custom_name", scope: "decidim.admin.document_generator.generated_documents"), maxlength: 100 %>
+                  </div>
+                  <div class="row column">
+                    <%= form.label :visible_to_volunteers, t("form.visible_to_volunteers", scope: "decidim.admin.document_generator.generated_documents"), class: "form-label-primary" %>
+                    <div class="grid grid-cols-1">
+                      <label class="ow-radio">
+                        <%= form.radio_button :visible_to_volunteers, false, { id: "visible_to_volunteers_no", label: false, required: true } %>
+                        <span class="text-md">
+                          <%= t("form.draft", scope: "decidim.admin.document_generator.generated_documents") %>
+                        </span>
+                      </label>
+                      <label class="ow-radio">
+                        <%= form.radio_button :visible_to_volunteers, true, { id: "visible_to_volunteers_yes", label: false, required: true } %>
+                        <span class="text-md">
+                          <%= t("form.published", scope: "decidim.admin.document_generator.generated_documents") %>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="row column max-w-md">
+                    <%= form.label :valid_until, t("form.valid_until", scope: "decidim.admin.document_generator.generated_documents"), class: "form-label-primary" %>
+                    <%= form.date_field :valid_until,
+                                        hide_help: true,
+                                        help_text: t("form.valid_until_help", scope: "decidim.admin.document_generator.generated_documents"),
+                                        label: false %>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <%= form.submit t("form.update", scope: "decidim.admin.document_generator.generated_documents"),
+                              class: "ow-button ow-button-primary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

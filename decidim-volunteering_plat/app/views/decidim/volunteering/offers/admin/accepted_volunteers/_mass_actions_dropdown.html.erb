@@ -1,0 +1,71 @@
+<div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="mass-actions-button">
+  <button type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left" data-dialog-open="add-positions-modal">
+    <%= ow_icon "pencil", class: "w-4 h-4 text-neutral-800" %>
+    <p class="!text-primary-800"><%= t("assign_position", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+  </button>
+  <button type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left" data-dialog-open="delete-positions-modal">
+    <%= ow_icon "times", class: "w-4 h-4 text-neutral-800" %>
+    <p class="!text-primary-800"><%= t("remove_position", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+  </button>
+  <span class="block w-full h-px bg-neutral-100 my-2"></span>
+  <button type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left" data-dialog-open="add-tags-modal">
+    <%= ow_icon "tag", class: "w-4 h-4 text-neutral-800" %>
+    <p class="!text-primary-800"><%= t("assign_tag", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+  </button>
+  <button type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left" data-dialog-open="delete-tags-modal">
+    <%= ow_icon "times", class: "w-4 h-4 text-neutral-800" %>
+    <p class="!text-primary-800"><%= t("remove_tag", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+  </button>
+  <span class="block w-full h-px bg-neutral-100 my-2"></span>
+  <%= form_with url: send_message_to_selected_offer_individual_applications_path, method: :post, id: "bulk-send-message-form", local: true do %>
+    <button type="submit" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left">
+      <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
+      <p class="!text-primary-800"><%= t("send_message", scope: "decidim.volunteering.offers.user_applications") %></p>
+    </button>
+  <% end %>
+  <% if offer.modules.include?("work_card") %>
+    <button id="bulk-select-work-cards-button" type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left">
+      <%= ow_icon "plus", class: "w-4 h-4 text-neutral-800" %>
+      <p class="!text-primary-800"><%= t("add_work_card", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+    </button>
+  <% end %>
+  <button id="bulk-create-work-cards-button" type="button" class="hidden" data-dialog-open="bulk-create-work-cards-modal">
+  <button id="bulk-overwrite-work-cards-button" type="button" class="hidden" data-dialog-open="bulk-overwrite-work-cards-modal">
+</div>
+<%= render partial: "add_tag_bulk_modal", locals: {modal_id: "add-tags-modal"} %>
+<%= render partial: "add_position_bulk_modal", locals: {modal_id: "add-positions-modal"} %>
+<%= render partial: "remove_position_bulk_modal", locals: {modal_id: "delete-positions-modal"} %>
+<%= render partial: "remove_tag_bulk_modal", locals: {modal_id: "delete-tags-modal"} %>
+
+<%= form_with url: bulk_create_work_cards_offer_accepted_volunteers_path(offer_id: offer.id), id: "bulk-work-cards-create-no-modal" do %>
+<% end %>
+
+<%= decidim_modal id: "bulk-create-work-cards-modal", class: "modal border-t-8 border-primary-800 rounded-b-md w-[60%] md:w-[632px] p-6" do %>
+    <h2 id="dialog-title-bulk-create-work-cards" class="text-lg text-black font-medium mb-4"><%= t("adding_work_cards", scope: "decidim.volunteering.admin.accepted_volunteers") %></h2>
+    <p class="text-sm text-neutral-400 mb-2"><%= t("bulk_create_message", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+    <p class="text-sm text-neutral-400"><%= t("bulk_create_subtext", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+    <div class="flex justify-end mt-10 gap-4">
+        <%= form_with url: bulk_create_work_cards_offer_accepted_volunteers_path(offer_id: offer.id), id: "bulk-work-cards-create" do %>
+          <%= hidden_field_tag :edit, false %>
+          <%= submit_tag t("edit_single", scope: "decidim.volunteering.admin.accepted_volunteers"), class: "ow-button ow-button-primary" %>
+        <% end %>
+        <%= form_with url: bulk_create_work_cards_offer_accepted_volunteers_path(offer_id: offer.id), id: "bulk-work-cards-create-and-edit" do %>
+          <%= hidden_field_tag :edit, true %>
+          <%= submit_tag t("edit_group", scope: "decidim.volunteering.admin.accepted_volunteers"), class: "ow-button ow-button-primary" %>
+        <% end %>
+    </div>
+<% end %>
+
+<%= decidim_modal id: "bulk-overwrite-work-cards-modal", class: "modal border-t-8 border-primary-800 rounded-b-md w-[60%] md:w-[632px] p-6" do %>
+    <h2 id="dialog-title-bulk-overwrite-work-cards" class="text-lg text-black font-medium mb-4"><%= t("adding_work_cards", scope: "decidim.volunteering.admin.accepted_volunteers") %></h2>
+    <p class="text-sm text-neutral-400 mb-2"><%= t("overwriting_work_card", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+    <p class="text-sm text-neutral-400"><%= t("overwriting_work_card_subtext", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+    <div class="flex justify-end mt-10 gap-4">
+        <button type="button" class="ow-button ow-button-outline" data-dialog-close="bulk-overwrite-work-cards-modal">
+            <%= t("offer_events.actions.back", scope: "decidim.volunteering.offers.admin") %>
+        </button>
+        <%= form_with url: bulk_delete_create_work_cards_offer_accepted_volunteers_path(offer_id: offer.id), id: "bulk-work-cards-overwrite" do %>
+          <%= submit_tag t("delete_make_new", scope: "decidim.volunteering.admin.accepted_volunteers"), class: "ow-button ow-button-primary" %>
+        <% end %>
+    </div>
+<% end %>

@@ -1,0 +1,10 @@
+<%
+  js_configs = {
+    icons_path: Decidim.cors_enabled ? "" : asset_pack_path("media/images/remixicon.symbol.svg"),
+    default_locale: @organization.present? ? @organization.default_locale : Decidim.default_locale,
+  }
+%>
+
+<script>
+    Decidim.config.set(<%== js_configs.to_json %>);
+</script>

@@ -1,0 +1,109 @@
+.user-registration {
+
+    input[type=text]:not(select):read-only,
+    textarea:not(select):read-only {
+        @apply bg-neutral-50 border-neutral-100 border;
+    }
+
+    input {
+        @apply placeholder:text-sm;
+    }
+
+    textarea {
+        @apply placeholder:text-sm resize-none;
+    }
+
+    &__title {
+        @apply h3;
+    }
+
+    &__types {
+        @apply mt-10;
+
+        &-wrapper {
+            @apply flex flex-col md:flex-row md:gap-8 justify-center;
+        }
+    }
+
+    &__type {
+        @apply border border-neutral-100 rounded-lg p-8 hover:border-primary-800 transition-colors duration-200 flex-1 text-center;
+
+        h3 {
+            @apply font-normal mb-4;
+        }
+
+        p {
+            @apply text-neutral-400;
+        }
+    }
+
+    .login {
+        &__links {
+            gap: 0;
+
+            >* {
+                @apply ow-button ow-button-link mb-0 text-left #{!important};
+            }
+        }
+
+        &__info {
+            @apply flex justify-center text-neutral-400;
+        }
+    }
+
+    .form-error {
+        @apply text-error-600;
+    }
+
+    .form__wrapper {
+        .section {
+            &__title {
+                @apply text-primary-800 font-normal text-xl mb-4;
+
+                &:is(h3) {
+                    @apply text-lg;
+                }
+
+                &:is(h4) {
+                    @apply text-md;
+                }
+            }
+
+            &__col-1,
+            &__col-2 {
+                @apply flex gap-8 flex-col md:flex-row mb-3;
+
+                >* {
+                    @apply block w-full;
+                }
+
+                &.postal-code {
+                    >*:first-child {
+                        @apply w-[33%];
+                    }
+                }
+            }
+        }
+    }
+
+    .form__wrapper label:not(.form__wrapper-checkbox-label),
+    .form__wrapper-block label:not(.form__wrapper-checkbox-label) {
+        @apply text-neutral-600 text-sm font-normal;
+    }
+
+    .form__wrapper-checkbox-label[for=registration_user_tos_agreement] {
+        a {
+            @apply ml-1;
+        }
+    }
+
+    .tabs--lang {
+        li {
+            @apply bg-transparent;
+        }
+
+        a[aria-selected=true] {
+            @apply bg-transparent;
+        }
+    }
+}

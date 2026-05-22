@@ -1,0 +1,13 @@
+<% if footer_navigation.any? %>
+  <div class="main-footer__navigation nav">
+    <div class="nav__list container">
+      <% footer_navigation.each do |menu_item| %>
+        <nav role="navigation" aria-label="<%= translated_attribute(menu_item[:item].title) %>">
+          <ul>
+            <%= render partial: "layouts/decidim/footer/navigation_item", locals: { menu_item: } %>
+          </ul>
+        </nav>
+      <% end %>
+    </div>
+  </div>
+<% end %>

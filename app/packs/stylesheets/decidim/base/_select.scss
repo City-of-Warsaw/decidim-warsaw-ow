@@ -1,0 +1,21 @@
+select {
+    @apply pr-9;
+}
+
+.ow-form {
+  select:not(.reset-defaults) {
+    &:hover {
+      @apply hover:border-neutral-400;
+    }
+
+    &:focus {
+      @apply border-primary-800 shadow-[0px_0px_4px_0px] shadow-primary-800 outline-1;
+    }
+
+    &[disabled],
+    &[readonly],
+    &:disabled {
+      @apply bg-neutral-50 border-neutral-50 cursor-not-allowed;
+    }
+  }
+}

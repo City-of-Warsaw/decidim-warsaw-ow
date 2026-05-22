@@ -1,0 +1,17 @@
+<p class="my-6">
+  <%= t("description", scope: "decidim.volunteering.events.event.registration_modal.email") %>
+</p>
+<div class="flex flex-wrap gap-6 items-center">
+  <%= mail_to model.registration_extra_data, model.registration_extra_data,
+              class: "ow-link" %>
+  <div class="hidden">
+    <%= text_field_tag "registration-resource", model.registration_extra_data, id: "registration-resource" %>
+  </div>
+  <%= button_tag id: "copy", class: "flex", type: "button", data: {
+    clipboard_copy: "#registration-resource",
+    clipboard_copy_label: t("clipboard.copy.successful")
+  } do %>
+    <%= ow_icon "copy", class: "mr-2" %>
+    <span class="text-sm"><%= t("copy") %></span>
+  <% end %>
+</div>

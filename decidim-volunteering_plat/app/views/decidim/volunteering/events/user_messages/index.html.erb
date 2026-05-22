@@ -1,0 +1,93 @@
+<% add_decidim_page_title(t("messages", scope: "decidim.volunteering.events.user_messages")) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: t("messages", scope: "decidim.volunteering.events.user_messages") } %>
+  <div class="container py-12">
+    <div class="grid grid-cols lg:grid-cols-[auto_1fr] lg:gap-10">
+      <div class="lg:w-[267px]">
+        <%= render "decidim/volunteering/events/user_events/navigation" %>
+      </div>
+
+      <div class="grid grid-cols-1 gap-y-6">
+        <!-- Tabs navigation -->
+        <div class="flex flex-wrap gap-6 flex-wrap">
+          <%= link_to messages_received_user_events_path,
+                      class: "flex justify-between items-center border border-neutral-200 rounded-3xl py-2 px-3 gap-3 #{'bg-primary-50 border-primary-800 font-medium' if current_tab == :received}" do %>
+            <%= t("tabs.received", scope: "decidim.volunteering.events.user_messages") %>
+          <% end %>
+
+          <%= link_to messages_sent_user_events_path,
+                      class: "flex justify-between items-center border border-neutral-200 rounded-3xl py-2 px-3 gap-3 #{'bg-primary-50 border-primary-800 font-medium' if current_tab == :sent}" do %>
+            <%= t("tabs.sent", scope: "decidim.volunteering.events.user_messages") %>
+          <% end %>
+        </div>
+
+        <section id="user-messages" class="flex flex-col lg:border lg:border-neutral-50 rounded-md lg:py-6 lg:px-8 gap-8">
+          <h2 class="h5">
+            <%= t("user_messages.messages", scope: "decidim.volunteering.events") %>
+          </h2>
+            <!-- Messages content -->
+            <% if @messages&.any? %>
+              <ul class="grid gap-4">
+                <% @messages.each do |message| %>
+                  <li class="resource-card resource-card--neutral grid-cols-[1fr_auto]">
+                    <div class="resource-card__content @xs:grid-cols-[1fr_auto] @2xl:grid-cols-[1fr_auto] items-center">
+                      <div class="flex justify-between items-start mb-4">
+                        <div class="flex-1">
+                          <div class="flex items-center gap-2 mb-4">
+                            <% if current_tab == :received && !message.read_by?(current_user) %>
+                                <span class="px-2 py-1 text-sm font-bold rounded bg-primary-50 text-primary-800">
+                                  <%= t("table.unread", scope: "decidim.volunteering.events.user_messages") %>
+                                </span>
+                            <% end %>
+                            <% message_title_classes = message.read_by?(current_user) ? 'font-medium' : 'font-bold' %>
+                            <h3 class="h5 <%= message_title_classes %>">
+                              <%= link_to message_user_events_path(message, tab: current_tab),
+                                          class: "hover:text-primary-600 break-all" do %>
+                                <%= truncate(h(message.title), length: 80) %>
+                              <% end %>
+                            </h3>
+                          </div>
+
+                          <div class="flex flex-wrap gap-y-1.5 gap-x-4 text-neutral-600 mb-1.5">
+                            <div>
+                              <span class="font-bold"><%= t("table.sender", scope: "decidim.volunteering.events.user_messages") %>:</span>
+                              <%= message_sender_name %>
+                            </div>
+                            <div>
+                              <span class="font-bold"><%= t("table.date", scope: "decidim.volunteering.events.user_messages") %>:</span>
+                              <%= message_timestamp(message) %>
+                            </div>
+                          </div>
+
+                          <div class="text-neutral-600 mb-3">
+                            <span class="font-bold"><%= t("table.event", scope: "decidim.volunteering.events.user_messages") %>:</span>
+                            <% if message.event %>
+                              <%= truncate(translated_attribute(message.event.title), length: 50) %>
+                            <% else %>
+                              <%= t("table.event_not_found", scope: "decidim.volunteering.events.user_messages") %>
+                            <% end %>
+                          </div>
+                        </div>
+                      </div>
+                      <%= link_to t("actions.show", scope: "decidim.volunteering.events.user_messages"),
+                                  message_user_events_path(message, tab: current_tab),
+                                  class: "ow-button ow-button-outline" %>
+                    </div>
+                  </li>
+                <% end %>
+              </ul>
+
+              <%= paginate @messages, theme: "decidim" %>
+            <% else %>
+              <div class="text-center py-12">
+                <p class="text-lg text-neutral-500">
+                  <%= t("empty.description", scope: "decidim.volunteering.events.user_messages") %>
+                </p>
+              </div>
+            <% end %>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>

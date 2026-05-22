@@ -1,0 +1,55 @@
+/* css for decidim_offers */
+.offer {
+
+    @apply grid grid-cols-1 xl:grid-cols-[auto_460px] gap-6 text-neutral-600;
+
+    .editor-content {
+        @apply text-[16px];
+    }
+
+    .group {
+        @apply mb-6 flex flex-col;
+
+        &__title {
+            @apply mb-2 text-neutral-800;
+        }
+    }
+
+    &.bar-visible {
+        .offer__recommended-offers {
+            @apply xl:top-[120px];
+        }
+    }
+
+    .bolded-text-color {
+        @apply text-neutral-800;
+    }
+
+    &__card {
+        @apply border border-neutral-50 rounded bg-white;
+    }
+
+    &__card-title {
+        @apply h3 mb-4 text-neutral-800 font-medium;
+    }
+
+    &__card-content {
+        @apply px-8 py-6;
+    }
+
+    &__bottom-bar {
+        --offer-bar-hidden: 1;
+        transform: translateY(calc(100% * var(--offer-bar-hidden)));
+        transition: transform .3s ease-in;
+    }
+
+    &__top-bar {
+        --offer-bar-hidden: 1;
+        transform: translateY(calc(-100% * var(--offer-bar-hidden)));
+        transition: transform .3s ease-in;
+    }
+
+    &__recommended-offers {
+        @apply xl:top-[30px] transition-[top] duration-300 ease-in;
+    }
+}

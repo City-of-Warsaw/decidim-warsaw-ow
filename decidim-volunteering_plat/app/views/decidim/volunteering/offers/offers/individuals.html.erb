@@ -1,0 +1,22 @@
+<% add_decidim_page_title(@title) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: @title } %>
+  <div class="container py-4 md:py-12">
+    <%= render partial: "decidim/volunteering/offers/offers/shared/offers_disclaimer" %>
+    <div class="grid grid-cols lg:grid-cols-[auto_1fr] md:gap-6">
+      <div>
+        <%= render "decidim/volunteering/offers/offers/filters" %>
+      </div>
+      <div id="offers">
+        <%= render "decidim/volunteering/offers/offers/shared/offers" %>
+      </div>
+    </div>
+    <%= render partial: "decidim/volunteering/offers/offers/shared/subscription_modal" %>
+    <%= render partial: "decidim/volunteering/offers/offers/shared/subscription_success_modal" %>
+    <%= cell "decidim/volunteering/offers/offers_map", @map_offers %>
+  </div>
+</main>
+
+<%= append_javascript_pack_tag "decidim_volunteering_offers" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_offers" %>

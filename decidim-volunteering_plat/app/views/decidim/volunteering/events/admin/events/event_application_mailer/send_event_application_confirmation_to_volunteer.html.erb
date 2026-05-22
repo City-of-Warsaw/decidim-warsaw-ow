@@ -1,0 +1,8 @@
+<p class="email-greeting">
+  <%= t("decidim.volunteering.events.mailer.volunteer_event_application_confirmation.greeting") %>
+</p>
+
+<p>
+  <%= t("decidim.volunteering.events.mailer.volunteer_event_application_confirmation.intro",
+        event_title: content_tag(:strong, translated_attribute(@event_title))).html_safe %>
+</p>

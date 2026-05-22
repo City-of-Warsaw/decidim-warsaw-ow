@@ -1,0 +1,18 @@
+<%# Link to the "Previous" page
+  - available local variables
+    url:           url to the previous page
+    current_page:  a page object for the currently displayed page
+    total_pages:   total number of pages
+    per_page:      number of items to fetch per page
+    remote:        data-remote -%>
+<li class="mr-2">
+  <%= link_to url,
+              class: "flex items-center gap-2 rounded font-semibold px-2 py-1.5 hover:bg-neutral-50",
+              title: t("views.pagination.previous_title"),
+              rel: "prev",
+              remote:
+      do %>
+    <%= ow_icon "arrow-left", class: "fill-current" %>
+    <span class="hidden"><%= t("views.pagination.previous").html_safe %></span>
+  <% end %>
+</li>

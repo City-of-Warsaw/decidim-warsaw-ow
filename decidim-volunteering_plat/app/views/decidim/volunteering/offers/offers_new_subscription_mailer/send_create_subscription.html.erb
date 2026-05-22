@@ -1,0 +1,59 @@
+<p class="email-greeting">
+  <%= t("greeting", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>
+</p>
+
+<p>
+  <%= t("intro", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>
+</p>
+
+<p>
+  <strong><%= t("preferences_header", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %></strong>
+</p>
+
+<ul>
+  <li>
+    <strong>
+      <%= t("offer_type_label", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>:
+    </strong>
+    <%= t(@subscription.offer_type, scope: "decidim.volunteering.offers.offers_subscription.offer_type") %>
+  </li>
+
+  <% if @subscription.categories.any? %>
+    <li>
+      <strong>
+        <%= t("categories_label", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>:
+      </strong>
+      <ul>
+        <% @subscription.categories.each do |category| %>
+          <li><%= translated_attribute(category.title) %></li>
+        <% end %>
+      </ul>
+    </li>
+  <% end %>
+
+  <% if @subscription.districts.any? %>
+    <li>
+      <strong>
+        <%= t("districts_label", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>:
+      </strong>
+      <ul>
+        <% @subscription.districts.each do |district| %>
+          <li><%= t(district, scope: "decidim.volunteering_plat.districts.warsaw") %></li>
+        <% end %>
+      </ul>
+    </li>
+  <% end %>
+</ul>
+
+<p>
+  <%= t("click_on_link_message", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>
+</p>
+
+<div class="email-button email-button__cta">
+  <%= link_to t("confirm", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer"), @confirmation_link %>
+</div>
+
+<small>
+  <%= t("copy_link_message", scope: "decidim.volunteering.offers.offers_subscription.mailer.offers_new_subscription_mailer") %>:<br />
+  <%= @confirmation_link %>
+</small>

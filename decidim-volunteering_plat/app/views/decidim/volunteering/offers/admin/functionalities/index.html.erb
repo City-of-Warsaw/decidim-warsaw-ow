@@ -1,0 +1,115 @@
+<% add_decidim_page_title(t("functionalities", scope: "decidim.admin.titles")) %>
+
+<div class="card" id="volunteering-offer-positions">
+    <div class="item_show__header justify-between flex-col lg:flex-row max-lg:!items-start">
+        <h1 class="item_show__header-title !w-fit">
+        <%= t("functionalities", scope: "decidim.admin.titles") %>
+        </h1>
+    </div>
+    <div class="disclaimer disclaimer--tertiary mb-4">
+        <%= ow_icon "info", class: "disclaimer__icon" %>
+        <%= t("helper_text", scope: "decidim.admin.volunteering.offers.functionalities") %>
+    </div>
+    <div class="table-scroll">
+        <table class="table-ow">
+            <thead>
+                <tr>
+                    <th>
+                        <%= t("name", scope: "decidim.admin.volunteering.offers.functionalities") %>
+                    </th>
+                    <th>
+                        <%= t("description", scope: "decidim.admin.volunteering.offers.functionalities") %>
+                    </th>
+                    <th>
+                        <%= t("status_column", scope: "decidim.admin.volunteering.offers.functionalities") %>
+                    </th>
+                    <th class="actions">
+                        <%= t("actions", scope: "decidim.admin.volunteering.offers.functionalities") %>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="font-medium">
+                        <%= t("task_teams", scope: "decidim.admin.volunteering.offers.functionalities.modules") %>
+                    </td>
+                    <td>
+                        <%= t("task_teams_description", scope: "decidim.admin.volunteering.offers.functionalities.modules") %>
+                    </td>
+                    <td>
+                      <%= cell "decidim/volunteering/offers/offer_functionality_status", offer, module_name: :task_teams %>
+                    </td>
+                    <td class="table-list__actions">
+                        <% unless offer.modules.include?("task_teams") %>
+                            <%= link_to t("enable", scope: "decidim.admin.volunteering.offers.functionalities.modules"), offer_functionality_path(offer_id: offer.id, id: offer.id, modules: offer.modules + ["task_teams"]), method: :patch, class: "ow-button ow-button-link" %>
+                        <% end %>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="font-medium">
+                        <%= t("calendars", scope: "decidim.admin.volunteering.offers.functionalities.modules") %>
+                    </td>
+                    <td>
+                        <%= t("calendars_description", scope: "decidim.admin.volunteering.offers.functionalities.modules") %>
+                    </td>
+                    <td>
+                      <%= cell "decidim/volunteering/offers/offer_functionality_status", offer, module_name: :calendars %>
+                    </td>
+                    <td class="table-list__actions">
+                        <% unless offer.modules.include?("calendars") %>
+                            <%= link_to t("enable", scope: "decidim.admin.volunteering.offers.functionalities.modules"), offer_functionality_path(offer_id: offer.id, id: offer.id, modules: offer.modules + ["calendars"]), method: :patch, class: "ow-button ow-button-link" %>
+                        <% end %>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="font-medium">
+                        <%= t("work_card", scope: "decidim.admin.volunteering.offers.functionalities.modules") %>
+                    </td>
+                    <td>
+                        <%= t("work_card_description", scope: "decidim.admin.volunteering.offers.functionalities.modules") %>
+                    </td>
+                    <td>
+                      <%= cell "decidim/volunteering/offers/offer_functionality_status", offer, module_name: :work_card %>
+                    </td>
+                    <td class="table-list__actions">
+                        <% unless offer.modules.include?("work_card") %>
+                            <%= link_to t("enable", scope: "decidim.admin.volunteering.offers.functionalities.modules"), offer_functionality_path(offer_id: offer.id, id: offer.id, modules: offer.modules + ["work_card"]), method: :patch, class: "ow-button ow-button-link" %>
+                        <% end %>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="font-medium">
+                        <%= t("document_generator", scope: "decidim.admin.volunteering.offers.functionalities.modules") %>
+                    </td>
+                    <td>
+                        <%= t("document_generator_description", scope: "decidim.admin.volunteering.offers.functionalities.modules") %>
+                    </td>
+                    <td>
+                      <%= cell "decidim/volunteering/offers/offer_functionality_status", offer, module_name: Decidim::Volunteering::Offers::Enums::OfferModule::DOCUMENT_GENERATOR %>
+                    </td>
+                    <td class="table-list__actions">
+                        <% unless offer.modules.include?("document_generator") %>
+                            <%= link_to t("enable", scope: "decidim.admin.volunteering.offers.functionalities.modules"), offer_functionality_path(offer_id: offer.id, id: offer.id, modules: offer.modules + ["document_generator"]), method: :patch, class: "ow-button ow-button-link" %>
+                        <% end %>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="font-medium">
+                        <%= t("document_register", scope: "decidim.admin.volunteering.offers.functionalities.modules") %>
+                    </td>
+                    <td>
+                        <%= t("document_register_description", scope: "decidim.admin.volunteering.offers.functionalities.modules") %>
+                    </td>
+                    <td>
+                      <%= cell "decidim/volunteering/offers/offer_functionality_status", offer, module_name: :document_register %>
+                    </td>
+                    <td class="table-list__actions">
+                        <% unless offer.modules.include?("document_register") %>
+                            <%= link_to t("enable", scope: "decidim.admin.volunteering.offers.functionalities.modules"), offer_functionality_path(offer_id: offer.id, id: offer.id, modules: offer.modules + ["document_register"]), method: :patch, class: "ow-button ow-button-link" %>
+                        <% end %>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

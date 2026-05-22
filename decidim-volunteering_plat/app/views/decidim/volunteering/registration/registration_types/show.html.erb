@@ -1,0 +1,61 @@
+<% add_decidim_page_title(t(".title")) %>
+
+<% content_for :devise_links do %>
+  <%= render "decidim/devise/shared/links" %>
+<% end %>
+
+<%= render layout: "layouts/decidim/shared/layout_center", locals: { columns: 10 } do %>
+<div class="user-registration">
+  <div class="flex justify-center">
+    <h1 class="user-registration__title my-8"><%= t("decidim.volunteering.registration.select.sign_up.title")  %></h1>
+  </div>
+
+  <div class="login__info">
+    <p><%= t("decidim.volunteering.registration.select.sign_up.subtitle") %></p>
+  </div>
+
+  <div class="user-registration__types">
+    <div class="user-registration__types-wrapper">
+      <% if Rails.application.secrets.registration[:volunteer_disabled] == true %>
+        <div class="user-registration__type user-registration__type--disabled ow-card opacity-60 cursor-not-allowed">
+          <%= image_tag asset_pack_path("media/images/register_volounteer.svg"),
+              alt: t("decidim.volunteering.registration.select.sign_up.volunteer.subtitle"),
+              class: "inline-block mb-6 h-[100px]" %>
+          <h3>
+            <%= t("decidim.volunteering.registration.select.sign_up.volunteer.title") %>
+          </h3>
+          <p class="text-gray-600 mb-6">
+            <%= t("decidim.volunteering.registration.select.sign_up.volunteer.subtitle") %>
+          </p>
+          <div class="alert callout warning mt-4">
+            <p><%= t("decidim.volunteering.registration.volunteers.registration_disabled") %></p>
+          </div>
+        </div>
+      <% else %>
+        <%= link_to new_volunteer_path, class: "user-registration__type ow-card" do %>
+          <%= image_tag asset_pack_path("media/images/register_volounteer.svg"),
+              alt: t("decidim.volunteering.registration.select.sign_up.volunteer.subtitle"),
+              class: "inline-block mb-6 h-[100px]" %>
+          <h3>
+            <%= t("decidim.volunteering.registration.select.sign_up.volunteer.title") %>
+          </h3>
+          <p class="text-gray-600 mb-6">
+            <%= t("decidim.volunteering.registration.select.sign_up.volunteer.subtitle") %>
+          </p>
+        <% end %>
+      <% end %>
+      <%= link_to new_organization_path, class: "user-registration__type ow-card" do %>
+        <%= image_tag asset_pack_path("media/images/register_organization.svg"),
+            alt: t("decidim.volunteering.registration.select.sign_up.volunteer.subtitle"),
+            class: "inline-block mb-6 h-[120px] mt-[-20px] relative top-[20px]" %>
+        <h3>
+          <%= t("decidim.volunteering.registration.select.sign_up.organiser.title") %>
+        </h3>
+        <p>
+          <%= t("decidim.volunteering.registration.select.sign_up.organiser.subtitle") %>
+        </p>
+      <% end %>
+    </div>
+  </div>
+</div>
+<% end %>

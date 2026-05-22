@@ -1,0 +1,31 @@
+inherit_gem:
+  decidim-dev: rubocop-decidim.yml
+
+AllCops:
+  Exclude:
+    - bin/*
+    - db/migrate/*
+    - db/schema.rb
+    - "**/decidim_dummy_app/**/*"
+    - decidim-volunteering_plat/bin/*
+    - decidim-volunteering_plat/db/migrate/*
+
+Gemspec/DevelopmentDependencies:
+  Enabled: false
+
+Lint/EmptyBlock:
+  Exclude:
+    - "**/factories/**/*.rb"
+    - "**/factories.rb"
+
+Naming/PredicateName:
+  Enabled: false
+
+Naming/VariableNumber:
+  EnforcedStyle: snake_case
+
+RSpec/PredicateMatcher:
+  Enabled: false
+
+Style/ReturnNilInPredicateMethodDefinition:
+  Enabled: false

@@ -1,0 +1,965 @@
+---
+pl:
+    layouts:
+        decidim:
+            footer:
+                cks_data:
+                    name: Centrum Komunikacji Społecznej
+                    street: "ul. %{street_name}"
+                legal_information: Informacje prawne
+                made_with_open_source: Strona internetowa powstała z użyciem <a target="_blank" href="https://github.com/decidim/decidim">darmowego oprogramowania</a>.
+            header:
+                collapse_submenu: "Zwiń menu podrzędne: %{name}"
+                expand_submenu: "Rozwiń menu podrzędne: %{name}"
+                back_to_upper_menu: Wróć do menu poziomu wyższego
+                close_menu_help_text: Kliknij, aby zamknąć panel wyszukiwania
+                menu: Menu
+                open_menu_help_text: Kliknij, aby otworzyć panel wyszukiwania
+            notifications_dashboard:
+              mark_all_as_read: Oznacz wszystkie jako odczytane i usuń z listy
+              mark_as_read: Oznacz jako odczytane i usuń z listy
+            user_menu:
+                admin_top_bar:
+                    roles:
+                        vplat_organizer: Organizator
+                        vplat_partner: Partner
+                applications: Moje oferty wolontariatu
+                events: Moje wydarzenia
+                management_panel: Panel zarządzania
+                my_account: Moje konto
+                profile: Dane konta
+            user_profile:
+                account: Dane konta
+                multi_factor_auth: "Bezpieczeństwo konta"
+                title: Moje konto
+    activemodel:
+        errors:
+            messages:
+                date: Należy wprowadzić datę w formacie dzień/miesiąc/rok
+                default_locale_required: Pole w języku polskim nie zostało wypełnione lub zawiera błąd
+                hoursMinutes: Wprowadzona godzina jest nieprawidłowa
+                url: "Należy wprowadzić adres URL w formacie \"https://domena.pl\". Adres nie może zawierać spacji."
+                krs: Numer KRS musi składać się z 10 cyfr
+                max_length: Tekst przekracza dozwoloną maksymalną długość
+                phone: "Wprowadzony numer telefonu jest nieprawidłowy. Wprowadź numer w formacie \"123456789\" lub \"+48123456789\""
+            models:
+                event:
+                    attributes:
+                        age:
+                            not_selected: Minimalny wiek wolontariusza nie został wybrany
+        attributes:
+            settings:
+                accessibility_building_url: "Adres URL do strony \"Dostępność budynków\""
+                accessibility_building_url_external: Otwórz link w nowej zakładce
+                accessibility_pjm_url: "Adres URL do strony \"Tłumacz PJM\""
+                accessibility_pjm_url_external: Otwórz link w nowej zakładce
+                accessibility_missing_url: "Adres URL do strony \"Zgłoś brak dostępności\""
+                accessibility_missing_url_external: Otwórz link w nowej zakładce
+            language:
+                language: Język
+                language_proficiency_level: Poziom znajomości języka
+            event:
+                description: Opis
+                event_image: Obrazek wydarzenia
+                slug: Slug
+                title: Tytuł
+            user:
+                apartment_no: Numer mieszkania
+                birth_date: Data urodzenia
+                building_no: Numer budynku
+                certificates: Certyfikaty
+                languages: Znajomość języków
+                city: Miejscowość
+                description: Opis
+                first_name: Imię
+                guardian_consent_email: Adres email opiekuna
+                id_type: Sposób identyfikacji
+                last_name: Nazwisko
+                no_pesel: Nie posiadam numeru PESEL
+                partner_organization: Nazwa organizacji partnera
+                passport_number: Numer paszportu
+                password_confirm: Potwierdź hasło
+                pesel: PESEL
+                phone_number: Numer telefonu
+                postal_code: Kod pocztowy
+                registration_number: Numer rejestrowy
+                residence_card_number: Numer karty pobytu
+                street_name: Nazwa ulicy
+            institution:
+                apartment_no: Numer lokalu
+                building_no: Numer budynku
+                city: Miejscowość
+                description: Opis organizatora
+                email: Adres email organizatora
+                krs: KRS
+                logo: Logo organizatora
+                name: Nazwa organizatora
+                nip: NIP
+                pesel: PESEL
+                phone_number: Numer telefonu organizatora
+                postal_code: Kod pocztowy
+                registration_authority: Urząd rejestrowy
+                registration_number: Numer rejestrowy
+                regon: REGON
+                residence_card_number: Numer karty pobytu
+                short_name: Skrócona nazwa organizatora
+                street_name: Nazwa ulicy
+                type: Typ organizacji
+                website: Adres strony internetowej
+                faq_about_us: FAQ o organizatorze
+                faq_mission_values: Misja i wartości
+                faq_volunteers_role: Rola wolontariuszy
+                faq_what_makes_us_unique: Co nas wyróżnia
+                faq_volunteers_support: Wsparcie dla wolontariuszy
+                legal_form: Forma prawna
+    activerecord:
+        attributes:
+            user:
+                first_name: Imię
+                last_name: Nazwisko
+    cancel: Anuluj
+    common:
+        deleted_user: Użytkownik usunięty
+        filters:
+            clear_selected_filters: Wyczyść zaznaczone filtry
+            close: Zamknij filtry
+            collapse_filter_x: Zwiń filtr %{name}
+            expand_filter_x: Rozwiń filtr %{name}
+            filter: Filtruj
+        search:
+            close: Zamknij wyszukiwarkę
+        slider:
+            scroll_left: Przewiń w lewo
+            scroll_right: Przewiń w prawo
+        table:
+            a11y:
+                horizontal_scrolling: Tabela przewijalna poziomo
+        warsaw: Warszawa
+        "no": "Nie"
+        "yes": "Tak"
+    confirm: Potwierdź
+    criteria: Kryteria
+    decidim:
+        shared:
+            share_modal:
+                copy_share_link: Kopiuj link
+        user_update_mailer:
+            notify:
+                greeting: "Hej, tu Twój Portal!"
+                email_change:
+                    body: "Informuję, że adres email przypisany do Twojego konta został zmieniony."
+                    security_notice_html: 'Jeśli ta zmiana nie została wykonana przez Ciebie, skontaktuj się z nami pod adresem: <a href="mailto:%{contact_email}">%{contact_email}</a>.'
+                    security_notice: "Jeśli ta zmiana nie została wykonana przez Ciebie, skontaktuj się z nami pod adresem: %{contact_email}."
+                other_changes:
+                    body: 'Informuję, że dane przypisane do Twojego konta zostały zmienione: %{updates}.'
+                    security_notice: "Jeśli ta zmiana nie została wykonana przez Ciebie, skontaktuj się z nami pod adresem: %{contact_email}."
+                update_fields: "%{updates} i %{last_update}"
+            subject: Twoje konto zostało zaktualizowane
+        accessibility:
+            dialog_closed: "Zamknięto okno dialogowe:"
+            dialog_opened: "Otwarto okno dialogowe:"
+            external_link: Link prowadzi do strony zewnętrznej
+            opens_in_new_tab: Link otwiera się w nowej karcie
+            skip_content_button: Przejdź do głównej zawartości
+            skip_footer_button: Przejdź do stopki strony
+        multi_factor_promotion:
+            title: "Zwiększ bezpieczeństwo swojego konta"
+            message: "Zwiększ bezpieczeństwo swojego konta – włącz dwustopniową weryfikację."
+            enable_now: "Włącz teraz"
+            remind_later: "Przypomnij później"
+            dont_show_again: "Nie pokazuj ponownie"
+        notifications_settings:
+            show:
+                receive_notifications_about: Otrzymuj powiadomienia o
+                own_activity: Własnej aktywności
+                everything_followed: Wszystkim, na których obserwujesz
+                notifications_sending_frequency: Częstotliwość wysyłania powiadomień
+                newsletters: Newslettery
+                direct_messages: Wiadomości publiczne
+                evaluators: Oceniający
+                push_notifications: Powiadomienia push
+                update_notifications_settings: Zaktualizuj ustawienia powiadomień
+                administrators: Administratorzy
+                notification_settings: Ustawienia powiadomień
+                assigned_to_proposal: Przypisane do propozycji
+                email_on_moderations: Email na moderacje
+                allow_push_notifications: Zezwalaj na powiadomienia push
+                newsletter_notifications: Powiadomienia newsletter
+                allow_public_contact: Zezwalaj na kontakt publiczny
+                push_notifications_reminder: Przypomnienie o powiadomieniach push
+                notifications_header: "Chcę otrzymywać powiadomienia:"
+
+                # Volunteer notification settings
+                email_oferta_zgloszenie_o: "O moich zgłoszeniach do ofert"
+                email_oferta_wydarzenie_nadchodzace_w: "O nadchodzących wydarzeniach"
+                email_oferta_subscrypcja_w: "O nowych ofertach z subskrypcji"
+                email_wiadomosc_w_o_p: "O nowych wiadomościach"
+                email_wiadomosc_podsumowanie_w_o_p: "Z dziennym podsumowaniem nowych wiadomości"
+                
+                # Organizer notification settings
+                email_oferta_zgloszenie_o_org: "O zgłoszeniach do moich ofert"
+                email_oferta_ankieta_o: "O nowych odpowiedziach na ankiety"
+                email_wydarzenie_nadchodzace_w_o_org: "O nadchodzących wydarzeniach"
+                email_wiadomosc_w_o_p_org: "O nowych wiadomościach"
+                email_wiadomosc_podsumowanie_w_o_p_org: "Z dziennym podsumowaniem nowych wiadomości"
+                
+                # Partner notification settings
+                email_wydarzenie_zgloszenie_p: "O nowych zgłoszeniach do wydarzeń"
+                email_wiadomosc_w_o_p_partner: "O nowych wiadomościach"
+                email_wiadomosc_podsumowanie_w_o_p_partner: "Z dziennym podsumowaniem nowych wiadomości"
+                
+                # Admin notification settings
+                email_oferta_nowa_a: "O nowych lub zaktualizowanych ofertach przesłanych do weryfikacji"
+                email_rejestracja_nowa_o: "O nowych lub zaktualizowanych kontach organizatora do zatwierdzenia"
+                email_podsumowanie_zmian_a: "Z cotygodniowym podsumowaniem zmian w ofertach i instytucjach"
+                
+                # Offer notification management
+                offer_subscription_management:
+                    title: "Zarządzanie powiadomieniami o nowych ofertach"
+                    has_active_subscription: "Masz włączone powiadomienia o nowych ofertach. Możesz zaktualizować swoje preferencje poniżej."
+                    no_subscription: "Nie masz włączonych powiadomień o nowych ofertach. Możesz utworzyć je na liście ofert."
+                    update_subscription: "Zaktualizuj preferencje"
+                    unsubscribe: "Wyłącz powiadomienia"
+                    unsubscribe_confirm: "Czy na pewno chcesz wyłączyć powiadomienia o nowych ofertach?"
+                    go_to_offers: "Przejdź do ofert"
+        devise:
+            registrations:
+                new:
+                    tos_agreement: "Rejestrując się, akceptujesz %{link} &nbsp; oraz %{privacy_policy_link}."
+                    privacy_policy: politykę prywatności
+                    terms: regulamin
+        admin:
+            filters:
+                remove_all: Wyczyść filtry
+            shared:
+                location_preview:
+                    data_mismatch_message: Adres z formularza różni się od danych zwróconych przez mapę. Sprawdź poprawność.
+                    location_help_text: Aby umożliwić podgląd adresu na mapie, nazwę ulicy pochodzącą od nazwiska osoby wpisz w formie samego nazwiska, np. „Skłodowskiej”.
+                    location_not_found:
+                        message: Nie znaleziono podanej lokalizacji
+                    show_on_map: Pokaż na mapie
+                    show_on_map_tooltip_message: "Aby sprawdzić adres na mapie, następujące pola muszą być wypełnione: %{street}, %{building_number}, %{postal_code} oraz %{city}"
+                    title: Podgląd lokalizacji
+                metadata_form:
+                    add_image: Dodaj obrazek
+                    description: Opis
+                    image: Obrazek
+                    metadata: Metadane
+                    replace_image: Zmień obrazek
+                    title: Tytuł
+            actions:
+                created_at: Data utworzenia
+                more: Więcej
+                new_event: Nowe wydarzenie
+            events:
+                categories: Kategorie
+                create:
+                    error: Podczas tworzenia wystąpił błąd
+                    success: Wydarzenie zostało utworzone
+                index:
+                    published: Opublikowany
+                    unpublished: Nieopublikowany
+                new:
+                    create: Utwórz
+                    title: Nowe wydarzenie
+            forms:
+                field_type:
+                    files: Załącznik
+                    long_answer: Długie pole tekstowe
+                    multiple_option: Pytanie wielokrotnego wyboru
+                    short_answer: Krótkie pole tekstowe
+                    single_option: Pytanie jednokrotnego wyboru
+                save_and_exit: Zapisz i zamknij
+            models:
+                knowledge:
+                    fields:
+                        actions: Akcje
+                        category: Kategoria
+                        created_at: Data utworzenia
+                        private: Prywatny
+                        publish_status: Status publikacji
+                        published_at: Data publikacji
+                        title: Tytuł
+                        status: Status
+                event:
+                    fields:
+                        actions: Akcje
+                        created_at: Data utworzenia
+                        private: Prywatny
+                        publish_status: Status publikacji
+                        published_at: Data publikacji
+                        title: Tytuł
+                user:
+                    fields:
+                        roles:
+                            vplat_organizer: Koordynator
+                            vplat_partner: Partner
+                            vplat_volunteer: Wolontariusz
+            static_pages:
+                form:
+                    slug_help_html: Wpisz końcówkę adresu URL. Dozwolone są tylko litery, cyfry i myślniki, musi zaczynać się od litery, np. "nowa-edycja-2026".
+        forms:
+            errors:
+                error: W tym polu wystąpił błąd
+                logo: Logo organizacji jest obowiązkowe
+                logo_validation: Logo organizacji jest obowiązkowe
+                institution_form:
+                    logo: Logo organizacji jest obowiązkowe. Dodaj plik graficzny aby kontynuować.
+            file_validation:
+                max_file_dimension: 'Maksymalna rozdzielczość obrazu: %{resolution} pikseli'
+            upload:
+                too_many_files: Przekroczono limit dodawanych plików
+        volunteering:
+            invitations:
+                invitation_accepted_please_sign_in: "Twoje konto zostało pomyślnie aktywowane. Możesz się teraz zalogować."
+            age:
+                lt_13: Mniej niż 13 lat (z opiekunem)
+                bt_13_15: Pomiędzy 13 a 15 lat
+                bt_16_17: Pomiędzy 16 a 17 lat
+                gt_18: Co najmniej 18 lat
+            events:
+                admin:
+                    events:
+                        send_message: Wyślij wiadomość
+                        export_participants_list: Eksportuj listę uczestników
+                        mass_actions: Akcje masowe
+                        send_message_to_participants: Wyślij wiadomość do wybranych uczestników
+                        registration_form:
+                            first_name: Imię
+                            last_name: Nazwisko
+                            email: Email
+                            phone_number: Telefon
+                            actions: Akcje
+                    actions:
+                        show_details: Zobacz szczegóły
+                        send_message: Wyślij wiadomość
+                    participant_details:
+                        participant_data: Dane uczestnika
+                        registration_form: Formularz rejestracyjny
+                        registration_form_title: Odpowiedzi na pytania z formularza rejestracyjnego
+                        organization_name: Nazwa organizacji
+                        age: Wiek
+                        amenities: Udogodnienia specjalne
+                        created_at: Data zgłoszenia
+            admin:
+                users:
+                    mfa_status:
+                        enabled: "Włączone"
+                        disabled: "Wyłączone"
+                    actions:
+                        disable_multi_factor: "Wyłącz dwustopniową weryfikację"
+                    disable_multi_factor:
+                        title: "Wyłącz dwustopniową weryfikację"
+                        confirm: "Czy na pewno chcesz wyłączyć dwustopniową weryfikację dla użytkownika %{user_name}? Ta akcja zostanie zapisana w logach."
+                        success: "Dwustopniowa weryfikacja została wyłączona dla użytkownika %{user_name}"
+                        error: "Nie udało się wyłączyć dwustopniowej weryfikacji"
+                        not_enabled: "Dwustopniowa weryfikacja nie jest włączona dla tego użytkownika"
+                version_diff:
+                    title: "Porównanie wersji organi"
+                    description: "Poniżej znajdziesz wszystkie zmiany wprowadzone w organizacji od ostatniej weryfikacji. Możesz zatwierdzić lub odrzucić zmiany."
+                    field: "Pole"
+                    previous_value: "Poprzednia wartość"
+                    current_value: "Aktualna wartość"
+                    no_changes: "Brak zmian do wyświetlenia"
+                    previous_version_date: "Data poprzedniej wersji"
+                    empty_value: "Brak danych"
+                    access_denied: "Brak dostępu do porównywania wersji"
+                    logo_attached: "Logo"
+                    logo_attached_with_filename: "Logo:"
+                    logo_attached_no_preview: "Logo załączone (podgląd niedostępny)"
+                    no_logo: "Brak logo"
+                    previous_logo_not_available: "Poprzednie logo nie jest dostępne po edycji"
+                work_cards:
+                    filter_labels:
+                        search: Szukaj po imieniu lub nazwisku
+                    generate_report: "Generuj raport"
+                    download_pdf: "Pobierz PDF"
+                    export:
+                        title: "Eksport kart pracy"
+                        subtitle: "Wygeneruj raport wszystkich kart pracy z wybranego okresu"
+                        start_date: "Data początkowa"
+                        end_date: "Data końcowa"
+                        format: "Format"
+                        generate: "Generuj raport"
+                        pdf: "PDF"
+                        xls: "Excel (XLS)"
+                        back: "Powrót"
+            layout:
+                footer:
+                    follow_project: "Obserwuj projekt<br />„%{name}”"
+                    visit_us_on: Odwiedź nasz profil w serwisie %{name}
+            mailers:
+                multi_factor_auth:
+                    activation_code:
+                        subject: "Twój kod do aktywacji uwierzytelniania wieloskładnikowego MFA"
+                        title: "Twój kod do aktywacji uwierzytelniania wieloskładnikowego MFA"
+                        intro: "Hej, tu Twój Portal!"
+                        body: "Wygenerowałem dla Ciebie kod do aktywacji uwierzytelniania wieloskładnikowego MFA."
+                    login_code:
+                        subject: "Twój jednorazowy kod do logowania"
+                        title: "Twój jednorazowy kod do logowania"
+                        intro: "Hej, tu Twój Portal!"
+                        body: "Wygenerowałem dla Ciebie jednorazowy kod do logowania:"
+                    code_validity: "Kod będzie ważny przez %{minutes} minut."
+                    admin_disabled:
+                        subject: "Uwierzytelnianie wieloskładnikowe MFA wyłączone"
+                        title: "Uwierzytelnianie wieloskładnikowe MFA wyłączone"
+                        intro: "Hej, tu Twój Portal!"
+                        body: "Administrator wyłączył opcję uwierzytelniania wieloskładnikowego MFA dla Twojego konta."
+                weekly_summary:
+                    subject: "Tygodniowe podsumowanie zmian"
+                    greeting: "Hej, tu Twój Portal!"
+                    intro: "Oto zestawienie zmian dokonanych w ostatnim tygodniu."
+                    section_new_offers: "Nowe oferty"
+                    section_updated_offers: "Edytowane oferty"
+                    section_new_institutions: "Nowi Organizatorzy"
+                    section_updated_institutions: "Zmiany w kontach Organizatorów"
+                    no_changes: "Brak zmian w tej kategorii"
+                    view_details: "Zajrzyj do panelu, aby sprawdzić szczegóły."
+                    offer_item: "%{title} (dodana przez: %{institution})"
+                    institution_item: "%{name}"
+            offers:
+                offers_subscription:
+                    categories: Kategorie
+                    select_categories: Wybierz kategorie
+                    districts: Dzielnice
+                    select_districts: Wybierz dzielnice
+                    select_district: Wybierz dzielnicę
+                    editing_subscription_info: "Masz już włączone powiadomienia o nowych ofertach. Możesz zaktualizować swoje preferencje poniżej."
+                    unsubscribe_information: "W każdej chwili możesz zrezygnować z otrzymywania powiadomień klikając w link wypisania się zawarty w każdej wiadomości email."
+                    turn_on_alerts: "Włącz powiadomienia"
+                    update_alerts: "Zaktualizuj powiadomienia"
+                    subscription_updated: "Subskrypcja została zaktualizowana"
+                    subscription_deleted: "Wypisano Cię z subskrypcji ofert."
+                user_applications:
+                    page_title: Moje oferty wolontariatu
+                    work_card: "Karta pracy"
+                    version: "wersja"
+                    work_card_withdrawn_title: "Karta pracy - w trakcie aktualizacji"
+                    work_card_withdrawn_message: "Karta pracy została wycofana i pojawi się ponownie po wprowadzeniu zmian przez organizatora."
+                    download_work_card_pdf: "Pobierz PDF"
+                    download_file: "Pobierz plik"
+                    download_pdf: "Pobierz PDF"
+                    work_card_not_found: "Nie znaleziono karty pracy"
+                    work_card_not_ready: "Karta pracy nie jest jeszcze gotowa do pobrania"
+                    work_card_pdf_error: "Wystąpił błąd podczas generowania PDF karty pracy"
+                    valid_until: "Ważne do:"
+                    details:
+                        positions: Stanowiska (przypisanie może ulec zmianie)
+                    document_content_error: "Błąd podczas pobierania dokumentu"
+                    download_error: "Błąd podczas pobierania"
+                    available_events:
+                        date: Data
+                        time: Godzina
+                        capacity: Dostępne miejsca
+                        offer: Oferta
+                        capacity_full: Brak wolnych miejsc
+                        almost_full: Prawie pełne
+                        filling_up: Zapełnia się
+                        view_details: Zobacz szczegóły
+                        register: Zapisz się
+            accounts:
+                mailer:
+                    account_deleted_by_admin:
+                        subject: "Twoje konto zostało usunięte."
+                        greeting: "Dzień dobry,"
+                        intro: "Administrator usunął Twoje konto użytkownika. Nie masz już do niego dostępu. W razie pytań skontaktuj się z nami pod adresem: ochotnicy@um.warszawa.pl."
+            content_blocks:
+                council_accessibility_info:
+                    blocks:
+                        buildings_accessibility: Dostępność budynków
+                        pjm_translator: Tłumacz PJM
+                        report_accessibility_lack: Zgłoś brak dostępności
+                    name: Informacje o dostępności urzędu
+                    title: Dowiedz się więcej
+                how_to_start:
+                    action_button: Dowiedz się więcej
+                    name: Jak zacząć?
+                    settings:
+                        url: Adres URL lub slug
+                    text_row_1: Jesteś we właściwym miejscu – pokażemy Ci jak zaangażować się w wolontariat! Sprawdź, co zyskasz działając – wolontariat to nie tylko pomaganie, to także okazja do poznania nowych ludzi, odkrycia swoich mocnych stron i zrobienia czegoś, co ma znaczenie.
+                    text_row_2: To proste! Wolontariat jest dla każdego, dla Ciebie też.
+                    title: Nie wiesz, od czego zacząć?
+                volunteering_banner:
+                    group_offers_button: Dla grupy
+                    individual_offers_button: Znajdź wolontariat dla siebie
+                    name: Zacznij działać
+                    or: lub
+                    subtitle: spośród wielu ofert z całej Warszawy
+                    title_row_1: Wybierz wolontariat
+                    title_row_2: dla siebie
+                why_join_us:
+                    completed_events: Zrealizowanych wydarzeń
+                    encouraging_text: Setki organizacji i tysiące mieszkańców Warszawy już działają razem. Sprawdź, jak wygląda to w liczbach.
+                    name: Dlaczego warto dołączyć?
+                    events:
+                        counter_text: zrealizowanych wydarzeń
+                        subtext: inspirujących warsztatów oraz ciekawych szkoleń i spotkań
+                    knowledge_base:
+                        counter_text: materiałów w bazie wiedzy
+                        subtext: od praktycznych poradników po dobre praktyki wolontariatu
+                    offers:
+                        counter_text: dostępnych ofert wolontariatu
+                        subtext: w %{count} różnych kategoriach
+                    organizers:
+                        counter_text: aktywnych organizatorów
+                        subtext: szukających wolontariuszy w Warszawie
+            pdf_titles:
+                common:
+                    export_date: "Data eksportu"
+                    section_info: "Informacje"
+                    section_list: "Lista"
+                    section_data: "Dane"
+                    section_answers: "Odpowiedzi"
+                    section_report: "Raport"
+                event_registrations:
+                    title: "Lista zapisanych na wydarzenie"
+                    section_info: "Informacje o wydarzeniu"
+                    section_participants: "Lista uczestników"
+                    event: "Wydarzenie"
+                    offer: "Oferta"
+                    event_time: "Godziny wydarzenia"
+                    time_not_specified: "Nie określono"
+                    count: "Liczba uczestników"
+                    block: "Blok wydarzenia"
+                event_participants:
+                    title: "Lista uczestników wydarzenia"
+                    event: "Wydarzenie"
+                    category: "Kategoria"
+                    date: "Data wydarzenia"
+                    location: "Miejsce"
+                    online: "Online"
+                    count: "Liczba uczestników"
+                volunteer_applications:
+                    title: "Lista zgłoszeń wolontariuszy"
+                    offer: "Oferta"
+                    organizer: "Organizator"
+                    count: "Liczba zgłoszeń"
+                accepted_volunteers:
+                    title: "Lista przyjętych wolontariuszy"
+                    offer: "Oferta"
+                    organizer: "Organizator"
+                    count: "Liczba wolontariuszy"
+                task_team_members:
+                    title: "Lista członków zespołu zadaniowego"
+                    team: "Zespół"
+                    offer: "Oferta"
+                    count: "Liczba członków"
+                volunteer_card:
+                    title: "Karta wolontariusza"
+                    volunteer_name: "Imię i nazwisko"
+                    offer: "Oferta"
+                    organizer: "Organizator"
+                    positions: "Stanowiska"
+                    teams: "Zespoły"
+                survey_answers:
+                    title: "Wyniki ankiety"
+                    survey: "Ankieta"
+                    type: "Typ"
+                    personal: "Imienne"
+                    anonymous: "Anonimowa"
+                    default_title: "Ankieta"
+                    count: "Liczba odpowiedzi"
+                work_cards_report:
+                    title: "Raport kart pracy"
+                    offer_name: "Oferta"
+                    period: "Okres"
+                    cards_count: "Liczba kart"
+                    total_hours: "Łączna liczba godzin"
+                volunteer_data_export:
+                    title: "Eksport danych osobowych wolontariusza"
+                    volunteer_name: "Imię i nazwisko"
+                    email: "Email"
+                    scope: "Zakres danych"
+                    scope_text: "Dane udostępnione organizatorom"
+            multi_factor_auth:
+                title: "Dwustopniowa weryfikacja"
+                description: "Włącz dwustopniową weryfikację, aby zwiększyć bezpieczeństwo swojego konta i chronić dane osobowe. Po włączeniu przy każdym logowaniu zostanie wysłany jednorazowy kod na Twój adres e-mail."
+                status_title: "Status dwustopniowej weryfikacji"
+                status_enabled: "Włączona"
+                status_disabled: "Wyłączona"
+                toggle_enabled: "Dwustopniowa weryfikacja: włączona"
+                toggle_disabled: "Dwustopniowa weryfikacja: wyłączona"
+                locked_title: "Konto tymczasowo zablokowane"
+                locked_message: "Przekroczono limit błędnych prób. Spróbuj ponownie za %{minutes} minut."
+                enable_instructions: "Aby włączyć dwustopniową weryfikację, kliknij poniższy przycisk. Otrzymasz kod weryfikacyjny na swój adres e-mail."
+                enable_button: "Włącz dwustopniową weryfikację"
+                code_sent_message: "Na adres %{email} został wysłany kod weryfikacyjny. Wprowadź go poniżej, aby aktywować ochronę."
+                enter_code: "Kod weryfikacyjny"
+                code_format_hint: "Wprowadź 6-cyfrowy kod otrzymany na e-mail"
+                verify_and_enable: "Aktywuj"
+                cancel: "Anuluj"
+                resend_code: "Wyślij kod ponownie"
+                sending: "Wysyłanie..."
+                disable_instructions: "Aby wyłączyć dwustopniową weryfikację, podaj swoje hasło."
+                enter_password: "Hasło"
+                disable_button: "Wyłącz dwustopniową weryfikację"
+                disable_confirmation: "Czy na pewno chcesz wyłączyć dwustopniową weryfikację? Twoje konto będzie mniej bezpieczne."
+                info_title: "Ważne informacje"
+                info_1: "Kod weryfikacyjny jest ważny przez 5 minut"
+                info_2: "Po 3 błędnych próbach konto zostanie zablokowane na 15 minut"
+                info_3: "Jeśli utracisz dostęp do skrzynki e-mail, skontaktuj się z administratorem w celu wyłączenia weryfikacji"
+                not_eligible: "Dwustopniowa weryfikacja nie jest dostępna dla Twojego typu konta."
+                enable:
+                    code_sent: "Kod weryfikacyjny został wysłany na adres %{email}"
+                    not_eligible: "Dwustopniowa weryfikacja nie jest dostępna dla Twojego typu konta."
+                    locked: "Konto tymczasowo zablokowane. Spróbuj ponownie później."
+                    already_enabled: "Dwustopniowa weryfikacja jest już włączona."
+                verify_enable:
+                    success: "Dwustopniowa weryfikacja została włączona."
+                    success_close: "Zamknij"
+                    invalid_code: "Nieprawidłowy kod weryfikacyjny. Spróbuj ponownie."
+                    locked: "Konto zostało zablokowane po zbyt wielu błędnych próbach."
+                    expired: "Kod weryfikacyjny wygasł. Wyślij nowy kod."
+                    blank: "Kod weryfikacyjny nie może być pusty."
+                disable:
+                    success: "Dwustopniowa weryfikacja została wyłączona."
+                    not_enabled: "Dwustopniowa weryfikacja nie jest włączona."
+                    invalid_password: "Nieprawidłowe hasło."
+                resend:
+                    success: "Nowy kod weryfikacyjny został wysłany."
+                    locked: "Konto tymczasowo zablokowane."
+                    cooldown: "Poczekaj chwilę przed ponownym wysłaniem kodu."
+            multi_factor_promotion:
+                title: "Zwiększ bezpieczeństwo swojego konta"
+                message: "Zwiększ bezpieczeństwo swojego konta – włącz dwustopniową weryfikację."
+                enable_now: "Włącz teraz"
+                remind_later: "Przypomnij później"
+                dont_show_again: "Nie pokazuj ponownie"
+            multi_factor_verification:
+                page_title: "Weryfikacja dwustopniowa"
+                title: "Weryfikacja dwustopniowa"
+                instructions: "Aby kontynuować, wprowadź 6-cyfrowy kod weryfikacyjny wysłany na adres %{email}"
+                enter_code: "Kod weryfikacyjny"
+                code_format_hint: "Wprowadź 6-cyfrowy kod"
+                code_expires: "Kod wygasa za %{time}"
+                verify_button: "Zweryfikuj i zaloguj"
+                verifying: "Weryfikacja..."
+                resend_code: "Kod nie dotarł? Wyślij ponownie."
+                sending: "Wysyłanie..."
+                cancel_login: "Anuluj logowanie"
+                lost_access_html: "Utracono dostęp do e-mail? Skontaktuj się z administratorem."
+                contact_admin: "Skontaktuj się z administratorem"
+                locked_title: "Konto tymczasowo zablokowane"
+                locked_message: "Przekroczono limit błędnych prób. Spróbuj ponownie za %{minutes} minut."
+                locked: "Konto zostało zablokowane na %{minutes} minut po zbyt wielu błędnych próbach."
+                success: "Zalogowano pomyślnie."
+                session_invalidated: "Sesja została unieważniona. Zaloguj się ponownie."
+                code_sent: "Kod weryfikacyjny został wysłany na Twój adres e-mail."
+                no_pending_session: "Brak sesji oczekującej na weryfikację."
+                not_enabled: "Dwustopniowa weryfikacja nie jest włączona."
+                send_failed: "Nie udało się wysłać kodu weryfikacyjnego."
+                invalid_code: "Nieprawidłowy kod weryfikacyjny. Pozostało prób: %{attempts}"
+                expired: "Kod weryfikacyjny wygasł. Wyślij nowy kod."
+                blank: "Kod weryfikacyjny nie może być pusty."
+                resend_success: "Nowy kod weryfikacyjny został wysłany na Twój adres e-mail."
+                resend_locked: "Konto tymczasowo zablokowane."
+                resend_cooldown: "Poczekaj chwilę przed ponownym wysłaniem kodu."
+                verification_required: "Musisz najpierw zweryfikować kod uwierzytelniający."
+            shared:
+                known_languages:
+                    language_row_added: "Dodano nowy wiersz: pola „Język” oraz „Poziom znajomości”."
+                    language_row_removed: "Usunięto wiersz: pola „Język” oraz „Poziom znajomości”."
+        roles:
+            admin: Administrator
+            organizer: Koordynator
+            partner: Partner
+            volunteer: Wolontariusz
+        accounts:
+            id_type: "Sposób identyfikacji"
+            pesel: "PESEL"
+            passport: "Paszport"  
+            residence_card: "Karta pobytu"
+            residence_address: "Adres zamieszkania"
+            phone_number: "Numer telefonu"
+            birth_date: "Data urodzenia"
+            street_name: "Nazwa ulicy"
+            building_no: "Numer budynku"
+            apartment_no: "Numer mieszkania"
+            postal_code: "Kod pocztowy"
+            city: "Miejscowość"
+            certificates: "Certyfikaty"
+            identification_photo: "Zdjęcie identyfikacyjne"
+            placeholders:
+                first_name: "Imię"
+                last_name: "Nazwisko"
+                phone_number: "Numer telefonu"
+                birth_date: "Data urodzenia"
+                pesel: "PESEL"
+                passport: "Numer paszportu"
+                residence_card_number: "Numer karty pobytu"
+                street_name: "Nazwa ulicy"
+                building_no: "Numer budynku"
+                apartment_no: "Numer mieszkania"
+                postal_code: "Kod pocztowy"
+                city: "Miejscowość"
+                certificates: "Certyfikaty"
+        volunteering_plat:
+            districts:
+                warsaw:
+                    all: Wszystkie dzielnice
+                    mokotov: Mokotów
+                    praga_south: Praga-Południe
+                    ursynow: Ursynów
+                    wola: Wola
+                    bielany: Bielany
+                    targowek: Targówek
+                    downtown: Śródmieście
+                    bemowo: Bemowo
+                    bialoleka: Białołęka
+                    ochota: Ochota
+                    wawer: Wawer
+                    praga_north: Praga-Północ
+                    ursus: Ursus
+                    zoliborz: Żoliborz
+                    wlochy: Włochy
+                    wilanow: Wilanów
+                    rembertow: Rembertów
+                    wesola: Wesoła
+            filters:
+                close: Zamknij
+                districts: Dzielnice
+                filters: Filtry
+                show_more: Pokaż więcej
+                show_less: Pokaż mniej
+            results:
+                total_results: Liczba wyników
+            admin:
+                forms:
+                    registration_form_creator:
+                        add_question: Dodaj pytanie
+                        questions_limit_message: Osiągnięto limit pytań, które można dodać w ramach jednego formularza rejestracyjnego
+                        select_question_type: Wybierz rodzaj pola
+                        title: Dostosuj formularz zapisu
+            more: Więcej
+    errors:
+        not_found:
+            title: Strona, której szukasz, nie została znaleziona.
+            subtitle: Sprawdź, czy adres jest poprawny, lub przejdź na stronę główną.
+            label: Urząd m.st. Warszawy
+            button: Wróć do strony głównej
+        offer_not_found:
+            title: Oferta wolontariatu, której szukasz jest już niedostępna.
+            subtitle: To nic - tylko jedno kliknięcie dzieli Cie od innych ofert, na które możesz się zgłosić.
+            label: Urząd m.st. Warszawy
+            button: Przejdź do strony głównej
+        internal_server_error:
+            title: Przepraszamy, wystąpił problem techniczny z serwisem
+            subtitle: Wróć do nas za jakiś czas. Aktualnie prowadzone są prace serwisowe.
+            english_note: Sorry, a technical issue has occured. Maintenance is in progress. Come back soon.
+            label: Urząd m.st. Warszawy
+        attributes:
+            district:
+                not_selected: Dzielnica nie została wybrana
+            email:
+                invalid_email: Wprowadzony adres email jest nieprawidłowy. Wprowadź adres w formacie "nazwa@domena.pl"
+            language:
+                duplicated: Podany język można wybrać tylko raz
+            postal_code:
+                invalid_postal_code: "Wprowadzony kod pocztowy jest nieprawidłowy. Wprowadź kod w formacie \"12-345\""
+            regon:
+                invalid_length: Numer REGON musi składać się z 9 albo 14 cyfr
+            tos_agreement:
+                accepted: Zgoda musi zostać zaakceptowana
+        messages:
+            model_invalid: "Walidacja nie powiodła się: %{errors}"
+            inclusion: Nie znajduje się na liście dozwolonych wartości
+            exclusion: Jest zarezerwowany
+            invalid: Jest nieprawidłowy
+            confirmation: Nie zgadza się z %{attribute}
+            accepted: Należy zaznaczyć pole
+            empty: Nie może być puste
+            blank: Nie może być puste
+            present: Musi być puste
+            too_long:
+                one: Jest za długie (maksymalnie 1 znak)
+                other: Jest za długie (maksymalnie %{count} znaków)
+            password_too_long: jest za długie
+            too_short:
+                one: Jest za krótkie (minimalnie 1 znak)
+                other: Jest za krótkie (minimalnie %{count} znaków)
+            wrong_length:
+                one: Ma nieprawidłową długość (powinno mieć 1 znak)
+                other: Ma nieprawidłową długość (powinno mieć %{count} znaków)
+            not_a_number: Nie jest liczbą
+            not_an_integer: Musi być liczbą całkowitą
+            greater_than: Musi być większe niż %{count}
+            greater_than_or_equal_to: Musi być większe lub równe %{count}
+            equal_to: Musi być równe %{count}
+            less_than: Musi być mniejsze niż %{count}
+            less_than_or_equal_to: Musi być mniejsze lub równe %{count}
+            other_than: Musi być inne niż %{count}
+            in: Musi zawierać się w %{count}
+            odd: Musi być nieparzyste
+            even: Musi być parzyste
+        required: Pole jest wymagane
+    file_help:
+        document:
+            message_1: Maksymalnie 3 dokumenty
+            message_2: "Maksymalna waga pojedynczego pliku: 5MB"
+    volunteering_plat:
+        accounts:
+            placeholders:
+                languages: "Przykład: en: c2, de: b1, fr: native"
+        notices:
+            crud:
+                destroy:
+                    cannot: Nie można usunąć
+                    success: Pomyślnie usunięto
+                form_invalid: Formularz zawiera błędy
+                save:
+                    success: Pomyślnie zapisano
+    actions: Akcje
+    attachments: Załączniki
+    author: Autor
+    publication_status: Status publikacji
+    viewers: Odbiorcy
+    category: Kategoria
+    general_category: Kategoria ogólna
+    categories: Kategorie
+    contents: Spis treści
+    city_hall_logo_alternative_text: Logotyp - Miasto Stołeczne Warszawa
+    clear: Wyczyść
+    clipboard:
+        copy:
+            error: Wystąpił błąd!
+            successful: Skopiowano!
+    close: Zamknij
+    copy: Kopiuj
+    copy_link: Kopiuj link
+    created_at: Data utworzenia
+    districts: Dzielnice
+    edit: Edytuj
+    false: Nie
+    filters: Filtry
+    from: Od
+    go_home: Przejdź do strony głównej
+    hour: Godzina
+    hours: Godziny
+    date:
+        weekdays:
+            monday: Poniedziałek
+            tuesday: Wtorek
+            wednesday: Środa
+            thursday: Czwartek
+            friday: Piątek
+            saturday: Sobota
+            sunday: Niedziela
+    id: ID
+    knowledge_base_title_organizers: Dla organizatora - Baza wiedzy
+    knowledge_base_title_volunteers: Dla wolontariusza - Baza wiedzy
+    knowledge_base_desc:
+        faq_o: Odpowiedzi na pytania dotyczące portalu i współpracy z wolontariuszami
+        organization: Dobre praktyki, wskazówki oraz standardy współpracy z wolontariuszami
+        legal: Przepisy dotyczące wolontariatu oraz wzory dokumentów
+        workers: Dobre praktyki i wskazówki dotyczące wolontariatu pracowniczego
+        school: Propozycje angażowania uczniów i rozwijania kompetencji młodzieży
+        inspirations: Historie wolontariuszy, ciekawe inicjatywy i inspiracje do działania
+        rights_and_obligations: Prawa i obowiązki wolontariuszy
+        psychological_support: Materiały zawierające wskazówki jak zadbać o swój dobrostan w wolontariacie
+        tutorial: Poradniki i wskazówki o aktywności wolontariackiej
+        promotion_o: Materiały dotyczące promocji wolontariatu i projektów wolontariackich
+        promotion_v: Przykłady działań promujących wolontariat
+        faq_v: Odpowiedzi na pytania dotyczące wolontariatu i portalu
+    knowledge_base_pick_article: Wybierz artykuł z listy, aby wyświetlić jego treść.
+    knowledge_base_no_faq: Brak najczęściej zadawanych pytań.
+    languages:
+        english: Angielski
+        french: Francuski
+        german: Niemiecki
+        polish: Polski
+        spanish: Hiszpański
+        russian: Rosyjski
+        ukrainian: Ukraiński
+    language_levels:
+        a1: początkujący
+        a2: podstawowy
+        b1: średniozaawansowany
+        b2: wyższy średniozaawansowany
+        c1: zaawansowany
+        c2: biegły
+        native: Język ojczysty
+    locality: Miejscowość
+    link: Link
+    minute: Minuta
+    minutes: Minuty
+    move_down: Do dołu
+    move_up: Do góry
+    show: Podgląd
+    name: Nazwa
+    online: Online
+    open_in_new_tab: Otwórz w nowej zakładce
+    optionally: Opcjonalnie
+    placeholders:
+        apartment_number: Wprowadź numer lokalu
+        building_number: Wprowadź numer budynku
+        city: Wprowadź nazwę miejscowości
+        email: Wprowadź adres email
+        phone_number: Wprowadź numer telefonu
+        postal_code: Wprowadź kod pocztowy
+        street_name: Wprowadź nazwę ulicy
+        url: Wpisz pełny adres strony (np. https://domena.pl)
+    preview: Podgląd
+    published_at: Data opublikowania
+    remove: Usuń
+    search: Szukaj
+    see_more: Zobacz więcej
+    select_categories: Wybierz kategorie
+    select_district: Wybierz dzielnicę
+    select_districts: Wybierz dzielnice
+    select_language: Wybierz język
+    select_language_proficiency_level: Wybierz poziom
+    share: Udostępnij
+    show_on_map: Pokaż na mapie
+    show_results: Pokaż wyniki
+    sort: Sortuj
+    title: Tytuł
+    true: Tak
+    to: Do
+    wc_datepicker:
+        labels:
+            clear_button: Wyczyść
+            month_select: Wybierz miesiąc
+            next_month_button: Następny miesiąc
+            next_year_button: Następny rok
+            open_calendar: Otwórz kalendarz
+            open_time_picker: Otwórz wybór godziny
+            picker: Kalendarz
+            previous_month_button: Poprzedni miesiąc
+            previous_year_button: Poprzedni rok
+            today_button: Dzisiaj
+            year_select: Wybierz rok
+    until: Do
+    update: Aktualizuj
+    url: Adres URL
+    accounts:
+        form:
+            id_type:
+                label: "Rodzaj dokumentu tożsamości"
+                pesel: "PESEL"
+                passport: "Paszport"
+                residence_card: "Karta pobytu"
+        languages:
+            english: "Angielski"
+            german: "Niemiecki"
+            spanish: "Hiszpański"
+            french: "Francuski"
+            ukrainian: "Ukraiński"
+            russian: "Rosyjski"
+            label: "Znajomość języków obcych"
+            placeholder: "Przykład:\nen: c2\nde: b1\nfr: native"
+            help: "Wpisz języki w formacie 'kod_języka: poziom' (jeden w linii). Dostępne języki: en (angielski), de (niemiecki), es (hiszpański), fr (francuski), uk (ukraiński), ru (rosyjski). Poziomy: a1, a2, b1, b2, c1, c2, native"
+        select_language: "Wybierz język"
+        select_proficiency: "Wybierz poziom znajomości"
+        add_language: "Dodaj język"
+        remove: "Usuń"
+        messaging_email_notifications_enabled: "Otrzymuj powiadomienia e-mail o prywatnych wiadomościach"
+        messaging_email_notifications_enabled_help: "Gdy włączone, będziesz otrzymywać powiadomienia e-mail, gdy ktoś wyśle Ci prywatną wiadomość przez platformę wolontariatu"
+        proficiency:
+            a1: "A1 – początkujący"
+            a2: "A2 – podstawowy"
+            b1: "B1 – średniozaawansowany"
+            b2: "B2 – wyższy średniozaawansowany"
+            c1: "C1 – zaawansowany"
+            c2: "C2 – biegły"
+            native: "Język ojczysty"

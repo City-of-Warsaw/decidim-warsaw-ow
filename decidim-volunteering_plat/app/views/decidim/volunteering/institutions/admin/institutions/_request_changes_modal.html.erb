@@ -1,0 +1,26 @@
+<%= decidim_modal id: "request-changes-modal", class: "modal confirm-modal" do %>
+  <div>
+    <h3 id="dialog-title-request-changes" class="confirm-modal__title">
+      <%= t("decidim.admin.institutions.actions.request_changes") %>
+    </h3>
+    <%= form_with url: decidim_admin_volunteering_institutions.request_changes_institution_path(local_assigns[:institution] || @institution), method: :patch, local: true, html: { class: "ow-form" } do |form| %>
+      <p class="mb-4">
+        <%= t("decidim.admin.institutions.request_changes.explanation") %>
+      </p>
+      
+      <div class="field">
+        <%= text_area_tag :comment, "",
+            required: true, 
+            placeholder: t("decidim.admin.institutions.request_changes.comment_placeholder"), 
+            class: "ow-input-text block w-full mb-4 min-h-20 h-40 max-h-40" %>
+      </div>
+      
+      <div class="confirm-modal__actions">
+        <button type="button" class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="request-changes-modal">
+          <%= t("decidim.admin.institutions.actions.cancel") %>
+        </button>
+        <%= form.submit t("decidim.admin.institutions.actions.request_changes"), class: "ow-button ow-button-outline ow-button-outline-warning" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,25 @@
+<% add_decidim_page_title(t("events.edit.title", scope: "decidim.admin")) %>
+<% add_secondary_root_menu(:admin_events_menu) %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("events.edit.title", scope: "decidim.admin") %>
+  </h1>
+</div>
+<div class="item__edit item__edit-1col">
+  <div class="item__edit-form">
+    <%= decidim_form_for(@form, html: { id: "event-form", class: "form-defaults form edit_event" }) do |f| %>
+      <%= render partial: "form", object: f %>
+      <div class="form-actions item__edit-sticky">
+        <div class="item__edit-sticky-container">
+          <%= f.submit t("events.edit.update", scope: "decidim.admin"), class: "button button__sm button__secondary" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+<% unless disable_field(event, params) %>
+  <%= render partial: "decidim/shared/admin/forms/questionnaire_creator_modal" %>
+<% end %>
+
+<%= append_stylesheet_pack_tag "decidim_volunteering_event_form" %>

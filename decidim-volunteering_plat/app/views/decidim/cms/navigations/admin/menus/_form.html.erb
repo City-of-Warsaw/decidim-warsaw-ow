@@ -1,0 +1,30 @@
+<div class="form__wrapper">
+  <div class="card pt-4">
+    <div class="card-section">
+      <div class="row column">
+        <%= form.translated :text_field, :title, label: I18n.t("title"), aria: { label: :title } %>
+      </div>
+    </div>
+  </div>
+  <% if params[:id].present? %>
+    <div class="card pt-4">
+      <div class="card-section nav-menu">
+        <script type="text/template" id="menu-item-link-template" class="decidim-menu-item-link-template decidim-template">
+          <%= fields_for "menu[menu_items][#{blank_menu_item.to_param}]", blank_menu_item do |menu_item_form| %>
+            <%= render "menu_item_link_template",
+                       form: menu_item_form,
+                       id: tabs_id_for_menu_item(blank_menu_item.to_param),
+                       menu_item: blank_menu_item
+            %>
+          <% end %>
+        </script>
+        <div class="row column">
+          <button type="button" class="button button__sm button__secondary nav-menu__add-item">
+            <%= t("menus.add_menu_item", scope: "decidim.cms.navigations.admin") %>
+          </button>
+        </div>
+        <%= render "menu", menu: build_menu_tree(@form.menu_items) %>
+      </div>
+    </div>
+  <% end %>
+</div>

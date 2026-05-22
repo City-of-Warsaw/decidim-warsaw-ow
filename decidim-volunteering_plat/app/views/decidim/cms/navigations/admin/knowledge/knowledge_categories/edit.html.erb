@@ -1,0 +1,16 @@
+<% add_decidim_page_title(t("new_knowledge_category_creating", scope: "decidim.admin.knowledge.categories")) %>
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t ".title" %>
+  </h1>
+</div>
+<div class="form__wrapper">
+  <%= decidim_form_for(@form, url: knowledge_category_path, html: { class: "form-defaults form new_area_type" }) do |form| %>
+    <%= render partial: "decidim/cms/navigations/admin/knowledge/knowledge_categories/form", object: form %>
+    <div class="item__edit-sticky">
+      <div class="item__edit-sticky-container">
+        <%= form.submit t(".update"), class: "button button__sm button__secondary" %>
+      </div>
+    </div>
+  <% end %>
+</div>

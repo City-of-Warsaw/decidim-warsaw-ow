@@ -1,0 +1,15 @@
+<% if benefits.any? %>
+  <div class="offer__card offer-benefits">
+    <div class="offer__card-content">
+      <h2 class="h5 mb-4 bolded-text-color"><%= t("volunteer_benefits", scope: "decidim.volunteering.offers") %></h2>
+      <ul class="grid gap-3">
+        <% benefits.each do |benefit| %>
+          <li class="flex gap-4">
+            <%= ow_icon "tick-stroke", class: "text-secondary-800 text-lg fill-current flex-shrink-0 mt-0.5" %>
+            <%= benefit %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+<% end %>

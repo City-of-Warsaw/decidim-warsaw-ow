@@ -1,0 +1,7 @@
+.ow-card {
+    @apply rounded bg-white p-6 mb-4;
+
+    &__title {
+        @apply h5 font-medium mb-8;
+    }
+}

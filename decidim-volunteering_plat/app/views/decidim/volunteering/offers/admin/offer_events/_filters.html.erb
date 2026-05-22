@@ -1,0 +1,68 @@
+<div class="flex-grow">
+  <%= form_with url: offer_offer_events_path(@offer), method: :get, class: "filters ow-form", local: true do |form| %>
+    <div class="flex flex-wrap justify-between gap-x-6 gap-y-2">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-4 my-4 grow">
+        <%= cell "decidim/volunteering/shared/search", nil,
+                 name: "q[title_or_description_cont]",
+                 value: params.dig(:q, :title_or_description_cont),
+                 placeholder: t("offer_events.index.search_placeholder", scope: "decidim.volunteering.offers.admin")
+        %>
+        <button type="button"
+                id="filters-toggle-button"
+                class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-400 gap-2 bg-white"
+                aria-controls="filters-section"
+                aria-expanded="false"
+                aria-haspopup="true"
+        >
+          <%= ow_icon "filters", class: "w-4 h-4" %>
+          <%= t("filters", scope: "decidim.volunteering.admin.offers_list.actions") %>
+        </button>
+        <% if applied_filter? %>
+          <%= remove_all_filters_tag %>
+        <% end %>
+      </div>
+      <div class="flex items-center justify-between gap-6">
+        <%= link_to new_offer_offer_event_path(@offer), class: "ow-button ow-button-primary inline-flex items-center gap-x-2 flex-shrink-0" do %>
+          <%= ow_icon "plus", class: "fill-white" %>
+          <%= t("offer_events.new.title", scope: "decidim.volunteering.offers.admin") %>
+        <% end %>
+      </div>
+    </div>
+    <div id="filters-section" class="<%= "hidden" if params.dig(:q, :status_eq) == nil || params.dig(:q, :date_range_start) == nil || params.dig(:q, :date_range_end) == nil || params.dig(:q, :positions_id_in) == nil || params.dig(:q, :offer_tags_id_in) == nil || params.dig(:q, :task_teams_id_in) == nil %>">
+      <div class="filters__list">
+          <div class="filters__filter row column">
+            <%= form.label "q[status_eq]", t("offer_events.filters.status", scope: "decidim.volunteering.offers.admin") %>
+            <%= form.select "q[status_eq]",
+                            options_for_select(status_filter_values, params.dig(:q, :status_eq)),
+                            { include_blank: t("all", scope: "decidim.volunteering.admin.offers_list.filter_labels"), label: false },
+                            { data: { multiple_select: true, placeholder: t("status", scope: "decidim.volunteering.offers.admin.offer_events.filter_placeholders") }}
+            %>
+          </div>
+          <div class="filters__filter row column">
+            <%= form.label "q[positions_id_in]", t("positions", scope: "decidim.volunteering.offers.admin.offer_events.filters") %>
+            <%= form.select "q[positions_id_in]",
+                            position_filter_values,
+                            { include_blank: false, selected: params.dig(:q, :positions_id_in), label: false },
+                            { multiple: true, data: { multiple_select: true, placeholder: t("position", scope: "decidim.volunteering.offers.admin.offer_events.filter_placeholders") } } %>
+          </div>
+          <div class="filters__filter row column">
+            <%= form.label "q[offer_tags_id_in]", t("tags", scope: "decidim.volunteering.offers.admin.offer_events.filters") %>
+            <%= form.select "q[offer_tags_id_in]",
+                            tag_filter_values,
+                            { include_blank: false, selected: params.dig(:q, :offer_tags_id_in), label: false },
+                            { multiple: true, data: { multiple_select: true, placeholder: t("tag", scope: "decidim.volunteering.offers.admin.offer_events.filter_placeholders") } } %>
+          </div>
+          <div class="filters__filter row column">
+            <%= form.label "q[task_teams_id_in]", t("task_teams", scope: "decidim.volunteering.offers.admin.offer_events.filters") %>
+            <%= form.select "q[task_teams_id_in]",
+                            task_team_filter_values,
+                            { include_blank: false, selected: params.dig(:q, :task_teams_id_in), label: false },
+                            { multiple: true, data: { multiple_select: true, placeholder: t("task_team", scope: "decidim.volunteering.offers.admin.offer_events.filter_placeholders") } } %>
+          </div>
+          <button type="submit" class="button button__sm button__secondary h-9 flex-grow self-start mt-6 lg:flex-grow-0">
+            <%= t("common.filters.filter") %>
+          </button>
+    </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,97 @@
+---
+en:
+    errors:
+        attributes:
+            base:
+                alternative_document_required: Passport number or residence card number required
+            birth_date:
+                minimum_age: You must be %{age} years old to create an account on the site
+            password:
+                password_not_match: The passwords you entered do not match
+            pesel:
+                birthdate_mismatch: The entered PESEL number does not match the provided date of birth
+                future_birth_date: The entered PESEL number contains a future date of birth
+                invalid_pesel: The entered PESEL number you entered is invalid
+                invalid_pesel_birth_date: The encoded date in the PESEL number is invalid
+                invalid_format: The entered number is invalid
+            passport_number:
+                invalid_format: The entered number is invalid
+            residence_card_number:
+                invalid_format: The entered number is invalid
+            phone_number:
+                invalid_phone_number: "The entered phone number is invalid. Please enter the number in the \"123456789\" or \"+48123456789\" format."
+            postal_code:
+                invalid_postal_code: "The entered postal code is invalid. Please enter the code in the \"12-345\" format."
+        messages:
+            invalid_phone_number: "The entered phone number is invalid. Please enter the number in the \"123456789\" or \"+48123456789\" format."
+    decidim:
+        accounts:
+            last_organizer_message: "You are the last organizer of the organization. Deleting your account will delete the organization."
+            organizer_praise:
+                create:
+                    success: "Organizer praise has been added"
+                    error: "There was an error adding the organizer praise"
+                destroy:
+                    success: "Organizer praise has been removed"
+                    error: "There was an error removing the organizer praise"
+            first_name: First name
+            last_name: Last name
+            is_adult: Adult
+            languages: "Language proficiency"
+            select_language: "Select language"
+            select_proficiency: "Select proficiency level"
+            add_language: "Add language"
+            placeholders:
+                first_name: Enter your first name
+                last_name: Enter your last name
+                email: Enter your email address
+            remove: "Remove"
+            show:
+                rodo_profile_adult: "I consent to the processing by the Mayor of the capital city of Warsaw of my personal data contained in this form. I grant my consent pursuant to Article 6 Section 1 letter a of the GDPR for the purpose of completing my user profile on the City Volunteering Portal and implementing the functionality of my user account, in accordance with the portal's terms and conditions."
+                rodo_profile_non_adult: "I consent to the processing by the Mayor of the capital city of Warsaw of my child's/ward's personal data contained in this form. I grant my consent pursuant to Article 6 Section 1 letter a of the GDPR for the purpose of completing my user profile on the City Volunteering Portal and implementing the functionality of my user account, in accordance with the portal's terms and conditions."
+            update:
+                success_offer_registration: "Your data has been updated. You can now complete your offer registration."
+        volunteering:
+            accounts:
+                delete:
+                    organizer:
+                        alert: "This action cannot be undone. Once you delete your account, you will lose access to all volunteer opportunities and applications from volunteers for all opportunities registered through the Portal. If you are the last person assigned to the organization, you will completely delete your organization's account. You will be able to create a new account in the future, but your previous resources will no longer be associated with it."
+                    partner:
+                        alert: "This action cannot be undone. Once you delete your account, you will lose access to all events and all data related to events registered through the Portal. You will be able to create a new account in the future, but your previous resources will no longer be associated with it."
+                    volunteer:
+                        alert: "This action cannot be undone. Once you delete your account, the volunteer organizer will no longer have access to your personal data. Your data will be removed from all volunteer opportunities you registered for through the Portal. You will be able to create a new account in the future, but your previous resources will no longer be associated with it."
+                form:
+                    id_type:
+                        label: "Identification Method"
+                        options:
+                            pesel: "PESEL"
+                            passport: "Passport"
+                            residence_card: "Residence Card"
+            institution:
+                institution_type:
+                    institution: Organization
+                    ngo: Non-governmental organization
+                    other: Other
+            placeholders:
+                apartment_no: Enter apartment number
+                birth_date: Birth date
+                building_no: Enter building number
+                certificates: Enter your certificates
+                city: Enter city
+                email: Enter your email
+                first_name: Enter your first name
+                last_name: Enter your last name
+                organization_description: Enter description of your organization
+                passport: Enter your passport number
+                pesel: Enter your PESEL
+                phone_number: Enter your phone number
+                postal_code: Enter postal code
+                residence_card_number: Enter your residence card number
+                select_institution_type: Select organization type
+                street_name: Enter street name
+                website: Enter website URL
+                languages: "Enter languages you speak formatted as en: native, pl: b2"
+            messaging_email_notifications_enabled: "Receive email notifications for private messages"
+            messaging_email_notifications_enabled_help: "When enabled, you will receive email notifications when someone sends you a private message through the volunteering platform"
+            identification_photo: Identification photo
+            residence_address: Residential address

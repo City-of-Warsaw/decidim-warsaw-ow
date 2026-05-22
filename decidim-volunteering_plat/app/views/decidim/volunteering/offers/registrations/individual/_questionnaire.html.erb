@@ -1,0 +1,25 @@
+<div class="card bg-white rounded px-8 lg:px-14 py-8">
+  <%= invisible_captcha %>
+  <% answer_idx = 0 %>
+  <% cleaned_answer_idx = 1 %>
+  <% @form.questionnaire.responses.each do |answer| %>
+    <% answer.question.display_conditions.each do |display_condition| %>
+      <%= content_tag :div, nil, class: "display-condition", data: display_condition.to_html_data %>
+    <% end %>
+    <%= fields_for "questionnaire[responses][#{answer_idx}]", answer do |answer_form| %>
+      <%= render(
+            "decidim/forms/questionnaires/answer",
+            answer_form:,
+            answer:,
+            answer_idx:,
+            cleaned_answer_idx:,
+            disabled: false
+          ) %>
+    <% end %>
+
+    <% cleaned_answer_idx += 1 %>
+    <% answer_idx += 1 %>
+  <% end %>
+</div>
+
+<%= append_javascript_pack_tag "decidim_forms" %>

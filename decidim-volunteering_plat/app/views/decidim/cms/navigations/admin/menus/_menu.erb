@@ -1,0 +1,7 @@
+<ul class="nav-menu__list">
+  <% menu.each do |menu_item| %>
+    <%= fields_for "menu[menu_items][#{menu_item[:item].to_param}]", menu_item[:item] do |menu_item_form| %>
+      <%= render "menu_item_link_template", form: menu_item_form, children: menu_item[:children], id: tabs_id_for_menu_item(menu_item[:item]) %>
+    <% end %>
+  <% end %>
+</ul>

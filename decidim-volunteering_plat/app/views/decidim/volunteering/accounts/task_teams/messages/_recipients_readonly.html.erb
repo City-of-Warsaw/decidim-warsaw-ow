@@ -1,0 +1,24 @@
+<!-- Read-only recipients display -->
+<% recipients.each do |recipient| %>
+  <%= form.hidden_field :recipient_ids, value: recipient[:id], multiple: true %>
+<% end %>
+
+<div class="space-y-2">
+  <% recipients.each do |recipient| %>
+    <div class="flex items-center justify-between bg-white border rounded px-3 py-2">
+      <span class="text-sm font-medium text-neutral-700">
+        <%= recipient[:name] %>
+        <% if recipient[:type] == 'institution' %>
+          <span class="ml-1 px-2 py-1 text-xs bg-neutral-100 text-neutral-600 rounded">
+            <%= t("organization", scope: "decidim.volunteering.accounts.task_teams.messages") %>
+          </span>
+        <% end %>
+      </span>
+      <%= ow_icon "check", class: "w-4 h-4 text-success-600" %>
+    </div>
+  <% end %>
+</div>
+
+<div class="help-text mt-2">
+  <%= t("new.preselected_recipients_info", scope: "decidim.volunteering.accounts.task_teams.messages") %>
+</div>

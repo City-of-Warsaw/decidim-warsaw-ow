@@ -1,0 +1,34 @@
+@use 'multiple-select-vanilla/dist/styles/sass/multiple-select.scss';
+
+@forward "../base/typoraphy";
+@forward "../base/checkbox";
+@forward "../base/forms";
+@forward "../base/radio";
+@forward "../base/table";
+@forward "../shared/components/buttons";
+@forward "../shared/components/key_value_list";
+@forward "../shared/components/tabs";
+@forward "../components/input-field";
+@forward "../components/search";
+@forward "../components/map";
+@forward "../components/modal";
+@forward "../components/confirm-modal";
+@forward "../components/multiselect";
+@forward "../shared/components/card";
+@forward "../shared/components/disclaimer";
+@forward "../components/page-header";
+@forward "badge";
+@forward "breadcrumbs";
+@forward "card";
+@forward "datepicker";
+@forward "details-list";
+@forward "editor";
+@forward "filters-dropdown";
+@forward "file-uploader";
+@forward "layouts";
+@forward "location_preview";
+@forward "modal_update";
+@forward "sidebar_menu";
+@forward "title_bar";
+
+@tailwind utilities;

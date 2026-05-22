@@ -1,0 +1,95 @@
+<% add_decidim_page_title(t("catalogs_and_files", scope: "decidim.admin.titles")) %>
+<div class="card-section p-4">
+  <div class="item_show__header justify-between flex-col lg:flex-row max-lg:!items-start">
+    <h3 class="item_show__header-title !w-fit">
+      <%= t("catalogs_and_files", scope: "decidim.admin.titles") %>
+    </h3>
+    <div class="flex flex-col lg:flex-row gap-4 max-lg:items-start">
+      <%= link_to new_offer_catalog_path(offer_id: @offer.id), class: "ow-button ow-button-outline items-center" do %>
+        <%= ow_icon "plus", class: "w-[10px] h-[10px] mr-2" %>
+        <%= t("catalogs.new", scope: "decidim.volunteering.admin") %>
+      <% end %>
+      <%= link_to new_offer_file_path(offer_id: @offer.id), class: "ow-button ow-button-primary items-center" do %>
+        <%= ow_icon "plus", class: "w-[10px] h-[10px] mr-2" %>
+        <%= t("files.new", scope: "decidim.volunteering.admin") %>
+      <% end %>
+    </div>
+  </div>
+  <div class="disclaimer disclaimer--tertiary mb-6">
+    <%= ow_icon "info", class: "disclaimer__icon" %>
+    <%= t("catalogs.help_text", scope: "decidim.volunteering.admin") %>
+  </div>
+  <div class="w-full flex justify-start">
+    <%= link_to t("catalogs.files_tab", scope: "decidim.volunteering.admin"), offer_files_path(offer_id: @offer.id), class: "ow-button ow-button-link #{'!no-underline' unless current_page?(offer_files_path(offer_id: @offer.id))}" %>
+    <%= link_to t("catalogs.catalogs_tab", scope: "decidim.volunteering.admin"), offer_catalogs_path(offer_id: @offer.id), class: "ow-button ow-button-link #{'!no-underline' unless current_page?(offer_catalogs_path(offer_id: @offer.id))}" %>
+  </div>
+  <%= search_form_for(query, url: url_for, class: "filters ow-form") do %>
+    <div class="my-4">
+      <%= cell "decidim/volunteering/shared/search", nil,
+               name: "q[search]",
+               value: params.dig(:q, :search),
+               placeholder: t("catalogs.search_placeholder", scope: "decidim.volunteering.admin")
+      %>
+    </div>
+  <% end %>
+  <div class="table-scroll">
+    <table class="table-ow">
+      <thead>
+      <tr>
+        <th>
+          <%= sort_link(query, :name, t("catalogs.name", scope: "decidim.volunteering.admin")) %>
+        </th>
+        <th>
+          <%= t("catalogs.files_number", scope: "decidim.volunteering.admin")%>
+        </th>
+        <th>
+          <%=  t("catalogs.added_by", scope: "decidim.volunteering.admin") %>
+        </th>
+        <th class="w-[35%]">
+          <%= sort_link(query, :share, t("files.share", scope: "decidim.volunteering.admin")) %>
+        </th>
+        <th>
+          <%= sort_link(query, :created_at, t("catalogs.created_at", scope: "decidim.volunteering.admin")) %>
+        </th>
+        <th class="actions">
+          <%= t("catalogs.actions", scope: "decidim.volunteering.admin") %>
+        </th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @catalogs.each do |catalog| %>
+        <tr>
+          <td><%= link_to catalog.name, offer_catalog_path(offer_id: offer.id, id: catalog.id), class: "underline" %></td>
+          <td><%= catalog.files_count %></td>
+          <td><%= catalog.user.name %></td>
+          <td><%= share_display_value(catalog.share) %></td>
+          <td><%= l(catalog.created_at, format: :short) %></td>
+          <td class="table-list__actions">
+              <span class="table-list__dropdown" data-dropdown>
+                  <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= catalog.id %>" aria-haspopup="true" aria-expanded="false">
+                    <%= t("more", scope: "decidim.volunteering.admin.offers_list.actions") %>
+                  </button>
+                  <div class="dropdown-pane" id="actions-dropdown-<%= catalog.id %>" data-dropdown data-auto-focus="true">
+                      <ul class="menu">
+                        <li class="!p-0">
+                          <%= link_to edit_offer_catalog_path(offer_id: offer.id, id: catalog.id), class: "action-icon--edit w-full block text-left p-2" do %>
+                            <%= ow_icon "pencil", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                            <%= t("catalogs.edit_label", scope: "decidim.volunteering.admin") %>
+                          <% end %>
+                        </li>
+                        <li class="!p-0">
+                          <%= link_to offer_catalog_path(offer_id: offer.id, id: catalog.id), method: :delete, class: "action-icon--show w-full block text-left p-2", data: { confirm: t("catalogs.delete_confirm_message1", scope: "decidim.volunteering.admin") + " '#{catalog.name}'? " + t("catalogs.delete_confirm_message2", scope: "decidim.volunteering.admin") + " #{catalog.files_count}." } do %>
+                            <%= ow_icon "trash", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                            <%= t("catalogs.delete", scope: "decidim.volunteering.admin") %>
+                          <% end %>
+                        </li>
+                      </ul>
+                  </div>
+              </span>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<%= t("greeting", scope: "decidim.volunteering.offers.mailer.new_offer") %>
+
+<%= t("daily_digest_intro", scope: "decidim.volunteering.offers.mailer.new_offer", count: @total_count) %>
+
+<% if @has_more %>
+!!! <%= t("showing_first_offers", scope: "decidim.volunteering.offers.mailer.new_offer", count: @offers.size, total: @total_count) %>
+<%= t("view_all_offers", scope: "decidim.volunteering.offers.mailer.new_offer") %>: <%= @offers_list_url %>
+
+<% end %>
+<% @offers.each_with_index do |offer, index| %>
+---
+<%= index + 1 %>. <%= translated_attribute(offer.title) %>
+
+<% if offer.description.present? %>
+<%= truncate(strip_tags(translated_attribute(offer.description)), length: 200) %>
+<% end %>
+
+<%= t("institution", scope: "decidim.volunteering.offers.mailer.new_offer") %>: <%= offer.institution.name %>
+
+<% if offer.categories.any? %>
+<%= t("categories", scope: "decidim.volunteering.offers.mailer.new_offer") %>: <%= offer.categories.map { |c| translated_attribute(c.title) }.join(", ") %>
+<% end %>
+
+<%= t("view_offer", scope: "decidim.volunteering.offers.mailer.new_offer") %>:
+<%= decidim_volunteering_offers.offer_url(offer, host: @organization.host) %>
+
+<% end %>
+
+---
+
+<%= t("unsubscribe_info_1", scope: "decidim.volunteering.offers.mailer.new_offer") %><%= t("unsubscribe_link", scope: "decidim.volunteering.offers.mailer.new_offer") %>: <%= @unsubscribe_link %><%= t("unsubscribe_info_2", scope: "decidim.volunteering.offers.mailer.new_offer") %>

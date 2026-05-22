@@ -1,0 +1,15 @@
+pl:
+    activemodel:
+        attributes:
+            account:
+                password: Nowe hasło
+            questionnaire_question:
+                min_characters: Minimalna liczba znaków
+    decidim:
+        forms:
+            extended:
+                admin:
+                    errors:
+                        characters_range:
+                            min_characters: Minimalna ilość znaków musi być mniejsza od maksymalnej liczby znaków
+                            max_characters: Maksymalna ilość znaków musi być większa od minimalnej liczby znaków

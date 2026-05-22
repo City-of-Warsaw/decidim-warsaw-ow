@@ -1,0 +1,26 @@
+<ul class="main-nav__list mobile-user-nav">
+  <% if current_user %>
+    <li class="main-nav__item">
+      <button class="main-nav__button"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="user-menu">
+        <span class="font-bold"><%= t("layouts.decidim.user_menu.my_account") %></span>
+        <%= ow_icon "arrow-down-2", class: "toggle-item-icon" %>
+      </button>
+      <div id="user-menu" class="main-nav__item-wrapper">
+        <div class="main-nav__item-parent">
+          <button class="main-nav__item-parent-back-btn" aria-label="<%= t("layouts.decidim.header.collapse_submenu", name: t("layouts.decidim.user_menu.my_account")) %>">
+            <%= ow_icon "arrow-left-2", class: "main-nav__item-parent-back-icon" %>
+          </button>
+          <span class="main-nav__item-parent-label"><%= t("layouts.decidim.user_menu.my_account") %></span>
+        </div>
+        <%= render partial: "layouts/decidim/header/user_menu_list_items" %>
+      </div>
+    </li>
+  <% else %>
+    <li class="main-nav__item">
+      <%= link_to t("layouts.decidim.header.log_in"), decidim.new_user_session_path, class: "main-nav__link font-bold" %>
+    </li>
+  <% end %>
+</ul>

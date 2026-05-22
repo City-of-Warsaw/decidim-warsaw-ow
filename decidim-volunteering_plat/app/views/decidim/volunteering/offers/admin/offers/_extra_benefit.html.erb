@@ -1,0 +1,24 @@
+<div class="offer-extra-benefit" id="<%= id %>-field">
+  <div class="card-section">
+    <div class="card-divider !p-0">
+      <div class="w-full restricted-controls-width flex flex-col card-title !items-start">
+        <div class="w-full">
+          <%=
+            form.translated(
+              :text_field,
+              :title,
+              tabs_id: id,
+              label: t(".title"),
+              maxlength: 100,
+              required: true
+            )
+          %>
+        </div>
+        <button class="ow-button ow-button-link remove-extra-benefit button--title !px-0 !text-alert">
+          <%= t(".remove") %>
+        </button>
+      </div>
+    </div>
+  </div>
+  <%= form.hidden_field :deleted, value: false %>
+</div>

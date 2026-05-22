@@ -1,0 +1,36 @@
+<% if !current_user %>
+  <%= link_to t("layouts.decidim.header.log_in"), decidim.new_user_session_path, class: "main-bar__links-desktop__item text-sm" %>
+<% else %>
+  <div class="main-bar__dropdown-container">
+    <button id="trigger-dropdown-account" class="main-bar__dropdown-trigger hover:bg-neutral-50/50 hover:underline"
+            aria-label="<%= t("layouts.decidim.header.user_menu") %>"
+            data-component="dropdown"
+            data-target="dropdown-menu-account">
+      <span class="!flex items-center">
+        <span class="!inline-block mr-4 relative">
+          <%= ow_icon "user-profile" %>
+          <% unread_data = current_user_unread_data %>
+          <% if unread_data[:unread_items] %>
+            <%= content_tag :span, "", class: "main-bar__notification", data: unread_data %>
+          <% end %>
+        </span>
+        <%= ow_icon "arrow-down-2", class: "arrow-icon" %>
+      </span>
+    </button>
+    <div id="dropdown-menu-account" class="dropdown-menu-account" aria-hidden="true">
+      <ul class="dropdown dropdown__bottom main-bar__dropdown border-neutral-50 border-2 border-solid">
+        <%= render partial: "layouts/decidim/header/main_links_dropdown", locals: { unread_data: } %>
+      </ul>
+    </div>
+  </div>
+<% end %>
+
+<div class="flex items-center gap-x-2.5">
+  <%= render partial: "layouts/decidim/header/main_language_chooser", locals: { id: "dropdown-language-selector" } %>
+  <div class="main-bar__a11y">
+    <% page = Decidim::StaticPage.find_by(slug: "dostepnosc") %>
+    <%= link_to page ? decidim.page_path(page) : nil, class: "menu-bar__a11y-control", aria: { label: t("layout.header.a11y.label") } do %>
+      <%= ow_icon "a11y" %>
+    <% end %>
+  </div>
+</div>

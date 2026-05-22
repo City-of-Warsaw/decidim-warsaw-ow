@@ -1,0 +1,92 @@
+---
+pl:
+    decidim:
+        admin:
+            logs:
+                filters:
+                    action_types:
+                        admin_force_disable: Wyłączenie logowania wieloskładnikowego przez administratora
+                        approve: Akceptacja
+                        archive: Archiwizacja
+                        block: Blokada
+                        cancel: Anulowanie
+                        clone: Klonowanie
+                        create: Utworzenie
+                        cyclic_verification_required: Wymagana cykliczna weryfikacja
+                        delete: Usunięcie
+                        duplicate: Zduplikowanie
+                        expire: Wygaśnięcie
+                        finish: Zakończenie
+                        invite: Zaproszenie
+                        multi_factor_disabled: Wyłączenie logowania wieloskładnikowe
+                        multi_factor_enabled: Włączenie logowania wieloskładnikowe
+                        officialize: Oficjalizacja
+                        publish: Opublikowanie
+                        read: Odczytanie
+                        reject: Odrzucenie
+                        reset_countdown: Reset odliczania
+                        restore: Przywrócenie
+                        restore_archived: Przywrócenie zarchiwizowanego
+                        remove_coordinator: Usunięcie koordynatora
+                        remove_from_admin: Usunięcie administratora
+                        show_email: Wyświetlenie adresu e-mail
+                        soft_delete: Usunięcie do kosza
+                        suspend: Zawieszenie
+                        unlock: Odblokowanie
+                        unblock: Odblokowanie
+                        unpublish: Wycofanie publikacji
+                        update: Aktualizacja
+                        update_institution: Aktualizacja organizacji
+                        verification_success: Pomyślna weryfikacja
+                    fields:
+                        placeholders:
+                            action_type: Wybierz typ akcji
+                            event_title_or_offer_title: Tytuł oferty lub wydarzenia
+                            resource_type: Wybierz typ zasobu
+                            role: Wybierz rolę
+                            user: Wybierz użytkownika
+                    resource_types:
+                        "Decidim::Attachment": Załącznik
+                        "Decidim::Bulletin::Campaign": Kampania newslettera
+                        "Decidim::Bulletin::EmailServer": Serwer mailowy dla newslettera
+                        "Decidim::Bulletin::EmailTemplate": Szablon mailowy dla newslettera
+                        "Decidim::Bulletin::List": Lista biuletynów
+                        "Decidim::Cms::Navigations::KnowledgeCategories": Kategoria bazy wiedzy
+                        "Decidim::Cms::Navigations::KnowledgeItem": Artykuł bazy wiedzy
+                        "Decidim::Cms::Navigations::Menu": Menu nawigacyjne
+                        "Decidim::Forms::Questionnaire": Formularz
+                        "Decidim::Organization": Instancja platformy
+                        "Decidim::Repository::File": Plik repozytorium
+                        "Decidim::Repository::Folder": Folder repozytorium
+                        "Decidim::StaticPage": Strona
+                        "Decidim::User": Użytkownik
+                        "Decidim::Volunteering::DocumentGenerator::DocumentTemplate": Szablon dokumentu
+                        "Decidim::Volunteering::DocumentGenerator::GeneratedDocument": Wygenerowany dokument
+                        "Decidim::Volunteering::Event": Wydarzenie
+                        "Decidim::Volunteering::Events::EventApplication": Zgłoszenie do wydarzenia
+                        "Decidim::Volunteering::Institutions::Institution": Organizator
+                        "Decidim::Volunteering::News::News": Aktualność
+                        "Decidim::Volunteering::Offer": Oferta wolontariatu
+                        "Decidim::Volunteering::Offers::OfferApplication": Zgłoszenie do oferty wolontariatu
+                        "Decidim::Volunteering::Offers::OfferApplicationNote": Notatka zgłoszenia do oferty wolontariatu
+                        "Decidim::Volunteering::Offers::OfferCatalog": Katalog w ofercie
+                        "Decidim::Volunteering::Offers::OfferEvent": Wydarzenie w ofercie
+                        "Decidim::Volunteering::Offers::OfferFile": Plik w ofercie
+                        "Decidim::Volunteering::Offers::OfferSurvey": Ankieta w ofercie
+                        "Decidim::Volunteering::Offers::OfferTaskTeam": Zespół zadaniowy w ofercie
+                        "Decidim::Volunteering::OrganizerPraise": Pochwała organizatora
+                        "Decidim::Volunteering::PartnerOrganization": Organizacja partnera
+                        "Decidim::Volunteering::Position": Stanowisko w ofercie
+                        "Decidim::Volunteering::WorkCard": Karta pracy
+                        "Decidim::Volunteering::WorkCardEntry": Wpis karty pracy
+                user: Użytkownik
+    ransack:
+        attributes:
+            decidim/action_log:
+                action: Typ akcji
+                action_eq: Typ akcji
+                resource_type: Typ zasobu
+                resource_type_eq: Typ zasobu
+                with_event_title_or_offer_title: Nazwa oferty lub wydarzenia
+                user_id_eq: Użytkownik
+                user_with_role: Rola użytkownika

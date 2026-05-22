@@ -1,0 +1,147 @@
+<%= render layout: "layouts/decidim/shared/layout_user_profile" do %>
+  <% add_decidim_page_title(t("multi_factor_auth", scope: "layouts.decidim.user_profile")) %>
+  <% content_for(:subtitle) { t("multi_factor_auth", scope: "layouts.decidim.user_profile") } %>
+
+  <div class="grid grid-cols-1 gap-y-6 pt-0">
+    <!-- Header Section -->
+    <div>
+      <h2 class="text-2xl font-bold mb-4"><%= t("decidim.volunteering.multi_factor_auth.title") %></h2>
+      <p class="text-gray-700 mb-4">
+        <%= t("decidim.volunteering.multi_factor_auth.description") %>
+      </p>
+    </div>
+
+    <div>
+      <!-- Current Status - More Visible -->
+      <div class="mb-8 p-6 rounded-lg border-2 <%= @multi_factor_enabled ? 'bg-success-50 border-success-800' : 'bg-neutral-5 border-neutral-600' %>">
+        <div class="flex items-center gap-3">
+          <div class="flex-shrink-0">
+            <% if @multi_factor_enabled %>
+              <svg class="w-8 h-8 text-success-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            <% else %>
+              <svg class="w-8 h-8 text-neutral-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            <% end %>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold mb-1"><%= t("decidim.volunteering.multi_factor_auth.status_title") %></h3>
+            <p class="text-base font-medium">
+              <% if @multi_factor_enabled %>
+                <span class="text-success-800"><%= t("decidim.volunteering.multi_factor_auth.status_enabled") %></span>
+              <% else %>
+                <span class="text-neutral-800"><%= t("decidim.volunteering.multi_factor_auth.status_disabled") %></span>
+              <% end %>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Status -->
+      <% if @mfa_locked %>
+        <div class="callout alert mb-6">
+          <h5><%= t("decidim.volunteering.multi_factor_auth.locked_title") %></h5>
+          <p>
+            <%= t("decidim.volunteering.multi_factor_auth.locked_message", minutes: (@lockout_time_remaining / 60.0).ceil) %>
+          </p>
+        </div>
+      <% end %>
+
+      <!-- 2FA Forms Section -->
+      <% if !@multi_factor_enabled %>
+        <!-- Enable 2FA Form -->
+        <div class="mt-6">
+          <% if @code_sent %>
+            <!-- Code Verification Step -->
+            <div class="flex flex-col p-6 lg:border lg:border-neutral-100 rounded-md gap-4">
+                <p class="text-sm mb-4">
+                  <%= t("decidim.volunteering.multi_factor_auth.code_sent_message", email: current_user.email) %>
+                </p>
+
+                <%= form_with url: decidim_volunteering_multi_factor_auth.verify_enable_multi_factor_auth_path, method: :post, html: { class: "ow-form space-y-4" } do |f| %>
+                  <div>
+                    <label>
+                      <%= t("decidim.volunteering.multi_factor_auth.enter_code") %>
+                      <input
+                        type="text"
+                        name="mfa_code"
+                        id="mfa_code"
+                        maxlength="6"
+                        pattern="[0-9]{6}"
+                        class="ow-input w-full md:w-1/2"
+                        placeholder="000000"
+                        autocomplete="off"
+                        required
+                        />
+                    </label>
+                    <p class="text-xs text-gray-500 mt-1">
+                      <%= t("decidim.volunteering.multi_factor_auth.code_format_hint") %>
+                    </p>
+                  </div>
+
+                  <div class="flex gap-4">
+                    <%= f.submit t("decidim.volunteering.multi_factor_auth.verify_and_enable"), class: "ow-button ow-button-primary" %>
+                    <%= link_to t("decidim.volunteering.multi_factor_auth.cancel"), decidim_volunteering_multi_factor_auth.multi_factor_auth_path, class: "ow-button ow-button-outline ow-button-outline-primary" %>
+                  </div>
+                <% end %>
+
+                <%= form_with url: decidim_volunteering_multi_factor_auth.resend_code_multi_factor_auth_path, method: :post, html: { class: "mt-4" } do |f| %>
+                  <%= f.submit t("decidim.volunteering.multi_factor_auth.resend_code"), class: "text-sm ow-link", data: { disable_with: t("decidim.volunteering.multi_factor_auth.sending") } %>
+                <% end %>
+              </div>
+            <% else %>
+              <!-- Initial Enable Button -->
+              <p class="text-gray-600 mb-4">
+                <%= t("decidim.volunteering.multi_factor_auth.enable_instructions") %>
+              </p>
+
+              <%= form_with url: decidim_volunteering_multi_factor_auth.enable_multi_factor_auth_path, method: :post do |f| %>
+                <%= f.submit t("decidim.volunteering.multi_factor_auth.enable_button"), class: "ow-button ow-button-primary", disabled: @mfa_locked %>
+              <% end %>
+            <% end %>
+          </div>
+        <% else %>
+          <!-- Disable 2FA Form -->
+          <div class="mt-6">
+            <p class="text-gray-600 mb-4">
+              <%= t("decidim.volunteering.multi_factor_auth.disable_instructions") %>
+            </p>
+
+            <%= form_with url: decidim_volunteering_multi_factor_auth.disable_multi_factor_auth_path, method: :post, html: { class: "ow-form space-y-4" } do |f| %>
+              <div>
+                <label for="password">
+                  <%= t("decidim.volunteering.multi_factor_auth.enter_password") %><%= required_indicator %>
+                </label>
+                <input
+                  type="password"
+                  name="password"
+                  id="password"
+                  class="ow-input w-full"
+                  autocomplete="current-password"
+                  required
+                  />
+              </div>
+
+              <%= f.submit t("decidim.volunteering.multi_factor_auth.disable_button"),
+                          class: "ow-button ow-button-primary",
+                          data: { confirm: t("decidim.volunteering.multi_factor_auth.disable_confirmation") } %>
+            <% end %>
+          </div>
+        <% end %>
+    </div>
+
+    <!-- Information Box -->
+    <div class="disclaimer disclaimer--tertiary">
+      <h5 class="disclaimer__title"><%= t("decidim.volunteering.multi_factor_auth.info_title") %></h5>
+      <div class="disclaimer__content">
+        <ul class="space-y-2 pl-6 list-disc">
+          <li><%= t("decidim.volunteering.multi_factor_auth.info_1") %></li>
+          <li><%= t("decidim.volunteering.multi_factor_auth.info_2") %></li>
+          <li><%= t("decidim.volunteering.multi_factor_auth.info_3") %></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+<% end %>

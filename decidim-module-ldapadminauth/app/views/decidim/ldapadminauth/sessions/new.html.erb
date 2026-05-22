@@ -1,0 +1,25 @@
+<% add_decidim_page_title(t("devise.sessions.new.sign_in")) %>
+
+
+<main class="layout-1col cols-10">
+  <div class="user-registration ow-card mt-10 layout-1col cols-6">
+    <div class="flex justify-center text-center">
+      <h1 class="user-registration__title my-8"><%= t("decidim.components.ldapadminauth.title") %></h1>
+    </div>
+    <span class="login__info-separator"></span>
+    <%= decidim_form_for(@form, namespace: "session", url: ad_sign_in_path, html: { class: "register-form new_user" }) do |f| %>
+      <div class="form__wrapper">
+        <div class="field">
+          <%= f.text_field :login, label: t("decidim.components.ldapadminauth.form.login") %>
+        </div>
+        <div class="field">
+          <%= f.password_field :password, autocomplete: "off", label: t("decidim.components.ldapadminauth.form.password") %>
+        </div>
+        <button type="submit" class="ow-button ow-button-primary">
+          <%= t("decidim.components.ldapadminauth.form.singIn") %>
+        </button>
+      </div>
+    <% end %>
+  </div>
+</main>
+

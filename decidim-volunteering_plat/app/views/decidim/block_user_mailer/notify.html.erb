@@ -1,0 +1,6 @@
+<p class="email-greeting">
+  <%= t ".hello" %>
+</p>
+<p>
+  <%= raw t ".body", justification: content_tag(:q, h(@justification), class: "bolded-text") %>
+</p>

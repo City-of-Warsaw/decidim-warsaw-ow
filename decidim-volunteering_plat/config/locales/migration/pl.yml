@@ -1,0 +1,162 @@
+pl:
+  activemodel:
+    attributes:
+      organizer_migration:
+        first_name: Imię
+        last_name: Nazwisko
+        description: Opis
+        website: Strona internetowa
+        organizer_phone_number: Telefon koordynatora
+        tos_agreement: Akceptacja regulaminu
+        newsletter: Newsletter
+        email: E-mail
+        logo: Logo organizacji
+        video: Materiał wideo
+        contact_email: Kontaktowy e-mail
+        contact_phone: Kontaktowy telefon
+        contact_additional_info: Dodatkowe informacje kontaktowe
+        faq_about_us: O nas
+        faq_mission_values: Nasza misja i wartości
+        faq_volunteers_role: Rola wolontariuszy
+        faq_what_makes_us_unique: Co nas wyróżnia
+        faq_volunteers_support: Jak dbamy o wolontariuszy
+        is_branch: Typ organizacji
+        name: Nazwa organizacji
+        short_name: Skrócona nazwa
+        phone_number: Telefon organizacji
+        street_name: Ulica
+        building_no: Numer budynku
+        apartment_no: Numer lokalu
+        postal_code: Kod pocztowy
+        city: Miejscowość
+        nip: NIP
+        krs: KRS
+        regon: REGON
+        legal_form: Forma prawna
+        social_media: Media społecznościowe
+  decidim:
+    volunteering:
+      migration:
+        # General migration messages
+        alert: Twoje konto wymaga uzupełnienia danych. Proszę dokończyć proces migracji, aby kontynuować.
+        error: Wystąpił błąd podczas uzupełniania migracji. Sprawdź formularz i spróbuj ponownie.
+        success: Migracja konta została zakończona pomyślnie.
+        complete_migration: Zakończ migrację
+        institution_exists: Organizacja o podanym REGON już istnieje. Proszę uzupełnić formularz z innym REGON.
+        minor_pending_consent: Twoje konto zostało utworzone pomyślnie. Ponieważ konto należy do osoby niepełnoletniej, Twój opiekun musi potwierdzić Twoje konto przed pierwszym logowaniem. Sprawdź email wysłany do Twojego opiekuna.
+        
+        # TOS section
+        tos_section: Regulamin i zgody
+        
+        # Volunteer migration specific
+        volunteer_migration:
+          show:
+            title: Migracja konta wolontariusza
+        
+        volunteers:
+          title: Migracja konta wolontariusza
+          description: Aby kontynuować korzystanie z platformy, musisz uzupełnić kilka informacji o swoim koncie.
+          submit: Zakończ migrację
+          
+        # Organizer migration specific  
+        organizer_migration:
+          show:
+            title: Migracja konta organizatora
+            
+        organizers:
+          title: Migracja konta organizatora
+          description: Aby kontynuować korzystanie z platformy, musisz uzupełnić informacje o swojej organizacji. Ten proces potrwa tylko kilka minut.
+          institution_details: Dane organizacji
+          institution_address: Adres organizacji
+          institution_identifiers: Identyfikatory organizacji
+          institution_identifiers_help: Podaj co najmniej jeden z identyfikatorów (REGON, KRS lub NIP)
+          submit: Zakończ migrację
+          
+        # Migration form labels and placeholders
+        labels:
+          organization_type: "Typ organizacji"
+          main_office: "Główna siedziba organizacji"
+          branch_office: "Placówka organizacji"
+          organization_description: "Opis organizacji"
+          institution_name: "Nazwa organizacji"
+          institution_short_name: "Skrócona nazwa"
+          institution_short_name_branch: "Nazwa placówki"
+          institution_legal_form: "Forma prawna"
+          institution_address_street_name: "Ulica"
+          institution_address_building_no: "Numer budynku"
+          institution_address_apartment_no: "Numer lokalu"
+          institution_address_postal_code: "Kod pocztowy"
+          institution_address_city: "Miejscowość"
+          institution_district: "Dzielnica"
+          institution_website: "Strona internetowa"
+          institution_scope_of_operations: "Opis działalności"
+          regon: "REGON"
+          nip: "NIP"
+          krs: "KRS"
+          get_gus_data: "Zweryfikuj dane z GUS"
+          full_name: "Pełna nazwa"
+          address: "Adres"
+          street_name: "Ulica"
+          building_number: "Numer budynku"
+          building_no: "Numer budynku"
+          apartment_number: "Numer lokalu"
+          apartment_no: "Numer lokalu"
+          postal_code: "Kod pocztowy"
+          city: "Miejscowość"
+          website: "Strona internetowa"
+          institution_details: "Dane organizacji"
+          address_branch: "Adres placówki"
+          legal_form: "Forma prawna"
+          short_name_branch: "Nazwa placówki"
+          contact_details: "Dane kontaktowe"
+          organization_card_data: "Dane do wizytówki"
+          email: "E-mail"
+          phone: "Telefon"
+          video_url: "Link do filmu"
+          logo: "Logo organizacji"
+          contact_email: "Kontaktowy e-mail organizacji"
+          contact_phone: "Kontaktowy telefon organizacji"
+          contact_additional_info: "Dodatkowe informacje kontaktowe organizacji"
+          social_media: "Media społecznościowe"
+          social_media_label: "Nazwa platformy"
+          social_media_url: "Link do profilu"
+          add_social_media: "＋ Dodaj"
+          remove_social_media: "Usuń"
+          
+        placeholders:
+          organization_description: "Opisz obszar działania organizacji"
+          institution_name: "Wprowadź pełną nazwę organizacji"
+          institution_short_name: "Wprowadź skróconą nazwę"
+          institution_short_name_branch: "Wprowadź nazwę placówki"
+          institution_legal_form: "Podaj formę prawną"
+          institution_address_street_name: "Wprowadź nazwę ulicy"
+          institution_address_building_no: "Wprowadź numer budynku"
+          institution_address_apartment_no: "Wprowadź numer lokalu"
+          institution_address_postal_code: "Wprowadź kod pocztowy"
+          institution_address_city: "Wprowadź miejscowość"
+          institution_website: "Wprowadź adres strony internetowej organizacji"
+          institution_scope_of_operations: "Opisz obszar działania organizacji"
+          regon: "Wprowadź numer REGON"
+          nip: "Wprowadź 11 cyfrowy numer NIP"
+          krs: "Wprowadź numer KRS"
+          name: "Wprowadź pełną nazwę organizacji"
+          description: "Opisz obszar działania organizacji"
+          street_name: "Wprowadź nazwę ulicy"
+          postal_code: "Wprowadź kod pocztowy"
+          number: "Numer"
+          city: "Wprowadź miasto"
+          website: "Wprowadź adres strony internetowej"
+          short_name_branch: "Wprowadź nazwę placówki"
+          email: "Wprowadź adres e-mail organizacji"
+          phone: "Wprowadź numer telefonu organizacji"
+          video_url: "Wprowadź link do filmu prezentującego organizację"
+          logo: "Wybierz logo organizacji"
+          contact_email: "Wprowadź kontaktowy adres e-mail"
+          contact_phone: "Wprowadź kontaktowy numer telefonu"
+          contact_additional_info: "Wprowadź dodatkowe informacje kontaktowe"
+          social_media_label: "Wprowadź nazwę platformy"
+          social_media_url: "Wprowadź adres URL do profilu"
+          legal_form: "Podaj formę prawną"
+          
+        # Error messages
+        institution_identifier_required: "Wymagany jest co najmniej jeden identyfikator organizacji (REGON, KRS lub NIP)"

@@ -1,0 +1,28 @@
+<div class="form__wrapper">
+  <div class="card pt-4">
+    <div class="row column">
+      <%= form.translated :text_field, :title, autofocus: true, required: true %>
+    </div>
+    <div class="row column slug">
+      <%= form.text_field :slug, required: true, help_text: t(".slug_help_html") %>
+    </div>
+    <div class="row column">
+      <%= form.translated :text_area, :lead, maxlength: 200, required: true %>
+    </div>
+    <div class="row column">
+      <%= form.translated :editor, :body, required: true %>
+    </div>
+    <div class="row column clear-both">
+      <%= form.upload :featured_image,
+                      button_class: "button button__sm button__transparent-secondary", required: true,
+                      help_i18n_scope: "decidim.volunteering.news.admin.news.form.file_help.image"%>
+    </div>
+    <div class="row column">
+      <%= form.datetime_field :visibility_start_date %>
+    </div>
+    <div class="row column">
+      <%= form.datetime_field :visibility_end_date %>
+    </div>
+  </div>
+  <%= render partial: "decidim/shared/admin/forms/metadata_form", locals: { form:, resource: news } %>
+</div>

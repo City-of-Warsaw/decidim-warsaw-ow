@@ -1,0 +1,31 @@
+<% add_decidim_page_title(t("knowledge_items_deleted", scope: "decidim.admin..knowledge.titles")) %>
+<div class="item_show__header">
+  <h1 class="item_show__header-title min-h-8">
+    <%= t "knowledge.manage_trash.title", scope: "decidim.admin" %>
+  </h1>
+  <div class="flex gap-4 flex-wrap flex-shrink-0">
+    <%= render partial: "decidim/cms/navigations/admin/knowledge/bulk_actions/delete",
+               locals: {
+                 knowledge_items: trashable_deleted_collection,
+                 delete_path: bulk_delete_path,
+                 delete_method: :delete
+               } %>
+    <%= render partial: "decidim/cms/navigations/admin/knowledge/bulk_actions/restore",
+               locals: {
+                 knowledge_items: trashable_deleted_collection
+               } %>
+  </div>
+</div>
+<div class="table-scroll">
+  <table class="table-ow news-list">
+    <%= render partial: "knowledge_thead" %>
+    <tbody>
+    <%= render partial: "decidim/cms/navigations/admin/knowledge/knowledge_row",
+               collection: trashable_deleted_collection,
+               as: :knowledge,
+               locals: { view: :deleted } %>
+    </tbody>
+  </table>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_news_trash_admin" %>

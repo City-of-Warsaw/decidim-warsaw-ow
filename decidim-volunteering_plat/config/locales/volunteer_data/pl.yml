@@ -1,0 +1,69 @@
+---
+pl:
+  decidim:
+    admin:
+      volunteers_data:
+        title: Dane wolontariuszy
+    volunteering:
+      admin:
+        volunteers_data:
+          index:
+            title: Dane wolontariuszy
+            helper_text: Tutaj możesz przeglądać rejestr udostępnionych danych wolontariuszy oraz je eksportować
+            search:
+              label: Wyszukaj wolontariusza
+              placeholder: Szukaj po ID użytkownika, imieniu, nazwisku lub emailu
+              submit: Szukaj
+              clear: Wyczyść
+            table:
+              user_id: ID użytkownika
+              first_name: Imię
+              last_name: Nazwisko
+              email: Adres email
+              created_at: Data utworzenia konta
+              actions: Akcje
+              open_register: Otwórz rejestr
+            export_all_csv: Eksportuj wszystkich (CSV)
+            export_all_excel: Eksportuj wszystkich (Excel)
+            export_all_pdf: Eksportuj wszystkich (PDF)
+            no_volunteers: Nie znaleziono wolontariuszy
+          show:
+            title: "Dane wolontariusza - %{name}"
+            back: Powrót do listy
+            export_data: Eksportuj dane
+            export_csv: Eksportuj CSV
+            export_excel: Eksportuj Excel
+            export_pdf: Eksportuj PDF
+            volunteer_info: Informacje o wolontariuszu
+            user_id: ID użytkownika
+            name: Imię i nazwisko
+            email: Adres email
+            account_created_at: Data utworzenia konta
+            applications_title: Lista wolontariatów z udostępnionymi danymi
+            table:
+              data_shared_at: Data i godzina udostępnienia danych
+              offer_name: Nazwa wolontariatu
+              organizer_name: Nazwa organizatora
+              organizer_id: ID organizatora
+              shared_data_scope: Zakres udostępnionych danych
+            no_applications: Brak udostępnionych danych dla tego wolontariusza
+            export_modal:
+              title: Eksportuj dane wolontariusza
+              description: Wybierz format eksportu danych.
+              format_label: Format eksportu
+              csv: Plik CSV
+              excel: Plik Excel (XLSX)
+              pdf: Dokument PDF
+              cancel: Anuluj
+              export: Eksportuj
+          export:
+            headers:
+              volunteer_id: ID wolontariusza
+              volunteer_name: Imię i nazwisko wolontariusza
+              volunteer_email: Adres e-mail wolontariusza
+              organizer_id: ID organizatora wolontariatu
+              organizer_name: Nazwa organizatora wolontariatu
+              offer_name: Nazwa wolontariatu
+              data_shared_at: Data i godzina udostępnienia danych
+              shared_data_scope: Zakres udostępnionych danych
+            shared_data_scope_text: "Imię, nazwisko, PESEL (lub inny numer identyfikacyjny), Data urodzenia, Numer telefonu, Adres email, Adres zamieszkania"

@@ -1,0 +1,53 @@
+---
+pl:
+    layouts:
+        decidim:
+            data_consent:
+              details:
+                columns:
+                  description: Opis
+                  name: Nazwa
+                  service: Usługa
+                  type: Typ
+                items:
+                  _session_id:
+                    description: Dzięki niemu strona „pamięta” użytkownika, gdy przechodzi między różnymi podstronami.
+                    service: Ta strona internetowa
+                  decidim-consent:
+                    description: Zapisze informacje o tym, jakie pliki cookies zaakceptowałeś(aś) na tej stronie.
+                    service: Ta strona internetowa
+                  pwaInstallPromptSeen:
+                    description: Zapamięta, czy widziałeś(aś) już komunikat o instalacji aplikacji PWA (Progressive Web App). Dzięki temu nie pojawi się on ponownie.
+                    service: Ta strona internetowa
+                types:
+                  cookie: Plik cookie
+                  local_storage: Pamięć lokalna
+              dialog:
+                accept_all: Zaakceptuj wszystkie
+                accept_only_essential: Akceptuj tylko niezbędne
+                description: Na tej stronie korzystamy z plików cookies. Dzięki nim strona działa poprawnie i jest wygodniejsza w obsłudze. Szczegóły o używanych przez nas plikach cookies oraz zasadach przetwarzania danych osobowych znajdziesz w <a class="ow-link" href="/pages/polityka-prywatnosci" title="Polityka prywatności">Polityce prywatności</a>.
+                settings: Ustawienia
+                title: Informacje o plikach cookies
+              modal:
+                accept_all: Zaakceptuj wszystkie
+                accept_only_essential: Akceptuj tylko niezbędne
+                analytics:
+                  description: Dzięki tym plikom cookies wiemy, ile osób odwiedza stronę i z jakich funkcji korzysta. Te informacje są zbierane anonimowo i pomagają nam ulepszać stronę (np. przy użyciu narzędzia Matomo).
+                  title: Analityczne
+                description: Na tej stronie używamy plików cookies. Dzięki nim strona działa poprawnie i jest bezpieczna. Cookies pomagają też zapamiętać Twoje ustawienia i sprawiają, że korzystanie ze strony jest wygodniejsze. Nie zbieramy cookies do celów marketingowych.<br /><br />W każdej chwili możesz zmienić swoje zgody na używanie plików cookies.
+                essential:
+                  description: Dzięki tym plikom cookies strona działa poprawnie i jest bezpieczna. Bez nich nie da się korzystać z podstawowych funkcji, np. logowania. Te cookies zapisują się automatycznie i nie można ich wyłączyć.
+                  title: Niezbędne
+                marketing:
+                  description: Te pliki cookies pochodzą z innych serwisów, np. YouTube. Dzięki nim możesz oglądać ich treści na naszej stronie.<br /><br />Te cookies zapamiętają Twoje ustawienia i aktywność w serwisach zewnętrznych. Jeśli je włączysz, zgadzasz się na zasady polityki prywatności danego serwisu zewnętrznego.
+                  title: Zewnętrzne
+                preferences:
+                  description: Te pliki cookies zapamiętają Twoje wcześniejsze ustawienia na stronie. Dzięki temu przy kolejnej wizycie nie musisz ustawiać wszystkiego od nowa.
+                  title: Funkcjonalne
+                save_settings: Zapisz ustawienia
+                title: Ustawienia cookies
+                toggle: Przełącz %{consent_category}
+              warning:
+                all_categories: wszystkie ciasteczka
+                change_settings: Zmień ustawienia ciasteczek
+                consent_required: Musisz włączyć %{categories}, aby zobaczyć tę zawartość.

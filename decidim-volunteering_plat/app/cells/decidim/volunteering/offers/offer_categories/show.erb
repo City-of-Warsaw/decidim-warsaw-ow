@@ -1,0 +1,7 @@
+<ul id="<%= component_id %>" class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4 lg:gap-2 <%= "hidden" if hidden? %>" data-type="<%= offer_type %>">
+  <% categories.each do |category| %>
+    <li class="grid grid-cols-1">
+      <%= cell "decidim/volunteering/offers/offer_category", category, { type: offer_type } %>
+    </li>
+  <% end %>
+</ul>

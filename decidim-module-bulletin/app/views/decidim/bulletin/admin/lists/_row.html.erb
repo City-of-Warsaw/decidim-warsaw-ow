@@ -1,0 +1,18 @@
+<tr>
+  <td><%= item.name %></td>
+  <td><%= t(item.is_system) %></td>
+  <td><%= item.email_server.name %></td>
+  <td><%= item.active_subscriptions_count %></td>
+  <td class="table-list__actions">
+    <%= icon_link_to "user-line", bulletin_list_subscriptions_path(item), t("show_subscriptions_action", scope: "decidim.admin.bulletin.lists.index"), class: "action-icon--new" %>
+    <%= icon_link_to "pencil-line", edit_bulletin_list_path(item), t("actions.edit", scope: "decidim.admin"), class: "action-icon--new" %>
+    <% unless item.is_system? %>
+      <%= icon_link_to "delete-bin-line", bulletin_list_path(item),
+                       t("actions.destroy", scope: "decidim.admin"),
+                       method: :delete,
+                       data: { confirm: t("delete_list_confirmation.message", scope: "decidim.admin.bulletin.lists.index"), confirm_dialog_title: t("delete_list_confirmation.title", scope: "decidim.admin.bulletin.lists.index") },
+                       class: "action-icon--remove"
+      %>
+    <% end %>
+  </td>
+</tr>

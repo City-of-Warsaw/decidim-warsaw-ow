@@ -1,0 +1,147 @@
+---
+pl:
+  activemodel:
+    attributes:
+      file:
+        alt: Opis alternatywny obrazka
+        author: Autor
+        copyright: Prawa autorskie
+        decidim_repository_folder_id: Folder
+        description: Opis
+        file: Plik
+        title: Nazwa
+      folder:
+        title: Nazwa
+  activerecord:
+    errors:
+      messages:
+        empty_file: Plik jest pusty
+        invalid_file_content_type: "Dozwolone typy plików: %{valid_content_types}"
+        invalid_file_extension: "Dozwolone rozszerzenia: %{valid_extensions}"
+  decidim:
+    admin:
+      actions:
+        add_file: Dodaj plik
+        add_folder: Dodaj folder
+        add_multiple_files: Dodaj wiele plików
+      filters:
+        search_placeholder:
+          title_or_description_cont: Wyszukaj plik po nazwie lub opisie
+      menu:
+        repository:
+          files: Pliki
+          folders: Foldery
+          repository: Repozytorium
+      models:
+        repository:
+          file:
+            fields:
+              actions: Akcje
+              creator: Dodany przez
+              created_at: Data dodania
+              file_name: Oryginalna nazwa pliku
+              folder: Folder
+              title: Systemowa nazwa pliku
+          folder:
+            fields:
+              actions: Akcje
+              creator: Dodany przez
+              created_at: Data dodania
+              files_count: Liczba plików
+              title: Nazwa
+      repository:
+        files:
+          actions:
+            bulk_remove:
+              confirm_message: Czy na pewno chcesz usunąć zaznaczone pliki?
+            copy_link:
+              copied: Skopiowano link do pliku
+              copy_message: Link do pliku został skopiowany do schowka
+              copy_link: Skopiuj link do pliku
+            remove:
+              confirm_message: Czy na pewno chcesz usunąć plik?
+          create:
+            error: Wystąpił błąd podczas dodawania pliku do repozytorium
+            success: Plik został dodany do repozytorium
+          destroy:
+            error: Wystąpił błąd podczas usuwania pliku z repozytorium
+            success: Plik został usunięty z repozytorium
+          edit:
+            image_edit_disclaimer: "<b>Uwaga:</b> Nadpisanie pliku spowoduje, że zniknie on z artykułów, w których był wcześniej użyty. Jeśli plik jest wykorzystywany – zapisz edycję jako nowy, aby uniknąć utraty zawartości."
+            save_as_copy: Zapisz jako kopię
+            title: Edytuj plik
+            update: Zaktualizuj plik
+          index:
+            check_all: Zaznacz wszystko
+            delete_files: Usuń pliki
+            no_files: Brak plików w repozytorium
+            no_files_in_folder: Brak plików w katalogu
+            public_file_info: "<b>Uwaga</b>: linki do plików skopiowane w tym widoku są publiczne. Każda osoba, która go otrzyma, będzie mogła otworzyć plik bez logowania. Nie udostępniaj go, jeśli plik nie jest przeznaczony do publikacji."
+          new:
+            create: Utwórz plik
+            title: Dodaj plik
+          update:
+            error: Wystąpił błąd podczas aktualizacji pliku
+            success: Plik został zaktualizowany
+        folders:
+          actions:
+            remove:
+              confirm_message: Czy na pewno chcesz usunąć folder oraz znajdujące się w nim pliki?
+          create:
+            error: Wystąpił błąd podczas tworzenia folderu
+            success: Folder został utworzony
+          destroy:
+            error: Wystąpił błąd podczas usuwania folderu
+            success: Folder został usunięty
+          edit:
+            title: Edytuj folder
+            update: Zaktualizuj folder
+          index:
+            no_files: Brak folderów
+          new:
+            create: Utwórz folder
+            title: Nowy folder
+          update:
+            error: Wystąpił błąd podczas aktualizacji folderu
+            success: Folder został zaktualizowany
+        multiple_files:
+          create:
+            error: Wystąpił błąd podczas dodawania plików do repozytorium
+            success: Pliki zostały dodane do repozytorium
+          form:
+            add_files: Dodaj pliki
+            attach_files: Załącz pliki
+            attach_files_disclaimer: Kliknij w przycisk "Załącz pliki", aby dodać wiele plików do repozytorium
+            files_help:
+              files_limit: "Możliwe jest dodanie maksymalnie %{files_limit} plików jednocześnie."
+              max_file_size: "Jeden plik nie może ważyć więcej niż %{max_file_size} MB."
+          new:
+            create: Dodaj pliki
+            title: Dodaj wiele plików
+      titles:
+        repository:
+          add_file: Dodaj plik
+          add_folder: Dodaj folder
+          add_multiple_files: Dodaj wiele plików
+          edit_file: Edytuj plik
+          edit_folder: Edytuj folder
+          files: Repozytorium plików
+    log:
+      value_types:
+        folder_presenter:
+          not_found: 'Folder nie został znaleziony w bazie danych (ID: %{id})'
+    repository:
+      admin:
+        admin_log:
+          file:
+            create: "Plik %{resource_name} został dodany do repozytorium przez %{user_name}."
+            update: "Plik %{resource_name} został zaktualizowany w repozytorium przez %{user_name}."
+            delete: "Plik %{resource_name} został usunięty z repozytorium przez %{user_name}."
+          folder:
+            create: "Folder %{resource_name} został utworzony w repozytorium przez %{user_name}."
+            update: "Folder %{resource_name} został zaktualizowany w repozytorium przez %{user_name}."
+            delete: "Folder %{resource_name} został usunięty z repozytorium przez %{user_name}."
+  views:
+    pagination:
+      last: Ostatnia >>
+      first: << Pierwsza

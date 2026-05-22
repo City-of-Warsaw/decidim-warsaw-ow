@@ -1,0 +1,36 @@
+<% add_decidim_page_title(t("title", scope: "decidim.admin.volunteering.offers.task_teams.new")) %>
+
+<div class="reset-item-show-wrapper">
+  <div class="ow-layout">
+    <div class="ow-layout__content mx-auto">
+      <h1 class="h3 mb-8">
+        <%= t("title", scope: "decidim.admin.volunteering.offers.task_teams.new") %>
+      </h1>
+
+      <% if task_teams_limit_reached? %>
+        <div class="disclaimer disclaimer--warning mb-6">
+          <%= t("max_task_teams_reached", scope: "decidim.admin.volunteering.offers.task_teams", max: Decidim::Volunteering::Offers::VolunteerLimits::MAX_TASK_TEAMS_PER_OFFER) %>
+        </div>
+      <% end %>
+
+      <div class="card">
+        <%= decidim_form_for(@form, html: { id: "offer-task-team-form", class: "form form-defaults ow-form" }) do |f| %>
+            <div class="form__wrapper">
+              <%= render partial: "form", object: f %>
+              <% if task_teams_limit_reached? %>
+                <button disabled class="ow-button ow-button-primary self-end opacity-50 cursor-not-allowed">
+                  <%= t("save_team", scope: "decidim.admin.volunteering.offers.task_teams.new") %>
+                </button>
+              <% else %>
+                <div class="form-actions flex justify-end">
+                  <%= f.submit t("save_team", scope: "decidim.admin.volunteering.offers.task_teams.new"), class: "ow-button ow-button-primary" %>
+                </div>
+              <% end %>
+            </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_admin_offer_task_team_form" %>

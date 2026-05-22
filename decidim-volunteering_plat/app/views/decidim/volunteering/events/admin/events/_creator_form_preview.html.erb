@@ -1,0 +1,62 @@
+<%= decidim_modal id: "questionnaire-form-creator-preview-modal", class: "modal questionnaire-form-creator-preview-modal flex flex-col" do %>
+  <div>
+    <p id="dialog-title-questionnaire-form-creator-preview" class="text-primary-800 mb-6 text-lg font-medium">
+      <%= t("basic_informations", scope: "decidim.volunteering.offers.registration_form") %>
+    </p>
+    <fieldset id="fixed-fields" disabled>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("first_name", scope: "decidim.volunteering.events.admin.events.registration_form") %>
+        </p>
+        <%= text_field_tag :first_name, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("last_name", scope: "decidim.volunteering.events.admin.events.registration_form") %>
+        </p>
+        <%= text_field_tag :last_name, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4" data-visible-for="<%= Decidim::VolunteeringPlat.role("organizer") %>">
+        <p class="font-medium">
+          <%= t("organization_name", scope: "decidim.volunteering.events.admin.events.registration_form") %>
+        </p>
+        <%= text_field_tag :organization_name, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4" data-visible-for="<%= Decidim::VolunteeringPlat.role("volunteer") %>">
+        <p class="font-medium">
+          <%= t("age", scope: "decidim.volunteering.events.admin.events.registration_form") %>
+        </p>
+        <%= text_field_tag :age, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4" data-visible-for="<%= Decidim::VolunteeringPlat.role("organizer") %>">
+        <p class="font-medium">
+          <%= t("phone_number", scope: "decidim.volunteering.events.admin.events.registration_form") %>
+        </p>
+        <%= text_field_tag :phone_number, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("email", scope: "decidim.volunteering.events.admin.events.registration_form") %>
+        </p>
+        <%= text_field_tag :email, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+      <div class="question form-group grid mb-4">
+        <p class="font-medium">
+          <%= t("special_facilities", scope: "decidim.volunteering.events.admin.events.registration_form") %>
+        </p>
+        <%= text_field_tag :special_facilities, nil, class: "border border-neutral-400 bg-[#F9F9FA] rounded text-[#6A6B75] px-4 py-2 mt-2" %>
+      </div>
+    </fieldset>
+    <div>
+      <p class="text-primary-800 mb-6 text-lg font-medium">
+        <%= t("organizational_informations", scope: "decidim.volunteering.offers.registration_form") %>
+      </p>
+      <fieldset id="form-creator-fields" disabled></fieldset>
+    </div>
+    <div class="flex justify-center">
+      <button id="questionnaire-preview-modal-close-btn" class="rounded px-6 py-3 font-medium leading-snug outline-2 outline-offset-2 outline-primary-800 bg-primary-800 text-white hover:bg-primary-400 focus:outline-primary-600">
+        <%= t("close") %>
+      </button>
+    </div>
+  </div>
+<% end %>

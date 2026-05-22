@@ -1,0 +1,28 @@
+<div class="card-section">
+  <div class="row column">
+    <%= field_set_tag form.label(:registration_method, t("event.registration_method", scope: "activemodel.attributes") + required_indicator, for: nil),
+                      { id: "registration-method-radio-group", class: "ow-radio-group" } do %>
+      <div class="flex flex-col">
+        <div class="form-error" data-form-error-on="required" data-form-error-for="event_registration_method_decidim_form"><%= t("errors.required") %></div>
+        <%= form.collection_radio_buttons :registration_method,
+                                          Decidim::Volunteering::Event.registration_methods,
+                                          :first,
+                                          ->(method) { t("decidim.volunteering.events.registration_method.#{method.first}") },
+                                          {},
+                                          { disabled: disable_field(event, params) } do |builder|
+          builder.label(class: "form__wrapper-radio-label") { builder.radio_button(required: true) + builder.text }
+        end %>
+      </div>
+    <% end %>
+  </div>
+  <div class="row column hidden" data-registration-method="email,external">
+    <%= form.label :registration_email, nil, class: "hidden", data: { registration_method: "email" } do %>
+      <%= t("registration_email", scope: "decidim.volunteering.events.admin.event.form") %><%= required_indicator %>
+      <%= form.text_field :registration_email, label: false, required: true, disabled: disable_field(event, params), pattern: "email" %>
+    <% end %>
+    <%= form.label :registration_url, nil, class: "hidden", data: { registration_method: "external" } do %>
+      <%= t("registration_url", scope: "decidim.volunteering.events.admin.event.form") %><%= required_indicator %>
+      <%= form.text_field :registration_url, label: false, required: true, disabled: disable_field(event, params), pattern: "url" %>
+    <% end %>
+  </div>
+</div>

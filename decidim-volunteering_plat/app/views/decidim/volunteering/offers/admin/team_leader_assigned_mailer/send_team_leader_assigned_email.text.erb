@@ -1,0 +1,7 @@
+<%= t("decidim.volunteering.offers.mailer.team_leader_assigned.greeting") %>
+
+<%= t("decidim.volunteering.offers.mailer.team_leader_assigned.intro") %>
+
+<%= link_to @offer_title, decidim_volunteering_accounts.details_individual_user_applications_url(application_id: @application.id, host: @organization.host) %>
+
+<%= t("decidim.volunteering.offers.mailer.team_leader_assigned.congrats") %>

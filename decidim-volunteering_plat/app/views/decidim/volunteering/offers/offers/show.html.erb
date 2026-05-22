@@ -1,0 +1,33 @@
+<% add_decidim_meta_tags(
+     title: translated_attribute(@offer.title),
+     description: translated_attribute(@offer.description),
+     resource: @offer,
+     url: offer_url(@offer)
+) %>
+
+<script type="application/ld+json">
+  <%= raw schema_json %>
+</script>
+<main>
+  <article class="py-12">
+    <div class="container">
+      <div class="offer">
+        <div class="grid grid-cols-1 gap-2 xl:gap-6 self-start">
+          <%= cell "decidim/volunteering/offers/offer_base_info", @offer %>
+          <%= cell "decidim/volunteering/offers/offer_details", @offer %>
+          <%= cell "decidim/volunteering/offers/tasks", @offer %>
+          <%= cell "decidim/volunteering/offers/requirements", @offer %>
+          <%= cell "decidim/volunteering/offers/benefits", @offer %>
+          <%= cell "decidim/volunteering/offers/contact", @offer %>
+          <%= cell "decidim/volunteering/shared/files", @offer %>
+          <%= cell "decidim/volunteering/shared/gallery", @offer %>
+        </div>
+        <div class="grid grid-cols-1 gap-10 content-start">
+          <%= cell "decidim/volunteering/offers/recommended_offers", @offer %>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<%= append_javascript_pack_tag "decidim_volunteering_offer" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_offer" %>

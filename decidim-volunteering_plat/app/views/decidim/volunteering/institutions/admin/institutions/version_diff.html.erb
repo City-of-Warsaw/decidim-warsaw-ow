@@ -1,0 +1,320 @@
+<% provide(:title, t("decidim.volunteering.admin.version_diff.title")) %>
+<% append_stylesheet_pack_tag "decidim_volunteering_admin_institution_details" %>
+
+<style>
+    .version-diff-table {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    .version-diff-field-cell {
+        width: 25%;
+        font-weight: 600;
+        vertical-align: top;
+        padding: 12px !important;
+    }
+
+    .version-diff-previous-cell, .version-diff-current-cell {
+        width: 37.5%;
+        vertical-align: top;
+        padding: 12px !important;
+    }
+
+    .diff-value {
+        max-height: 200px;
+        overflow-y: auto;
+        line-height: 1.4;
+    }
+
+    .diff-value hr {
+        margin: 8px 0;
+        border-color: #e1e5e9;
+    }
+
+    .multilingual-content strong {
+        color: #0e4c92;
+    }
+
+    .logo-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .logo-info .icon {
+        font-size: 16px;
+    }
+
+    .logo-info .icon-image {
+        color: #28a745;
+    }
+
+    .logo-preview img {
+        display: block;
+        width: auto;
+        height: auto;
+    }
+
+    .logo-placeholder {
+        background-color: #f8f9fa !important;
+        border: 1px solid #dee2e6 !important;
+    }
+
+    .logo-info .icon-image-slash {
+        color: #6c757d;
+    }
+
+    .logo-info .text-primary {
+        color: #0e4c92;
+    }
+
+    .logo-info .text-success {
+        color: #28a745;
+    }
+
+    .logo-info.text-muted {
+        color: #6c757d;
+    }
+</style>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("decidim.volunteering.admin.version_diff.title") %>
+    <span class="text-muted ml-2"><%= @institution.display_name %></span>
+  </h1>
+  <div class="item_show__header-actions">
+    <%= link_to t("decidim.volunteering.admin.actions.back_to_institution"),
+                decidim_admin_volunteering_institutions.institution_path(@institution.main_institution),
+                class: "ow-button ow-button-primary text-sm" %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-section">
+    <% if @version_diff&.any? %>
+      <div class="row">
+        <div class="columns large-12">
+          <div class="callout info">
+            <p><%= t("decidim.volunteering.admin.version_diff.description") %></p>
+            <% if @previous_version %>
+              <p class="text-sm text-muted mt-2">
+                <strong><%= t("decidim.volunteering.admin.version_diff.previous_version_date") %>:</strong>
+                <%= l(@previous_version.created_at, format: "%d.%m.%Y") %>
+              </p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="columns large-12">
+          <div class="table-scroll">
+            <table class="table table-striped version-diff-table">
+              <thead>
+              <tr>
+                <th class="version-diff-field-header"><%= t("decidim.volunteering.admin.version_diff.field") %></th>
+                <th class="version-diff-previous-header"><%= t("decidim.volunteering.admin.version_diff.previous_value") %></th>
+                <th class="version-diff-current-header"><%= t("decidim.volunteering.admin.version_diff.current_value") %></th>
+              </tr>
+              </thead>
+              <tbody>
+              <% @version_diff.each do |field, values| %>
+                <tr class="version-diff-row">
+                  <td class="version-diff-field-cell">
+                    <div class="font-medium text-gray-900">
+                      <%= institution_field_label(field) %>
+                    </div>
+                  </td>
+                  <td class="version-diff-previous-cell">
+                    <div class="diff-value diff-value-previous">
+                      <%= format_version_value(field, values[:previous], :previous) %>
+                    </div>
+                  </td>
+                  <td class="version-diff-current-cell">
+                    <div class="diff-value diff-value-current">
+                      <%= format_version_value(field, values[:current], :current) %>
+                    </div>
+                  </td>
+                </tr>
+              <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-6">
+        <div class="columns large-12">
+          <div class="text-center">
+            <% if @institution.status_requires_validation? %>
+              <%= link_to t("decidim.admin.institutions.actions.approve"),
+                          "#",
+                          class: "ow-button ow-button-primary mr-3",
+                          "data-dialog-open": "approve-modal" %>
+
+              <%= link_to t("decidim.admin.institutions.actions.request_changes"),
+                          "#",
+                          class: "ow-button ow-button-outline ow-button-outline-warning",
+                          "data-dialog-open": "request-changes-modal" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <div class="row">
+        <div class="columns large-12">
+          <div class="callout secondary text-center">
+            <p><%= t("decidim.volunteering.admin.version_diff.no_changes") %></p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<% if @institution.status_requires_validation? %>
+  <%= render "decidim/volunteering/institutions/admin/institutions/request_changes_modal", institution: @institution %>
+  <%= render "decidim/volunteering/institutions/admin/institutions/approve_modal", institution: @institution %>
+<% end %>
+
+<style>
+    .version-diff-table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    .version-diff-field-header {
+        width: 25%;
+        background-color: #f8f9fa;
+        font-weight: 600;
+        padding: 12px;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    .version-diff-previous-header {
+        width: 37.5%;
+        background-color: #fff5f5;
+        font-weight: 600;
+        padding: 12px;
+        border-bottom: 2px solid #f56565;
+        color: #c53030;
+    }
+
+    .version-diff-current-header {
+        width: 37.5%;
+        background-color: #f0fff4;
+        font-weight: 600;
+        padding: 12px;
+        border-bottom: 2px solid #48bb78;
+        color: #2f855a;
+    }
+
+    .version-diff-row:hover {
+        background-color: #f8f9fa;
+    }
+
+    .version-diff-field-cell {
+        vertical-align: top;
+        padding: 16px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #ffffff;
+    }
+
+    .version-diff-previous-cell {
+        vertical-align: top;
+        padding: 16px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #fffaf0;
+        border-left: 4px solid #f56565;
+    }
+
+    .version-diff-current-cell {
+        vertical-align: top;
+        padding: 16px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #f7fafc;
+        border-left: 4px solid #48bb78;
+    }
+
+    .diff-value {
+        padding: 12px;
+        border-radius: 6px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        max-width: 100%;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .diff-value-previous {
+        background-color: #fed7d7;
+        border: 1px solid #feb2b2;
+        color: #742a2a;
+    }
+
+    .diff-value-current {
+        background-color: #c6f6d5;
+        border: 1px solid #9ae6b4;
+        color: #22543d;
+    }
+
+    .diff-value:empty::after {
+        content: '(brak wartości)';
+        font-style: italic;
+        color: #a0aec0;
+    }
+
+    .item_show__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #e2e8f0;
+    }
+
+    .item_show__header-title {
+        font-size: 24px;
+        font-weight: 600;
+        margin: 0;
+        color: #2d3748;
+    }
+
+    .item_show__header-actions {
+        display: flex;
+        gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .version-diff-table {
+            font-size: 12px;
+        }
+
+        .version-diff-field-header,
+        .version-diff-previous-header,
+        .version-diff-current-header {
+            padding: 8px;
+        }
+
+        .version-diff-field-cell,
+        .version-diff-previous-cell,
+        .version-diff-current-cell {
+            padding: 12px 8px;
+        }
+
+        .diff-value {
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        .item_show__header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .item_show__header-title {
+            font-size: 20px;
+        }
+    }
+</style>

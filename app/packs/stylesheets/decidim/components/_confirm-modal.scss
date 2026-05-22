@@ -1,0 +1,15 @@
+.confirm-modal {
+    @apply max-w-[547px];
+
+    &__title {
+        @apply h5 mb-6 text-neutral-800 pr-6;
+    }
+
+    &__content {
+        @apply mt-6 mb-10 text-neutral-600 text-sm pr-6;
+    }
+
+    &__actions {
+        @apply flex justify-end gap-4 flex-wrap;
+    }
+}

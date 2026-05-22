@@ -1,0 +1,13 @@
+<div class="form__wrapper">
+    <div class="pt-4">
+
+        <div class="row column">
+            <%= f.text_field :name, 
+                label: t("name", scope: "decidim.admin.bulletin.templates.form")
+            %>
+        </div>
+        <div class="row column">
+            <%= f.hidden_field :html_content, label: t("name", scope: "decidim.admin.bulletin.templates.form")%>
+        </div>
+    </div>
+</div>

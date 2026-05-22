@@ -1,0 +1,15 @@
+.reset-item-show-wrapper {
+    @apply -m-8 bg-gray-5;
+}
+
+.ow-layout {
+    @apply py-11 px-6;
+
+    &__content {
+        @apply max-w-[1146px];
+    }
+
+    .card {
+        @apply p-6 bg-white rounded;
+    }
+}

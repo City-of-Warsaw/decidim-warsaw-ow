@@ -1,0 +1,95 @@
+---
+pl:
+    errors:
+        attributes:
+            base:
+                alternative_document_required: Należy podać numer paszportu lub numer karty pobytu
+            birth_date:
+                minimum_age: Wymagane jest ukończenie %{age} lat, aby móc utworzyć konto w serwisie
+            password:
+                password_not_match: Wprowadzone hasła różnią się
+            pesel:
+                birthdate_mismatch: Wprowadzony numer PESEL nie jest zgodny z podaną datą urodzenia
+                future_birth_date: Wprowadzony numer PESEL zawiera datę z przyszłości
+                invalid_pesel: Wprowadzony numer PESEL jest nieprawidłowy
+                invalid_pesel_birth_date: Zakodowana data w numerze PESEL jest nieprawidłowa
+                invalid_format: Podany numer jest niepoprawny
+            passport_number:
+                invalid_format: Podany numer jest niepoprawny
+            residence_card_number:
+                invalid_format: Podany numer jest niepoprawny
+            phone_number:
+                invalid_phone_number: "Wprowadzony numer telefonu jest nieprawidłowy. Wprowadź numer w formacie \"123456789\" lub \"+48123456789\""
+            postal_code:
+                invalid_postal_code: "Wprowadzony kod pocztowy jest nieprawidłowy. Wprowadź kod w formacie \"12-345\""
+        messages:
+            invalid_phone_number: "Wprowadzony numer telefonu jest nieprawidłowy. Wprowadź numer w formacie \"123456789\" lub \"+48123456789\""
+    decidim:
+        accounts:
+            last_organizer_message: "Jesteś ostatnią osobą pełniącą rolę koordynatora w tej organizacji. Usunięcie konta spowoduje usunięcie organizacji."
+            organizer_praise:
+                create:
+                    success: "Pochwała została dodana"
+                    error: "Wystąpił błąd podczas dodawania pochwały"
+                destroy:
+                    success: "Pochwała została usunięta"
+                    error: "Wystąpił błąd podczas usuwania pochwały"
+            first_name: Imię
+            last_name: Nazwisko
+            is_adult: Osoba pełnoletnia
+            languages: "Znajomość języków"
+            select_language: "Wybierz język"
+            select_proficiency: "Wybierz poziom znajomości"
+            add_language: "Dodaj język"
+            remove: "Usuń"
+            placeholders:
+                first_name: Wprowadź imię
+                last_name: Wprowadź nazwisko
+                email: Wprowadź adres e-mail
+            show:
+                rodo_profile_adult: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych zawartych w niniejszym formularzu. Zgody udzielam na podstawie art. 6 ust. 1 lit. a RODO w celu uzupełnienia profilu użytkownika na Miejskim Portalu Wolontariatu i realizacji funkcjonalności konta użytkownika, zgodnie z regulaminem portalu."
+                rodo_profile_non_adult: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy danych osobowych mojego dziecka / podopiecznego zawartych w niniejszym formularzu. Zgody udzielam na podstawie art. 6 ust. 1 lit. a RODO w celu uzupełnienia profilu użytkownika na Miejskim Portalu Wolontariatu i realizacji funkcjonalności konta użytkownika, zgodnie z regulaminem portalu."
+            update:
+                success_offer_registration: "Dane zostały zaktualizowane. Możesz teraz dokończyć zapisywanie się na ofertę."
+        volunteering:
+            accounts:
+                delete:
+                    organizer:
+                        alert: "Tej czynności nie można cofnąć. Po usunięciu konta utracisz dostęp do wszystkich ofert wolontariatu oraz zgłoszeń od wolontariuszy ze wszystkich ofert wolontariatu, do których dokonano zapisu przez Portal. Jeżeli jesteś ostatnią osobą przypisaną do organizacji, usuniesz całkowicie konto swojej organizacji. Będziesz mieć możliwość utworzenia nowego konta w przyszłości, ale Twoje dotychczasowe zasoby nie będę już z nim powiązane."
+                    partner:
+                        alert: "Tej czynności nie można cofnąć. Po usunięciu konta utracisz dostęp do wszystkich wydarzeń oraz danych ze wszystkich wydarzeń, do których dokonano zapisu przez Portal. Będziesz mieć możliwość utworzenia nowego konta w przyszłości, ale Twoje dotychczasowe zasoby nie będę już z nim powiązane."
+                    volunteer:
+                        alert: "Tej czynności nie można cofnąć. Po usunięciu konta organizator wolontariatu nie będzie miał dostępu do Twoich danych osobowych. Twoje dane zostaną usunięte ze wszystkich ofert wolontariatu, do których dokonano zapisu przez Portal. Będziesz mieć możliwość utworzenia nowego konta w przyszłości, ale Twoje dotychczasowe zasoby nie będę już z nim powiązane."
+                form:
+                    id_type:
+                        label: "Sposób identyfikacji"
+                        options:
+                            pesel: "PESEL"
+                            passport: "Paszport"
+                            residence_card: "Karta pobytu"
+            institution:
+                institution_type:
+                    institution: Organizacja
+                    ngo: Organizacja pozarządowa
+                    other: Inny podmiot
+            placeholders:
+                apartment_no: Wprowadź numer mieszkania
+                birth_date: Data urodzenia
+                building_no: Wprowadź numer budynku
+                certificates: Wprowadź informacje o certyfikatach
+                city: Wprowadź miejscowość
+                email: Wprowadź adres e-mail
+                first_name: Wprowadź imię
+                last_name: Wprowadź nazwisko
+                organization_description: Wprowadź opis swojej organizacji
+                passport: Wprowadź numer seryjny paszportu
+                pesel: Wprowadź numer PESEL
+                phone_number: Wprowadź numer telefonu
+                postal_code: Wprowadź kod pocztowy
+                residence_card_number: Wprowadź numer seryjny karty pobytu
+                select_institution_type: Wybierz typ organizacji
+                street_name: Wprowadź nazwę ulicy
+                website: Wprowadź adres URL strony internetowej
+                languages: "Wprowadź języki, którymi się posługujesz w formacie: pl: c2, en: native"
+            identification_photo: Zdjęcie identyfikacyjne
+            residence_address: Adres zamieszkania

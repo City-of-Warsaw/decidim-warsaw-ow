@@ -1,0 +1,16 @@
+.offer-events {
+
+    .dropdown-pane {
+        @apply w-[260px];
+    }
+
+    .page_header__search input[type=search] {
+        @apply w-full md:w-[560px];
+    }
+
+    .table-list__actions {
+        svg {
+            @apply p-0.5;
+        }
+    }
+}

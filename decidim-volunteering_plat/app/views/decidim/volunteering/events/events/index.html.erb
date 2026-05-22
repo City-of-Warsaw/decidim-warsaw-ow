@@ -1,0 +1,20 @@
+<% add_decidim_page_title(@title) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: @title } %>
+  <div class="container py-12">
+    <%= render "decidim/volunteering/events/events/shared/events_disclaimer" %>
+    <div class="grid grid-cols lg:grid-cols-[267px_1fr] gap-6 lg:gap-x-[54px]">
+      <div>
+        <%= render "filters" %>
+        <%= render "decidim/volunteering/events/events/shared/events_training_disclaimer" %>
+      </div>
+      <div id="events">
+        <%= render "decidim/volunteering/events/events/shared/events" %>
+      </div>
+    </div>
+    <%= render partial: "decidim/volunteering/events/events/shared/recommended_offers", locals: { offers: } %>
+  </div>
+</main>
+
+<%= append_javascript_pack_tag "decidim_volunteering_events" %>

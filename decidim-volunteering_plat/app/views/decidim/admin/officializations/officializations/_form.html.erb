@@ -1,0 +1,34 @@
+<div class="form__wrapper">
+  <div class="card pt-4">
+    <div class="card-section">
+      <div class="row column">
+        <%= form.email_field :email %>
+      </div>
+      <div class="row column">
+        <%= form.password_field :password %>
+      </div>
+      <div class="row column">
+        <%= form.password_field :password_confirmation %>
+      </div>
+      <div class="row column">
+        <%= form.text_field :first_name %>
+      </div>
+      <div class="row column">
+        <%= form.text_field :last_name %>
+      </div>
+      <% if user.organizer? %>
+        <div class="row column">
+          <%= form.text_field :phone_number %>
+        </div>
+      <% end %>
+      <% if user.volunteer? %>
+        <%= render partial: "volunteer_form", locals: { form: } %>
+      <% end %>
+      <% if user.partner? %>
+        <div class="row column">
+          <%= form.select :partner_organization, partner_organizations_select_options, { include_blank: t("decidim.admin.officializations.edit_account.select_partner_organization") } %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

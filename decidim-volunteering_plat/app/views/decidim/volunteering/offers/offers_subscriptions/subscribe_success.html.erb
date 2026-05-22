@@ -1,0 +1,20 @@
+<main>
+  <article class="py-[72px]">
+    <div class="container ow-form">
+      <article class="offer-registration max-w-[534px] text-center grid justify-items-center justify-center mx-auto">
+        <div class="text-neutral-600 grid justify-items-center justify-center">
+          <div class="size-[120px] flex items-center justify-center bg-gradient-to-br from-secondary-50 to-secondary-100 rounded-full mb-10">
+            <%= ow_icon "checkmark-flat", class: "w-auto h-[50px] fill-primary-800" %>
+          </div>
+          <div>
+            <h1 class="h5 text-primary-800 mb-6"><%= t("title", scope: "decidim.volunteering.offers.offers_subscription_success") %></h1>
+            <p class="mt-6"><%= t("message", scope: "decidim.volunteering.offers.offers_subscription_success") %></p>
+          </div>
+        </div>
+        <div class="flex gap-4 mt-[52px]">
+          <%= link_to t("go_home"), decidim.root_path, class: "ow-button ow-button-primary" %>
+        </div>
+      </article>
+    </div>
+  </article>
+</main>

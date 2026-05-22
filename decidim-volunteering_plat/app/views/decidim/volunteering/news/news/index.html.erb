@@ -1,0 +1,17 @@
+<% add_decidim_meta_tags(title: t("news.index.title", scope: "decidim")) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: t("decidim.news.index.title") } %>
+  <article class="py-6 lg:py-[72px]">
+    <div class="container">
+      <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
+        <% news_list.each do |news| %>
+          <li class="grid grid-cols-1">
+            <%= cell "decidim/volunteering/news/news_card", news %>
+          </li>
+        <% end %>
+      </ul>
+      <%= decidim_paginate news_list %>
+    </div>
+  </article>
+</main>

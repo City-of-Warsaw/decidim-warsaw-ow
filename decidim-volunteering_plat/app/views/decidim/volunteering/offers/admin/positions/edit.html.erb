@@ -1,0 +1,23 @@
+<% add_decidim_page_title(t("edit_position", scope: "decidim.admin.titles")) %>
+
+<div class="reset-item-show-wrapper">
+  <div class="ow-layout">
+    <div class="ow-layout__content mx-auto">
+      <h1 class="h3 mb-8">
+      <%= t("edit_position", scope: "decidim.admin.titles") %>
+    </h1>
+    <div class="card">
+      <%= decidim_form_for(@form, url: offer_position_path(offer_id: @offer.id, id: @position.id), method: :put, html: { id: "offer-position-form", class: "form form-defaults ow-form" }) do |f| %>
+        <div class="form__wrapper">
+          <%= render partial: "form", object: f %>
+          <div class="form-actions flex justify-end">
+            <%= f.submit t("save_button", scope: "decidim.admin.volunteering.offers.positions"), class: "ow-button ow-button-primary" %>
+          </div>
+        </div>
+      <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_admin_offer_position_form" %>

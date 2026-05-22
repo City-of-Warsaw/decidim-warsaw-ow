@@ -1,0 +1,7 @@
+<% if events.total_count > 0 %>
+  <% events.each do |event| %>
+    <%= render partial: "decidim/volunteering/events/admin/events/event_row", locals: { event: } %>
+  <% end %>
+<% else %>
+  <%= render partial: "decidim/volunteering/events/admin/events/events_no_results_row" %>
+<% end %>

@@ -1,0 +1,21 @@
+{
+  "name": "decidim-rest_api",
+  "version": "0.0.1",
+  "description": "REST API module for Decidim",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "lint": "eslint -c .eslintrc.json --no-error-on-unmatched-pattern --ignore-pattern app/packs/vendor --ext .js app/packs",
+    "stylelint": "stylelint app/packs/**/*.scss"
+  },
+  "dependencies": {
+    "@decidim/browserslist-config": "^0.29.7",
+    "@decidim/webpacker": "^0.29.7"
+  },
+  "devDependencies": {
+    "@decidim/dev": "^0.29.7",
+    "@decidim/eslint-config": "^0.29.7",
+    "@decidim/stylelint-config": "^0.29.7"
+  },
+  "browserslist": ["extends @decidim/browserslist-config"]
+}

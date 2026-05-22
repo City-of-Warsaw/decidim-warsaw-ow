@@ -1,0 +1,318 @@
+---
+en:
+    devise:
+        registrations:
+            signed_up_but_guardian_consent_pending: Your account has been created, but you need to wait for your guardian's consent to complete the registration process.
+        mailer:
+            invitation_instructions:
+                invited_you_as_volunteer: "%{invited_by} has invited you as an volunteer of %{application}. You can accept it through the link below."
+                someone_invited_you_as_volunteer: Someone has invited you to be a volunteer of %{application}, you can accept it through the link below.
+                invited_you_as_partner: "%{invited_by} has invited you as an partner of %{application}. You can accept it through the link below."
+                someone_invited_you_as_partner: Someone has invited you to be a partner of %{application}, you can accept it through the link below.
+            invite_admin:
+                subject: You have been invited to %{organization}
+            reset_password_instructions:
+                action: Change my password
+                greeting: Hi, it's your Portal!
+                instruction: I see you're looking to reset your password. Click the link and go grab a new one! How about "IloveVolunteering1234"? Just kidding! Remember to set your own unique password.
+                subject: Your password reset link
+            confirmation_instructions:
+                subject: Almost there! Just one click to go!
+                greeting: Hi, it's your Portal! Nice to meet you.
+                intro: Great that you want to join our community.
+                instruction: "Before we continue, click this link to confirm your registration:"
+                action: Confirm my account
+                volunteer_info: "Once that's done, you can start browsing offers and find the perfect volunteering opportunity for you. I can't wait to see your first application!"
+                volunteer_minor:
+                    intro: Great to see you want to join the City Volunteer Portal.
+                    confirmation_requirements: "To activate your account, two confirmations are required:"
+                    confirmation_requirement_1: "Your email address confirmation,"
+                    confirmation_requirement_2: "Your guardian’s consent."
+                    instruction_message_1: "I have already sent a consent request message to the guardian’s email address provided in the registration form."
+                    instruction_message_2: "Click the link below to confirm your email address:"
+                    instruction_message_3: "Your account will be activated after you confirm your email address and your guardian gives consent."
+                    instruction_message_4: "Once your account is activated, you will be able to apply for volunteer opportunities."
+                    outro: "I can’t wait for your first application!"
+                email_change:
+                    intro: I see you want to change the email address associated with your user account. No problem.
+                    instruction: Click the link to confirm the new email address is correct.
+                    action: Confirm email address change
+                    ignore_info: If this email was sent to you by mistake, please ignore it.
+        invitations:
+            edit:
+                header: Finish creating your account
+                subtitle: If you accept the invitation, fill in your data and set a password.
+    activemodel:
+        attributes:
+            user:
+                password_confirm: Confirm password
+            institution:
+                apartment_no: Apartment number
+                building_no: Building number
+                city: Locality
+                description: Description of the organization
+                email: Email address of the organization
+                krs: KRS number
+                logo: Logo of the organization
+                name: Full name of the organization
+                nip: NIP
+                pesel: PESEL
+                phone_number: Phone number of the organization
+                postal_code: Postal code
+                registration_authority: Registration authority
+                registration_number: Registry number
+                regon: REGON number
+                residence_card_number: Residence card number
+                short_name: Short name of the organization
+                street_name: Street name
+                type: Type of organization
+                website: Website of the organization
+                faq_about_us: About us
+                faq_mission_values: Mission and values
+                faq_volunteers_role: Role of volunteers
+                faq_what_makes_us_unique: What makes us unique
+                faq_volunteers_support: Support for volunteers
+                legal_form: Legal form of the organization
+    decidim:
+        volunteering:
+            registration:
+                select:
+                    sign_up:
+                        title: Create an account
+                        subtitle: Join our platform to start volunteering or organizing projects
+                        organiser:
+                            title: Create organizer account
+                            subtitle: Join an existing organization or create a new one
+                            description: As an organizer, you can create and manage volunteer opportunities, connect with volunteers, and promote your projects.
+                            register:
+                                button: Register as organizer
+                        volunteer:
+                            title: Create volunteer account
+                            subtitle: Join an existing organization or create a new one
+                            description: As a volunteer, you can find and apply for projects, connect with organizers, and contribute to your community.
+                            register:
+                                button: Register as volunteer
+                is_adult: Are you an adult?
+                is_adult_label: Are you an adult? (18+)
+                is_adult_select_placeholder: Select
+                is_adult_yes: "Yes"
+                is_adult_no: "No"
+                is_adult_required: Please select one of the options
+                minimal_age_13: You must be at least 13 years old to create an account
+                join_to_organization: Join to organization as organizer
+                register_as_organizer: Register as organizer
+                register_as_volunteer: Register as volunteer
+                guardian_email_placeholder: Enter guardian's email address
+                guardian_email_label: Guardian's email address
+                guardian_email_help: Enter the email address of your guardian if you are under 18 years old. This address will be used to confirm your registration.
+                guardian_email_same_as_user: Guardian's email cannot be the same as your email address
+                registration_types:
+                    show:
+                        title: Choose Registration Type
+                        subtitle: Select how you would like to register on our platform.
+                        volunteer_registration:
+                            title: Register as Volunteer
+                            description: Join our community as a volunteer and help make a difference in local projects and initiatives.
+                            button: Register as Volunteer
+                        organization_registration:
+                            title: Register as Organization
+                            description: Create an organization profile and start posting volunteer opportunities for your projects.
+                            button: Register as Organization
+                guardian_consents:
+                    show:
+                        title: Guardian Consent Confirmation
+                        intro: A minor volunteer has requested to register on our platform. As their guardian, you need to confirm this registration.
+                        user_details_title: Volunteer Details
+                        name: Full name
+                        email: Email address
+                        guardian_email: Guardian's email
+                        instructions: Please review the details above and confirm the registration by clicking the button below.
+                        confirm_button: Confirm Registration
+                        cancel: Cancel
+                        confirm_dialog: Are you sure you want to confirm this volunteer registration?
+                        important_note_title: Important Notice
+                        important_note: If you are not the guardian of this person, please do not confirm this registration. Contact the platform administrator immediately.
+                        link_validity: This confirmation link is valid for 24 hours from the time it was sent.
+                    invalid_token: The confirmation link is invalid or has expired.
+                    already_confirmed: This registration has already been confirmed.
+                    expired: The confirmation link has expired. Please contact support for assistance.
+                    confirmed_successfully: The registration of the minor's account has been confirmed.
+                    spam_detected: Suspicious activity detected. Please try again.
+                guardian_mailer:
+                    confirmation:
+                        subject: Volunteer Registration Confirmation
+                        greeting: Hey, this is the City Volunteer Portal!
+                        intro: "We are very happy that %{volunteer_name} wants to become a volunteer."
+                        instructions: "To complete the registration of a minor's account in the City Volunteer Portal, parental or legal guardian consent is required."
+                        click_link: "By clicking the link below:"
+                        consent_text: "you consent to the processing of your child's/ward's personal data for the purpose of creating and maintaining an account in the City Volunteer Portal"
+                        age_confirmation: "you confirm that %{first_name} has completed their 13th year of age"
+                        confirm_button: Confirm Registration
+                    consent_confirmed:
+                        subject: Guardian confirmed your registration
+                        greeting: Hey, this is the City Volunteer Portal!
+                        intro: 'I inform you that the Guardian has confirmed your registration. Check out the current offers (currently available: %{offers_count}) and get involved. See you there!'
+                        account_approval: "Your account has been successfully approved. Remember – registration is the first step, but it does not automatically mean joining a volunteering opportunity."
+                joins:
+                    institution: Organization
+                    institution_search: Organization search
+                    new:
+                        sign_up: Create organizer account and join to existing organization
+                    regon_help_text: Enter full REGON number to search an organization
+                    select_institution: Select organization
+                    email_from_invitation: This email address was provided in the invitation and cannot be changed
+                    invitation_info: Invitation information
+                    joining_institution: You are joining the organization
+                    invited_by: Invitation sent by %{name}
+                    invalid_invitation: The invitation is invalid, expired, or has already been used
+                    already_authenticated: You are already logged in. To use this organization invitation, you must log out first.
+                organizations:
+                    already_authenticated: You are already logged in. To register a new organization, you must log out first.
+                    errors:
+                        organization_type_required: Organization type is required
+                    get_gus_data_help_message: "Enter the REGON number and click \"Verify data with GUS\" - some fields will be completed automatically."
+                    logo:
+                        help_text: The logo will be displayed as a square.
+                        recommended_aspect_ratio: We recommend using a file with a 1:1 aspect ratio.
+                    new:
+                        address: Organization address
+                        presidential_agreement: "I consent to the processing by the Mayor of the capital city of Warsaw of my personal data, including my name, surname and e-mail address, for the purpose of creating an account on the City Volunteer Portal. I grant consent pursuant to Article 6 Section 1 letter a of Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC, which concerns the processing of personal data based on voluntary consent."
+                        rodo: "I consent to the processing by the Mayor of the capital city of Warsaw in the form of an e-mail address for the purpose of receiving information about events, initiatives and projects related to volunteering, the development of volunteering and social activity. I give my consent pursuant to Article 6 Section 1 letter a of the GDPR, which relates to the processing of personal data based on voluntary consent."
+                        sign_up: Creating organizer account with new organization
+                        video:
+                            help_text: "To display a video in the profile card, paste a link to a YouTube or Vimeo video. Links from other services will appear in the profile card as a regular link."
+                    placeholders:
+                        city: Enter city
+                        description: Enter organization description
+                        institution_name: Enter organization name
+                        institution_scope_of_operations: Describe the scope of operations of the organization
+                        institution_website: Enter organization website address
+                        institution_address_street_name: Enter street name
+                        institution_address_building_no: Enter building number
+                        institution_address_apartment_no: Enter apartment number
+                        institution_address_postal_code: Enter postal code
+                        institution_address_city: Enter city
+                        krs: Enter KRS number
+                        name: Enter full name of your organization
+                        nip: Enter NIP number
+                        registration_authority: Enter registration authority
+                        registration_number: Enter registry number
+                        regon: Enter REGON number
+                        select_institution_type: Select organization type
+                        short_name: Enter short name of your organization
+                        short_name_branch: Enter the branch name
+                        website: Enter your organization website address
+                        is_branch: Select location type
+                        is_branch_select: Type
+                        legal_form: Enter legal form of organization
+                        video: Enter video link presenting the organization
+                        contact_email: Enter contact email address
+                        contact_phone: Enter contact phone number
+                        contact_additional_info: Enter additional contact information
+                        social_media_label: Enter platform name
+                        social_media_url: Enter profile URL
+                        faq_about_us: Describe what your organization does
+                        faq_mission_values: Describe your mission and values
+                        faq_volunteers_role: Describe the role of volunteers
+                        faq_what_makes_us_unique: Describe what makes your organization unique
+                        faq_volunteers_support: Describe how you support volunteers
+                        number: Enter number
+                        postal_code: "__-___"
+                        street_name: Enter street name
+                    options:
+                        is_branch:
+                            main: Main organization
+                            branch: Local branch or unit
+                            description:
+                                "false": "Independent organization or main headquarters of a larger structure.<br />Organization data (name, address, contact) will be automatically retrieved from the GUS database based on the REGON number.<br /><br />Example: foundation, main library, school, cultural center."
+                                "true": "Part of a larger organization operating under the same REGON number, but with a different address or contact details.<br />Detailed data must be filled in manually.<br /><br />Example: library branches, local cultural center unit, regional foundation branch."
+                    labels:
+                        institution_name: Organizer name
+                        institution_scope_of_operations: Scope of operations
+                        institution_website: Organization website
+                        institution_address_street_name: Street name
+                        institution_address_building_no: Building number
+                        institution_address_apartment_no: Apartment number
+                        institution_address_postal_code: Postal code
+                        institution_address_city: Locality
+                        institution_district: District
+                        website: Website
+                        regon: REGON number
+                        legal_form: Legal form
+                        nip: NIP
+                        krs: KRS
+                        street_name: Street
+                        postal_code: Postal code
+                        city: Locality
+                        building_no: Building number
+                        apartment_no: Apartment number
+                        video: Video material (optional)
+                        social_media: Social media (optional)
+                        contact_email: Organization contact email
+                        contact_phone: Organization contact phone
+                        contact_additional_info: Organization additional contact information
+                        add_social_media: Add social media
+                        social_media_added: Added social media field
+                        social_media_removed: Removed social media field
+                        fields_count: Number of fields
+                        remaining: Remaining fields
+                        remove_social_media: Remove
+                        remove_social_media_profile: Remove profile
+                        address: Headquarters address
+                        address_branch: Branch address
+                        faq: Frequently Asked Questions (optional)
+                        faq_description: "Answer selected questions to better present your organization to volunteers."
+                        faq_about_us: What do we do?
+                        faq_mission_values: Our mission. Values that guide us.
+                        faq_volunteers_role: What do our volunteers do, who are they?
+                        faq_what_makes_us_unique: What makes us unique as a volunteer organizer?
+                        faq_volunteers_support: How do we take care of our volunteers?
+                        get_gus_data: Verify data with GUS
+                        gus_readonly: Data retrieved from GUS, non-editable
+                        gus_readonly_editable: Data retrieved from GUS
+                        gus:
+                            regon_required: "REGON number is required"
+                            no_data_found: "No data found for the given REGON number"
+                            api_error: "Error while retrieving data from GUS. Please try again later."
+                            data_loaded: "Data has been successfully retrieved from GUS"
+                            loading: "Retrieving data from GUS..."
+                            spam_detected: "Request rejected. Please try again later."
+                            rate_limit_exceeded: "The service is currently busy. Please try again in a moment."
+                            jdg_not_allowed: "JDG (Business Activity Unit) cannot register as an organization. According to the Act on Public Benefit and Volunteer Work, volunteering is excluded from business activities."
+                            missing_organization_data: "Required organizational data is missing from the GUS response. Make sure the provided REGON belongs to an organization, not an individual conducting business activity."
+                        account_details: Account details
+                        organization_details: Organization details
+                        organization_details_description: What type of organization do you want to register?
+                        institution_details: Organization details
+                        display_details: Display information
+                        contact_details: Contact details
+                        full_name: Full name
+                        short_name: Short name
+                        short_name_branch: Branch name
+                        social_media_label: Platform name
+                        social_media_url: Profile link
+                        email_address: Organization email address
+                        phone_number: Organization phone number
+                        orgnizer_phone_number: Phone number
+                        email_address_branch: Branch email address
+                        phone_number_branch: Branch phone number
+                partners:
+                    new:
+                        partner_organization_info: Information about partner organization
+                        no_organization_assigned: No organization assigned
+                        partner_organization_help: Insert information about the partner organization you represent
+                        organization_details: Partner organization details
+                        organization_name: Organization name
+                        organization_name_placeholder: Enter the full name of your organization
+                volunteers:
+                    already_authenticated: Log out of your account to register as a volunteer.
+                    registration_disabled: Volunteer registration is currently disabled.
+                    new:
+                        sign_up: Creating volunteer account
+                        account_details: Account details
+                        presidential_agreement: "I consent to the processing by the Mayor of the capital city of Warsaw of my personal data, including my name, surname and e-mail address, for the purpose of creating an account on the City Volunteer Portal. I grant consent pursuant to Article 6 Section 1 letter a of Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC, which concerns the processing of personal data based on voluntary consent."
+                        rodo: "I consent to the processing by the Mayor of the capital city of Warsaw in the form of an e-mail address for the purpose of receiving information about events, initiatives and projects related to volunteering, the development of volunteering and social activity. I give my consent pursuant to Article 6 Section 1 letter a of the GDPR, which relates to the processing of personal data based on voluntary consent."
+                        presidential_agreement_non_adult: "I consent to the processing by the Mayor of the capital city of Warsaw of my child's/ward's personal data, including their first name, surname and email address, for the purpose of creating an account on the City Volunteering Portal. Consent is granted pursuant to Article 6 Section 1 letter a of the GDPR."
+                        rodo_non_adult: "I consent to the processing by the Mayor of the capital city of Warsaw in the form of an e-mail address for the purpose of confirming the consent granted. Consent is granted pursuant to Article 6 Section 1 letter a of the GDPR."
+                        rodo_2_non_adult: "I consent to the processing by the Mayor of the capital city of Warsaw of my child's/ward's personal data in the form of an email address for the purpose of receiving information about events, initiatives and projects related to volunteering, the development of volunteering and social activity. I give my consent pursuant to Article 6(1)(a) of the GDPR, which relates to the processing of personal data on the basis of a voluntary consent."
+                tos_agreement: "I accept the %{tos_link} of the platform"

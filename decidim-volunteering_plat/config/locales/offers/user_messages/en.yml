@@ -1,0 +1,137 @@
+en:
+  decidim:
+    volunteering:
+      offers:
+        user_messages:
+          page_title: "My Volunteer Offers - Messages"
+          messages: "Messages"
+          unread_count:
+            one: "%{count} unread message"
+            other: "%{count} unread messages"
+          
+          tabs:
+            received: "Received"
+            sent: "Sent"
+          
+          table:
+            subject: "Subject"
+            sender: "Sender"
+            scope: "Scope"
+            date: "Date"
+            status: "Status"
+            read: "Read"
+            unread: "Unread"
+            volunteering_organizer: Volunteering organizer
+          
+          show:
+            title: "Message Details"
+            bacK_to_messages: Back to messages list
+            from: "From"
+            date: "Date"
+            scope: "Scope"
+            context: "Regarding"
+            content: "Content"
+            reply: "Reply"
+            reply_allowed: "Replies allowed"
+            reply_not_allowed: "Message without the option to reply."
+            cannot_reply:
+              leader_cannot_reply_to_organizer: "As a task team leader, you cannot reply to organizer messages."
+              leader_available: "Cannot reply to organizer messages when team has a leader. Please contact the team leader."
+              sender_not_in_team: "Cannot reply to this message because the sender is no longer a member of the task team."
+              former_leader_cannot_reply: "You cannot reply to this message due to a change in your team role. Please contact the current team leader."
+              former_leader_message: "Cannot reply to message from a former leader. Please send a new message to the current team leader or organizer."
+              not_team_member: "You cannot reply to this message because you are no longer a member of the task team."
+            sender: Sender
+            sent_at: Sent at
+            new_badge: "NEW"
+          
+          reply:
+            content: Content
+            title: Title
+            reply_to_message: Reply to message
+            original_message: "Original message"
+            recipient: Recipient
+            content_placeholder: "Type your reply content..."
+            content_help: "Maximum 5000 characters"
+            send_email_notification: "Send email notification"
+            send_email_notification_help: "Recipient will receive an email notification about your reply"
+            cancel: "Cancel"
+            success: "Reply sent successfully"
+            error: "Failed to send reply"
+            not_allowed: "You cannot reply to this message"
+            not_allowed_membership: "You cannot reply to this message because you are no longer a member of the task team"
+            leader_removed: "Cannot reply to message from removed leader. Please send a new message to the current team organizer."
+            former_leader_cannot_reply: "You cannot reply to volunteer messages because you are no longer a team leader. Please contact the current team leader."
+            leader_available: "Cannot reply to organizer messages when team has a leader. Please contact the team leader."
+            leader_cannot_reply_to_organizer: "You cannot reply to the organizer's message. If you have any questions, please contact the offer organizer directly."
+            sender_not_in_team: "Cannot reply to this message because the sender is no longer a team member."
+            redirected_to_current_leader: "The original sender is no longer the team leader. Please contact the current team leader."
+            redirected_to_organizer: "The original sender is no longer the team leader and there is no current leader. Please contact the organizer."
+            back_to_message: "Back to message"
+            send: Send
+          actions:
+            open: Open
+            title: "Actions"
+            show: "View"
+            reply: "Reply"
+          
+          empty:
+            received: "No received messages"
+            sent: "No sent messages"
+          
+          errors:
+            reply_not_allowed: "Reply to this message is not allowed"
+            invalid_inputs: "Invalid message or user data"
+            user_cannot_reply: "You are not authorized to reply to this message"
+            message_no_replies: "This message does not allow replies"
+            outside_offer_scope: "Message is outside the current offer scope"
+            invalid_recipient: "Invalid recipient"
+
+          # Task team messaging
+          new_task_team_message:
+            title: "Send message to task team: %{team_name}"
+            back_to_team: Back to team
+            recipients_section: Recipients
+            message_section: Message content
+            message_title: Message title
+            title_placeholder: Enter message title...
+            message_content: Message content
+            content_placeholder: Enter message content...
+            options_section: Options
+            send_email_notification: Send email notification
+            allow_reply: Allow replies
+            leader_badge: Leader
+            institution_badge: Organization
+            specific_recipient_info: Message will be sent only to the selected recipient
+            recipient_not_found_info: Selected recipient was not found in this task team. Message will be sent to all team members.
+            recipient_not_available_for_task_team_info: No recipients available for this task team.
+            cancel: Cancel
+            send: Send message
+          message_task_team_leader:
+            contact_with_organizer: Contact with organizer
+            context: Regarding
+            title: Message to team leader
+            subtitle: "Send message to team leader: %{team_name}"
+            back_to_team: Back to team
+            back_to_my_teams: Back to my teams
+            recipients_section: Recipient
+            recipient_info: Message will be sent to the offer organizer
+            message_section: Content
+            message_title: Title
+            title_placeholder: Enter message title
+            message_content: Content
+            content_placeholder: Enter message content
+            options_section: Options
+            allow_reply: Allow replies
+            cancel: Cancel
+            send: Send
+            send_message_to_leader: Send a message to the team leader
+            task_team_x: Task team "%{team_name}"
+            task_team_x_has_no_leader: The team "%{team_name}" does not have a leader yet. Your message will be forwarded to the offer organizer.
+          task_team_message:
+            success: Message sent successfully
+            error: Error occurred while sending message
+            not_allowed: You are not authorized to send messages to this task team
+            leader_not_in_team: The task team leader is no longer part of this team and cannot receive messages
+            leader_only_member: You are the leader and the only member of this task team. You can send messages to team members after adding other volunteers to the team.
+            no_recipients_error: Unable to load recipients for this task team. Please contact support.

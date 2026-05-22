@@ -1,0 +1,13 @@
+<fieldset class="mt-6 mb-6">
+  <legend class="h5 text-primary-800 font-medium mb-6"><%= t("organizational_information", scope:) %></legend>
+  <div class="grid md:grid-cols-2 gap-x-4 lg:gap-x-8 gap-y-6 col-span-2">
+    <%= form.number_field :group_size, label: t("group_size", scope: "activemodel.attributes.offer_application"), class: "ow-input-text", min: offer.group_min_size, max: offer.group_max_size %>
+    <div class="row-start-2">
+      <p class="mb-2"><%= t("group_age_range", scope:) %></p>
+      <div class="grid grid-cols-2 gap-4">
+        <%= form.number_field :group_volunteer_min_age, label: t("from"), class: "ow-input-text", min: 1, data: { validator: "positive_number" } %>
+        <%= form.number_field :group_volunteer_max_age, label: t("to"), class: "ow-input-text", min: 1, data: { validator: "positive_number" } %>
+      </div>
+    </div>
+  </div>
+</fieldset>

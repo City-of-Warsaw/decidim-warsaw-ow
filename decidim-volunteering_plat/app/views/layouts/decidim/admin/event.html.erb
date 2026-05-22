@@ -1,0 +1,15 @@
+<% add_decidim_page_title(translated_attribute(@event.title)) %>
+<% content_for :breadcrumb_context_menu do %>
+  <div class="process-title-content-breadcrumb-container-right">
+    <%= link_to decidim_volunteering_events.event_path(@event), class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link", target: "_blank", data: { "external-link": false } do %>
+      <%= icon "eye-line" %>
+      <span>
+        <%= t("see_event", scope: "decidim.admin.events.edit") %>
+      </span>
+    <% end %>
+  </div>
+<% end %>
+
+<%= render "layouts/decidim/admin/application" do %>
+  <%= yield %>
+<% end %>

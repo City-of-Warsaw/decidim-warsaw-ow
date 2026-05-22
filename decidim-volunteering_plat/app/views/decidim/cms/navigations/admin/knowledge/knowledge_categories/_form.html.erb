@@ -1,0 +1,23 @@
+<div class="form__wrapper">
+  <div class="card pt-4">
+    <div class="card-section p-4">
+      <div class="row column mb-4 ">
+        <%= form.translated :text_field, :title, label: I18n.t("title", scope: "decidim.admin.knowledge.form") %>
+      </div>
+      <div class="row column mb-4">
+        <% if params[:section] == "organizers" %>
+          <%= form.select :general_category, general_categories_o_options, { label: t("decidim.admin.knowledge.form.category") }, { disabled: true } %>
+          <div class="hidden">
+            <%= form.select :general_category, general_categories_o_options, { label: t("decidim.admin.knowledge.form.category") } %>
+          </div>
+        <% elsif params[:section] == "volunteers" %>
+          <%= form.select :general_category, general_categories_v_options, { label: t("decidim.admin.knowledge.form.category") }, { disabled: true } %>
+          <div class="hidden">
+            <%= form.select :general_category, general_categories_v_options, { label: t("decidim.admin.knowledge.form.category") } %>
+          </div>
+        <% end %>
+
+      </div>
+    </div>
+  </div>
+</div>

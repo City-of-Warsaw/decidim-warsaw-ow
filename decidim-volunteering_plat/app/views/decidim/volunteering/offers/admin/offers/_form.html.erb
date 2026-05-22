@@ -1,0 +1,16 @@
+<div class="form__wrapper">
+  <div class="card form_card">
+    <%= render partial: "decidim/volunteering/offers/admin/offers/steps/basic_information", locals: { form: form, mode: mode } %>
+  </div>
+  <div class="card form_card hidden">
+    <%= render partial: "decidim/volunteering/offers/admin/offers/steps/offer_parameters", locals: { form: form, mode: mode } %>
+  </div>
+  <div class="card form_card hidden">
+    <%= render partial: "decidim/volunteering/offers/admin/offers/steps/requirements", locals: { form: form, mode: mode } %>
+  </div>
+  <div class="card form_card hidden">
+    <%= render partial: "decidim/volunteering/offers/admin/offers/steps/additional_information", locals: { form: form, mode: mode } %>
+  </div>
+</div>
+<%= render partial: "decidim/volunteering/offers/admin/offers/partials/field_change_confirmation_modal" %>
+<%= append_javascript_pack_tag "decidim_volunteering_offers_admin" %>

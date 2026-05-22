@@ -1,0 +1,88 @@
+<div class="card-section">
+  <span class="disclaimer disclaimer--tertiary mb-4">
+    <%= icon "information-line", class: "disclaimer__icon" %>
+    <%= t("files.help_text", scope: "decidim.volunteering.admin") %>
+  </span>
+  <div class="w-full flex justify-start">
+    <%= link_to t("catalogs.files_tab", scope: "decidim.volunteering.admin"), offer_files_path(offer_id: @offer.id), class: "ow-button ow-button-link #{'!no-underline' unless current_page?(offer_files_path(offer_id: @offer.id))}" %>
+    <%= link_to t("catalogs.catalogs_tab", scope: "decidim.volunteering.admin"), offer_catalogs_path(offer_id: @offer.id), class: "ow-button ow-button-link #{'!no-underline' unless current_page?(offer_catalogs_path(offer_id: @offer.id))}" %>
+  </div>
+  <%= search_form_for(query, url: url_for, class: "filters ow-form") do %>
+    <div class="flex items-center my-4">
+      <%= cell "decidim/volunteering/shared/search", nil,
+               name: "q[search]",
+               value: params.dig(:q, :search),
+               placeholder: t("files.search_placeholder", scope: "decidim.volunteering.admin")
+      %>
+      <div class="ml-4">
+        <% if params.dig(:q, :search).present? %>
+          <%= remove_all_filters_tag %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+  <% if local_assigns[:catalog_name].present? %>
+    <h2 class="text-lg mb-4"><%= t("catalogs.catalog", scope: "decidim.volunteering.admin") %>: <%= catalog_name %></h2>
+  <% end %>
+  <div class="table-scroll">
+    <table class="table-ow">
+      <thead>
+      <tr>
+        <th>
+          <%= sort_link(query, :name, t("catalogs.name", scope: "decidim.volunteering.admin")) %>
+        </th>
+        <th>
+          <%= t("files.catalog", scope: "decidim.volunteering.admin") %>
+        </th>
+        <th>
+          <%= t("catalogs.added_by", scope: "decidim.volunteering.admin") %>
+        </th>
+        <th class="w-[35%]">
+          <%= sort_link(query, :share, t("files.share", scope: "decidim.volunteering.admin")) %>
+        </th>
+        <th>
+          <%= sort_link(query, :created_at, t("catalogs.created_at", scope: "decidim.volunteering.admin")) %>
+        </th>
+        <th class="actions">
+          <%= t("catalogs.actions", scope: "decidim.volunteering.admin") %>
+        </th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @files.each do |file| %>
+        <tr>
+          <td><%= file.name %></td>
+          <td><%= file.catalog&.name || "-" %></td>
+          <td><%= file.user.name %></td>
+          <td><%= share_display_value(file.inherited_share) %></td>
+          <td><%= l(file.created_at, format: :short) %></td>
+          <td class="table-list__actions">
+                <div class="table-list__dropdown" data-dropdown>
+                    <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= file.id %>" aria-haspopup="true" aria-expanded="false">
+                      <%= t("more", scope: "decidim.volunteering.admin.offers_list.actions") %>
+                    </button>
+                    <div class="dropdown-pane" id="actions-dropdown-<%= file.id %>" data-dropdown data-auto-focus="true">
+                        <ul class="menu">
+                        <li class="!p-0">
+                            <%= link_to edit_offer_file_path(offer_id: offer.id, id: file.id), class: "action-icon--edit w-full block text-left p-2" do %>
+                            <%= ow_icon "pencil", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                            <%= t("files.edit_label", scope: "decidim.volunteering.admin") %>
+                          <% end %>
+                        </li>
+                        <li class="!p-0">
+                          <%= link_to offer_file_path(offer_id: offer.id, id: file.id), method: :delete, class: "action-icon--show w-full block text-left p-2", data: { confirm: t("files.delete_confirm_message", scope: "decidim.volunteering.admin") } do %>
+                            <%= ow_icon "trash", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                            <%= t("files.delete", scope: "decidim.volunteering.admin") %>
+                          <% end %>
+                        </li>
+                        </ul>
+                    </div>
+                </div>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%= decidim_paginate @files %>

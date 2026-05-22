@@ -1,0 +1,105 @@
+<div class="row column">
+  <fieldset class="grid">
+    <legend class="font-bold text-sm text-gray-2"><%= t("event_format", scope: "decidim.volunteering.events.admin.event.form") %><%= required_indicator %></legend>
+    <div class="form-error" data-form-error-on="required" data-form-error-for="event_format_type_online"><%= t("errors.required") %></div>
+    <%= form.collection_check_boxes :format_type, @form.format_type_options, :first, :last do |option| %>
+      <%= option.label(class: "form__wrapper-checkbox-label") do %>
+        <span class="ow-checkbox-wrapper">
+          <%= option.check_box(checked: @form.format_type_selected?(option.value), required: true) %>
+          <%= ow_icon "checkbox-checked" %>
+        </span>
+        <%= option.text %>
+      <% end %>
+    <% end %>
+  </fieldset>
+</div>
+<div id="location-type-select-wrapper" class="row column <%= "hidden" unless @form.in_person? %>">
+  <%= form.label :location_type %><%= required_indicator %>
+  <%= form.select :location_type, @form.location_type_select, { include_blank: t("select_a_location_type", scope: "decidim.admin.events.form"), label: false }, { multiple: false, id: "location-type-dropdown", required: @form.in_person? } %>
+  <span class="form-error"><%= t("decidim.forms.errors.error") %></span>
+</div>
+<div id="exact-address" class="row column <%= "hidden" unless @form.in_person? && @form.exact_address_selected? %>" data-location-type="exact_address">
+  <div class="disclaimer disclaimer--tertiary mb-4">
+    <%= ow_icon "info", class: "disclaimer__icon" %>
+    <%= t("location_help_text", scope: "decidim.admin.shared.location_preview") %>
+  </div>
+  <%= form.text_field :place_name, maxlength: 100 %>
+  <div class="form-group grid grid-cols-1 sm:grid-cols-2 gap-4 location-address">
+    <div>
+      <%= form.label :street_name %><%= required_indicator %>
+      <%= form.text_field :street_name, label: false, maxlength: 150, required: true %>
+    </div>
+    <div>
+      <%= form.label :building_no %><%= required_indicator %>
+      <%= form.text_field :building_no, label: false, maxlength: 15, required: true %>
+    </div>
+    <div>
+      <%= form.text_field :apartment_no, maxlength: 15 %>
+    </div>
+    <div>
+      <%= form.label :postal_code %><%= required_indicator %>
+      <%= form.text_field :postal_code, label: false, maxlength: 6, required: true %>
+    </div>
+    <div>
+      <%= form.label :district %><%= required_indicator %>
+      <%= form.select :district, @form.districts_select[1..].map { |district| [district.last, district.first] },
+                      { include_blank: t("select_district"), label: false }, required: true %>
+    </div>
+    <div>
+      <%= form.text_field :city, readonly: true, maxlength: 100, required: true %>
+    </div>
+    <div>
+      <%= form.hidden_field :latitude %>
+      <%= form.hidden_field :longitude %>
+    </div>
+  </div>
+  <div class="row column">
+    <div class="flex flex-col items-start">
+      <p id="location-data-mismatch-message" class="disclaimer disclaimer--tertiary hidden"><%= t("decidim.admin.shared.location_preview.data_mismatch_message") %></p>
+      <%= cell("decidim/volunteering/shared/admin/show_location_button", nil, {
+        labels: {
+          street: t("street_name", scope: "activemodel.attributes.event"),
+          building_number: t("building_no", scope: "activemodel.attributes.event"),
+          postal_code: t("postal_code", scope: "activemodel.attributes.event"),
+          city: t("city", scope: "activemodel.attributes.event")
+        }
+      }) %>
+    </div>
+  </div>
+</div>
+<div class="<%= "hidden" unless @form.in_person? && @form.districts_selected? %>" data-location-type="districts">
+  <div class="row column">
+    <div class="form-error" data-form-error-on="required" data-form-error-for="event_districts_all"><%= t("errors.required") %></div>
+    <div class="districts-checkboxes grid grid-cols-1 md:grid-cols-2">
+      <%= form.collection_check_boxes :districts, @form.districts_select, :first, :last do |option| %>
+        <%= option.label(class: "form__wrapper-checkbox-label") do %>
+          <span class="ow-checkbox-wrapper">
+            <%= option.check_box(checked: @form.districts_checked?(option.value), required: true) %>
+            <%= ow_icon "checkbox-checked" %>
+          </span>
+          <%= option.text %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>
+<div id="minimum-age" class="row column ow-radio-group <%= "hidden" if @form.age_selection_hidden? %>">
+  <%= field_set_tag form.label(:age, t("event.age", scope: "activemodel.attributes") + required_indicator, for: nil) do %>
+    <div class="flex flex-col">
+      <div class="form-error" data-form-error-on="required" data-form-error-for="event_age_0"><%= t("errors.required") %></div>
+      <%= form.collection_radio_buttons :age,
+                                        Decidim::Volunteering::Event.volunteer_ages,
+                                        :last,
+                                        ->(mode) { t("decidim.volunteering.offers.volunteer_age.#{mode.first}") } do |builder|
+        builder.label(class: "form__wrapper-radio-label") { builder.radio_button(required: true) + builder.text }
+      end %>
+    </div>
+  <% end %>
+</div>
+
+<div class="row column">
+  <%= form.text_field :leading_person %>
+</div>
+
+<%= render partial: "decidim/shared/admin/location_preview/location_map_modal" %>
+<%= render partial: "decidim/shared/admin/location_preview/location_not_found_modal" %>

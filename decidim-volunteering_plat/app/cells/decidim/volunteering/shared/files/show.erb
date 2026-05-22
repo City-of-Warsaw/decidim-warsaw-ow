@@ -1,0 +1,15 @@
+<% if model.documents.any? %>
+  <div class="offer__card offer-files">
+    <div class="offer__card-content">
+      <h2 class="h5 mb-8 bolded-text-color"><%= t("to_download", scope: "decidim.volunteering.offers") %></h2>
+      <ul class="grid gap-3">
+        <% model.documents.each do |file| %>
+          <li class="flex">
+            <%= ow_icon "download", class: "text-secondary-800 fill-current flex-shrink-0 mt-0.5 mr-3" %>
+            <%= link_to translated_attribute(file.title), file.url, class: "ow-link" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+<% end %>

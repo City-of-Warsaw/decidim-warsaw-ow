@@ -1,0 +1,23 @@
+<% add_secondary_root_menu(:admin_institution_menu) %>
+
+<% append_stylesheet_pack_tag "decidim_volunteering_admin_institutions" %>
+<% append_javascript_pack_tag "decidim_volunteering_admin_institutions" %>
+
+<% content_for :breadcrumb_context_menu do %>
+  <% if @main_institution&.verified? %>
+    <div class="process-title-content-breadcrumb-container-right">
+      <%= link_to decidim_volunteering_institutions.institution_path(params[:id]), class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link", target: "_blank", data: { "external-link": false } do %>
+        <%= icon "eye-line", class: "w-4 h-4" %>
+        <span>
+          <%= t("institution_card", scope: "decidim.admin.menu.institution_submenu") %>
+        </span>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>
+
+<%= render "layouts/decidim/admin/application" do %>
+  <div class="institutions-page">
+    <%= yield %>
+  </div>
+<% end %>

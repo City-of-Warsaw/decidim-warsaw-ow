@@ -1,0 +1,152 @@
+---
+en:
+    activemodel:
+        attributes:
+            news:
+                body: Content
+                featured_image: Featured image
+                lead: Lead
+                slug: Friendly URL
+                title: Title
+                visibility_end_date: Visible until
+                visibility_start_date: Visible from
+    decidim:
+        news:
+            index:
+                title: News list
+        volunteering:
+            news:
+                admin:
+                    news:
+                        filters:
+                            author: Author
+                            search_placeholder: Search news by title
+                            status: Status
+                        form:
+                            featured_image:
+                                image: Featured image
+                            file_help:
+                                image:
+                                    explanation: 'Image guidelines:'
+                                    message_1: A horizontal image without text is recommended, with a minimum resolution of 576×316 pixels and an aspect ratio of 5:4.
+                                    message_2: The image is automatically cropped.
+                            slug_help_html: Enter the URL ending. Only letters, numbers, and dashes are allowed, and must start with a letter, e.g., "new-edition-2026".
+                admin_log:
+                    news:
+                        archive: "%{user_name} archived the news %{resource_name}"
+                        create: "%{user_name} created the news %{resource_name}"
+                        delete: "%{user_name} deleted the news %{resource_name}"
+                        publish: "%{user_name} published the news %{resource_name}"
+                        restore: "%{user_name} restored the news %{resource_name} from the trash"
+                        restore_archived: "%{user_name} restored the news %{resource_name} from the archive"
+                        restore_version: "%{user_name} restored %{resource_name} news to the previous version"
+                        soft_delete: "%{user_name} moved the news %{resource_name} to the trash"
+                        unpublish: "%{user_name} unpublished the news %{resource_name}"
+                        update: "%{user_name} updated the news %{resource_name}"
+                content_blocks:
+                    latest_news:
+                        name: Latest news
+                        title: Latest news
+                recommended_offers: Recommended volunteering offers
+                search:
+                    see_more: See details
+                see_details: See details
+        admin:
+            actions:
+                archive_news: Archive content
+                confirm_archive_news: Are you sure you want to archive this news?
+                confirm_bulk_delete_news: Are you sure you want to delete the selected news items?
+                confirm_bulk_restore_news: Are you sure you want to restore the selected news items?
+                confirm_delete_news: Are you sure you want to move the article to the trash?
+                confirm_delete_news_permanently: Are you sure you want to permanently delete the news from the trash?
+                confirm_restore_news_version: Are you sure you want to restore the selected content version?
+                delete_news: Move to trash
+                delete_news_permanently: Delete
+                edit_news: Edit news
+                new_news: New news
+                publish_news: Publish
+                restore_archived_news: Restore from archive
+                restore_news: Restore from trash
+                unpublish_news: Unpublish
+            manage_trash:
+                deleted_items_warning: You are currently viewing deleted items. To make any edits or changes, you must first restore them.
+            menu:
+                news_submenu:
+                    see_news: See news
+                news:
+                    active: Active
+                    archive: Archived
+                    news: News
+                    trash: Trash
+            models:
+                news:
+                    fields:
+                        actions: Actions
+                        author: Author
+                        created_at: Created at
+                        published_at: Published at
+                        status: Status
+                        title: Title
+            titles:
+                news: News
+                news_deleted: Deleted news
+            news:
+                archive:
+                    error: An error occurred while moving content to archive
+                    success: Content has been processed to archive
+                update:
+                    error: An error occurred while trying to update the news
+                    success: The news was successfully updated
+                bulk_destroy:
+                    error: An error occurred while deleting the news items from the trash
+                    success: The selected news items were successfully deleted from the trash
+                create:
+                    error: An error occurred while creating the news
+                    success: The news was successfully created
+                destroy:
+                    error: An error occurred while deleting the news
+                    success: The news was successfully deleted
+                edit:
+                    title: News edit
+                    update: Update
+                form:
+                    news_start_date_greater_than_news_end_date: The start date should be earlier than the visibility end date.
+                    news_end_date_lower_than_news_start_date: The end date should be later than the visibility start date.
+                index:
+                    check_all: Check all news
+                    delete_news: Delete selected
+                manage_trash:
+                    restore_news: Restore news
+                    title: Deleted news
+                new:
+                    title: New news
+                    create: Create news
+                news: News
+                news_versions:
+                    page:
+                        title: Previous version of the article
+                    previous_version: Previous version
+                    restore_news_version: Restore version
+                publish:
+                    error: An error occurred while trying to publish the news
+                    success: The news was published
+                restore_archived:
+                    error: An error occurred while trying to restore the news from archive
+                    success: The news was restored from archive
+                restore_version:
+                    error: An error occurred while restoring the previous version of the article
+                    success: The previous version of the article was successfully restored
+                status:
+                    archived: Archived
+                    published: Published
+                    unpublished: Unpublished
+                unpublish:
+                    error: An error occurred while trying to unpublish the news
+                    success: The news was unpublished
+            trash_management:
+                restore:
+                    error: Could not restore from trash
+                    success: Restore from recycle bin completed successfully
+                soft_delete:
+                    error: Failed to move to trash
+                    success: Successfully moved to trash

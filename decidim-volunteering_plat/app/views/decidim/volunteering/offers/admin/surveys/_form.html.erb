@@ -1,0 +1,147 @@
+<div class="card">
+  <% unless questionnaire.questions_editable? %>
+    <div class="disclaimer disclaimer--tertiary mb-4">
+      <%= ow_icon "info", class: "disclaimer__icon" %>
+      <%= t("decidim.volunteering.offers.admin.offer_surveys.edit.already_answered_warning") %>
+    </div>
+  <% end %>
+  <div class="row column">
+    <%= form.translated :text_field, :title, maxlength: 500, required: true, disabled: questionnaire.answers.any? %>
+  </div>
+  <div class="row column">
+    <fieldset class="mb-10">
+      <legend class="form-label-primary mb-4"><%= t("offer_surveys.form.survey_type", scope: "decidim.volunteering.offers.admin") %><%= required_indicator %></legend>
+      <%= form.collection_radio_buttons :survey_type, @form.survey_type_options, :first, :last, radio_group: { class: "grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-4 basis-full mt-2" } do |builder| %>
+        <%= builder.label(class: "ow-radio ow-radio-outline flex-grow mt-0") { builder.radio_button(checked: builder.value == @form.survey_type, disabled: questionnaire.answers.any?) + builder.text } %>
+      <% end %>
+    </fieldset>
+  </div>
+  <% if offer.positions.any? || offer.task_teams.any? %>
+    <div class="row column">
+      <div class="mb-10">
+        <div class="text-neutral-600 mb-8">
+          <fieldset id="survey-target-group-radios">
+            <legend class="form-label-primary mb-4"><%= t("offer_surveys.form.target_group", scope: "decidim.volunteering.offers.admin") %><%= required_indicator %></legend>
+            <%= form.collection_radio_buttons :target_group, @form.target_group_options, :first, :last, radio_group: { class: "grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-4 basis-full mt-2" } do |builder| %>
+              <%= builder.label(class: "ow-radio ow-radio-outline flex-grow mt-0") { builder.radio_button(checked: builder.value == @form.target_group, disabled: questionnaire.answers.any?) + builder.text } %>
+            <% end %>
+          </fieldset>
+        </div>
+        <div id="survey-target-groups" class="<%= 'hidden' unless @form.target_group_narrow_checked? %>">
+          <% if offer.positions.any? %>
+            <div class="row column">
+              <fieldset class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-2">
+                <legend class="font-medium mb-4"><%= t("offer_surveys.form.positions", scope: "decidim.volunteering.offers.admin") %></legend>
+                <%= form.collection_check_boxes :positions, offer.positions, :id, ->(item) { translated_attribute(item.title) } do |builder| %>
+                  <%= builder.label class: "ow-checkbox-wrapper" do %>
+                    <%= builder.check_box(checked: @form.position_checked?(builder.value), disabled: questionnaire.answers.any?) %>
+                    <%= ow_icon "checkbox-checked" %>
+                    <%= builder.text %>
+                  <% end %>
+                <% end %>
+              </fieldset>
+            </div>
+          <% end %>
+          <% if offer.task_teams.any? %>
+            <div class="row column">
+              <fieldset class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-2">
+                <legend class="font-medium mb-4"><%= t("offer_surveys.form.task_teams", scope: "decidim.volunteering.offers.admin") %></legend>
+                <%= form.collection_check_boxes :task_teams, offer.task_teams, :id, :name do |builder| %>
+                  <%= builder.label class: "ow-checkbox-wrapper" do %>
+                    <%= builder.check_box(checked: @form.task_team_checked?(builder.value), disabled: questionnaire.answers.any?) %>
+                    <%= ow_icon "checkbox-checked" %>
+                    <%= builder.text %>
+                  <% end %>
+                <% end %>
+              </fieldset>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+  <div class="row column">
+    <fieldset>
+      <legend class="form-label-primary mb-4"><%= t("offer_surveys.form.publish_status", scope: "decidim.volunteering.offers.admin") %><%= required_indicator %></legend>
+      <%= form.collection_radio_buttons :published, @form.publish_options, :first, :last, radio_group: { class: "grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-4 basis-full mt-2" } do |builder| %>
+        <%= builder.label(class: "ow-radio ow-radio-outline flex-grow mt-0") { builder.radio_button(checked: builder.value == @form.published, disabled: questionnaire.answers.any?) + builder.text } %>
+      <% end %>
+    </fieldset>
+  </div>
+</div>
+<div class="card">
+  <div class="questionnaire-questions form__wrapper">
+    <div>
+      <h2 class="form-label-primary"><%= t("offer_surveys.form.questions", scope: "decidim.volunteering.offers.admin") %><%= required_indicator %></h2>
+      <% if @form.errors[:questionnaire].present? %>
+        <p class="text-error-600"><%= @form.errors[:questionnaire].first %></p>
+      <% end %>
+    </div>
+
+    <% if questionnaire.questions_editable? %>
+      <% if questionnaire.answers.any? && !questionnaire.published? %>
+        <%= cell("decidim/announcement", t("decidim.forms.admin.questionnaires.form.unpublished_warning"), callout_class: "warning") %>
+      <% end %>
+
+      <%= fields_for "questionnaire[questions][#{blank_question.to_param}]", blank_question do |question_form| %>
+        <script type="text/template" class="decidim-question-template decidim-template" id="question-template">
+          <%= render "decidim/forms/admin/questionnaires/creator/question",
+                     form: question_form,
+                     id: tabs_id_for_question(blank_question),
+                     editable: questionnaire.questions_editable?,
+                     answer_option_template_selector: "#answer-option-template-dummy" %>
+        </script>
+        <%= render "decidim/forms/admin/questionnaires/creator/answer_option_template", form: question_form, editable: questionnaire.questions_editable?, template_id: "answer-option-template-dummy" %>
+      <% end %>
+    <% end %>
+
+    <% if questionnaire.questions_editable? %>
+      <button id="question-type-dialog-trigger" class="flex items-center self-start border-2 border-primary-800 rounded px-6 py-3 max-h-[50px] text-primary-800 font-medium" data-dialog-open="questionnaire-add-question-modal" type="button">
+        <%= ow_icon "plus", class: "mr-2 text-sm fill-current" %>
+        <%= t("add_question", scope: "decidim.forms.admin.questionnaires.form") %>
+      </button>
+    <% end %>
+    <div class="questionnaire-questions-list flex flex-col gap-6 last:pb-0">
+      <% @form.questionnaire&.questions&.each_with_index do |question, index| %>
+        <%= fields_for "questionnaire[questions][]", question do |question_form| %>
+          <%= render "decidim/forms/admin/questionnaires/creator/question",
+                     form: question_form,
+                     id: tabs_id_for_question(question),
+                     editable: questionnaire.questions_editable?,
+                     answer_option_template_selector: "#answer-option-template-#{index}" %>
+          <%= render "decidim/forms/admin/questionnaires/creator/answer_option_template", form: question_form, editable: questionnaire.questions_editable?, template_id: "answer-option-template-#{index}" %>
+        <% end %>
+      <% end %>
+    </div>
+    <% if questionnaire.questions_editable? %>
+      <button id="question-type-dialog-trigger-bottom"
+              class="flex items-center self-start border-2 border-primary-800 rounded px-6 py-3 max-h-[50px] text-primary-800 font-medium <%= "hidden" if questionnaire.questions.empty? %>"
+              data-dialog-open="questionnaire-add-question-modal" type="button">
+        <%= ow_icon "plus", class: "mr-2 text-sm fill-current" %>
+        <%= t("add_question", scope: "decidim.forms.admin.questionnaires.form") %>
+      </button>
+    <% end %>
+  </div>
+</div>
+
+<%= decidim_modal id: "questionnaire-add-question-modal", class: "modal questionnaire-add-question-modal" do %>
+  <div class="form-defaults">
+    <h3 id="dialog-title-questionnaire-add-question" class="h5 text-primary-800 mb-6">
+      <%= t("select_question_type", scope: "decidim.volunteering_plat.admin.forms.registration_form_creator") %>
+    </h3>
+    <div class="add-question-btn-group grid gap-4">
+      <% Decidim::Forms::Extended::Admin::FormHelper::QUESTION_TYPE.each do |key, value| %>
+        <button class="flex items-center font-medium justify-start add-question border border-neutral-100 rounded overflow-hidden" type="button" data-field-type="<%= key %>">
+            <span class="add-question-icon questionnaire-question-type-icon inline-flex items-center justify-center align-center text-primary-800 w-12 h-12 p-2" data-field-type="<%= key %>">
+              <%= ow_icon(value[:icon_name]) %>
+            </span>
+          <span class="add-question-label mx-3 my-1"><%= t("field_type.#{key}", scope: "decidim.admin.forms") %></span>
+        </button>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+
+<%= append_stylesheet_pack_tag "decidim_volunteering_admin_offer_survey" %>
+<%= append_javascript_pack_tag "decidim_volunteering_admin_offer_survey" %>

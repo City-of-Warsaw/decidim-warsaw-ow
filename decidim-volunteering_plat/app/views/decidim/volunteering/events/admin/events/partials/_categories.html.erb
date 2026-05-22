@@ -1,0 +1,20 @@
+<div class="row column">
+  <%= form.select :main_category, @form.category_list, { include_blank: t("select_main_category", scope: "decidim.admin.events.form") }, { multiple: false, id: "main-category-dropdown" } %>
+</div>
+<fieldset class="row column" aria-describedby="event-categories-help">
+  <legend class="text-sm">
+    <span class="block font-bold text-gray-2 mb-1"><%= t("additional_categories", scope: "decidim.admin.events.form") %></span>
+    <span id="event-categories-help" class="help-text"><%= t("additional_categories_help_message", scope: "decidim.admin.events.form") %></span>
+  </legend>
+  <div role="group" aria-label="<%= t("activemodel.attributes.event.categories") %>">
+    <%= form.collection_check_boxes :categories, @form.category_list, :last, :first do |option| %>
+      <%= option.label(class: "form__wrapper-checkbox-label") do %>
+        <span class="ow-checkbox-wrapper">
+          <%= option.check_box(checked: @form.category_checked?(option.value), disabled: @form.category_disabled?(option.value, @form.main_category)) %>
+          <%= ow_icon "checkbox-checked" %>
+        </span>
+        <%= option.text %>
+      <% end %>
+    <% end %>
+  </div>
+</fieldset>

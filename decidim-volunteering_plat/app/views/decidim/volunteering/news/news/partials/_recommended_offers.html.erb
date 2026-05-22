@@ -1,0 +1,15 @@
+<section class="bg-white py-[72px]">
+  <div class="container">
+    <div class="flex flex-wrap items-center justify-between mb-6 gap-4">
+      <h2 class="h5 bolded-text-color"><%= t("recommended_offers", scope: "decidim.volunteering.news") %></h2>
+      <%= link_to t("see_more"), decidim_volunteering_offers.individuals_offers_path, class: "ow-link" %>
+    </div>
+    <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <% offers.each do |offer| %>
+        <li class="grid">
+          <%= cell "decidim/volunteering/offers/recommended_offer", offer %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</section>

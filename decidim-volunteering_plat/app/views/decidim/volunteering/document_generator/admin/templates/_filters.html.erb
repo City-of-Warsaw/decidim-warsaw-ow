@@ -1,0 +1,54 @@
+<%= search_form_for(query, url: url_for, html: { class: "filters ow-form" }) do |form| %>
+  <% if params.dig(:q, :sort_by).present? %>
+    <%= hidden_field_tag "q[sort_by]", params.dig(:q, :sort_by) %>
+  <% end %>
+  <% if params.dig(:q, :sort_direction).present? %>
+    <%= hidden_field_tag "q[sort_direction]", params.dig(:q, :sort_direction) %>
+  <% end %>
+  <% if params[:offer_id].present? %>
+    <%= hidden_field_tag :offer_id, params[:offer_id] %>
+  <% end %>
+
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-4 mb-4">
+    <%= cell "decidim/volunteering/shared/search", nil,
+             name: "q[volunteer_name]",
+             value: params.dig(:q, :volunteer_name),
+             placeholder: t("filters.search_placeholder", scope: "decidim.admin.document_generator.generated_documents")
+    %>
+    <button type="button"
+            id="filters-toggle-button"
+            class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-400 gap-2 bg-white"
+            aria-controls="filters-section"
+            aria-expanded="false"
+            aria-haspopup="true"
+    >
+      <%= ow_icon "filters", class: "w-4 h-4" %>
+      <%= t("filters", scope: "decidim.volunteering.admin.offers_list.actions") %>
+    </button>
+    <% if applied_filter? %>
+      <%= remove_all_filters_tag %>
+    <% end %>
+  </div>
+
+  <div id="filters-section" class="<%= "hidden" unless applied_filter? %>">
+      <div class="filters__list">
+        <div class="filters__filter row column">
+          <%= form.label :status, t("filters.status", scope: "decidim.admin.document_generator.generated_documents") %>
+          <%= form.select :status, status_select_options,
+                          { include_blank: t("filters.all_statuses", scope: "decidim.admin.document_generator.generated_documents"), label: false, selected: filter_params.dig(:status) },
+                          { multi: true, data: { multiple_select: true } }
+          %>
+        </div>
+        <div class="filters__filter row column">
+          <%= form.label :template_type, t("filters.template_type", scope: "decidim.admin.document_generator.generated_documents") %>
+          <%= form.select :template_type, template_type_select_options,
+                          { include_blank: t("filters.all_types", scope: "decidim.admin.document_generator.generated_documents"), label: false, selected: filter_params.dig(:template_type) },
+                          { multi: true, data: { multiple_select: true } }
+          %>
+        </div>
+        <button type="submit" class="button button__sm button__secondary h-9">
+          <%= t("common.filters.filter") %>
+        </button>
+    </div>
+  </div>
+<% end %>

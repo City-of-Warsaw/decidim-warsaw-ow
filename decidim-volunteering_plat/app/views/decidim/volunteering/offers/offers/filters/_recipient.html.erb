@@ -1,0 +1,25 @@
+<%= render layout: "decidim/shared/filters/collection", locals: { label: t("recipient", scope: "decidim.volunteering.offers.filters.headings"), id: "recipient" } do %>
+  <div class="grid gap-3">
+    <% index = 0 %>
+    <% visible_items = 3 %>
+    <%= form.collection_check_boxes :recipient, recipients_values, :first, :last do |input| %>
+      <%= input.label class: "flex recipients_element cursor-pointer ow-checkbox-wrapper #{"hidden" if index >= visible_items}", data: { filter_name: input.value.to_s } do %>
+        <%= input.check_box(checked: recipient_checked?(input.value)) %>
+        <%= ow_icon "checkbox-checked" %>
+        <span class="flex-grow"><%= input.text %></span>
+        <span class="counter-label">(<span class="counter-value" data-counter-name="<%= input.value.to_s %>"><%= @recipient_counters[input.value.to_s] %></span>)</span>
+      <% end %>
+      <% index += 1 %>
+    <% end %>
+  </div>
+  <% if recipients_values.size > visible_items %>
+    <button type="button"
+            class="<%= "hidden" if recipients_values.size <= visible_items %> px-0 ow-link mt-3 lg:mt-4 w-fit show-more-btn"
+            aria-expanded="false"
+            data-show="<%= t("show_more", scope: "decidim.volunteering_plat.filters") %>"
+            data-hide="<%= t("show_less", scope: "decidim.volunteering_plat.filters") %>"
+            data-visible-items="<%= visible_items %>">
+      <span><%= t("show_more", scope: "decidim.volunteering_plat.filters") %></span>
+    </button>
+  <% end %>
+<% end %>

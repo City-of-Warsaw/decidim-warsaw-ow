@@ -1,0 +1,27 @@
+{
+  "name": "decidim-repository",
+  "version": "0.0.1",
+  "description": "Repository module for Decidim",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "lint": "eslint -c .eslintrc.json --no-error-on-unmatched-pattern --ignore-pattern app/packs/vendor --ext .js app/packs",
+    "stylelint": "stylelint app/packs/**/*.scss"
+  },
+  "dependencies": {
+    "@decidim/browserslist-config": "^0.29.2",
+    "@decidim/webpacker": "^0.29.2",
+    "filerobot-image-editor": "^4.8.1",
+    "react-filerobot-image-editor": "^4.9.1"
+  },
+  "devDependencies": {
+    "@decidim/dev": "^0.29.2",
+    "@decidim/eslint-config": "^0.29.2",
+    "@decidim/stylelint-config": "^0.29.2",
+    "esbuild-loader": "4.2.2"
+  },
+  "peerDependencies": {
+    "react-konva": "18.2.7"
+  },
+  "browserslist": ["extends @decidim/browserslist-config"]
+}

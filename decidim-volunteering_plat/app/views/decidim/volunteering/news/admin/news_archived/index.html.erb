@@ -1,0 +1,32 @@
+<% add_decidim_page_title(t("news", scope: "decidim.admin.titles")) %>
+
+<div class="card" id="news">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title min-h-8">
+      <%= t "news.news", scope: "decidim.admin" %>
+    </h1>
+    <div class="flex flex-shrink-0 flex-wrap">
+      <%= render partial: "decidim/volunteering/news/admin/news/bulk_actions/delete",
+                 locals: {
+                   news: @news,
+                   delete_path: decidim_admin_volunteering_news.bulk_soft_delete_path,
+                   delete_method: :patch
+                 } %>
+    </div>
+  </div>
+  <%= render partial: "decidim/volunteering/news/admin/news_archived/filters" %>
+  <div class="table-scroll">
+    <table class="table-ow news-list">
+      <%= render partial: "decidim/volunteering/news/admin/news_archived/news_thead" %>
+      <tbody>
+      <% @news.each do |news| %>
+        <%= render partial: "decidim/volunteering/news/admin/news_archived/news_row", locals: { news: } %>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <%= decidim_paginate @news %>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_news_admin" %>

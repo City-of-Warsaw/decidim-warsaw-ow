@@ -1,0 +1,75 @@
+<% add_decidim_page_title(@title) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: @title } %>
+  <div class="container py-12">
+    <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-[auto_1fr] lg:gap-10 items-start">
+      <div class="lg:w-[267px]">
+        <%= link_to available_events_individual_user_applications_path(application_id: @application.id), class: "ow-link ow-button-icon" do %>
+          <%= ow_icon "arrow-left", class: "w-3 h-3" %>
+          <%= t("back_to_events", scope: "decidim.volunteering.offers.user_applications.event_details") %>
+        <% end %>
+      </div>
+      <div class="grid grid-cols-1 gap-y-6">
+        <button id="manage-application-button" class="w-full bg-primary-50 rounded p-3 mb-4 flex justify-between items-center lg:hidden">
+          <%= t("manage_offer", scope: "decidim.volunteering.offers.user_applications") %>
+          <%= ow_icon "arrow-right", class: "w-3 h-3" %>
+        </button>
+        <%= render partial: "decidim/shared/user_application_header", locals: { application: } %>
+
+        <div class="flex flex-col lg:border lg:border-neutral-50 rounded lg:py-6 lg:px-8 gap-y-8">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-x-4">
+              <h2 class="h3"><%= translated_attribute(offer_event.title) %></h2>
+              <% if offer_event.has_virtual_block? %>
+                <% virtual_block = offer_event.virtual_block %>
+                <% is_registered = user_registered_block_ids.include?(virtual_block.id) %>
+                <% if is_registered %>
+                  <span class="bg-success-100 text-success-800 rounded px-2 py-1 text-sm font-bold shrink-0 whitespace-nowrap uppercase">
+                    <%= t("event_details.registered_status", scope: "decidim.volunteering.offers.user_applications") %>
+                  </span>
+                <% end %>
+              <% end %>
+            </div>
+            <% if offer_event.has_virtual_block? %>
+              <% virtual_block = offer_event.virtual_block %>
+              <% is_registered = user_registered_block_ids.include?(virtual_block.id) %>
+              <% can_register = virtual_block.can_register?(current_user) %>
+              <% if is_registered %>
+                <div class="flex items-center justify-end space-x-4">
+                  <%= form_tag withdraw_individual_event_registration_path(application, virtual_block), method: :patch, class: "inline" do %>
+                    <%= submit_tag t("event_details.withdraw_action", scope: "decidim.volunteering.offers.user_applications"), 
+                                   class: "ow-button ow-button-primary",
+                                   data: { confirm: t("event_details.confirm_withdrawal_message", scope: "decidim.volunteering.offers.user_applications") } %>
+                  <% end %>
+                </div>
+              <% elsif can_register %>
+                <%= form_tag individual_event_registration_path(application, virtual_block), method: :post, class: "inline" do %>
+                  <%= submit_tag t("event_details.register_action", scope: "decidim.volunteering.offers.user_applications"), 
+                                 class: "ow-button ow-button-primary",
+                                 data: { confirm: t("event_details.confirm_registration_message", scope: "decidim.volunteering.offers.user_applications") } %>
+                <% end %>
+              <% else %>
+                <span class="text-neutral-400">
+                  <% if virtual_block&.started? %>
+                    <%= t("event_details.event_already_started", scope: "decidim.volunteering.offers.user_applications") %>
+                  <% elsif virtual_block&.full? %>
+                    <%= t("event_details.no_available_places", scope: "decidim.volunteering.offers.user_applications") %>
+                  <% elsif !offer_event.open_for_registration? %>
+                    <%= t("event_details.registration_period_ended", scope: "decidim.volunteering.offers.user_applications") %>
+                  <% else %>
+                    <%= t("event_details.registration_not_available", scope: "decidim.volunteering.offers.user_applications") %>
+                  <% end %>
+                </span>
+              <% end %>
+            <% end %>
+          </div>
+          <%= render partial: "offer_event_details" %>
+          <%= render partial: "offer_event_blocks" if offer_event.has_blocks? && !has_virtual_blocks_only? %>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%= append_javascript_pack_tag "decidim_volunteering_user_application_details" %>

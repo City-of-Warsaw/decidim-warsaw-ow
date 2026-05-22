@@ -1,0 +1,9 @@
+@import "stylesheets/decidim/volunteering/questionnaire_form_creator";
+
+.ow-layout {
+    .survey-form {
+        .questionnaire-question {
+            @apply p-0;
+        }
+    }
+}

@@ -1,0 +1,36 @@
+<% add_decidim_page_title(t("repository.edit_file", scope: "decidim.admin.titles")) %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("repository.files.edit.title", scope: "decidim.admin") %>
+  </h1>
+</div>
+<div class="item__edit item__edit-1col">
+  <div class="item__edit-form">
+    <%= decidim_form_for(@form, html: { id: "file-form", class: "form-defaults form new_news" }) do |f| %>
+      <%= hidden_field_tag :submit_for_action, 'update' %>
+      <% if file.image? %>
+        <p class="disclaimer disclaimer--tertiary">
+          <%= ow_icon "info", class: "disclaimer__icon" %>
+          <span>
+            <%= raw t("image_edit_disclaimer", scope: "decidim.admin.repository.files.edit") %>
+          </span>
+        </p>
+        <div id="editor_container" class="h-[1000px]" data-file-url="<%= image_file_path(file) %>"></div>
+        <%= append_javascript_pack_tag "decidim_repository_image_editor_admin" %>
+        <%= append_stylesheet_pack_tag "decidim_repository_image_editor_admin" %>
+      <% end %>
+      <%= render partial: "decidim/repository/admin/files/form", object: f %>
+      <div class="form-actions item__edit-sticky">
+        <div class="item__edit-sticky-container">
+          <%= f.submit t("repository.files.edit.update", scope: "decidim.admin"), value: "update", id: "update-submit", class: "button button__sm button__secondary" %>
+          <% if file.image? %>
+            <%= f.button t("repository.files.edit.save_as_copy", scope: "decidim.admin"), value: "save_as_copy", id: 'save-as-copy-submit', class: "button button__sm button__secondary" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+<%= append_javascript_pack_tag "decidim_repository_admin" %>
+<%= append_javascript_pack_tag "decidim_repository_file_admin" %>

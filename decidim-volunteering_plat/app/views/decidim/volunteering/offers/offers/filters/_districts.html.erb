@@ -1,0 +1,27 @@
+<%= render layout: "decidim/shared/filters/collection", locals: { label: t("districts", scope: "decidim.volunteering.offers.filters.headings"), id: "district" } do %>
+  <div class="grid gap-3">
+    <% index = 0 %>
+    <% visible_items = 3 %>
+    <%= form.collection_check_boxes :district, districts_filter_options, -> (item) { item[:value] }, -> (item) { item[:label] } do |input| %>
+      <%= input.label class: "flex district_element cursor-pointer ow-checkbox-wrapper #{"hidden" if index >= visible_items && checked_districts.empty?}", data: { filter_name: input.value.to_s }.merge({ children_checkbox: input.object[:data][:children_checkbox] }) do %>
+        <%= input.check_box(checked: district_checked?(input.value), data: { checkboxes_tree: input.object[:data][:checkboxes_tree] }) %>
+        <%= ow_icon "checkbox-checked" %>
+        <span class="flex-grow"><%= input.text %></span>
+        <% if input.object[:district] %>
+          <span class="counter-label">(<span class="counter-value" data-counter-name="<%= input.value.to_s %>"><%= @district_counters[input.value.to_s] %></span>)</span>
+        <% end %>
+      <% end %>
+      <% index += 1 %>
+    <% end %>
+  </div>
+  <% if districts_filter_options.size > visible_items %>
+    <button type="button"
+            class="<%= "hidden" if districts_filter_options.size <= visible_items && checked_districts.empty? %> px-0 ow-link mt-3 lg:mt-4 w-fit show-more-btn"
+            aria-expanded="<%= checked_districts.any? %>"
+            data-show="<%= t("show_more", scope: "decidim.volunteering_plat.filters") %>"
+            data-hide="<%= t("show_less", scope: "decidim.volunteering_plat.filters") %>"
+            data-visible-items="<%= visible_items %>">
+      <span><%= t(checked_districts.any? ? "show_less" : "show_more", scope: "decidim.volunteering_plat.filters") %></span>
+    </button>
+  <% end %>
+<% end %>

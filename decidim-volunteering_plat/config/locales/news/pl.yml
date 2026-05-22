@@ -1,0 +1,158 @@
+---
+pl:
+    activemodel:
+        attributes:
+            news:
+                body: Treść
+                featured_image: Obrazek wyróżniony
+                lead: Treść wprowadzająca
+                slug: Przyjazny URL
+                title: Tytuł
+                visibility_end_date: Widoczny do
+                visibility_start_date: Widoczny od
+    decidim:
+        news:
+            index:
+                title: Lista aktualności
+        volunteering:
+            news:
+                admin:
+                    news:
+                        filters:
+                            author: Autor
+                            search_placeholder: Szukaj aktualności po tytule
+                            status: Status
+                        form:
+                            featured_image:
+                                image: Obrazek wyróżniający
+                            file_help:
+                                image:
+                                    explanation: 'Wytyczne dotyczące obrazu:'
+                                    message_1: Rekomendowany jest obraz poziomy, niezawierający tekstu, o rozdzielczości minimum 576x316 pikseli i o stosunku boków 5:4.
+                                    message_2: Obraz jest przycinany automatycznie.
+                            slug_help_html: Wpisz końcówkę adresu URL. Dozwolone są tylko litery, cyfry i myślniki, musi zaczynać się od litery, np. "nowa-edycja-2026".
+                admin_log:
+                    news:
+                        archive: "Aktualność %{resource_name} została zarchiwizowana przez %{user_name}"
+                        create: "Aktualność %{resource_name} została utworzona przez %{user_name}"
+                        delete: "Aktualność %{resource_name} została usunięta przez %{user_name}"
+                        publish: "Aktualność %{resource_name} została opublikowana przez %{user_name}"
+                        restore: "Aktualność %{resource_name} została przywrócona z kosza przez %{user_name}"
+                        restore_archived: "Aktualność %{resource_name} została przywrócona z archiwum przez %{user_name}"
+                        restore_version: "Poprzednia wersja aktualności %{resource_name} została przywrócona przez %{user_name}"
+                        soft_delete: "Aktualność %{resource_name} została przeniesiona do kosza przez %{user_name}"
+                        unpublish: "Publikacja aktualności %{resource_name} została cofnięta przez %{user_name}"
+                        update: "Aktualność %{resource_name} została zaktualizowana przez %{user_name}"
+                content_blocks:
+                    latest_news:
+                        name: Aktualności
+                        title: Aktualności
+                news:
+                    index:
+                        empty: Brak aktualności
+                recommended_offers: Polecane oferty wolontariatów
+                search:
+                    see_more: Sprawdź szczegóły
+                see_details: Zobacz szczegóły
+        admin:
+            actions:
+                archive_news: Archiwizuj treść
+                confirm_archive_news: Czy na pewno chcesz zarchiwizować treść?
+                confirm_bulk_delete_news: Czy na pewno chcesz usunąć zaznaczone aktualności?
+                confirm_bulk_restore_news: Czy na pewno chcesz przywrócić zaznaczone aktualności?
+                confirm_delete_news: Czy na pewno chcesz przenieść artykuł do kosza?
+                confirm_delete_news_permanently: Czy na pewno chcesz usunąć aktualność z kosza?
+                confirm_restore_news_version: Czy na pewno chcesz przywrócić zaznaczoną wersję treści?
+                delete_news: Przenieś do kosza
+                delete_news_permanently: Usuń
+                deleted_knowledge: Kosz
+                edit_news: Edytuj aktualność
+                clone_news: Duplikuj
+                copy_to_knowledge_base: Skopiuj do bazy wiedzy
+                new_news: Nowa aktualność
+                publish_news: Opublikuj
+                restore_archived_news: Przywróć z archiwum
+                restore_news: Przywróć z kosza
+                unpublish_news: Cofnij publikację
+            manage_trash:
+                deleted_items_warning: Obecnie przeglądasz usunięte elementy. Aby dokonać jakichkolwiek edycji lub zmian, musisz je najpierw przywrócić.
+            menu:
+                news_submenu:
+                    see_news: Zobacz aktualność
+                news:
+                    active: Aktywne
+                    archive: Archiwum
+                    news: Aktualności
+                    trash: Kosz
+            models:
+                news:
+                    fields:
+                        actions: Akcje
+                        author: Autor
+                        created_at: Data utworzenia
+                        published_at: Data publikacji
+                        status: Status
+                        title: Tytuł
+            titles:
+                news: Aktualność
+                news_deleted: Usunięte aktualności
+            news:
+                archive:
+                    error: Wystąpił błąd podczas przenoszenia treści do archiwum
+                    success: Treść została przeniesiona do archiwum
+                update:
+                    error: Wystąpił błąd podczas próby zaktualizowania aktualności
+                    success: Aktualność została pomyślnie zaktualizowana
+                bulk_destroy:
+                    error: Wystąpił błąd podczas usuwania aktualności z kosza
+                    success: Wybrane aktualności zostały usunięte z kosza
+                create:
+                    error: Wystąpił błąd podczas tworzenia aktualności
+                    success: Aktualność została utworzona pomyślnie
+                destroy:
+                    error: Wystąpił błąd podczas usuwania aktualności
+                    success: Aktualność została usunięta pomyślnie
+                edit:
+                    title: Edycja aktualności
+                    update: Aktualizuj
+                form:
+                    news_start_date_greater_than_news_end_date: Data rozpoczęcia powinna być wcześniejsza niż data zakończenia widoczności.
+                    news_end_date_lower_than_news_start_date: Data zakończenia powinna być późniejsza niż data rozpoczęcia widoczności.
+                index:
+                    check_all: Zaznacz wszystkie aktualności
+                    delete_news: Usuń zaznaczone
+                manage_trash:
+                    restore_news: Przywróć
+                    title: Usunięte aktualności
+                new:
+                    title: Nowa aktualność
+                    create: Utwórz aktualność
+                news: Aktualności
+                news_versions:
+                    page:
+                        title: Poprzednia wersja artykułu
+                    previous_version: Poprzednia wersja
+                    restore_news_version: Przywróć wersję
+                publish:
+                    error: Wystąpił błąd podczas próby opublikowania aktualności
+                    success: Aktualność została opublikowana
+                restore_archived:
+                    error: Wystąpił błąd podczas przywracania treści z archiwum
+                    success: Przywracanie treści z archiwum zakończone sukcesem
+                restore_version:
+                    error: Wystąpił błąd podczas przywracania poprzedniej wersji artykułu
+                    success: Poprzednia wersja artykułu została przywrócona
+                status:
+                    archived: Zarchiwizowano
+                    published: Opublikowano
+                    unpublished: Nie opublikowano
+                unpublish:
+                    error: Wystąpił błąd podczas próby cofnięcia opublikowania aktualności
+                    success: Publikacja aktualności została cofnięta
+            trash_management:
+                restore:
+                    error: Nie udało się przywrócić z kosza
+                    success: Przywracanie z kosza zakończone sukcesem
+                soft_delete:
+                    error: Nie udało się przenieść do kosza
+                    success: Przenoszenie do kosza zakończone sukcesem

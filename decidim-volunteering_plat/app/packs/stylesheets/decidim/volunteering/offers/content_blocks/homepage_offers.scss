@@ -1,0 +1,30 @@
+.homepage-offers {
+
+    .offer-card__type.groups svg {
+        @apply w-auto h-5;
+    }
+
+    .swiper-slide {
+        @apply last:!mr-0 h-auto;
+    }
+
+    .swiper:not(.swiper-initialized) {
+        .homepage-offers {
+            &__offers-list {
+                @apply gap-4 lg:gap-6;
+
+                .swiper-slide {
+                    @apply flex-shrink-0 basis-[calc(90%+0.5rem)] sm:basis-[calc(45%+0.5rem)] lg:basis-[calc(30%+0.5rem)] xl:basis-0;
+                }
+            }
+        }
+    }
+
+    &__offers-list {
+        @apply flex *:flex-grow text-neutral-600 mt-4;
+
+        .swiper-slide {
+            @apply sm:max-w-[calc(50%-1.5rem)] lg:max-w-[calc(calc(100%/3)-1.5rem)] xl:max-w-[calc(25%-1.25rem)];
+        }
+    }
+}

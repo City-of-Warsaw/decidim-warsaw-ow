@@ -1,0 +1,52 @@
+<% add_decidim_page_title(t(".title")) %>
+<section class="w-full flex justify-center">
+  <h1 class="sr-only"><%= t(".title") %></h1>
+  <div class="item__edit-form w-full max-w-[1146px]">
+    <%= render partial: "decidim/volunteering/offers/admin/offers/partials/steps" %>
+    <%
+      is_cloning = request.path.include?("clone")
+      form_action = request.path.include?("clone") ? "clone" : "update"
+    %>
+    <%= decidim_form_for(@form, url: { action: form_action }, data: { draft_version: @offer.status_draft?}, html: { id: "offer-form", class: "form-defaults form offers_form ow-form #{is_cloning ? "clone_offer" : "edit_offer"}" }) do |f| %>
+      <%= render partial: "form", object: f, locals: { title: t(".title"), mode: params[:action] } %>
+      <div class="form-actions">
+        <div class="form-actions__inner">
+          <%= previous_step_button %>
+          <% 
+            # Show draft button only for:
+            # - New offers (clone action)
+            # - Existing draft offers being edited
+            draft_url = if request.path.include?("clone")
+                          save_draft_offers_path
+                        elsif offer&.status_draft?
+                          update_draft_offer_path(offer)
+                        else
+                          nil
+                        end
+          %>
+          <%= save_draft_button(draft_url:, disabled: false) %>
+          <div class="button-wrapper">
+            <% if offer.status_draft? %>
+              <%= f.submit t(".submit_for_verification"), class: "ow-button ow-button-primary !hidden", id: "create_button" %>
+            <% elsif offer.status_expired? || is_cloning %>
+              <%= f.submit t(".publish"), class: "ow-button ow-button-primary !hidden", id: "create_button" %>
+            <% else %>
+              <%= with_tooltip t(".update_disabled_tooltip_message"), class: "top" do %>
+                <%= f.submit t(".update"), class: "ow-button ow-button-primary !hidden", id: "create_button", disabled: true %>
+              <% end %>
+            <% end %>
+            <%= next_step_button %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <div class="px-[1rem] flex items-center max-xl:hidden h-fit">
+    <button data-dialog-open="tutorial_modal" type="button" class="ow-button ow-button-tertiary tutorial-btn"><%= ow_icon "question-mark", class: "w-[20px] h-[20px] mr-2" %><%= t(".tutorial") %></button>
+  </div>
+  <%= render partial: "decidim/volunteering/offers/admin/offers/tutorial_modal" %>
+  <%= render partial: "decidim/shared/admin/forms/questionnaire_creator_modal" %>
+</section>
+
+<%= append_javascript_pack_tag "decidim_volunteering_offers_admin" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_plat" %>

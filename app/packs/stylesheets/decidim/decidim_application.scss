@@ -1,0 +1,51 @@
+// This is a file that can be overridden by the application in order to override styles
+// Notice that this file is included at the very end of the stylesheets packs to have
+// more priority
+//
+// To override the Tailwind CSS configuration you can do so by following the instructions
+// available at https://docs.decidim.org/en/develop/customize/styles.html#_tailwind_css
+//
+// By default this is empty.
+
+@forward "shared/components/buttons";
+@forward "shared/components/logo_img";
+@forward "shared/components/key_value_list";
+@forward "shared/components/sort";
+@forward "shared/components/switch";
+@forward "shared/components/card";
+@forward "components/datepicker";
+@forward "components/map";
+@import 'multiple-select-vanilla/dist/styles/sass/multiple-select.scss';
+@import "components/multiselect";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    @import "base";
+}
+
+@layer components {
+    @import 'swiper/swiper';
+    @import "layout";
+    @import "components";
+
+    @import "shared/components/buttons";
+    @import "shared/components/sort";
+    @import "shared/components/switch";
+    @import "shared/components/card";
+    @import "shared/components/logo_img";
+    @import "shared/components/tabs";
+
+    @import "components/disclaimer";
+    @import "components/file-uploader";
+    @import "components/gallery";
+    @import "components/input-field";
+    @import "components/login-modal";
+    @import "components/questionnaire";
+    @import "components/cookie-consent";
+    @import "components/skip-link";
+
+    @import "views";
+}

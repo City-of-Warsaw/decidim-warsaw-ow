@@ -1,0 +1,57 @@
+<section>
+  <h3 class="h5 mb-6"><%= t("event_details.event_details", scope: "decidim.volunteering.offers.user_applications") %></h3>
+  <dl class="key-value-list">
+    <div class="key-value-list__row">
+      <dt class="key-value-list__label"><%= t("event_details.date", scope: "decidim.volunteering.offers.user_applications") %></dt>
+      <dd class="key-value-list__value">
+        <% if offer_event.event_start_time.to_date == offer_event.event_end_time.to_date %>
+          <%= t("event_details.one_day_event_dates", scope: "decidim.volunteering.offers.user_applications",
+                date: l(offer_event.event_start_time.to_date),
+                start_time: offer_event.event_start_time.strftime("%H:%M"),
+                end_time: offer_event.event_end_time.strftime("%H:%M")) %>
+        <% else %>
+          <%= t("event_details.multiple_day_event_dates", scope: "decidim.volunteering.offers.user_applications",
+                start_date: l(offer_event.event_start_time),
+                end_date: l(offer_event.event_end_time))
+          %>
+        <% end %>
+      </dd>
+    </div>
+    <% if offer_event.place.present? %>
+      <div class="key-value-list__row">
+        <dt class="key-value-list__label"><%= t("event_details.place", scope: "decidim.volunteering.offers.user_applications") %></dt>
+        <dd class="key-value-list__value">
+          <%= offer_event.place %>
+        </dd>
+      </div>
+    <% end %>
+    <div class="key-value-list__row">
+      <dt class="key-value-list__label"><%= t("event_details.signup_deadline", scope: "decidim.volunteering.offers.user_applications") %></dt>
+      <dd class="key-value-list__value">
+        <%= t("event_details.signup_deadline_until", scope: "decidim.volunteering.offers.user_applications") %> <%= l(offer_event.sign_up_end_date&.to_date || offer_event.start_date.to_date) %>
+      </dd>
+    </div>
+    <% if offer_event.description.present? %>
+      <div class="key-value-list__row">
+        <dt class="key-value-list__label"><%= t("event_details.description", scope: "decidim.volunteering.offers.user_applications") %></dt>
+        <dd class="key-value-list__value">
+          <%= translated_attribute(offer_event.description) %>
+        </dd>
+      </div>
+    <% end %>
+    <% if offer_event.has_virtual_block? %>
+      <div class="key-value-list__row">
+        <dt class="key-value-list__label"><%= t("event_details.total_capacity", scope: "decidim.volunteering.offers.user_applications") %></dt>
+        <dd class="key-value-list__value">
+          <%= offer_event.total_capacity %>
+        </dd>
+      </div>
+      <div class="key-value-list__row">
+        <dt class="key-value-list__label"><%= t("event_details.total_registered", scope: "decidim.volunteering.offers.user_applications") %></dt>
+        <dd class="key-value-list__value">
+          <%= offer_event.total_registrations %>
+        </dd>
+      </div>
+    <% end %>
+  </dl>
+</section>

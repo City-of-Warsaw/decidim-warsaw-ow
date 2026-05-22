@@ -1,0 +1,67 @@
+---
+en:
+  decidim:
+    volunteering:
+      admin:
+        export:
+          export_data: "Export data"
+          export_selection: "Select data to export"
+          export_all: "Export all data"
+          export_filtered: "Export filtered data"
+          export_selected: "Export selected data"
+          export_format: "Select export format"
+          csv_format: "CSV"
+          excel_format: "Excel"
+          pdf_format: "PDF"
+          export: "Export"
+          cancel: "Cancel"
+          no_items_selected: "Please select at least one item to export"
+        accepted_volunteers:
+          export:
+            no_data: "No data to export"
+            error: "An error occurred while exporting data"
+            invalid_params: "Invalid export parameters"
+        offer_surveys:
+          export:
+            no_data: "No answers to export"
+            error: "An error occurred while exporting data"
+            invalid_format: "Invalid export format"
+            export_all: "Export all answers"
+            export_answers_title: "Export survey results"
+            export_format_label: "Export format"
+        offer_survey_answers:
+          export:
+            no_data: "No answers to export"
+            error: "An error occurred while exporting data"
+            invalid_format: "Invalid export format"
+            export_all: "Export all answers"
+            export_single: "Export answer"
+      accounts:
+        export:
+          first_name: "First Name"
+          last_name: "Last Name"
+          email: "Email"
+          phone: "Phone"
+          status: "Status"
+          application_date: "Application Date"
+        individual_applications:
+          export:
+            no_data: "No data to export"
+            error: "An error occurred while exporting data"
+            invalid_params: "Invalid export parameters"
+      event_registrations:
+        export:
+          no_data: "No data to export"
+          error: "An error occurred while exporting data"
+          invalid: "Invalid export parameters"
+      task_teams:
+        export:
+          no_data: "No data to export"
+          error: "An error occurred while exporting data"
+          invalid: "Invalid export parameters"
+      events:
+        participants:
+          export:
+            no_data: "No participants to export"
+            error: "An error occurred while exporting data"
+            invalid: "Invalid export parameters"

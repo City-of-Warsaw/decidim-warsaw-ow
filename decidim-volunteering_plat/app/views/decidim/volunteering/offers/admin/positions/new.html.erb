@@ -1,0 +1,35 @@
+ <% add_decidim_page_title(t("new_position", scope: "decidim.admin.titles")) %>
+
+<div class="reset-item-show-wrapper">
+  <div class="ow-layout">
+    <div class="ow-layout__content mx-auto">
+      <h1 class="h3 mb-8">
+        <%= t("new_position", scope: "decidim.admin.titles") %>
+      </h1>
+      <% if positions_limit_reached? %>
+        <div class="disclaimer disclaimer--warning mb-6">
+          <%= t("max_positions_reached", scope: "decidim.admin.volunteering.offers.positions", max: Decidim::Volunteering::Offers::VolunteerLimits::MAX_POSITIONS_PER_OFFER) %>
+        </div>
+      <% end %>
+      <div class="card">
+          <%= decidim_form_for(@form, url: offer_positions_path(offer_id: @offer.id), method: :post, html: { id: "offer-position-form", class: "form form-defaults ow-form" }) do |f| %>
+            <div class="form__wrapper">
+              <%= render partial: "form", object: f %>
+              <% if positions_limit_reached? %>
+                <button disabled class="ow-button ow-button-primary self-end opacity-50 cursor-not-allowed">
+                  <%= t("create_button", scope: "decidim.admin.volunteering.offers.positions") %>
+                </button>
+              <% else %>
+                <div class="form-actions flex justify-end">
+                  <%= f.submit t("create_button", scope: "decidim.admin.volunteering.offers.positions"), class: "ow-button ow-button-primary" %>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_admin_offer_position_form" %>
+

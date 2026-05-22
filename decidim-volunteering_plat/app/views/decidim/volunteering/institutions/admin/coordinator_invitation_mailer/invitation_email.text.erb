@@ -1,0 +1,12 @@
+<%= t("decidim.volunteering.admin.coordinator_invitation_mailer.greeting") %>
+
+<%= t(
+      "decidim.volunteering.admin.coordinator_invitation_mailer.invitation_text",
+      institution_name: @institution_name_translated,
+      invited_by_name: @invitation.invited_by.name
+    ) %>
+
+
+<%= link_to t("decidim.volunteering.admin.coordinator_invitation_mailer.registration_link_text"), @registration_url %>
+
+

@@ -1,0 +1,163 @@
+<% add_decidim_page_title(t("recruitment", scope: "decidim.admin.titles")) %>
+
+<div class="card" id="volunteering-offer-applications">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t("recruitment", scope: "decidim.admin.titles") %>
+    </h1>
+  </div>
+  <div class="w-full flex items-center justify-between mb-4">
+    <div class="flex items-center">
+      <button id="filters-toggle-button"
+              class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-400 gap-2"
+              aria-controls="filters-section"
+              aria-expanded="false"
+              aria-haspopup="true"
+      ><%= ow_icon "filters", class: "w-4 h-4" %>
+        <p><%= t("filters", scope: "decidim.volunteering.offers.user_applications") %></p>
+      </button>
+      <div class="ml-4">
+        <% if applied_filter? %>
+          <%= remove_all_filters_tag %>
+        <% end %>
+      </div>
+    </div>
+    <div class="flex items-center justify-center gap-4">
+      <button type="button" id="export-data-trigger" class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-200 gap-2">
+        <%= ow_icon "export", class: "w-4 h-4" %>
+        <p><%= t("export_data", scope: "decidim.volunteering.offers.user_applications") %></p>
+      </button>
+      <div id="mass-actions" class="relative inline-block text-left">
+        <span id="mass-actions-tooltip-wrapper">
+          <%= with_tooltip t("decidim.volunteering.offers.user_applications.mass_actions_tooltip") do %>
+            <button type="button" class="inline-flex items-center justify-center py-3 px-4 rounded-sm bg-tertiary-800 gap-2 disabled:opacity-50 disabled:cursor-not-allowed" id="mass-actions-button" aria-expanded="true" aria-haspopup="true" disabled>
+              <p><%= t("mass_actions", scope: "decidim.volunteering.offers.user_applications") %></p><%= ow_icon "arrow-down", class: "w-2 h-2" %>
+            </button>
+          <% end %>
+        </span>
+        <button type="button" class="hidden inline-flex items-center justify-center py-3 px-4 rounded-sm bg-tertiary-800 gap-2" id="mass-actions-button-active" aria-expanded="true" aria-haspopup="true">
+          <p><%= t("mass_actions", scope: "decidim.volunteering.offers.user_applications") %></p><%= ow_icon "arrow-down", class: "w-2 h-2" %>
+        </button>
+        <div class="origin-top-right z-[1000] absolute right-0 mt-2 w-[350px] rounded-md shadow-lg bg-white hidden" id="mass-actions-dropdown">
+          <%= render "mass_actions_dropdown" %>
+        </div>
+      </div>
+      <% if allowed_to?(:manage, :offer_events, offer:) %>
+        <%= link_to new_offer_offer_event_path(offer), class: "ow-button ow-button-icon ow-button-primary" do %>
+          <%= ow_icon "plus", class: "w-3.5 h-3.5 fill-white" %>
+          <%= t("add_event", scope: "decidim.volunteering.offers.user_applications") %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+  <%= render "filters" %>
+  <div class="table-scroll pb-[400px]">
+    <table class="table-ow">
+      <thead>
+      <tr>
+        <th class="w-[50px] relative">
+          <div class="flex items-center justify-between w-full">
+            <span class="ow-checkbox-wrapper">
+              <input type="checkbox" class="js-check-all" id="js-check-all" aria-label="<%= t("decidim.admin.repository.files.index.check_all") %>">
+              <%= ow_icon "checkbox-checked" %>
+            </span>
+            <div class="absolute right-[-4px]">
+                <%= with_tooltip t("decidim.volunteering.admin.accepted_volunteers.checkbox_tooltip") do %>
+                    <%= ow_icon "question-mark", class: "w-4 h-4" %>
+                <% end %>
+            </div>
+          </div>
+        </th>
+        <th class="bg-neutral-25">
+          <%= sort_link(query, :first_name, t("first_name", scope: "decidim.volunteering.offers.user_applications")) %>
+        </th>
+        <th class="bg-neutral-25"><%= sort_link(query, :last_name, t("last_name", scope: "decidim.volunteering.offers.user_applications")) %>
+        </th>
+        <th class="bg-neutral-25">
+          <%= t("status", scope: "decidim.volunteering.offers.user_applications") %>          
+          <%= with_tooltip t("status_tooltip", scope: "decidim.volunteering.offers.user_applications") do %>
+            <%= ow_icon "question-mark", class: "w-4 h-4 my-2 mx-2" %>
+          <% end %>
+        </th>
+        <th class="bg-neutral-25">
+          <%= sort_link(query, :created_at, t("application_date", scope: "decidim.volunteering.offers.user_applications")) %>
+        </th>
+        <th class="bg-neutral-25">
+          <%= t("tags", scope: "decidim.volunteering.offers.user_applications") %>
+        </th>
+        <th class="bg-neutral-25"><%= sort_link(query, :offer_positions, t("positions", scope: "decidim.volunteering.offers.user_applications")) %>
+        </th>
+        <th class="actions bg-neutral-25"><%= t("actions.title", scope: "decidim.volunteering.admin") %></th>
+      </tr>
+      </thead>
+      <tbody class="mb-24">
+      <% @applications.each do |application| %>
+        <% user_data = user_data_for_application(application.decidim_user_id) %>
+        <tr>
+          <td class="text-center">
+            <span class="ow-checkbox-wrapper">
+              <%= check_box_tag "application[#{application.id}]", application.id, false, class: "js-check-all-file", data: { status: application.application_status } %>
+              <%= ow_icon "checkbox-checked" %>
+            </span>
+          </td>
+          <td>
+            <%= user_data.first_name %>
+          </td>
+          <td>
+            <%= user_data.last_name %>
+          </td>
+          <td>
+            <%= cell "decidim/volunteering/offers/offer_application_status", application %>
+          </td>
+          <td class="table-list__date">
+            <%= l(application.created_at, format: :short) %>
+          </td>
+          <td>
+            <div class="flex flex-wrap justify-start w-full gap-2">
+              <% if application.offer_tags.length > 0 %>
+                <% application.offer_tags.each_slice(5) do |tag_group| %>
+                  <div class="flex flex-wrap gap-2 max-w-96">
+                    <% tag_group.each do |tag| %>
+                      <span class="inline-block px-2 py-1 text-neutral-800 border border-neutral-800 max-w-48 text-sm truncate rounded-full"><%= tag.name %></span>
+                    <% end %>
+                  </div>
+                <% end %>
+              <% else %>
+                <div class="flex justify-start w-full">
+                  <span class="inline-block text-neutral-800"><%= t("no_tags", scope: "decidim.volunteering.offers.user_applications") %></span>
+                </div>
+              <% end %>
+            </div>
+          </td>
+          <td>
+            <% if application.positions.length > 0 %>
+              <%= application.positions.map { |position| translated_attribute(position.title) }.join(", ") %>
+            <% else %>
+              <span class="inline-block text-neutral-800"><%= t("no_positions", scope: "decidim.volunteering.offers.user_applications") %></span>
+            <% end %>
+          </td>
+          <td>
+            <% unless application.application_status == "resignation" %>
+              <%= render "actions_dropdown", application: application %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+    <%= form_with url: bulk_change_status_offer_individual_applications_path, method: :post, id: "bulk-status-form" do %>
+      <input type="hidden" name="application_status" id="application_status"/>
+    <% end %>
+  </div>
+</div>
+
+<!-- Export Modal -->
+<%= render "decidim/volunteering/admin/shared/export_modal", 
+           modal_id: "export-modal",
+           export_url: export_applications_offer_individual_applications_path(offer),
+           export_trigger_id: "export-data-trigger",
+           show_filtered_option: true,
+           show_selected_option: true %>
+
+<%= append_javascript_pack_tag "decidim_volunteering_offers_individual_applications" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_offers_individual_applications" %>

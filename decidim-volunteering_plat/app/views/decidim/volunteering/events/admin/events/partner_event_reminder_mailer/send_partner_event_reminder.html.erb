@@ -1,0 +1,9 @@
+<p class="email-greeting">
+  <%= t("greeting", scope: "decidim.volunteering.events.mailer.partner_event_reminder") %>
+</p>
+
+<p>
+  <%= t("intro",
+        scope: "decidim.volunteering.events.mailer.partner_event_reminder",
+        event_title: translated_attribute(@event_title)).html_safe %>
+</p>

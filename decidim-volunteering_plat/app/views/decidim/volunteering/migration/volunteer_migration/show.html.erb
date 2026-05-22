@@ -1,0 +1,162 @@
+<% add_decidim_page_title(t(".title")) %>
+
+<%= render layout: "layouts/decidim/shared/layout_center", locals: { columns: 10 } do %>
+<div class="user-registration ow-card mt-10 layout-1col cols-10">
+  <div class="text-center py-12">
+    <h1 class="user-migration__title my-8"><%= t("decidim.volunteering.migration.volunteers.title") %></h1>
+    <p class="text-center"><%= t("decidim.volunteering.migration.volunteers.description") %></p>
+  </div>
+
+  <%= decidim_form_for(@form, namespace: "user", url: decidim_volunteering_migration.volunteer_path, method: :patch, multipart: true, html: { id: "migration-form", class: "ow-form form-defaults" }) do |f| %>
+    <div class="form__wrapper gap-8">
+      <h2 class="section__title"><%= t("decidim.volunteering.registration.volunteers.new.account_details") %></h2>
+      <div class="section__col-2">
+        <%= f.text_field :first_name, autocomplete: "first_name", placeholder: t("first_name", scope: "decidim.accounts.placeholders") %>
+        <%= f.text_field :last_name, autocomplete: "last_name", placeholder: t("last_name", scope: "decidim.accounts.placeholders") %>
+      </div>
+      <div class="section__col-2 gap-8">
+        <%= f.email_field :email, disabled: true, autocomplete: "email", placeholder: t("placeholder_email", scope: "decidim.devise.shared") %>
+        <%= f.hidden_field :email %>
+        <div>
+          <%= f.select :is_adult,
+              options_for_select([
+                [t("decidim.volunteering.registration.is_adult_yes"), true],
+                [t("decidim.volunteering.registration.is_adult_no"), false]
+              ], @form.is_adult),
+              { include_blank: t("decidim.volunteering.registration.is_adult_select_placeholder"), prompt: false, label: t("decidim.volunteering.registration.is_adult_label") + required_indicator } %>
+          <span class="help-text">
+            <%= t("decidim.volunteering.registration.minimal_age_13") %>
+          </span>
+        </div>
+      </div>
+      <div id="guardian-email-field" class="section__col-1 gap-8" style="<%= @form.is_adult == false ? 'display: block;' : 'display: none;' %>">
+        <%= f.email_field :guardian_consent_email, 
+            autocomplete: "email", 
+            placeholder: t("decidim.volunteering.registration.guardian_email_placeholder"),
+            label: t("decidim.volunteering.registration.guardian_email_label") %>
+        <span class="help-text">
+          <%= t("decidim.volunteering.registration.guardian_email_help") %>
+        </span>
+      </div>
+    </div>
+
+    <div class="form__wrapper">
+      <h2 class="section__title"><%= t("decidim.volunteering.migration.tos_section") %></h2>
+      
+      <div class="form__wrapper form__wrapper-block">
+        <div id="card__tos">
+          <%= f.check_box :tos_agreement, label: t("decidim.devise.registrations.new.tos_agreement", link: link_to(t("decidim.devise.registrations.new.terms"), decidim.page_path("terms-of-service"), id: "tos-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") }), privacy_policy_link: link_to(t("decidim.devise.registrations.new.privacy_policy"), decidim.page_path("terms-of-service"), id: "pp-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") })), label_options: { class: "form__wrapper-checkbox-label" } %>
+          <span class="form-error"><%= t("errors.required") %></span>
+        </div>
+        
+        <div id="adult_agreements">
+          <div id="card__presidential_agreement">
+            <%= f.check_box :presidential_agreement, label: (t("decidim.volunteering.registration.volunteers.new.presidential_agreement") + required_indicator).html_safe, checked: @form.presidential_agreement, label_options: { class: "form__wrapper-checkbox-label" } %>
+            <span class="form-error"><%= t("errors.required") %></span>
+          </div>    
+          <div id="card__rodo">
+            <%= f.check_box :rodo, label: t("decidim.volunteering.registration.volunteers.new.rodo"), checked: @form.rodo, label_options: { class: "form__wrapper-checkbox-label" } %>
+          </div>
+        </div>
+        
+        <div id="non_adult_agreements" style="display: none;">
+          <div id="card__presidential_agreement_non_adult">
+            <%= f.check_box :presidential_agreement_non_adult, label: (t("decidim.volunteering.registration.volunteers.new.presidential_agreement_non_adult") + required_indicator).html_safe, checked: @form.presidential_agreement_non_adult, label_options: { class: "form__wrapper-checkbox-label" } %>
+            <span class="form-error"><%= t("errors.required") %></span>
+          </div>
+          <div id="card__rodo_non_adult">
+            <%= f.check_box :rodo_non_adult, label: (t("decidim.volunteering.registration.volunteers.new.rodo_non_adult") + required_indicator).html_safe, checked: @form.rodo_non_adult, label_options: { class: "form__wrapper-checkbox-label" } %>
+            <span class="form-error"><%= t("errors.required") %></span>
+          </div>
+          <div id="card__rodo_2_non_adult">
+            <%= f.check_box :rodo_2_non_adult, label: t("decidim.volunteering.registration.volunteers.new.rodo_2_non_adult"), checked: @form.rodo_2_non_adult, label_options: { class: "form__wrapper-checkbox-label" } %>
+          </div>    
+        </div>
+      </div>
+    </div>
+
+    <div class="section__col-1">
+      <%= f.submit t("decidim.volunteering.migration.complete_migration"), id: "register-btn", class: "ow-button ow-button-primary" %>
+    </div>
+  <% end %>
+</div>
+<%= append_stylesheet_pack_tag "decidim_volunteering_registration_volunteer" %>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Use more flexible selectors like in the original file
+  let isAdultSelect = document.querySelector('#user_is_adult');
+  if (!isAdultSelect) {
+    isAdultSelect = document.querySelector('select[name*="is_adult"]');
+  }
+  if (!isAdultSelect) {
+    isAdultSelect = document.querySelector('select[id*="is_adult"]');
+  }
+
+  const guardianEmailField = document.querySelector('#guardian-email-field');
+  const tosLink = document.querySelector('#tos-link');
+  const ppLink = document.querySelector('#pp-link');
+  const adultAgreements = document.getElementById('adult_agreements');
+  const nonAdultAgreements = document.getElementById('non_adult_agreements');
+
+  // Function to handle age value changes
+  function handleIsAdultChange(isAdultValue) {
+    console.log('Age value changed to:', isAdultValue); // Debug
+    
+    // Handle guardian email field visibility
+    if (guardianEmailField) {
+      if (isAdultValue === 'false') {
+        guardianEmailField.style.display = 'block';
+      } else {
+        guardianEmailField.style.display = 'none';
+      }
+    }
+
+    if (adultAgreements) {
+      if(isAdultValue === 'true') {
+          adultAgreements.style.display = 'block';
+      } else {
+          adultAgreements.style.display = 'none';
+      }
+    }
+
+    if (nonAdultAgreements) {
+      if(isAdultValue === 'false') {
+          nonAdultAgreements.style.display = 'block';
+      } else {
+          nonAdultAgreements.style.display = 'none';
+      }
+    }
+    
+    // Handle TOS link changes
+    if (isAdultValue === 'false') {
+        if (tosLink) tosLink.href = tosLink.dataset.minorPath;
+        if (ppLink) ppLink.href = ppLink.dataset.minorPath;
+    } else if (isAdultValue === 'true') {
+        if (tosLink) tosLink.href = tosLink.dataset.adultPath;
+        if (ppLink) ppLink.href = ppLink.dataset.adultPath;
+    } else {
+        if (tosLink) tosLink.href = tosLink.dataset.adultPath;
+        if (ppLink) ppLink.href = ppLink.dataset.adultPath;
+    }
+  }
+  
+  if (isAdultSelect) {
+    console.log('Found isAdultSelect:', isAdultSelect.id); // Debug
+    
+    // Check initial state on page load
+    const initialValue = isAdultSelect.value;
+    if (initialValue) {
+      handleIsAdultChange(initialValue);
+    }
+    
+    // Listen for changes in dropdown
+    isAdultSelect.addEventListener('change', function() {
+      handleIsAdultChange(this.value);
+    });
+  } else {
+    console.error('Could not find isAdultSelect element'); // Debug
+  }
+});
+</script>
+<% end %>

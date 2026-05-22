@@ -1,0 +1,52 @@
+---
+en:
+    activemodel:
+        attributes:
+            api_key:
+                active: Active
+                email: Email address
+                issued_to: Key owner
+                token: API Key
+    decidim:
+        admin:
+            actions:
+                add_api_key: Add API key
+            menu:
+                rest_api: Public API
+        rest_api:
+            admin:
+                api_keys:
+                    mailer:
+                        create_api_key_mailer:
+                            greetings: Hello
+                            message_row_1: We are sending you an API key that will allow access to the platform's public API.
+                            message_row_2: Please keep it confidential and do not share it with unauthorized persons. If you need to regenerate it or encounter any access issues, please contact us.
+                            subject: Public API access key
+                    create:
+                        error: An error occurred while creating the API key
+                        success: API key has been created
+                    destroy:
+                        success: API key has been successfully deleted
+                    edit:
+                        title: Edit API key
+                        update: Update
+                    form:
+                        email_help_text: The API access key will be sent to the provided email address.
+                        token_help_text: Once you save the form, your API key will not be visible again.
+                    index:
+                        actions:
+                            delete:
+                                confirm_message: Are you sure you want to delete the API key named %{name}?
+                        fields:
+                            actions: Actions
+                            active: Active
+                            issued_to: Issued to
+                            created_at: Created at
+                            last_used_at: Last used at
+                        title: API Keys
+                    new:
+                        create: Create
+                        title: New API key
+                    update:
+                        error: An error occurred while updating the API key data
+                        success: API key data has been successfully updated

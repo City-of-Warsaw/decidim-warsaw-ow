@@ -1,0 +1,101 @@
+.offers {
+    @apply md:grid-cols-3;
+
+    &.list-layout {
+        @apply grid-cols-1;
+
+        .offer-card {
+            @apply flex sm:relative sm:pl-[132px] md:flex-row md:items-center;
+
+            &__bottom {
+                @apply gap-y-4;
+            }
+
+            &__institution-logo {
+                @apply sm:absolute left-4 top-4 w-[92px] h-[92px];
+            }
+
+            &__remaining-time {
+                @apply md:text-right;
+            }
+        }
+    }
+
+    &.table-layout {
+        .offer-card {
+
+            @apply grid-rows-[1fr_auto];
+
+            &__institution-logo {
+                @apply static;
+            }
+
+            &__metadata {
+                @apply h-full;
+            }
+
+            &__tag {
+                &:nth-child(n + 3) {
+                    @apply hidden;
+                }
+            }
+
+            &__type {
+                @apply -mx-4 -mt-4 justify-self-auto;
+            }
+        }
+    }
+
+    .offer-card {
+
+        @apply grid grid-cols-1 border bg-neutral-5 border-neutral-50 p-4 rounded gap-6;
+
+        &__bottom {
+            @apply grid gap-y-6;
+        }
+
+        &__institution {
+            @apply flex gap-x-4 mt-auto mb-4;
+        }
+
+        &__institution-logo {
+            @apply w-20 h-20 flex-shrink-0 rounded border border-neutral-50 flex items-center justify-center;
+        }
+
+        &__institution-name {
+            @apply text-neutral-400 line-clamp-4;
+        }
+
+        &__metadata {
+            @apply grid flex-grow grid-rows-[auto_1fr_auto];
+        }
+
+        &__remaining-time-counter {
+            @apply font-bold inline-block text-neutral-800;
+        }
+
+        &__remaining-time {
+            @apply text-sm;
+        }
+
+        &__tags {
+            @apply flex flex-nowrap gap-2 mt-auto min-w-0;
+        }
+
+        &__tag {
+            @apply min-w-0;
+        }
+
+        &__title {
+            @apply line-clamp-3 h5 flex-grow font-medium mb-3;
+        }
+    }
+}
+
+.offers-subscription-dialog {
+    .subscription-options {
+        .form-error {
+            @apply basis-full;
+        }
+    }
+}

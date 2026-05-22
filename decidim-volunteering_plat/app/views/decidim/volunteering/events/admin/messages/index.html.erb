@@ -1,0 +1,170 @@
+<% if event %>
+  <% add_decidim_page_title(t("messages", scope: "decidim.admin.menu.event_submenu")) %>
+<% else %>
+  <% add_decidim_page_title(t("messages", scope: "decidim.admin.menu.events")) %>
+<% end %>
+
+<% add_secondary_root_menu(:admin_events_menu) %>
+
+<div class="card" id="event-messages">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <% if event %>
+        <%= t("messages", scope: "decidim.admin.menu.event_submenu") %>
+      <% else %>
+        <%= t("messages", scope: "decidim.admin.menu.events") %>
+      <% end %>
+    </h1>
+
+    <!-- Send new message button -->
+    <div class="w-full flex items-center justify-end">
+      <% if event %>
+        <% return_url = current_tab == :sent ? sent_event_event_messages_path(event) : received_event_event_messages_path(event) %>
+        <%= link_to new_event_event_message_path(event, tab: current_tab, return_to: return_url), class: "ow-button ow-button-primary" do %>
+          <%= ow_icon "envelope", class: "w-3.5 h-3.5 fill-white mr-2" %>
+          <p><%= t("messages.send_new_message", scope: "decidim.volunteering.events.admin") %></p>
+        <% end %>
+      <% else %>
+        <% return_url = current_tab == :sent ? sent_messages_path : received_messages_path %>
+        <%= link_to new_message_path(tab: current_tab, return_to: return_url), class: "ow-button ow-button-primary" do %>
+          <%= ow_icon "envelope", class: "w-3.5 h-3.5 fill-white mr-2" %>
+          <p><%= t("messages.send_new_message", scope: "decidim.volunteering.events.admin") %></p>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Navigation tabs -->
+  <div class="w-full border-b border-neutral-200 mb-6">
+    <nav class="flex space-x-8" aria-label="<%= t("messages.tabs.navigation", scope: "decidim.volunteering.events.admin") %>">
+      <% if event %>
+        <%= link_to received_event_event_messages_path(event),
+                    class: "py-2 px-1 border-b-2 font-medium text-sm #{current_tab == :received ? 'border-primary-600 text-primary-600' : 'border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300'}" do %>
+          <%= t("messages.tabs.received", scope: "decidim.volunteering.events.admin") %>
+        <% end %>
+        <%= link_to sent_event_event_messages_path(event),
+                    class: "py-2 px-1 border-b-2 font-medium text-sm #{current_tab == :sent ? 'border-primary-600 text-primary-600' : 'border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300'}" do %>
+          <%= t("messages.tabs.sent", scope: "decidim.volunteering.events.admin") %>
+        <% end %>
+      <% else %>
+        <%= link_to received_messages_path,
+                    class: "py-2 px-1 border-b-2 font-medium text-sm #{current_tab == :received ? 'border-primary-600 text-primary-600' : 'border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300'}" do %>
+          <%= t("messages.tabs.received", scope: "decidim.volunteering.events.admin") %>
+        <% end %>
+        <%= link_to sent_messages_path,
+                    class: "py-2 px-1 border-b-2 font-medium text-sm #{current_tab == :sent ? 'border-primary-600 text-primary-600' : 'border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300'}" do %>
+          <%= t("messages.tabs.sent", scope: "decidim.volunteering.events.admin") %>
+        <% end %>
+      <% end %>
+    </nav>
+  </div>
+
+  <!-- No messages info -->
+  <% unless @messages.any? %>
+    <p class="my-4 p-4 bg-warning-50 border border-warning-800 rounded-md text-warning-800">
+      <%= t("messages.empty_#{current_tab}", scope: "decidim.volunteering.events.admin") %>
+    </p>
+  <% end %>
+
+  <!-- Messages list -->
+  <div class="w-full">
+    <% if @messages.any? %>
+      <div class="table-scroll">
+        <table class="table-list ow-table">
+          <thead>
+            <tr>
+              <th><%= t("messages.table.subject", scope: "decidim.volunteering.events.admin") %></th>
+              <th><%= t("messages.table.sender", scope: "decidim.volunteering.events.admin") %></th>
+              <% unless event %>
+                <th><%= t("messages.table.event", scope: "decidim.volunteering.events.admin") %></th>
+              <% end %>
+              <th><%= t("messages.table.date", scope: "decidim.volunteering.events.admin") %></th>
+              <th>
+                <% if current_tab == :received %>
+                  <%= t("messages.table.status", scope: "decidim.volunteering.events.admin") %>
+                <% else %>
+                  <%= t("messages.table.read_status", scope: "decidim.volunteering.events.admin") %>
+                <% end %>
+              </th>
+              <th class="table-list__actions-header">
+                <%= t("table.actions", scope: "decidim.admin") %>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @messages.each do |message| %>
+              <tr class="<%= message_read_status_class(message) %>">
+                <td class="py-4">
+                  <div class="flex items-center space-x-3">
+                    <%= message_status_icon(message) %>
+                    <div>
+                      <p class="font-medium text-gray-900 break-all">
+                        <% if event %>
+                          <%= link_to truncate(message.title, length: 50), event_event_message_path(event, message, tab: current_tab), class: "text-primary-600 hover:text-primary-800" %>
+                        <% else %>
+                          <%= link_to truncate(message.title, length: 50), message_path(message, tab: current_tab), class: "text-primary-600 hover:text-primary-800" %>
+                        <% end %>
+                      </p>
+                      <p class="text-sm text-gray-500">
+                        <%= truncated_message_content(message, length: 80) %>
+                      </p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4">
+                  <%= message_sender_name(message) %>
+                </td>
+                <% unless event %>
+                  <td class="py-4">
+                    <% if message.event %>
+                      <span class="text-gray-700">
+                        <%= truncate(translated_attribute(message.event.title), length: 30) %>
+                      </span>
+                    <% else %>
+                      <span class="text-gray-500">
+                        <%= t("messages.table.event_not_found", scope: "decidim.volunteering.events.admin") %>
+                      </span>
+                    <% end %>
+                  </td>
+                <% end %>
+                <td class="py-4">
+                  <%= message_timestamp(message) %>
+                </td>
+                <td class="py-4">
+                  <% if current_tab == :received %>
+                    <% recipient = message.message_recipients.find_by(decidim_recipient_id: current_user.id) %>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= recipient&.read_at.present? ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
+                      <%= recipient&.read_at.present? ? t("read", scope: "decidim.volunteering.events.admin.messages") : t("unread", scope: "decidim.volunteering.events.admin.messages") %>
+                    </span>
+                  <% else %>
+                    <span class="text-sm text-gray-600">
+                      <%= t("read_status_format",
+                            read_count: message.read_recipients_count,
+                            total_count: message.total_recipients_count,
+                            scope: "decidim.volunteering.events.admin.messages") %>
+                    </span>
+                  <% end %>
+                </td>
+                <td class="table-list__actions">
+                  <% if event %>
+                    <%= icon_link_to "eye-line", event_event_message_path(event, message, tab: current_tab), t("messages.actions.view", scope: "decidim.volunteering.offers.admin") %>
+                    <% if current_tab == :received && can_reply_to_message?(message) %>
+                      <%= icon_link_to "reply-line", reply_event_event_message_path(event, message, tab: current_tab), t("actions.reply", scope: "decidim.volunteering.events.admin.messages") %>
+                    <% end %>
+                  <% else %>
+                    <%= icon_link_to "eye-line", message_path(message, tab: current_tab), t("actions.show", scope: "decidim.volunteering.events.admin.messages") %>
+                    <% if current_tab == :received && can_reply_to_message?(message) %>
+                      <%= icon_link_to "reply-line", reply_message_path(message, tab: current_tab), t("actions.reply", scope: "decidim.volunteering.events.admin.messages") %>
+                    <% end %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+
+      <%= paginate @messages, theme: "decidim" %>
+    <% end %>
+  </div>
+</div>

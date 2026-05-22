@@ -1,0 +1,11 @@
+<div class="offer__languages-list-item grid md:grid-cols-[1fr_1fr_36px] gap-x-4 lg:gap-x-8 gap-y-6">
+  <%= form.select :language, @form.languages_list, { include_blank: t("select_language") }, { required: true } %>
+  <%= form.select :language_proficiency_level, @form.language_levels_list, { include_blank: t("select_language_proficiency_level") }, { required: true } %>
+  <%= form.hidden_field :deleted %>
+  <% if local_assigns.fetch(:removable, true) %>
+    <button class="ow-button ow-button-outline ow-button-outline-primary remove-language-btn items-center text-sm p-0 w-9 h-9 mt-[26px]" type="button">
+      <%= ow_icon "times", class: "text-sm self-center" %>
+      <span class="sr-only"><%= t("remove_language", scope:) %></span>
+    </button>
+  <% end %>
+</div>

@@ -1,0 +1,319 @@
+<% provide(:title, t("decidim.admin.institutions.show.title")) %>
+
+<% main_institution = @institution.main_institution %>
+
+<div class="item_show__header flex-col md:flex-row gap-4 justify-between">
+  <h1 class="item_show__header-title">
+    <span><%= t("decidim.admin.institutions.show.title") %></span>
+    <%= cell "decidim/volunteering/institutions/institution_status", main_institution %>
+  </h1>
+  <div class="flex flex-col md:flex-row md:flex-none gap-4 w-full md:w-auto">
+    <% can_view_changes = current_user.admin? %>
+    <% if can_view_changes && main_institution.has_draft? %>
+      <%= link_to t("decidim.admin.institutions.actions.view_changes"),
+                  decidim_admin_volunteering_institutions.version_diff_institution_path(main_institution),
+                  class: "ow-button ow-button-outline ow-button-outline-primary" %>
+    <% end %>
+    <%= link_to t("decidim.admin.institutions.actions.edit_institution_data"),
+                decidim_admin_volunteering_institutions.edit_institution_path(main_institution),
+                class: "ow-button ow-button-primary" %>
+  </div>
+</div>
+
+<div class="institutions-page__details card">
+  <div class="flex items-center mb-8 justify-between">
+    <div class="flex items-center">
+      <h2 class="text-lg mr-4 font-medium"><%= t("decidim.admin.institutions.form.basic_info") %></h2>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="table table-striped">
+      <tbody>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.is_branch") %></td>
+        <td><%= @institution.is_branch? ? t("decidim.admin.institutions.common.branch_institution") : t("decidim.admin.institutions.common.main_institution") %></td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.regon") %></td>
+        <td><%= @institution.regon %></td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.name") %></td>
+        <td><%= @institution.name %></td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.short_name") %></td>
+        <td><%= @institution.short_name %></td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.nip") %></td>
+        <td><%= @institution.nip %></td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.krs") %></td>
+        <td><%= @institution.krs %></td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.legal_form") %></td>
+        <td>
+          <% if @institution.legal_form.present? %>
+            <%= @institution.legal_form %>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("decidim.admin.institutions.show.full_address") %></td>
+        <td>
+          <%= @institution.full_street %><br>
+          <%= @institution.formatted_postal_code %>, <%= @institution.city %>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="flex items-center mb-8 justify-between">
+    <div class="flex items-center">
+      <h2 class="text-lg mr-4 font-medium"><%= t("decidim.admin.institutions.form.additional_info.title") %></h2>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="table table-striped">
+      <tbody>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.description") %></td>
+        <td><%= simple_format(translated_attribute(@institution.description)) %></td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.email") %></td>
+        <td><%= mail_to @institution.email %></td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.phone_number") %></td>
+        <td><%= @institution.formatted_phone_number %></td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.video") %></td>
+        <td>
+          <% if @institution.video.present? %>
+            <%= link_to @institution.video, @institution.video, target: "_blank" %>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.website") %></td>
+        <td>
+          <% if @institution.website.present? %>
+            <%= link_to @institution.website, @institution.website, target: "_blank" %>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("decidim.admin.institutions.form.social_media") %></td>
+        <td>
+          <% if @institution.social_media.present? && @institution.social_media.any? %>
+            <% @institution.social_media.each do |platform, url| %>
+              <p><%= platform.humanize %>: <%= link_to url, url, target: "_blank" %></p>
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="flex items-center mb-8 justify-between">
+    <div class="flex items-center">
+      <h2 class="text-lg mr-4 font-medium"><%= t("decidim.admin.institutions.form.status_info") %></h2>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="table table-striped">
+      <tbody>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.status") %></td>
+        <td><%= t("activemodel.attributes.institution.status_options.#{main_institution.status}") %></td>
+      </tr>
+
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("decidim.admin.institutions.actions.created_at") %></td>
+        <td><%= l(@main_institution.created_at) %></td>
+      </tr>
+
+      <% if @main_institution.verification_date.present? %>
+        <tr>
+          <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.verification_date") %></td>
+          <td><%= l(@main_institution.verification_date) %></td>
+        </tr>
+      <% end %>
+
+      <% if @main_institution.verification_comment.present? %>
+        <tr>
+          <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.verification_comment") %></td>
+          <td><%= simple_format(@main_institution.verification_comment) %></td>
+        </tr>
+      <% end %>
+      </table>
+  </div>
+</div>
+
+
+<div class="card">
+  <div class="flex items-center mb-8 justify-between">
+    <div class="flex items-center">
+      <h2 class="text-lg mr-4 font-medium"><%= t("decidim.admin.institutions.form.logo") %></h2>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="table table-striped">
+      <tbody>
+      <tr>
+        <td colspan="2">
+          <% if @institution.attached_uploader(:logo).present? %>
+            <%= image_tag @institution.attached_uploader(:logo).variant_url(:profile).presence || "", alt: @institution.display_name, class: "ow-logo-institution-logo-preview" %>
+          <% end %>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="flex items-center mb-8 justify-between">
+    <div class="flex items-center">
+      <h2 class="text-lg mr-4 font-medium"><%= t("decidim.admin.institutions.form.faq.title") %></h2>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="table table-striped">
+      <tbody>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.faq_about_us") %></td>
+        <td>
+          <% if @institution.faq_about_us.present? %>
+            <%= simple_format(translated_attribute(@institution.faq_about_us)) %>
+          <% else %>
+            <%= t("decidim.admin.institutions.form.faq.no_answer") %>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.faq_mission_values") %></td>
+        <td>
+          <% if @institution.faq_mission_values.present? %>
+            <%= simple_format(translated_attribute(@institution.faq_mission_values)) %>
+          <% else %>
+            <%= t("decidim.admin.institutions.form.faq.no_answer") %>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.faq_volunteers_role") %></td>
+        <td>
+          <% if @institution.faq_volunteers_role.present? %>
+            <%= simple_format(translated_attribute(@institution.faq_volunteers_role)) %>
+          <% else %>
+            <%= t("decidim.admin.institutions.form.faq.no_answer") %>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.faq_what_makes_us_unique") %></td>
+        <td>
+          <% if @institution.faq_what_makes_us_unique.present? %>
+            <%= simple_format(translated_attribute(@institution.faq_what_makes_us_unique)) %>
+          <% else %>
+            <%= t("decidim.admin.institutions.form.faq.no_answer") %>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.faq_volunteers_support") %></td>
+        <td>
+          <% if @institution.faq_volunteers_support.present? %>
+            <%= simple_format(translated_attribute(@institution.faq_volunteers_support)) %>
+          <% else %>
+            <%= t("decidim.admin.institutions.form.faq.no_answer") %>
+          <% end %>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="flex items-center mb-8 justify-between">
+    <div class="flex items-center">
+      <h2 class="text-lg mr-4 font-medium"><%= t("title", scope: "decidim.admin.institutions.form.contact") %></h2>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="table table-striped">
+      <tbody>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.contact_email") %></td>
+        <td>
+          <% if @institution.contact_email.present? %>
+            <%= mail_to @institution.contact_email %>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.contact_phone") %></td>
+        <td>
+          <% if @institution.contact_phone.present? %>
+            <%= @institution.formatted_contact_phone %>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td class="font-medium w-[33%]"><%= t("activemodel.attributes.institution.contact_additional_info") %></td>
+        <td>
+          <% if @institution.contact_additional_info.present? %>
+            <%= simple_format(translated_attribute(@institution.contact_additional_info)) %>
+          <% end %>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<% if current_user.admin? %>
+  <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-4">
+    <% if institution_unconfirmed?(main_institution) %>
+      <% unless main_institution.status_rejected? %>
+        <%= link_to t("decidim.admin.institutions.actions.suspend"),
+                    "#",
+                    class: "ow-button ow-button-outline ow-button-outline-primary",
+                    "data-dialog-open": "suspend-modal" %>
+      <% end %>
+    <% end %>
+    <%= link_to t("decidim.admin.institutions.actions.delete_organization"),
+                "#",
+                class: "ow-button ow-button-outline ow-button-outline-danger",
+                "data-dialog-open": "delete-organization-modal" %>
+    <% if institution_unconfirmed?(main_institution) %>
+      <%= link_to t("decidim.admin.institutions.actions.approve"),
+                  decidim_admin_volunteering_institutions.approve_institution_path(main_institution),
+                  class: "ow-button ow-button-primary",
+                  method: :patch,
+                  data: { confirm: t("decidim.admin.institutions.actions.approve_confirm") } %>
+    <% end %>
+  </div>
+<% end %>
+
+<% if current_user.admin? && institution_unconfirmed?(main_institution) %>
+  <% unless main_institution.status_rejected? %>
+    <%= render partial: "suspend_modal", locals: { institution: main_institution } %>
+  <% end %>
+<% end %>
+
+<% if current_user.admin? %>
+  <%= render partial: "delete_organization_modal", locals: { institution: main_institution } %>
+<% end %>

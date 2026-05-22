@@ -1,0 +1,451 @@
+en:
+    activemodel:
+      attributes:
+        institution:
+          name: Name
+          short_name: Short name
+          regon: REGON
+          nip: NIP
+          krs: KRS
+          status: Status
+          institution_type: Organization type
+          description: Description
+          street_name: Street name
+          building_no: Building number
+          apartment_no: Apartment number
+          postal_code: Postal code
+          city: Locality
+          email: Email
+          phone_number: Phone number
+          website: Website
+          verified_at: Verified at
+          verification_date: Last verification
+          validation_rejects_count: Validation rejects count
+          is_branch: Is branch
+          verification_comment: Verification comment
+          legal_form: Legal form
+          contact_email: Institution contact email
+          contact_phone: Institution contact phone
+          contact_additional_info: Institution contact additional info
+          social_media: Social media
+          faq_about_us: About us
+          faq_mission_values: Our mission and values
+          faq_volunteers_role: What do our volunteers do, and who are they?
+          faq_what_makes_us_unique: What makes us unique as a volunteer organizer?
+          faq_volunteers_support: How do we support our volunteers?
+          status_options:
+            deleted: Deleted organization
+            new: New – pending verification
+            confirmed: Verified
+            rejected: Changes required
+            requires_validation: Changes under verification
+            requires_cyclic_validation: Requires cyclic validation
+            draft: Draft
+    activerecord:
+        attributes:
+            institution:
+                name: Name
+                short_name: Short name
+                regon: REGON
+                nip: NIP
+                krs: KRS
+                status: Status
+                institution_type: Organization type
+                description: Description
+                street_name: Street name
+                building_no: Building number
+                apartment_no: Apartment number
+                postal_code: Postal code
+                city: Locality
+                email: Email
+                phone_number: Phone number
+                website: Website
+                verified_at: Verified at
+                verification_date: Last verification
+                validation_rejects_count: Validation rejects count
+                is_branch: Is branch
+                verification_comment: Verification comment
+                legal_form: Legal form
+                contact_email: Institution contact email
+                contact_phone: Institution contact phone
+                contact_additional_info: Institution contact additional info
+                social_media: Social media
+                faq_about_us: About us
+                faq_mission_values: Our mission and values
+                faq_volunteers_role: What do our volunteers do, and who are they?
+                faq_what_makes_us_unique: What makes us unique as a volunteer organizer?
+                faq_volunteers_support: How do we support our volunteers?
+                status_options:
+                  deleted: Deleted organization
+                  new: New
+                  confirmed: Verified
+                  rejected: Rejected - waiting for resubmission
+                  requires_validation: Requires validation
+                  requires_cyclic_validation: Requires cyclic validation
+                  draft: Draft
+            decidim/volunteering/accounts/institution:
+                name: Name
+                short_name: Short name
+                regon: REGON
+                nip: NIP
+                krs: KRS
+                status: Status
+                institution_type: Organization type
+                description: Description
+                street_name: Street name
+                building_no: Building number
+                apartment_no: Apartment number
+                postal_code: Postal code
+                city: Locality
+                email: Email
+                phone_number: Phone number
+                website: Website
+                verified_at: Verified at
+                verification_date: Last verification
+                validation_rejects_count: Validation rejects count
+                contact_email: Institution contact email
+                contact_phone: Institution contact phone
+                is_branch: Is branch
+                verification_comment: Verification comment
+                legal_form: Legal form
+                contact_additional_info: Contact additional info
+                social_media: Social media
+                faq_about_us: About us
+                faq_mission_values: Our mission and values
+                faq_volunteers_role: What do our volunteers do, and who are they?
+                faq_what_makes_us_unique: What makes us unique as a volunteer organizer?
+                faq_volunteers_support: How do we support our volunteers?
+                status_options:
+                    deleted: Deleted organization
+                    new: New
+                    confirmed: Verified
+                    rejected: Rejected - waiting for resubmission
+                    requires_validation: Requires validation
+                    requires_cyclic_validation: Requires cyclic validation
+                    draft: Draft
+                video: Video material
+        errors:
+            models:
+                decidim/volunteering/accounts/institution:
+                    attributes:
+                        regon:
+                            taken: "An organization with the given REGON number already exists in the system. Please create a branch account or contact your organization."
+                decidim/volunteering/institutions/institution:
+                    attributes:
+                        regon:
+                            taken: "An organization with the given REGON number already exists in the system. Please create a branch account or contact your organization."
+    decidim:
+        admin:
+            menu:
+                institutions:
+                    institutions: Organizers
+                    my_institution: My organization
+                institution_submenu:
+                    institution_data: Organization data
+                    edit_institution: Edit organization data
+                    coordinators: Coordinators
+                    institution_card: Card preview
+            institutions:
+                common:
+                    branch_institution: Branch
+                    main_institution: Main organization
+                menu:
+                    institutions:
+                        institutions: Organizations list
+                        my_institution: My organization
+                    institution_submenu:
+                        institution_data: Organization data
+                        edit_institution: Edit organization data
+                        coordinators: Coordinators
+                        institution_card: Card preview
+                index:
+                    no_institutions: No organizations
+                    search_placeholder: Search by name or description...
+                    filter_select_placeholder: All
+                    filter_by_status: Filter by status
+                    filter_by_verification: Filter by verification
+                    filter_by_branch: Filter by branch status
+                    verification_date: Last verification
+                    verified_by: Verified by
+                    never_verified: Never verified
+                    created_at: Created at
+                    search: Search
+                show:
+                    title: Organization data
+                    full_address: Full address
+                    yes_answer: "Yes"
+                    no_answer: "No"
+                edit:
+                    title: Edit organization data
+                    social_media: Social media
+                    add_social_media: Add social media
+                    changes_info: "Changes made in the form are subject to administrator verification, except for the \"Contact details\" section, which updates immediately. Editing the organization's data does not affect active offers or volunteer applications."
+                actions:
+                    title: Actions
+                    search: Search
+                    approve: Approve
+                    reject: Reject
+                    reject_permanently: Reject permanently
+                    suspend: Suspend with comment
+                    update: Update
+                    approve_confirm: Are you sure you want to approve this organization?
+                    delete_organization: Delete organization
+                    delete_organization_confirm: Are you sure you want to delete this organization? This action cannot be undone.
+                    request_changes: Request changes
+                    clear: Clear
+                    created_at: Created at
+                    show: Show
+                    more: More
+                    go_to_verification: Go to verification
+                    go_to_verification_compare: Go to verification
+                    edit_institution_data: Edit organization data
+                    manage_institution: Manage organization
+                    reset_countdown: Reset countdown
+                    reset_countdown_confirm: Are you sure you want to reset the countdown and approve this organization?
+                    unauthorized: You are not authorized to perform this action
+                    cancel: Cancel
+                    view_changes: View changes
+                    back_to_institution: Back to organization
+                request_changes:
+                    explanation: Provide comments that the organization should address before reapproval.
+                    comment_label: Comment
+                    comment_placeholder: Enter comments for the organization...
+                    success: Comments have been submitted to the organization
+                    error_no_comment: Comment is required
+                approve:
+                    title: Organization approval
+                    explanation: Are you sure you want to approve this organization? This action will confirm the changes and activate the organization.
+                    confirm: Approve organization
+                    cancel: Cancel
+                    success: Organization has been approved
+                reject:
+                    explanation: Provide the reason for rejecting the organization's application.
+                    comment_label: Rejection reason
+                    comment_placeholder: Enter the reason for rejecting the organization...
+                    success: Organization has been rejected
+                    error_no_comment: Rejection reason is required
+                suspend:
+                    explanation: Provide the reason for suspending the organization's application.
+                    comment_label: Suspension reason
+                    comment_placeholder: Enter the reason for suspending the organization's approval...
+                    success: Organization has been suspended
+                    error_no_comment: Suspension reason is required
+                reject_permanently:
+                    explanation: This action will permanently reject the organization and remove all associated organizers. The organization will be marked as deleted and cannot be recovered.
+                reset_countdown:
+                    success: Countdown has been reset and organization approved
+                delete:
+                    success: Organization has been successfully deleted
+                    error: An error occurred while deleting the organization
+                    cannot_be_deleted: Cannot delete organization - remove all organizers and offers first
+                    not_found: Organization not found
+                    explanation: This action will permanently delete the organization and all associated data. This operation cannot be undone.
+                coordinators:
+                    name: Name
+                    email: Email
+                    created_at: Registration date
+                    last_sign_in: Last sign in
+                    never_signed_in: Never signed in
+                    no_coordinators: No coordinators in this organization
+                    add_new_coordinator: Add new coordinator
+                invitations:
+                    title: Sent invitations
+                    email: Email address
+                    sent_by: Sent by
+                    sent_at: Sent date
+                    expires_at: Expires
+                    status: Status
+                    actions: Actions
+                    status_pending: Pending
+                    status_expired: Expired
+                    status_accepted: Accepted
+                    resend: Resend
+                    no_invitations: No sent invitations
+                coordinator_invitation:
+                    title: Add new coordinator
+                    email_help: Provide the email address of the person you want to invite as a coordinator of this organization
+                    email_consent_label: "I declare that the person whose email address I am providing has consented to the processing of their e-mail address by the Mayor of the capital city of Warsaw for the purpose of creating a coordinator account on the City Volunteering Portal."
+                    info_text: After confirmation, an email with a link to self-complete the registration form for this organization will be sent to the provided address.
+                    send_invitation: Send invitation
+                    back_to_coordinators: Back to coordinators list
+                    success: Invitation sent successfully
+                    error: An error occurred while sending the invitation
+                    cannot_resend: Cannot resend this invitation (it may not have expired or has already been accepted)
+                    resent: Invitation resent successfully
+                    errors:
+                        already_coordinator: This person is already a coordinator of this organization
+                        already_invited: An active invitation has already been sent to this email address
+                        email_already_used_with_role: This email address is already used in the system by a user with the role "%{role}"
+                        already_invited_to_other_institution: An active invitation has already been sent to this email address to another organization. The invitation can be sent again only after it expires or is rejected.
+                remove_coordinator:
+                    no_actions: No actions available
+                    title: Remove coordinator
+                    confirm_title: Confirm coordinator removal
+                    confirm_text: "Are you sure you want to remove user <strong>%{user_name}</strong> from the coordinator role of this organization?"
+                    confirm_description: "This action will cause:"
+                    consequence_institution: "Removal of user's association with this organization"
+                    consequence_role: "Removal of organizer role from user's account"
+                    consequence_access: "Loss of access to organization management panel"
+                    button_remove: Remove coordinator
+                    button_cancel: Cancel
+                    success: "Coordinator %{user_name} has been successfully removed from the organization"
+                    success_with_deletion: "Coordinator %{user_name} has been successfully removed. The organization had no remaining coordinators and has been deleted from the system."
+                    error: Cannot remove coordinator. User may not be associated with this organization or may not have appropriate permissions.
+                    user_not_found: User not found
+                    consequence_institution_deletion: "Deletion of the entire organization from the system (the removed user is its only coordinator)"
+                form:
+                    additional_info:
+                        subtitle: Visible to users in the organizer’s profile on the public website.
+                        title: Additional information about the organizer
+                    address: Address
+                    basic_info: Basic information
+                    faq:
+                        no_answer: No answer
+                        subtitle: We encourage you to answer frequently asked questions from volunteers about the coordinating organization. You can answer as many questions as you like.
+                        title: Frequently asked questions
+                    legal_data: Legal data
+                    contact:
+                        subtitle: Visible to users in the organizer’s profile on the public website.
+                        title: Contact details
+                    logo: Logo
+                    current_logo: Current logo
+                    status_info: Status information
+                    social_media: Social media
+                    add_social_media: Add social media
+                    video:
+                        helper_text: "To display a video in the profile card, paste a link to a YouTube or Vimeo video. Links from other services will appear in the profile card as a regular link."
+                        placeholder: Enter the video URL
+                    website:
+                        placeholder: Enter your website address
+                update:
+                    success: Organization has been successfully updated
+                    success_with_validation: Organization has been successfully updated and sent for verification
+                    success_contact_updated: Contact information has been updated.
+                    success_contact_updated_active: Contact information has been updated. Organization remains active.
+                    success_contact_updated_pending: Contact information has been updated. Organization is still pending validation.
+                    error: An error occurred while updating the organization
+                filters:
+                    values:
+                        verification_date_null:
+                            'false': Verified
+                            'true': Unverified
+                        is_branch_eq:
+                            'false': Main organizations
+                            'true': Branches
+        volunteering:
+            admin:
+                filters:
+                    values:
+                      verification_date_null:
+                        'false': Verified
+                        'true': Unverified
+                      is_branch_eq:
+                        'false': Main organization
+                        'true': Branches
+                coordinator_invitation_mailer:
+                    subject: "Are you a volunteer coordinator? What a coincidence!"
+                    greeting: "Hey there, it’s the City Volunteer Portal!"
+                    invitation_text: "I hope you know who I am. If not – someone has made sure that changes by inviting you to register as a volunteer coordinator at \"%{institution_name}\". Click the link to take on the challenge. Accept the invitation and start managing your volunteers."
+                    instructions: "Click the button below to accept the invitation and start your registration as a volunteer coordinator."
+                    registration_link_text: "Accept the invitation and register"
+                    link_expires: "This link expires in 7 days. If it has expired, please request a new invitation."
+                coordinator_joined_mailer:
+                    subject: "New coordinator joined the team!"
+                    greeting: "Hey, it's your Portal!"
+                    intro: "A new (at least to me) volunteering coordinator - %{coordinator_name} - has just joined your organization. Together we're stronger, right?"
+                verification_mailer:
+                    admin_new_institution:
+                        subject: "A new organization is awaiting your verification"
+                        greeting: "Hey, this is your Portal!"
+                        intro: "Someone has registered a new organizer account or updated existing data. Check the panel to approve the changes."
+                        signature: "Warsaw Volunteer Portal – ochotnicy.waw.pl"
+                    footer: "This is an automated message, please do not reply to this email."
+                    institution_approved:
+                        subject: "It couldn't have been any other way – organization approved"
+                        title: "It couldn't have been any other way – organization approved"
+                        greeting: "Hey there, it’s your Portal!"
+                        message: "My administrators have verified and approved everything. From now on, your organization \"%{institution_name}\" can enjoy full access to all account features. I can’t wait to see your first volunteering offer!"
+                        signature: "- Warsaw Volunteer Portal – ochotnicy.waw.pl"
+                    institution_rejected:
+                        subject: "Your organization has been rejected"
+                        title: "Your organization has been rejected"
+                        greeting: "Hey there, it’s your Portal!"
+                        message: "We regret to inform you that your organization \"%{institution_name}\" has been rejected during the verification process."
+                        next_steps: "If you believe this decision was made in error or if you wish to appeal, please contact the platform administration."
+                    institution_changes_requested:
+                        subject: "Hold on and correct your information."
+                        title: "Corrections Required in Organization Data"
+                        greeting: "Hey, this is your Portal!"
+                        message: "The administrator informed me that something still needs to be corrected and temporarily suspended the registration of your organization \"%{institution_name}\". Check the details in your panel and correct the data."
+                        requested_changes: "Details to be corrected"
+                        next_steps: "Log in to your panel and make the required corrections."
+                        edit_button: "Go to panel"
+                        edit_url: "Platform URL"
+                        requested_by: "Suspended by: %{verifier_name}"
+                        request_date: "Suspension date: %{date}"
+                        signature: "Warsaw Volunteer Portal – ochotnicy.waw.pl"
+            institutions:
+                admin_log:
+                    institution:
+                        approve: "%{user_name} approved the institution %{resource_name}"
+                        create: "%{user_name} created the institution %{resource_name}"
+                        cyclic_verification_required: "The institution %{resource_name} requires periodic verification"
+                        delete: "%{user_name} has deleted the institution %{resource_name}"
+                        reject: "%{user_name} has rejected the institution %{resource_name}"
+                        remove_coordinator: "%{user_name} has removed coordinator from institution %{resource_name}"
+                        reset_countdown: "%{user_name} has reset the periodic verification countdown for the institution %{resource_name}"
+                        update: "%{user_name} updated the institution %{resource_name}"
+
+                faq:
+                    about_us: What do we do?
+                    mission_values: Our mission. The values we stand by.
+                    volunteers_role: What do our volunteers do, and who are they?
+                    what_makes_us_unique: What makes us unique as a volunteer organizer?
+                    placeholders:
+                        faq_about_us: Describe in simple words what your organization does on a daily basis.
+                        faq_mission_values: Share what matters most to you – why do you do what you do?
+                        faq_volunteers_role: Describe the role volunteers play in your organization and who typically joins you.
+                        faq_what_makes_us_unique: Think about what you do differently or better – what are you proud of?
+                        faq_volunteers_support: Describe how you support, onboard, and appreciate your volunteers.
+                    volunteers_support: How do we support our volunteers?
+                filters:
+                    show_organizers_without_active_offers: Show organizers with no active offers
+                index:
+                    title: Volunteering organizers
+                received_recommendations: Received recommendations
+                no_recommendations: Recommendations will appear here
+                recommendations_tooltip_message: The compliments were given by people who have already volunteered with this organizer. These are ratings from volunteers who are satisfied with the cooperation.
+                search:
+                    see_more: See details
+                show:
+                    active_offers: Active offers
+                    additional_organizer_info: More about the volunteer organizer
+                    address: Address
+                    base_info: Basic information
+                    contact_email: Email
+                    contact_info: Contact information
+                    contact_phone: Phone
+                    description: Description
+                    faq: Frequently Asked Questions
+                    open_external_video: Watch the video (opens in a new tab)
+                    organizer_full_name: Full name of the volunteer organizer
+                    recommendations: Received commendations
+                    video: Video material
+                    website: Website
+                show_organizer_details: Show details
+
+                version_diff:
+                    title: Organization changes comparison
+                    description: Below is a comparison of the previous version of the organization data with the current version.
+                    field: Field
+                    previous_value: Previous value
+                    current_value: Current value
+                    previous_version_date: Previous version date
+                    no_changes: No changes detected in organization data.
+                    empty_value: (no value)
+                versions:
+                    empty_value: (no value)
+                events:
+                    organizer_detached:
+                        title: "Your account has been detached"
+                        body: "Your account has been detached from the organization %{institution_name}. If you have any questions, please contact the person responsible for your organization's account."

@@ -1,0 +1,7 @@
+<% if items.total_count > 0 %>
+  <% items.each do |item| %>
+    <%= render partial: "row", locals: { item: } %>
+  <% end %>
+<% else %>
+  <%= render partial: "no_results_row" %>
+<% end %>

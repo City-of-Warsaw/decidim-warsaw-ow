@@ -1,0 +1,66 @@
+<main>
+  <article class="py-[72px]">
+    <div class="container ow-form">
+      <article class="event-registration max-w-[946px]">
+        <%= link_to event_path(event), class: "ow-link mb-10 inline-flex items-center" do %>
+          <%= ow_icon "arrow-left", class: "mr-4" %>
+          <%= t("back_to_event", scope: "decidim.volunteering.events") %>
+        <% end %>
+        <%= decidim_form_for(@form, url: event_registration_path, html: { id: "application-form" }) do |form| %>
+          <div class="grid gap-4">
+            <div class="text-center card bg-white rounded px-8 lg:px-14 py-10">
+              <h1 class="h5 mb-8"><%= t("application_to_event", scope: "activemodel.attributes.user") %>:</h1>
+              <h2 class="offer-registration__offer-title text-2xl mb-2"><%= translated_attribute(event.title) %></h2>
+            </div>
+            <div class="card bg-white rounded px-8 lg:px-14 py-8">
+              <fieldset class="mt-6">
+                <legend class="h5 text-primary-800 font-medium mb-6"><%= t("basic_informations", scope: "decidim.volunteering.offers.registration_form") %></legend>
+                <div class="grid md:grid-cols-2 gap-x-4 lg:gap-x-8 gap-y-6 items-start">
+                  <%= form.text_field :first_name, label: t("first_name", scope: "activemodel.attributes.user"), class: "ow-input-text", readonly: true %>
+                  <%= form.text_field :last_name, label: t("last_name", scope: "activemodel.attributes.user"), class: "ow-input-text", readonly: true %>
+                  <%= form.email_field :email, label: t("email", scope: "activemodel.attributes.user"), placeholder: t("email", scope: "activemodel.attributes.user.placeholders"), class: "ow-input-text" %>
+                  <% if @form.is_organizer? %>
+                    <%= form.text_field :telephone_number, label: t("phone_number", scope: "activemodel.attributes.user"), placeholder: t("phone_number", scope: "activemodel.attributes.user.placeholders"), class: "ow-input-text", data: { validator: "phone" } %>
+                    <%= form.text_field :organization_name, label: t("organization_name", scope: "activemodel.attributes.user"), placeholder: t("organization_name", scope: "activemodel.attributes.user.placeholders"), class: "ow-input-text" %>
+                  <% end %>
+                  <% if @form.is_volunteer? %>
+                    <%= form.number_field :age, label: t("age", scope: "activemodel.attributes.user"), class: "ow-input-text", min: event.age, readonly: current_user.additional_data.age.present? %>
+                  <% end %>
+                  <div class="col-span-2">
+                    <%= form.text_area :amenities, label: t("amenities", scope: "activemodel.attributes.user"), class: "ow-input-text" %>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <% if event.questionnaire.questions.any? %>
+              <%= render partial: "decidim/volunteering/events/registrations/questionnaire", locals: { form: } %>
+            <% end %>
+            <div class="justify-center grid gap-4 mt-8 justify-items-center">
+              <div class="ow-checkbox">
+                <%= fields_for "questionnaire", @form.questionnaire do |questionnaire_form| %>
+                  <%= questionnaire_form.label :tos_agreement, "", {class: "max-w-[413px]"} do %>
+                      <span class="ow-checkbox-wrapper">
+                        <%= questionnaire_form.check_box :tos_agreement, label: false, required: true %>
+                        <%= ow_icon "checkbox-checked" %>
+                      </span>
+                      <% if current_user&.additional_data&.is_adult %>
+                        <%= t("consent_adult", scope: "decidim.volunteering.events.registration_form") %><%= required_indicator %>
+                      <% else %>
+                        <%= t("consent_minor", scope: "decidim.volunteering.events.registration_form") %><%= required_indicator %>
+                      <% end %>
+                      <span class="form-error" data-form-error-for="questionnaire_tos_agreement"><%= t("errors.required") %></span>
+                  <% end %>
+                <% end %>
+              </div>
+              <div class="form-actions justify-center grid gap-4 mt-8 justify-items-center">
+                <%= form.submit t("send_form", scope: "activemodel.attributes.user"), class: "ow-button ow-button-primary" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </article>
+    </div>
+  </article>
+</main>
+
+<%= append_javascript_pack_tag "decidim_volunteering_event_registration" %>

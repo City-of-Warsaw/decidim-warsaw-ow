@@ -1,0 +1,23 @@
+<div id="registration-form-tab" class="card hidden">
+    <div class="card-section p-6 mt-4">
+        <h2 class="text-lg font-medium mb-4">
+            <%= t("registration_form_title", scope: "decidim.volunteering.events.admin.participant_details") %>
+        </h2>
+        <div class="table-scroll">
+            <table class="table-list">
+                <tbody>
+                    <% @event.questionnaire.questions.each do |question| %>
+                        <tr>
+                            <td class="w-[200px] font-medium !text-md"><%= translated_attribute(question.body) %></td>
+                            <td class="!text-md">
+                                <div class="flex items-center text-start">
+                                    <p class="px-2"><%= answer_for_question(question) %></p>
+                                </div>
+                            </td>
+                        </tr>    
+                    <% end %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

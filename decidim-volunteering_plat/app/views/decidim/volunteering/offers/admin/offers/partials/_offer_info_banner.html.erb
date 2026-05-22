@@ -1,0 +1,29 @@
+<div class="w-full">
+  <% main_offer = @offer&.parent_offer || @offer %>
+  <% if @offer && offer_reject_reason_visible?(main_offer) %>
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between bg-warning-50 w-full p-[1rem] mb-10">
+      <div>
+        <p class="w-full max-lg:order-2 text-primary-800 text-lg font-medium">
+          <%= t("decidim.volunteering.offers.banner1_reject-reason") %>
+          <br/><br/><%= t("decidim.volunteering.offers.banner2_reject-reason") %>:
+        </p>
+        <p class="mt-2 italic text-primary-800 text-lg font-light">
+          <%= main_offer.reject_reason %>
+        </p>
+      </div>
+      <div class="p-1 lg:p-6 rounded-full max-lg:order-1 bg-warning-100 text-primary-800">
+        <%= ow_icon "info", class: "w-[24px] lg:w-[48px] h-[24px] lg:h-[48px]" %>
+      </div>
+    </div>
+  <% elsif !current_user.admin? %>
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between bg-secondary-50 w-full p-[1rem] mb-10">
+      <p class="w-full restricted-controls-width max-lg:order-2 text-primary-800 text-lg">
+        <%= t("decidim.volunteering.offers.banner1") %>
+        <br/><br/>
+        <%= t("decidim.volunteering.offers.banner2") %></p>
+      <div class="p-1 lg:p-6 max-lg:mb-2 rounded-full max-lg:order-1 bg-secondary-200 text-primary-800">
+        <%= ow_icon "info", class: "w-[24px] lg:w-[48px] h-[24px] lg:h-[48px]" %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,34 @@
+<fieldset class="grid px-3 py-2 grid-cols-1 lg:grid-cols-2 border border-neutral-200 rounded-sm lg:rounded lg:divide-x divide-neutral-50 mb-6">
+  <div id="event-start-date" class="datepicker__control-wrapper lg:pr-2">
+    <%= form.date_field :start_date, placeholder: t("date_input_placeholder", scope: "decidim.volunteering.events.filters"),
+                        prompt: true,
+                        label: t("start_date", scope: "decidim.volunteering.events.filters"),
+                        value: parse_date(filter_params[:start_date]),
+                        hide_help: true,
+                        data: {
+                          close_button: false,
+                          select_button_label: t("show_results"),
+                          date_picker_title: t("start_date", scope: "decidim.volunteering.events.filters"),
+                          disable_dynamic_change: true,
+                          use_custom_button: true,
+                          date_input_aria_label: t("start_date", scope: "decidim.volunteering.events.filters"),
+                        }
+    %>
+  </div>
+  <div id="event-end-date" class="datepicker__control-wrapper lg:pl-2">
+    <%= form.date_field :end_date, placeholder: t("date_input_placeholder", scope: "decidim.volunteering.events.filters"),
+                        label: t("end_date", scope: "decidim.volunteering.events.filters"),
+                        value: parse_date(filter_params[:end_date]),
+                        hide_help: true,
+                        data: {
+                          close_button: false,
+                          select_button_label: t("show_results"),
+                          date_picker_title: t("end_date", scope: "decidim.volunteering.events.filters"),
+                          disable_dynamic_change: true,
+                          use_custom_button: true,
+                          date_input_aria_label: t("start_date", scope: "decidim.volunteering.events.filters"),
+                        }
+    %>
+  </div>
+</fieldset>
+

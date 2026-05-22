@@ -1,0 +1,52 @@
+---
+pl:
+    activemodel:
+        attributes:
+            api_key:
+                active: Aktywny
+                email: Adres e-mail
+                issued_to: Właściciel klucza
+                token: Klucz API
+    decidim:
+        admin:
+            actions:
+                add_api_key: Dodaj klucz API
+            menu:
+                rest_api: Publiczne API
+        rest_api:
+            admin:
+                api_keys:
+                    mailer:
+                        create_api_key_mailer:
+                            greetings: Witaj
+                            message_row_1: Przesyłamy klucz API, który umożliwi dostęp do publicznego API platformy.
+                            message_row_2: Prosimy o zachowanie poufności i nieudostępnianie klucza osobom nieuprawnionym. W razie potrzeby jego ponownego wygenerowania lub w przypadku jakichkolwiek problemów z dostępem, prosimy o kontakt.
+                            subject: Klucz dostępu do publicznego API
+                    create:
+                        error: Wystąpił błąd podczas tworzenia klucza API
+                        success: Klucz API został utworzony
+                    destroy:
+                        success: Klucz API został pomyślnie usunięty
+                    edit:
+                        title: Edytuj klucz API
+                        update: Zaktualizuj
+                    form:
+                        email_help_text: Na podany adres email zostanie wysłany klucz dostępu do API.
+                        token_help_text: Po zapisaniu formularza klucz API nie będzie widoczny ponownie.
+                    index:
+                        actions:
+                            delete:
+                                confirm_message: Czy na pewno chcesz usunąć klucz API o nazwie %{name}?
+                        fields:
+                            actions: Akcje
+                            active: Aktywny
+                            issued_to: Wystawiony dla
+                            created_at: Utworzono
+                            last_used_at: Ostatnie użycie
+                        title: Klucze API
+                    new:
+                        create: Utwórz
+                        title: Nowy klucz API
+                    update:
+                        error: Wystąpił błąd podczas aktualizowania danych klucza API
+                        success: Dane klucza API zostały pomyślnie zaktualizowane

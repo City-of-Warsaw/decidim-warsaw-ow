@@ -1,0 +1,11 @@
+<div id="js-restore-news-action" class="js-bulk-action-form hide">
+  <%= form_tag(bulk_restore_path, method: :patch, id: "js-form-restore-news", class: "form form-defaults flex items-center gap-x-2") do %>
+    <div class="hide">
+      <% knowledge_items.each do |news_item| %>
+        <%= check_box_tag "news_ids[]", news_item.id, false, class: "js-check-all-news js-news-id-#{news_item.id}" %>
+      <% end %>
+    </div>
+
+    <%= submit_tag(t("decidim.admin.knowledge.manage_trash.restore_knowledges"), data: { confirm: t("decidim.admin.knowledge.manage_trash.confirm_bulk_restore_knowledge") }, id: "js-submit-restore-news", class: "button button__sm button__secondary small button--simple float-left") %>
+  <% end %>
+</div>

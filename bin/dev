@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+
+set -e
+
+bundle check || bundle install --jobs 20 --retry 5
+
+#Disabled decidim:upgrade to prevent auto generation of docs files
+# bin/rails decidim:upgrade db:migrate
+bin/rails db:migrate
+
+if ! gem list foreman -i --silent; then
+  echo "Installing foreman..."
+  gem install foreman
+fi
+
+exec foreman start -f Procfile.dev "$@"

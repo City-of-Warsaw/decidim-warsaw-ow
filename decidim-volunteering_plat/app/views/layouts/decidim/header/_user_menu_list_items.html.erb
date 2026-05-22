@@ -1,0 +1,54 @@
+<ul class="main-nav__list container">
+  <% unread_data ||= current_user_unread_data %>
+  <li class="main-nav__item">
+    <%= link_to decidim.account_path, class: "main-nav__link #{is_active?(decidim.account_path) ? "active" : ""}" do %>
+      <%= icon "user-smile-line" %>
+      <span class="main-nav__item-label"><%= t("layouts.decidim.user_menu.my_account") %></span>
+    <% end %>
+  </li>
+  <% if current_user.roles.include?("vplat_volunteer") %>
+    <li class="main-nav__item">
+      <%= link_to Decidim::Volunteering::Accounts::Engine.routes.url_helpers.individuals_user_applications_path, class: "main-nav__link #{is_active?(Decidim::Volunteering::Accounts::Engine.routes.url_helpers.individuals_user_applications_path) ? "active" : ""}" do %>
+        <%= icon "survey-line" %>
+        <span class="main-nav__item-label"><%= t("layouts.decidim.user_menu.applications") %></span>
+      <% end %>
+    </li>
+  <% end %>
+  <% if current_user.roles.include?("vplat_volunteer") || current_user.roles.include?("vplat_organizer") %>
+    <li class="main-nav__item">
+      <%= link_to Decidim::Volunteering::Events::Engine.routes.url_helpers.active_user_events_path, class: "main-nav__link #{is_active?(Decidim::Volunteering::Events::Engine.routes.url_helpers.active_user_events_path) ? "active" : ""}" do %>
+        <%= icon "calendar-line" %>
+        <span class="main-nav__item-label"><%= t("layouts.decidim.user_menu.events") %></span>
+      <% end %>
+    </li>
+  <% end %>
+  <li class="main-nav__item">
+    <%= link_to decidim.notifications_path, class: "main-nav__link #{is_active?(decidim.notifications_path) ? "active" : ""}" do %>
+      <%= icon "notification-3-line" %>
+      <span class="main-nav__item-label"><%= t("layouts.decidim.user_menu.notifications") %></span>
+      <% if unread_data[:unread_notifications] %>
+        <%= content_tag :span, "", class: "main-bar__dropdown-notification", data: unread_data %>
+      <% end %>
+    <% end %>
+  </li>
+  <% if allowed_to? :read, :admin_dashboard %>
+    <li class="main-nav__item">
+      <%= link_to decidim_admin.root_path, class: "main-nav__link #{is_active?(decidim_admin.root_path) ? "active" : ""}" do %>
+        <%= icon "dashboard-line" %>
+        <span class="main-nav__item-label">
+          <% if current_user.admin? %>
+            <%= t("layouts.decidim.user_menu.admin_dashboard") %>
+          <% else %>
+            <%= t("layouts.decidim.user_menu.management_panel") %>
+          <% end %>
+        </span>
+      <% end %>
+    </li>
+  <% end %>
+  <li class="main-nav__item">
+    <%= link_to decidim.destroy_user_session_path, method: :delete, class: "main-nav__link" do %>
+      <%= icon "logout-box-r-line" %>
+      <span class="main-nav__item-label"><%= t("layouts.decidim.user_menu.log_out") %></span>
+    <% end %>
+  </li>
+</ul>

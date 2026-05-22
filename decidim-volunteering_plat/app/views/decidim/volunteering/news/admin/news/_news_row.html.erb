@@ -1,0 +1,99 @@
+<tr>
+  <td><%= check_box_tag "news[#{news.id}]", news.id, false, class: "js-check-all-news" %></td>
+  <td>
+    <%= link_to translated_attribute(news.title), edit_news_path(news.slug) %>
+  </td>
+  <td>
+    <% author = news.author %>
+    <% if author && author.additional_data.present? %>
+      <%= author.additional_data.first_name %> <%= author.additional_data.last_name %>
+    <% else %>
+      <%= author&.email || "-" %>
+    <% end %>
+  </td>
+  <td><%= l(news.created_at) %></td>
+  <td><%= news.published_at.present? ? l(news.published_at) : "-" %></td>
+  <td>
+    <% if news.status_archived? %>
+      <span class="label text-sm warning"><%= t("decidim.admin.news.status.#{news.status}") %></span>
+    <% elsif news.published? %>
+      <span class="label text-sm success"><%= t("decidim.admin.news.status.published") %></span>
+    <% else %>
+      <span class="label text-sm alert"><%= t("decidim.admin.news.status.unpublished") %></span>
+    <% end %>
+  </td>
+  <td class="table-list__actions">
+    <div class="table-list__actions__wrapper">
+      <div class="table-list__dropdown" data-dropdown>
+        <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= news.id %>" aria-haspopup="true" aria-expanded="false">
+          <%= t("more", scope: "decidim.admin.actions") %>
+        </button>
+        <div class="dropdown-pane" id="actions-dropdown-<%= news.id %>" data-dropdown data-auto-focus="true">
+          <ul class="menu">
+            <% if news.deleted? %>
+              <li>
+                <%= link_to restore_news_path(news.slug), method: :patch do %>
+                  <%= icon "refresh-line", class: "size-4 mr-2" %>
+                  <%= t("restore_news", scope: "decidim.admin.actions") %>
+                <% end %>
+              </li>
+              <li>
+                <%= link_to news_path(news.id), method: :delete, class: "action-icon--delete", data: { confirm: t("actions.confirm_delete_news_permanently", scope: "decidim.admin") } do %>
+                  <%= icon "delete-bin-line", class: "size-4 mr-2" %>
+                  <%= t("delete_news_permanently", scope: "decidim.admin.actions") %>
+                <% end %>
+              </li>
+            <% else %>
+              <li>
+                <%= link_to edit_news_path(news.slug) do %>
+                  <%= icon "pencil-line", class: "size-4 mr-2" %>
+                  <%= t("edit_news", scope: "decidim.admin.actions") %>
+                <% end %>
+              </li>
+              <li>
+                <%= link_to decidim_volunteering_news.news_path(news.slug), class: "action-icon--preview", target: "_blank", data: { "external-link": false } do %>
+                  <%= icon "eye-line", class: "size-4 mr-2" %>
+                  <%= t("actions.preview", scope: "decidim.admin") %>
+                <% end %>
+              </li>
+              <li>
+                <%= link_to clone_news_path(news.slug) do %>
+                  <%= icon "file-copy-line", class: "size-4 mr-2" %>
+                  <%= t("clone_news", scope: "decidim.admin.actions") %>
+                <% end %>
+              </li>
+              <li>
+                <%= link_to copy_to_knowledge_base_news_path(news.slug) do %>
+                  <%= icon "file-copy-line", class: "size-4 mr-2" %>
+                  <%= t("copy_to_knowledge_base", scope: "decidim.admin.actions") %>
+                <% end %>
+              </li>
+              <% if news.versions.any? %>
+                <li>
+                  <%= link_to news_version_path(news, news.versions.last) do %>
+                    <%= icon "replay-5-line", class: "size-4 mr-2" %>
+                    <%= t("previous_version", scope: "decidim.admin.news.news_versions") %>
+                  <% end %>
+                </li>
+              <% end %>
+              <% unless news.status_archived? %>
+                <li>
+                  <%= link_to archive_news_path(news.id), method: :patch, class: "action-icon--delete", data: { confirm: t("actions.confirm_archive_news", scope: "decidim.admin") } do %>
+                    <%= icon "archive-line", class: "size-4 mr-2" %>
+                    <%= t("archive_news", scope: "decidim.admin.actions") %>
+                  <% end %>
+                </li>
+              <% end %>
+              <li>
+                <%= link_to soft_delete_news_path(news.id), method: :patch, class: "action-icon--delete", data: { confirm: t("actions.confirm_delete_news", scope: "decidim.admin") } do %>
+                  <%= icon "delete-bin-line", class: "size-4 mr-2" %>
+                  <%= t("delete_news", scope: "decidim.admin.actions") %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </td>
+</tr>

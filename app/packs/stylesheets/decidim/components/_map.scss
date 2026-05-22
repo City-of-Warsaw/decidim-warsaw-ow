@@ -1,0 +1,49 @@
+.map-modal {
+
+  [data-dialog-closable] {
+    @apply top-2 right-2;
+  }
+
+  [data-decidim-map] {
+    @apply rounded-sm;
+  }
+
+  @apply pt-10;
+
+  .leaflet-div-icon {
+    @apply text-primary-800;
+  }
+
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    @apply bg-neutral-25;
+  }
+
+  .leaflet-container {
+    @apply font-[inherit];
+  }
+
+  .leaflet-popup-content {
+    @apply max-w-[25rem];
+
+    a {
+      @apply text-white;
+    }
+  }
+
+  .leaflet-popup-content-wrapper {
+    @apply text-inherit;
+  }
+}
+
+.leaflet-control {
+  @apply transition-opacity duration-1000;
+}
+
+.leaflet-container:has(.leaflet-popup) :is(.leaflet-control-container, .leaflet-control-container *) {
+  @apply pointer-events-none;
+}
+
+.leaflet-container:has(.leaflet-popup) .leaflet-control {
+  @apply opacity-0;
+}

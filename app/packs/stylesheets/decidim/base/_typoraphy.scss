@@ -1,0 +1,86 @@
+@font-face {
+    font-family: "Engram Warsaw";
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url("fonts/engram-warsaw/engram-warsaw-light.woff2");
+}
+
+@font-face {
+    font-family: "Engram Warsaw";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/engram-warsaw/engram-warsaw-regular.woff2");
+}
+
+@font-face {
+    font-family: "Engram Warsaw";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("fonts/engram-warsaw/engram-warsaw-medium.woff2");
+}
+
+@font-face {
+    font-family: "Engram Warsaw";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/engram-warsaw/engram-warsaw-bold.woff2");
+}
+
+@font-face {
+    font-family: "Engram Warsaw";
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url("fonts/engram-warsaw/engram-warsaw-black.woff2");
+}
+
+h1,
+.h1,
+.editor-container .editor-input .ProseMirror :where(h1):not(:where([class~="not-prose"],[class~="not-prose"] *)),
+.editor-content :where(h1):not(:where([class~="not-prose"],[class~="not-prose"] *)) {
+    @apply font-normal text-2xl lg:text-4xl lg:font-medium;
+}
+
+h2,
+.h2,
+.editor-container .editor-input .ProseMirror :where(h2):not(:where([class~="not-prose"],[class~="not-prose"] *)),
+.editor-container :where(h2):not(:where([class~="not-prose"],[class~="not-prose"] *)),
+.editor-content :where(h2):not(:where([class~="not-prose"],[class~="not-prose"] *))  {
+    @apply font-normal text-[22px] lg:text-3xl;
+}
+
+h3,
+.h3,
+.editor-container .editor-input .ProseMirror :where(h3):not(:where([class~="not-prose"],[class~="not-prose"] *)),
+.editor-container :where(h3):not(:where([class~="not-prose"],[class~="not-prose"] *)),
+.editor-content :where(h3):not(:where([class~="not-prose"],[class~="not-prose"] *))  {
+    @apply font-bold text-xl lg:font-medium lg:text-2xl;
+}
+
+h4,
+.h4,
+.editor-container .editor-input .ProseMirror :where(h4):not(:where([class~="not-prose"],[class~="not-prose"] *)),
+.editor-container :where(h4):not(:where([class~="not-prose"],[class~="not-prose"] *)),
+.editor-content :where(h4):not(:where([class~="not-prose"],[class~="not-prose"] *))  {
+    @apply font-normal text-xl lg:font-light lg:text-2xl;
+}
+
+h5,
+.h5,
+.editor-container .editor-input .ProseMirror :where(h5):not(:where([class~="not-prose"],[class~="not-prose"] *)),
+.editor-container :where(h5):not(:where([class~="not-prose"],[class~="not-prose"] *)),
+.editor-content :where(h5):not(:where([class~="not-prose"],[class~="not-prose"] *))  {
+    @apply text-lg font-medium;
+}
+
+h6,
+.h6,
+.editor-container .editor-input .ProseMirror :where(h6):not(:where([class~="not-prose"],[class~="not-prose"] *)),
+.editor-container :where(h6):not(:where([class~="not-prose"],[class~="not-prose"] *)),
+.editor-content :where(h6):not(:where([class~="not-prose"],[class~="not-prose"] *))  {
+    @apply text-lg font-normal;
+}

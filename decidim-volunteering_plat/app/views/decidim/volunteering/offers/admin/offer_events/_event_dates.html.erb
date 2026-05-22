@@ -1,0 +1,14 @@
+<% if offer_event.start_date == offer_event.end_date %>
+  <%= l(offer_event.start_date, format: :decidim_short) %>
+<% else %>
+  <%= l(offer_event.start_date, format: :decidim_short) %> -
+  <%= l(offer_event.end_date, format: :decidim_short) %>
+<% end %>
+
+<% if offer_event.event_start_time && offer_event.event_end_time %>
+  <br>
+  <small class="text-muted">
+    <%= l(offer_event.event_start_time, format: :time) %> -
+    <%= l(offer_event.event_end_time, format: :time) %>
+  </small>
+<% end %>

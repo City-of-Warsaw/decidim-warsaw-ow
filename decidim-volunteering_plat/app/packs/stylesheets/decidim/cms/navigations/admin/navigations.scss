@@ -1,0 +1,56 @@
+.nav-menu {
+    &__item-bar {
+        @apply flex items-center p-4 pr-0 rounded-md border border-neutral-50 bg-neutral-5 mb-0;
+    }
+
+    &__list {
+        ul {
+            @apply pl-[50px]
+        }
+    }
+}
+
+.layout-content .form__wrapper .row .columns, .layout-content .form__wrapper .row.column.nav-menu__item-bar {
+    @apply mb-0;
+}
+
+.form__wrapper {
+    &-checkbox-label {
+        @apply relative pl-[26px] mt-4 block !font-normal !text-neutral-600;
+
+        input[type="checkbox"] {
+            @apply absolute left-0 top-0.5;
+        }
+
+        .ow-checkbox-wrapper {
+            @apply absolute left-0 top-0;
+
+            input[type="checkbox"] {
+                @apply top-0 m-0;
+            }
+        }
+
+        input[type=radio],
+        input[type=checkbox] {
+            margin-top: 0 !important;
+        }
+    }
+    &-radio-label {
+        @apply relative mt-4 block !font-normal !text-neutral-600;
+
+        input[type=radio] {
+            margin-top: 0 !important;
+        }
+    }
+}
+
+.sidebar-menu {
+    @apply md:!max-w-[216px];
+
+    &__item {
+        >a {
+            text-wrap: wrap !important;
+        }
+    }
+}
+

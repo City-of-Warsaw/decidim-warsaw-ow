@@ -1,0 +1,28 @@
+<% add_decidim_page_title(t("notifications", scope: "layouts.decidim.user_menu")) %>
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: t("notifications", scope: "layouts.decidim.user_menu") } %>
+  <div class="container py-12">
+    <div class="grid grid-cols lg:grid-cols-[auto_1fr] lg:gap-10">
+      <div class="lg:w-[267px] mb-8 md:mb-0">
+       <% if current_user.notifications.exists? %>
+          <%= link_to read_all_notifications_path, class: "ow-button-link flex gap-2", method: :delete, data: { disable: true, "notification-read-all": "" }, remote: true do %>
+            <%= icon "check-double-line", class: "fill-current w-6 h-6" %>
+            <span><%= t("mark_all_as_read", scope: "layouts.decidim.notifications_dashboard") %></span>
+          <% end %>
+        <% else %>
+           <%= link_to "/", class: "ow-button-link flex gap-2 mt-8" do %>
+            <%= icon "arrow-left-line", class: "fill-current w-6 h-6" %>
+            <span><%= t("errors.not_found.button") %></span>
+          <% end %>
+        <% end %>
+      </div>
+      <div id="main-content-container">
+        <section id="notifications" class="layout-main__section">
+          <%= cell "decidim/volunteering/notifications", current_user %>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%= append_stylesheet_pack_tag "decidim_volunteering_notifications" %>

@@ -1,0 +1,24 @@
+<% add_decidim_page_title(t("export_xlsx", scope: "decidim.admin.bulletin.lists.subscriptions.actions", list_name: @bulletin_list.name)) %>
+<% content_for :breadcrumb_context_menu do %>
+  <div class="process-title-content-breadcrumb-container-right">
+    <%= link_to bulletin_list_subscriptions_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "arrow-left-line", class: "w-4 h-4" %>
+      <span><%= t("back", scope: "decidim.admin.bulletin") %></span>
+    <% end %>
+  </div>
+<% end %>
+<div class="card" id="knowledge_base">
+    <div class="item_show__header">
+        <h1 class="item_show__header-title">
+            <%= t("export_xlsx", scope: "decidim.admin.bulletin.lists.subscriptions", list_name: @bulletin_list.name) %>
+        </h1>
+    </div>
+    <div class="">
+         <%= render partial: "export_job", 
+            locals: { 
+                job: @job
+            } 
+        %>
+    </div>
+    
+</div>

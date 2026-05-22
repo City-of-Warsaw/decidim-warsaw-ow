@@ -1,0 +1,16 @@
+---
+pl:
+  decidim:
+    components:
+      ldapadminauth:
+        title: Zaloguj się do panelu administracyjnego
+        form:
+          login: Twój Login do konta AD
+          password: Hasło
+          singIn: Zaloguj się
+          success: Zalogowano pomyślnie
+          errors:
+            formValidaton: Formularz logowania posiada błędy
+            invalidCredentials: Niepoprawne dane logowania
+            serviceUnavailable: Usługa uwierzytelniania jest chwilowo niedostępna. Spróbuj ponownie za chwilę.
+            

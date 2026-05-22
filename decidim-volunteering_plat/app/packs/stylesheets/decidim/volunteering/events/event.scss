@@ -1,0 +1,9 @@
+.event {
+  .offer__recommended-offers {
+    .offer {
+      &__card-content {
+        @apply p-4;
+      }
+    }
+  }
+}

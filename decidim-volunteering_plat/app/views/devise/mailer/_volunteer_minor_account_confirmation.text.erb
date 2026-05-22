@@ -1,0 +1,20 @@
+<%= t("greeting", scope: "devise.mailer.confirmation_instructions") %>
+
+<%= t("intro", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>
+
+<%= t("confirmation_requirements", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>
+
+* <%= t("confirmation_requirement_1", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>
+* <%= t("confirmation_requirement_2", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>
+
+<%= raw t("instruction_message_1", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>
+
+<%= raw t("instruction_message_2", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>
+
+<%= confirmation_url(@resource, confirmation_token: @token) %>
+
+<%= raw t("instruction_message_3", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>
+
+<%= raw t("instruction_message_4", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>
+
+<%= raw t("outro", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>

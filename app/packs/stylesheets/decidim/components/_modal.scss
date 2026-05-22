@@ -1,0 +1,30 @@
+.modal {
+    @apply rounded py-6 px-8 border-t-8 border-t-primary-800 max-h-[calc(100dvh-2rem)];
+
+    [data-dialog-closable] {
+        @apply text-black ml-auto flex items-center justify-center top-4 right-3.5 size-6;
+    }
+
+    [data-dialog-container] {
+        @apply gap-8 items-start;
+    }
+
+    &__actions {
+        @apply flex justify-end gap-4 flex-wrap;
+    }
+}
+
+#confirm-modal-content {
+    @apply rounded py-6 px-8 border-t-8 border-t-primary-800;
+}
+
+
+.external-registration-modal {
+    @apply max-w-[547px];
+}
+
+
+
+[data-dialog] {
+    @apply z-[100];
+}

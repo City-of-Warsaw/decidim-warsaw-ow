@@ -1,0 +1,36 @@
+<article class="resource-card resource-card-institution resource-card--neutral hover-shadow">
+  <div class="resource-card__content">
+    <div class="resource-card__column">
+      <div class="resource-card__type-image">
+        <% if institution.attached_uploader(:logo).present? %>
+          <%= image_tag institution.attached_uploader(:logo).variant_url(:profile).presence || "", alt: "", class: "ow-logo-img" %>
+        <% end %>
+      </div>
+    </div>
+    <div class="resource-card__column">
+      <h3 id="institution-<%= institution.id %>-title" class="resource-card__title"><%= institution.display_name %></h3>
+      <span class="resource-card__subtitle"><%= institution_address %></span>
+    </div>
+    <div class="resource-card__column">
+      <% if institution.recommendations.positive? %>
+        <div class="resource-card__recommendations-wrapper">
+          <%= with_tooltip t("decidim.volunteering.institutions.recommendations_tooltip_message") do %>
+            <%= t("received_recommendations", scope: "decidim.volunteering.institutions") %>:
+            <span class="resource-card__recommendations"><%= ow_icon "star" %> <%= institution.recommendations %></span>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="resource-card__recommendations-wrapper">
+          <%= with_tooltip t("decidim.volunteering.institutions.recommendations_tooltip_message") do %>
+            <%= t("no_recommendations", scope: "decidim.volunteering.institutions") %>
+            <span class="resource-card__recommendations"><%= ow_icon "star" %></span>
+          <% end %>
+        </div>
+      <% end %>
+      <%= link_to t("decidim.volunteering.institutions.show_organizer_details"), institution_path(institution),
+                  class: "details-button ow-button ow-button-primary",
+                  aria: { describedby: "institution-#{institution.id}-title" }
+      %>
+    </div>
+  </div>
+</article>

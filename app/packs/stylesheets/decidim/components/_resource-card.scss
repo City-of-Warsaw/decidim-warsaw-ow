@@ -1,0 +1,7 @@
+.resource-card {
+    @apply border bg-neutral-5 border-neutral-50 p-4 rounded grid md:grid-cols-[1fr_auto] gap-6 rounded;
+
+    &__title {
+        @apply h5;
+    }
+}

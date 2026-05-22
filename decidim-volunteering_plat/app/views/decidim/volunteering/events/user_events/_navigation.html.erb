@@ -1,0 +1,28 @@
+<aside id="details-tree" class="bg-white fixed flex flex-col inset-0 z-[100] pt-0 lg:p-0 lg:static overflow-auto lg:overflow-visible hidden lg:block lg:w-[267px] focusguard">
+  <div class="flex items-center justify-between max-lg:bg-neutral-25 p-6 lg:hidden">
+    <p class="text-xl font-medium"><%= t("manage_offer", scope: "decidim.volunteering.offers.user_applications") %></p>
+    <button id="close-details-tree-btn" class="lg:hidden text-primary underline text-medium" type="button">
+      <span class="sr-only">Close details tree button</span>
+      <%= ow_icon "times", class: "w-3.5 h-3.5" %>
+    </button>
+  </div>
+  <div class="divide-y divide-neutral-100 max-lg:p-6">
+    <div class="flex flex-col gap-2">
+      <%= link_to active_user_events_path, class: "hover:bg-neutral-50" do %>
+        <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "aktywne" %> border border-primary-100 rounded-sm py-2 px-3.5">
+          <span class="text-start"><%= t("active", scope: "decidim.volunteering.events.user_events") %> (<%= active_count %>)</span>
+        </div>
+      <% end %>
+      <%= link_to archived_user_events_path, class: "hover:bg-neutral-50" do %>
+        <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "archiwalne" %> border border-primary-100 rounded-sm py-2 px-3.5">
+          <span class="text-start"><%= t("archived", scope: "decidim.volunteering.events.user_events") %> (<%= archived_count %>)</span>
+        </div>
+      <% end %>
+      <%= link_to messages_user_events_path, class: "hover:bg-neutral-50" do %>
+        <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "wiadomosci" %> border border-primary-100 rounded-sm py-2 px-3.5">
+          <span class="text-start"><%= t("messages", scope: "decidim.volunteering.events.user_events") %> (<%= unread_user_messages_count %>)</span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</aside>

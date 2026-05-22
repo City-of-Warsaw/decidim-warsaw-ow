@@ -1,0 +1,60 @@
+<% add_decidim_page_title(t("page_title", scope: "decidim.admin.bulletin.campaigns.index")) %>
+
+<% content_for :breadcrumb_context_menu do %>
+  <div class="process-title-content-breadcrumb-container-right newsletter_campaigns">
+    <div data-dropdown>
+      <button class="button button__sm button__transparent process-title-content-breadcrumb-container-right-link" data-toggle="actions-dropdown-new-campaign" aria-haspopup="true" aria-expanded="false">
+        <%= icon "add-line", class: "w-4 h-4" %>
+        <span><%= t("add_new_campaign", scope: "decidim.admin.bulletin.campaigns.index") %></span>
+      </button>
+      <div class="dropdown-pane" id="actions-dropdown-new-campaign" data-dropdown data-auto-focus="true">
+        <ul class="menu">
+          <li>
+            <%= link_to t("add_new_campaign_without_template", scope: "decidim.admin.bulletin.campaigns.index"),
+                        new_campaign_path,
+                        class: "dropdown_container__link" %>
+          </li>
+          <% @email_templates.each do |template| %>
+           <li>
+             <%= link_to t("add_new_campaign_with_template", scope: "decidim.admin.bulletin.campaigns.index", template_name: template.name),
+                         new_from_template_campaigns_path(template.id),
+                         class: "dropdown_container__link"
+             %>
+           </li>
+          <% end %>
+        </ul>
+       </div>
+    </div>
+  </div>
+<% end %>
+
+<div class="card" id="knowledge_base">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t("page_title", scope: "decidim.admin.bulletin.campaigns.index") %>
+    </h1>
+  </div>
+  <div class="table-scroll">
+    <table class="table-list">
+      <thead>
+      <tr>
+        <th><%= t("name", scope: "decidim.admin.bulletin.campaigns.index") %></th>
+        <th><%= t("status", scope: "decidim.admin.bulletin.campaigns.index") %></th>
+        <th><%= t("subject", scope: "decidim.admin.bulletin.campaigns.index") %></th>
+        <th><%= t("created_at", scope: "decidim.admin.bulletin.campaigns.index") %></th>
+        <th><%= t("actions", scope: "decidim.admin.bulletin.campaigns.index") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <%= render partial: "rows",
+                 locals: {
+                   items: @items
+                 }
+      %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%= decidim_paginate @items %>
+

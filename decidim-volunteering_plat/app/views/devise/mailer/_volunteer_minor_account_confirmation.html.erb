@@ -1,0 +1,30 @@
+<p class="email-greeting">
+  <%= t("greeting", scope: "devise.mailer.confirmation_instructions") %>
+</p>
+<p>
+  <%= t("intro", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>
+</p>
+
+<p><%= t("confirmation_requirements", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %></p>
+
+<ul>
+  <li>
+    <%= t("confirmation_requirement_1", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>
+  </li>
+  <li>
+    <%= t("confirmation_requirement_2", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %>
+  </li>
+</ul>
+
+<p><%= raw t("instruction_message_1", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %></p>
+<p><%= raw t("instruction_message_2", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %></p>
+
+<div class="email-button email-button__cta">
+  <a href="<%= confirmation_url(@resource, confirmation_token: @token) %>">
+    <%= t("action", scope: "devise.mailer.confirmation_instructions") %>
+  </a>
+</div>
+
+<p><%= raw t("instruction_message_3", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %></p>
+<p><%= raw t("instruction_message_4", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %></p>
+<p><%= raw t("outro", scope: "devise.mailer.confirmation_instructions.volunteer_minor") %></p>

@@ -1,0 +1,34 @@
+<%= t("decidim.volunteering.mailers.weekly_summary.greeting") %>
+
+<%= t("decidim.volunteering.mailers.weekly_summary.intro") %>
+
+<% if @new_offers.any? %>
+<%= t("decidim.volunteering.mailers.weekly_summary.section_new_offers") %>:
+<% @new_offers.each do |offer| %>
+- <%= t("decidim.volunteering.mailers.weekly_summary.offer_item", title: translated_attribute(offer.title), institution: translated_attribute(offer.institution.name)) %>
+<% end %>
+
+<% end %>
+<% if @updated_offers.any? %>
+<%= t("decidim.volunteering.mailers.weekly_summary.section_updated_offers") %>:
+<% @updated_offers.each do |offer| %>
+- <%= t("decidim.volunteering.mailers.weekly_summary.offer_item", title: translated_attribute(offer.title), institution: translated_attribute(offer.institution.name)) %>
+<% end %>
+
+<% end %>
+<% if @new_institutions.any? %>
+<%= t("decidim.volunteering.mailers.weekly_summary.section_new_institutions") %>:
+<% @new_institutions.each do |institution| %>
+- <%= t("decidim.volunteering.mailers.weekly_summary.institution_item", name: translated_attribute(institution.name)) %>
+<% end %>
+
+<% end %>
+<% if @updated_institutions.any? %>
+<%= t("decidim.volunteering.mailers.weekly_summary.section_updated_institutions") %>:
+<% @updated_institutions.each do |institution| %>
+- <%= t("decidim.volunteering.mailers.weekly_summary.institution_item", name: translated_attribute(institution.name)) %>
+<% end %>
+
+<% end %>
+
+<%= t("decidim.volunteering.mailers.weekly_summary.view_details") %>

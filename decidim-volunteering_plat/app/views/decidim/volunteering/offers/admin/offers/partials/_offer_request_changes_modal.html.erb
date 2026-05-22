@@ -1,0 +1,21 @@
+<%= decidim_modal id: "offer-request-changes-modal-#{offer.id}", class: "modal confirm-modal" do %>
+  <div>
+    <h3 id="dialog-title-offer-request-changes" class="confirm-modal__title" id="dialog-title-request-changes-modal">
+      <%= t("title", scope: "decidim.volunteering.admin.offers_list.request_changes") %>
+    </h3>
+    <%= form_with url: request_changes_offer_path(offer), method: :patch, local: true, html: { class: "ow-form" } do |form| %>
+      <div class="field">
+        <label class="label"><%= t("reject_reason", scope: "decidim.volunteering.offers") %></label>
+        <%= text_area_tag :reject_reason, "", class: "ow-input-text block w-full mb-4 min-h-20 h-40 max-h-40" %>
+      </div>
+      <div class="field">
+        <label class="label"><%= t("admin_note", scope: "decidim.volunteering.offers") %></label>
+        <%= text_area_tag :admin_note, "", class: "ow-input-text block w-full mb-4 min-h-20 h-40 max-h-40" %>
+      </div>
+      <div class="confirm-modal__actions">
+        <button type="button" class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="offer-request-changes-modal-<%= offer.id %>"><%= t("cancel") %></button>
+        <%= form.submit t("confirm"), class: "ow-button ow-button-primary" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

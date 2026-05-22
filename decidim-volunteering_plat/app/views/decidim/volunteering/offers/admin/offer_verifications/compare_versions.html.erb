@@ -1,0 +1,244 @@
+<% add_decidim_page_title(t("offer_version_comparison", scope: "decidim.admin.titles")) %>
+<% append_stylesheet_pack_tag "decidim_volunteering_admin_offer_details" %>
+
+<style>
+  .version-comparison-container {
+    margin-bottom: 24px;
+  }
+  
+  .versions-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  
+  .version-header {
+    text-align: center;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  
+  .previous-version-header {
+    background: #e3f2fd;
+    border: 2px solid #1976d2;
+    color: #1976d2;
+  }
+  
+  .new-version-header {
+    background: #e8f5e8;
+    border: 2px solid #388e3c;
+    color: #388e3c;
+  }
+  
+  .version-card {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+  }
+  
+  .section-header {
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2d3748;
+  }
+  
+  .section-content {
+    padding: 20px;
+  }
+  
+  .field-row {
+    display: flex;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+    align-items: flex-start;
+  }
+  
+  .field-row:last-child {
+    border-bottom: none;
+  }
+  
+  .field-label {
+    flex: 0 0 35%;
+    font-weight: 600;
+    color: #4a5568;
+    padding-right: 16px;
+    font-size: 14px;
+  }
+  
+  .field-value {
+    flex: 1;
+    color: #2d3748;
+    line-height: 1.5;
+  }
+  
+  .field-value.empty {
+    color: #a0aec0;
+    font-style: italic;
+  }
+  
+  .field-value ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  
+  .field-value li {
+    margin-bottom: 4px;
+  }
+  
+  .changed-field {
+    background: #fef3cd;
+    border-left: 4px solid #f59e0b;
+    padding-left: 16px;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-right: 20px;
+    position: relative;
+  }
+  
+  .changed-field::before {
+    content: "ZMIENIONE";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #f59e0b;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+  }
+  
+  .new-version .changed-field {
+    background: #dcfce7;
+    border-left: 4px solid #16a34a;
+  }
+  
+  .new-version .changed-field::before {
+    content: "NOWE";
+    background: #16a34a;
+  }
+  
+  .changed-value {
+    font-weight: 600;
+    color: #dc2626;
+  }
+  
+  .new-version .changed-value {
+    color: #16a34a;
+  }
+  
+  .locale-version {
+    margin-bottom: 8px;
+    padding: 8px;
+    background: #f8fafc;
+    border-radius: 4px;
+    border-left: 3px solid #e2e8f0;
+  }
+  
+  .changed-field .locale-version {
+    background: rgba(255, 255, 255, 0.5);
+  }
+  
+  .new-version .changed-field .locale-version {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  
+  .mobile-only {
+    display: none;
+  }
+  
+  @media (max-width: 1024px) {
+    .versions-container {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    
+    .mobile-section-divider {
+      text-align: center;
+      padding: 16px;
+      background: #f8fafc;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-weight: 600;
+      color: #4a5568;
+    }
+    
+    .mobile-only {
+      display: block;
+    }
+    
+    .desktop-only {
+      display: none;
+    }
+    
+    .field-row {
+      flex-direction: column;
+    }
+    
+    .field-label {
+      flex: none;
+      padding-right: 0;
+      padding-bottom: 4px;
+    }
+  }
+</style>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("offer_version_comparison", scope: "decidim.admin.titles") %> - <%= translated_attribute(@main_offer.title) %>
+  </h1>
+  <div class="item_show__header-actions">
+    <%= link_to t("actions.back", scope: "decidim.admin"), 
+        details_offer_path(@main_offer), 
+        class: "button button--sm button--secondary" %>
+  </div>
+</div>
+
+<div class="versions-container">
+  <!-- Previous Version Column -->
+  <div class="previous-version">
+    <div class="version-header previous-version-header">
+      <h2><%= t("previous_version", scope: "decidim.admin.volunteering.offer_version_comparison") %></h2>
+      <p><%= t("currently_published", scope: "decidim.admin.volunteering.offer_version_comparison") %></p>
+    </div>
+    
+    <%= render partial: "version_content", locals: { 
+      offer: @main_offer, 
+      is_previous: true,
+      diff_data: @diff_data,
+      version_class: "previous-version"
+    } %>
+  </div>
+
+  <!-- New Version Column -->
+  <div class="new-version">
+    <div class="version-header new-version-header">
+      <h2><%= t("new_version", scope: "decidim.admin.volunteering.offer_version_comparison") %></h2>
+      <p><%= t("awaiting_verification", scope: "decidim.admin.volunteering.offer_version_comparison") %></p>
+    </div>
+    
+    <%= render partial: "version_content", locals: { 
+      offer: @revision_offer || @main_offer, 
+      is_previous: false,
+      diff_data: @diff_data,
+      version_class: "new-version"
+    } %>
+  </div>
+</div>
+
+<% if @diff_data.blank? %>
+  <div class="card">
+    <div class="card-body text-center">
+      <h3><%= t("no_changes_found", scope: "decidim.admin.volunteering.offer_version_comparison") %></h3>
+      <p><%= t("no_changes_description", scope: "decidim.admin.volunteering.offer_version_comparison") %></p>
+    </div>
+  </div>
+<% end %>

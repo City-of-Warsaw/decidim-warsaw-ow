@@ -1,0 +1,13 @@
+<p class="email-greeting">
+  <%= t("greeting", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer") %>
+</p>
+
+<p>
+  <%= t("event_deletion.intro_message", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer",
+        event_title: highlight_text(translated_attribute(@offer_event.title))).html_safe %>
+</p>
+
+<p>
+  <%= t("event_deletion.outro_message", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer",
+        offer_title: highlight_text(translated_attribute(@offer.title))).html_safe %>
+</p>

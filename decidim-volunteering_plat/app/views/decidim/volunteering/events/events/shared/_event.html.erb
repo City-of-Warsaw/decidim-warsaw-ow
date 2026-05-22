@@ -1,0 +1,23 @@
+<li>
+  <article class="border bg-neutral-5 border-neutral-50 p-4 rounded grid md:grid-cols-[1fr_auto] gap-6 rounded">
+    <div class="flex gap-4">
+      <%= ow_icon event_icon_name(event.main_category), class: "w-[92px] h-[92px] flex-shrink-0" %>
+      <div class="flex flex-col gap-4 flex-grow">
+        <h2 class="h5"><%= translated_attribute(event.title) %></h2>
+        <ul class="flex flex-wrap gap-2 mt-auto">
+          <li class="badge badge--tertiary"><%= link_to t("categories.#{event.main_category}", scope: "decidim.volunteering.events"), category_link(event.main_category, event) %></li>
+          <li class="badge badge--tertiary">
+            <%= link_to t(event.event_format, scope: "decidim.volunteering.events.format_type"), event_format_link(event.event_format, event) %>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between md:justify-center md:flex-col lg:flex-shrink-0 gap-4 ml-auto">
+      <span class="text-center text-sm flex-shrink-0">
+        <time class="font-bold" datetime="<%= event.event_start_date.to_time.iso8601 %>"><%= l(event.event_start_date, format: "%d.%m.%Y") %></time>
+        <span class="text-neutral-600">(<%= l(event.event_start_date, format: "%A") %>)</span>
+      </span>
+      <%= link_to t("see_details", scope: "decidim.volunteering.events"), event_path(event), class: "ow-button ow-button-primary px-6 py-3" %>
+    </div>
+  </article>
+</li>

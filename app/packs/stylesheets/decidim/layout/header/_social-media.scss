@@ -1,0 +1,9 @@
+.social-media {
+    &__list {
+        @apply flex md:justify-between md:justify-start gap-4 lg:gap-6 text-sm text-white hover:[&_a]:opacity-50;
+    }
+
+    svg {
+        @apply w-auto h-8;
+    }
+}

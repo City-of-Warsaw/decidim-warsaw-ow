@@ -1,0 +1,17 @@
+<aside id="filters" class="filters hidden lg:block lg:w-[267px] focusguard">
+  <div class="flex flex-col gap-2">
+    <%= link_to individuals_user_applications_path do %>
+      <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "indywidualne" %> border border-primary-100 rounded-sm py-2 px-3.5">
+        <span class="max-w-[60%] text-start"><%= t("filters_individuals", scope: "decidim.volunteering.offers.user_applications") %></span>
+        <span>(<%= @individuals_count %>)</span>
+      </div>
+    <% end %>
+    <%= link_to groups_user_applications_path do %>
+      <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "grupowe" %> border border-primary-100 rounded-sm py-2 px-3.5">
+        <span class="max-w-[60%] text-start"><%= t("filters_groups", scope: "decidim.volunteering.offers.user_applications") %></span>
+        <span>(<%= @groups_count %>)</span>
+      </div>
+    <% end %>
+  </div>
+</aside>
+

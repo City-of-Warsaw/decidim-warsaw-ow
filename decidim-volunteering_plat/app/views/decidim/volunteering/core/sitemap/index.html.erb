@@ -1,0 +1,8 @@
+<% add_decidim_meta_tags(title: t("decidim.volunteering.sitemap.index.title")) %>
+
+<main class="bg-white" id="sitemap">
+  <%= render partial: "decidim/shared/page_title", locals: { title: t("decidim.volunteering.sitemap.index.title") } %>
+  <div class="container py-12">
+    <%= sitemap_content %>
+  </div>
+</main>

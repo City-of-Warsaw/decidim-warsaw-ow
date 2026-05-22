@@ -1,0 +1,39 @@
+<div id="volunteer-note-tab" class="card hidden">
+    <div class="card-section p-6 mt-4">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-medium ">
+                <%= t("volunteer_note", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %>
+            </h2>
+            <button id="edit-volunteer-note" class="ow-button ow-button-link !py-0">
+                <%= t("edit", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %>
+            </button>
+        </div>
+        <div>
+            <p class="text-md text-neutral-600 mb-6"><%= t("volunteer_note_subtext", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></p>
+            <% if @volunteer_note.present? %>
+                 <div id="volunteer-note-content" class="text-md text-neutral-800 bg-neutral-5 px-4 py-3 w-full break-all"><%= @volunteer_note.note %></div>
+             <% else %>
+                 <div id="volunteer-note-content" class="text-md text-neutral-600"><%= t("no_note", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></div>
+             <% end %>
+            <div id="volunteer-note-form" class="hidden">
+                <% if @volunteer_note.present? %>
+                    <% @form_url = request.path.include?("individual_applications") ? update_volunteer_note_offer_individual_application_path(offer_id: offer.id, id: @volunteer.id, note_id: @volunteer_note.id) : update_volunteer_note_offer_accepted_volunteer_path(offer_id: offer.id, id: @volunteer.id, note_id: @volunteer_note.id) %>
+                    <%= decidim_form_for @note_form, url: @form_url, method: :patch, html: { class: "form-defaults" } do |f| %>
+                        <%= f.text_area :note, class: "w-full", label: false, maxlength: 1000 %>
+                        <div class="flex justify-end">
+                            <%= f.submit t("save", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details"), class: "ow-button ow-button-primary" %>
+                        </div>
+                    <% end %>
+                <% else %>
+                    <% @form_url = request.path.include?("individual_applications") ? create_volunteer_note_offer_individual_application_path(offer_id: offer.id, id: @volunteer.id) : create_volunteer_note_offer_accepted_volunteer_path(offer_id: offer.id, id: @volunteer.id) %>
+                    <%= decidim_form_for @note_form, url: @form_url, method: :post, html: { class: "form-defaults" } do |f| %>
+                        <%= f.text_area :note, class: "w-full", label: false, maxlength: 1000 %>
+                        <div class="flex justify-end">
+                            <%= f.submit t("save", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details"), class: "ow-button ow-button-primary" %>
+                        </div>
+                    <% end %>
+                <% end %>
+            </div>
+        </div>
+    </div>
+</div>

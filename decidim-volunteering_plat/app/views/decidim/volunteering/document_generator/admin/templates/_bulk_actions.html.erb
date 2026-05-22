@@ -1,0 +1,21 @@
+<div class="bulk-actions flex-grow xs:flex-grow-0 mb-4">
+  <%= decidim_form_for :bulk, url: bulk_destroy_generated_documents_path, method: :delete, local: true do |form| %>
+    <div id="bulk-document-ids"></div>
+
+    <div class="grid grid-cols-1 xs:flex xs:flex-row items-center gap-4">
+      <%= link_to bulk_download_generated_documents_path,
+                  class: "ow-button ow-button-outline ow-button-outline-primary ow-button-icon hidden",
+                  id: "bulk-download-link" do %>
+        <%= ow_icon "download" %>
+        <%= t("bulk_actions.download_selected", scope: "decidim.admin.document_generator.generated_documents") %>
+      <% end %>
+
+      <%= form.submit t("bulk_actions.delete_selected", scope: "decidim.admin.document_generator.generated_documents"),
+                      class: "ow-button ow-button-primary ow-button-icon hidden",
+                      id: "bulk-delete-button",
+                      data: {
+                        confirm: t("bulk_actions.confirm_delete", scope: "decidim.admin.document_generator.generated_documents")
+                      } %>
+    </div>
+  <% end %>
+</div>

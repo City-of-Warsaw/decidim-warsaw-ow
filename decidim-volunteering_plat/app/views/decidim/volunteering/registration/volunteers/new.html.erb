@@ -1,0 +1,95 @@
+<% add_decidim_page_title(t(".sign_up")) %>
+
+<% content_for :devise_links do %>
+  <%= render "decidim/devise/shared/links" %>
+<% end %>
+
+<%= render layout: "layouts/decidim/shared/layout_center", locals: { columns: 10 } do %>
+<div class="user-registration ow-card mt-10 layout-1col cols-10">
+  <div class="flex justify-center">
+    <h1 class="user-registration__title my-8"><%= t("decidim.volunteering.registration.volunteers.new.sign_up") %></h1>
+  </div>
+
+  <%= decidim_form_for(@form, namespace: "registration", as: resource_name, url: new_volunteer_path, multipart: true, html: { id: "register-form", class: "ow-form" }) do |f| %>
+    <%= invisible_captcha %>
+
+    <div class="form__wrapper">
+      <h2 class="section__title"><%= t("decidim.volunteering.registration.volunteers.new.account_details") %></h2>
+      <div class="section__col-2">
+        <%= f.text_field :first_name, autocomplete: "first_name", placeholder: t("first_name", scope: "decidim.accounts.placeholders") %>
+        <%= f.text_field :last_name, autocomplete: "last_name", placeholder: t("last_name", scope: "decidim.accounts.placeholders") %>
+      </div>
+      <div class="section__col-2">
+        <%= f.email_field :email, autocomplete: "email", placeholder: t("placeholder_email", scope: "decidim.devise.shared") %>
+        <div>
+          <%= f.select :is_adult,
+              options_for_select([
+                [t("decidim.volunteering.registration.is_adult_yes"), true],
+                [t("decidim.volunteering.registration.is_adult_no"), false]
+              ], @form.is_adult),
+              { include_blank: t("decidim.volunteering.registration.is_adult_select_placeholder"), prompt: false, label: t("decidim.volunteering.registration.is_adult_label") + required_indicator } %>
+          <span class="help-text">
+            <%= t("decidim.volunteering.registration.minimal_age_13") %>
+          </span>
+        </div>
+      </div>
+      <div id="guardian-email-field" class="section__col-1" style="<%= @form.is_adult == false ? 'display: block;' : 'display: none;' %>">
+        <%= f.email_field :guardian_consent_email, 
+            autocomplete: "email", 
+            placeholder: t("decidim.volunteering.registration.guardian_email_placeholder"),
+            label: t("decidim.volunteering.registration.guardian_email_label") %>
+        <span class="help-text">
+          <%= t("decidim.volunteering.registration.guardian_email_help") %>
+        </span>
+      </div>
+      <div class="section__col-2">
+        <%= render partial: "decidim/account/password_fields", locals: { form: f, user: :user, confirm: true } %>
+      </div>
+    </div>
+
+    <div class="form__wrapper form__wrapper-block">
+      <div id="card__tos">
+        <%= f.check_box :tos_agreement, label: t("decidim.devise.registrations.new.tos_agreement", link: link_to(t("decidim.devise.registrations.new.terms"), decidim.page_path("terms-of-service"), id: "tos-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") }), privacy_policy_link: link_to(t("decidim.devise.registrations.new.privacy_policy"), decidim.page_path("terms-of-service"), id: "pp-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") })), label_options: { class: "form__wrapper-checkbox-label" } %>
+        <span class="form-error"><%= t("errors.required") %></span>
+      </div>
+      
+      <div id="adult_agreements">
+        <div id="card__presidential_agreement">
+          <%= f.check_box :presidential_agreement, label: (t("decidim.volunteering.registration.volunteers.new.presidential_agreement") + required_indicator).html_safe, checked: @form.presidential_agreement, label_options: { class: "form__wrapper-checkbox-label" } %>
+          <span class="form-error"><%= t("errors.required") %></span>
+        </div>
+        <div id="card__rodo">
+          <%= f.check_box :rodo, label: t("decidim.volunteering.registration.volunteers.new.rodo"), checked: @form.rodo, label_options: { class: "form__wrapper-checkbox-label" } %>
+        </div>
+      </div>
+      
+      <div id="non_adult_agreements" style="display: none;">
+        <div id="card__presidential_agreement_non_adult">
+          <%= f.check_box :presidential_agreement_non_adult, label: (t("decidim.volunteering.registration.volunteers.new.presidential_agreement_non_adult") + required_indicator).html_safe, checked: @form.presidential_agreement_non_adult, label_options: { class: "form__wrapper-checkbox-label" } %>
+          <span class="form-error"><%= t("errors.required") %></span>
+        </div>
+        <div id="card__rodo_non_adult">
+          <%= f.check_box :rodo_non_adult, label: (t("decidim.volunteering.registration.volunteers.new.rodo_non_adult") + required_indicator).html_safe, checked: @form.rodo_non_adult, label_options: { class: "form__wrapper-checkbox-label" } %>
+          <span class="form-error"><%= t("errors.required") %></span>
+        </div>
+        <div id="card__rodo_2_non_adult">
+          <%= f.check_box :rodo_2_non_adult, label: t("decidim.volunteering.registration.volunteers.new.rodo_2_non_adult"), checked: @form.rodo_2_non_adult, label_options: { class: "form__wrapper-checkbox-label" } %>
+        </div>
+      </div>
+    </div>    <div class="login__info-separator mb-4"></div>
+
+    <div class="login__info-required py-4">
+      <%= form_required_explanation %>
+    </div>
+    
+    <div class="form__wrapper buttons">
+      <div></div>
+      <button type="submit" class="ow-button ow-button-primary">
+        <%= t("decidim.devise.registrations.new.sign_up") %>
+      </button>
+    </div>
+  <% end %>
+</div>
+<% end %>
+
+<%= append_javascript_pack_tag "decidim_volunteering_registration_volunteer" %>

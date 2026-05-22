@@ -1,0 +1,38 @@
+$(() => {
+    const ageCounters = <%= @age_counters.to_json.html_safe %>;
+    const categoryCounters = <%= @category_counters.to_json.html_safe %>;
+    const districtCounters = <%= @district_counters.to_json.html_safe %>;
+    const offerTypeCounters = <%= @offer_type_counters.to_json.html_safe %>;
+    const recipientCounters = <%= @recipient_counters.to_json.html_safe %>;
+    const formatTypeCounters = <%= @format_type_counters.to_json.html_safe %>;
+    const $offers = $("#offers");
+    const mapOffers = <%= @map_offers.to_json.html_safe %>;
+
+    $offers.trigger('ow:offers:update', [mapOffers])
+    $offers.html('<%= j(render partial: "decidim/volunteering/offers/offers/shared/offers").strip.html_safe %>');
+
+    updateFieldsGroupCounters(document.getElementById('age-filters'), ageCounters);
+    updateFieldsGroupCounters(document.getElementById('category-filters'), categoryCounters);
+    updateFieldsGroupCounters(document.getElementById('district-filters'), districtCounters);
+    updateFieldsGroupCounters(document.getElementById('offer-type-filters'), offerTypeCounters);
+    updateFieldsGroupCounters(document.getElementById('recipient-filters'), recipientCounters);
+    updateFieldsGroupCounters(document.getElementById('format-type-filters'), formatTypeCounters);
+
+    initFoundation($offers.find('.dropdown'))
+    document.dispatchEvent(new Event('ajax:loaded'));
+
+    function updateFieldsGroupCounters(filterGroup, counters) {
+        if (!filterGroup) {
+            return;
+        }
+        const labels = filterGroup.querySelectorAll('label');
+        labels.forEach(element => {
+            const counterLabel = element.querySelector('.counter-value');
+            if (!counterLabel) {
+                return;
+            }
+            const name = element.dataset.filterName;
+            counterLabel.innerHTML = counters[name];
+        });
+    }
+})

@@ -1,0 +1,62 @@
+input[type="radio"] {
+    @apply appearance-none w-[18px] h-[18px] cursor-pointer aspect-[1/1] rounded-[50%] border-2 border-neutral-400;
+
+    &:checked {
+        @apply border-solid bg-transparent border-neutral-800 border-[7px];
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+        @apply border-neutral-200 cursor-not-allowed;
+
+        &:checked,
+        &:hover {
+            @apply border-neutral-200;
+        }
+    }
+
+    &:hover {
+        @apply border-neutral-800;
+    }
+
+    &:focus {
+        @apply outline-primary-600 outline-offset-4;
+    }
+}
+
+.ow-radio {
+    @apply inline-flex items-center text-neutral-600 mt-3;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+
+    input[type="radio"] {
+        @apply mt-0;
+    }
+}
+
+.ow-radio-group {
+  &:has([aria-invalid="true"]) {
+    input[type="radio"],
+    .form__wrapper-checkbox-label {
+      @apply border-error-800;
+    }
+  }
+  .form__wrapper-radio-label {
+    @apply rounded;
+  }
+}
+
+.ow-radio-outline {
+    @apply relative border border-neutral-200 has-[:checked]:border-2 has-[:checked]:border-primary-800 px-4 py-4 rounded;
+}
+
+.radio-button-collection:has(.is-invalid-label) {
+    .ow-radio {
+        @apply border-error-800 text-error-800;
+
+        input[type=radio] {
+            @apply border-error-800;
+        }
+    }
+}

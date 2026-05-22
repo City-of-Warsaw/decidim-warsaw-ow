@@ -1,0 +1,34 @@
+<% add_decidim_page_title(t("repository.files", scope: "decidim.admin.titles")) %>
+<% add_decidim_page_title(folder.title) %>
+
+<% content_for :breadcrumb_context_menu do %>
+  <div class="process-title-content-breadcrumb-container-right">
+    <%= link_to decidim_admin_repository.new_folder_file_path(folder), class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "add-line", class: "w-4 h-4" %>
+      <span>
+        <%= t("actions.add_file", scope: "decidim.admin") %>
+      </span>
+    <% end %>
+    <%= link_to decidim_admin_repository.new_folder_multiple_upload_path(folder), class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "add-line", class: "w-4 h-4" %>
+      <%= t("actions.add_multiple_files", scope: "decidim.admin") %>
+    <% end %>
+  </div>
+<% end %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title min-h-8">
+    <%= folder.title %>
+    <%= render partial: "decidim/repository/admin/files/bulk_actions/delete", locals: { files: folder.files } %>
+  </h1>
+</div>
+
+<% if folder.files.any? %>
+  <%= render partial: "decidim/repository/admin/files/files_list", locals: { files: folder.files } %>
+<% else %>
+  <p class="text-xl font-medium text-center mt-12">
+    <%= t("decidim.admin.repository.files.index.no_files_in_folder") %>
+  </p>
+<% end %>
+
+<%= append_javascript_pack_tag "decidim_repository_admin" %>

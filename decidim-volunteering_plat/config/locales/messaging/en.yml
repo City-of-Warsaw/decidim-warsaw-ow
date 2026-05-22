@@ -1,0 +1,226 @@
+en:
+  errors:
+    messages:
+      recipients_required: "You must select at least one message recipient"
+      invalid_recipient: "One of the selected recipients is invalid"
+      
+  activemodel:
+    attributes:
+      volunteering_message:
+        title: "Title"
+        content: "Content"
+        scope: "Scope"
+        metadata: "Metadata"
+        allow_reply: "Allow reply"
+        send_email_notification: "Send email notification"
+        sender: "Sender"
+        recipients_count: "Recipients count"
+        read_count: "Read count"
+        unread_count: "Unread count"
+      message:
+        title: "Title"
+        content: "Content"
+        recipient_ids: "Recipients"
+        allow_reply: "Allow reply"
+        send_email_notification: "Send email notification"
+    
+    errors:
+      models:
+        message:
+          attributes:
+            title:
+              blank: "Title can't be blank"
+              too_long: "Title is too long (maximum 500 characters)"
+            content:
+              blank: "Content can't be blank"
+              too_long: "Content is too long (maximum 5000 characters)"
+            recipient_ids:
+              blank: "You must select at least one recipient"
+              invalid_recipient: "Selected recipient is invalid"
+
+  decidim:
+    admin:
+      menu:
+        offer_submenu:
+          messages: "Messages"
+    block_user_mailer:
+      notify:
+        body: "The administrator has suspended your account for the following reason: %{justification}. If you have any questions, please contact us at: ochotnicy@um.warszawa.pl."
+        hello: Good morning,
+        subject: Your account has been suspended
+    volunteering:
+      offers:
+        admin:
+          messages:
+            tabs:
+              navigation: "Messages navigation"
+              received: "Received"
+              sent: "Sent"
+            send_new_message: "Send new message"
+            table:
+              content: "Message content"
+              subject: "Subject"
+              sender: "Sender"
+              date: "Date"
+              scope: "Scope"
+              status: "Status"
+              read_status: "Read Status"
+            status:
+              read: "Read"
+              unread: "Unread"
+            read_status:
+              count: "%{read}/%{total} read"
+            messages:
+              no_recipients_selected: "No recipients selected"
+            actions:
+              view: "View"
+              reply: "Reply"
+              back_to_list: "Back"
+              back_to_message: "Back to message"
+            show:
+              title: "Message details"
+              subject: "Subject"
+              content: "Message content"
+              recipients: "Recipients"
+              scope: "Message type"
+              scope_item: "Relates to"
+              attachments: "Attachments"
+              unknown_institution: "Unknown institution"
+            new:
+              title: "New message"
+              title_global: "New message to events"
+            form:
+              title: "Message title"
+              title_placeholder: "Enter message title..."
+              content: "Message content"
+              content_placeholder: "Type your message content..."
+              content_hint: "Maximum 5000 characters"
+              recipients: "Recipients"
+              recipients_section: "Recipients"
+              recipient_groups: "Recipient groups (by application status)"
+              individual_recipients: "Individual recipients"
+              content_section: "Message content"
+              options_section: "Message options"
+              selected_recipients: "Selected recipients"
+              preselected_recipients: "Selected recipients"
+              preselected_hint: "This message will be sent to the selected recipients."
+              recipients_hint: "Select people who should receive this message."
+              no_recipients_available: "No available recipients for this offer."
+              allow_reply: "Allow recipients to reply"
+              send_email_notification: "Send email notification"
+              options_hint: "Configure additional options for this message."
+              send_message: "Send message"
+              sending: "Sending..."
+              events_section: "Select events"
+              select_events: "Select events to send message to"
+              participants_count: "%{count} participants"
+              no_events_available: "No events available"
+            create:
+              success: "Message has been sent!"
+              error: "An error occurred while sending the message."
+              success_multiple: "Messages have been sent to %{count} events!"
+              partial_success: "Sent %{success_count} messages. Errors in events: %{failed_events}"
+              no_events_selected: "You must select at least one event."
+              no_recipients_selected: "No recipients selected"
+            reply:
+              title: "Reply to message"
+              original_message: "Original message"
+              content: "Reply content"
+              content_placeholder: "Type your reply content..."
+              send_reply: "Send reply"
+              success: "Reply sent successfully"
+              error: "There was an error sending the reply"
+              not_allowed: "You cannot reply to this message"
+            errors:
+              reply_not_allowed: "Reply to this message is not allowed"
+            not_authorized: "You do not have permission to access offer messages. This feature is only available for organizers."
+            empty:
+              received: "No received messages"
+              sent: "No sent messages"
+
+      messaging:
+        admin_log:
+          message:
+            create: "%{user_name} created the message %{resource_name}"
+            update: "%{user_name} updated the message %{resource_name}"
+            delete: "%{user_name} deleted the message %{resource_name}"
+            send: "%{user_name} sent the message %{resource_name}"
+
+        mailer:
+          new_message_notification:
+            subject: "You have a new message!"
+            greeting: "Hey, this is your Portal!"
+            intro: "Just dropping by to let you know that %{sender} has sent you a message:"
+            reply_cta_html: "If you want to reply, log in to your account by <a href=\"%{login_link}\" style=\"color: #0066cc; text-decoration: none;\">clicking here</a> and get to it."
+          unread_messages_digest:
+            subject: "Read? Or not read. That is the question!"
+            greeting: "Hey, this is your Portal!"
+            intro:
+              one: "You have %{count} unread message waiting for you."
+              other: "You have %{count} unread messages waiting for you."
+            view_messages: "Check your panel to see the details"
+          from: "From"
+          reply_info: "You can reply to this message by logging into the platform."
+          footer_text: "This is an automated message. Please do not reply to this email."
+        
+        messages:
+          scopes:
+            offer: "Offer"
+            event: "Event"
+            offer_event: "Offer event"
+            task_team: "Task team"
+            system: "System"
+            general: "General"
+
+          statuses:
+            sent: "Sent"
+            read: "Read"
+            unread: "Unread"
+
+        events:
+          new_message:
+            title: "New message waiting!"
+            body: "A new message is waiting for you in your %{scope_type}: %{scope_name}. Check the details in your panel."
+            scope_types:
+              offer: "volunteering"
+              event: "event"
+              volunteering: "volunteering"
+            email_subject: "[%{organization_name}] New message from %{sender_name} in %{scope_identifier}"
+            email_intro: "You have received a new message from %{sender_name} in %{scope_identifier}: '%{message_title}'"
+            email_outro: "You can read the full message by logging into the platform."
+            email_sign_in_link: "Access messages"
+            view_message_link: "View message"
+
+        forms:
+          messaging_notification_settings:
+            title: "Message notification settings"
+            description: "Configure how you want to receive email notifications for volunteer messages"
+            email_notifications_enabled: "Receive email notifications for messages"
+            submit: "Save settings"
+            success: "Notification settings updated successfully"
+            error: "There was an error updating your notification settings"
+            email_outro: "You can read and respond to this message by logging into the platform."
+
+        scopes:
+          offer: "Offer"
+          event: "Event"
+          offer_event: "Offer Event"
+          task_team: "Task Team"
+          general: "General Messages"
+          system: "System"
+
+        reply:
+          prefix: "Re: "
+
+        service:
+          errors:
+            message_not_found_email: "Message ID %{id} not found when trying to send email notifications"
+            message_not_found_system: "Message ID %{id} not found when trying to send system notifications"
+            failed_create_traceability: "Failed to create traceability record: %{error}"
+            failed_create_message: "Failed to create message: %{error}"
+            validation_errors: "Validation errors: %{errors}"
+            failed_send_email: "Failed to send email notifications: %{error}"
+            failed_send_system: "Failed to send system notifications: %{error}"
+            cannot_send_email_unpersisted: "Cannot send email notification for non-persisted message"
+          info:
+            traceability_created: "Traceability record created for message ID: %{id}"

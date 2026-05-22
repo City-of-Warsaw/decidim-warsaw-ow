@@ -1,0 +1,31 @@
+<thead>
+<tr>
+  <th>
+    <%= sort_link(query, :title, t("offers_list.offer_name", scope: "decidim.volunteering.admin")) %>
+  </th>
+  <% if current_user.admin? %>
+    <th><%= t("offers_list.organizer", scope: "decidim.volunteering.admin") %></th>
+  <% end %>
+  <th>
+    <%= sort_link(query, :created_at, t("models.offers.fields.created_at", scope: "decidim.volunteering.admin")) %>
+  </th>
+  <th>
+    <%= sort_link(query, :visibility_end_date, t("offers_list.visibility_end_date", scope: "decidim.volunteering.admin")) %>
+  </th>
+  <th>
+    <%= sort_link(query, :recipients_translated, t("offers_list.offer_type", scope: "decidim.volunteering.admin")) %>
+  </th>
+  <th>
+    <%= sort_link(query, :registration_method_translated, t("offers_list.registration_method", scope: "decidim.volunteering.admin")) %>
+  </th>
+  <th>
+    <%= sort_link(query, :visits, t("offers_list.visits", scope: "decidim.volunteering.admin")) %>
+  </th>
+  <th>
+    <%= sort_link(query, :status, t("offers_list.status_label", scope: "decidim.volunteering.admin")) %>
+  </th>
+  <td class="bg-neutral-25">
+    <%#  %>
+  </td>
+</tr>
+</thead>

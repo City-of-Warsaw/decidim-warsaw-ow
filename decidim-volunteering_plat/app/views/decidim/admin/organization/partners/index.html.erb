@@ -1,0 +1,34 @@
+<% add_decidim_page_title(t("organization.partner_organizations.index.title", scope: "decidim.admin")) %>
+<div class="card" id="categories">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t("organization.partner_organizations.index.title", scope: "decidim.admin") %>
+      <% if allowed_to? :manage, :partner_organizations %>
+        <%= link_to t("actions.partner.new", scope: "decidim.admin"), new_partner_path, class: "button button__sm button__secondary new ml-auto" %>
+      <% end %>
+    </h1>
+  </div>
+  <div class="table-scroll">
+    <table class="table-list">
+      <thead>
+      <tr>
+        <th><%= t("models.partner_organization.fields.name", scope: "decidim.admin") %></th>
+        <th><%= t("models.partner_organization.fields.created_at", scope: "decidim.admin") %></th>
+        <th><%= t("models.partner_organization.fields.actions", scope: "decidim.admin") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% partner_organizations.each do |partner| %>
+        <tr>
+          <td><%= partner.name %></td>
+          <td><%= l(partner.created_at) %></td>
+          <td class="table-list__actions">
+            <%= icon_link_to "pencil-line", decidim_admin_organization.edit_partner_path(partner), t("decidim.admin.organization.partner_organizations.actions.edit"), class: "action-icon action-icon" %>
+            <%= icon_link_to "delete-bin-line", decidim_admin_organization.partner_path(partner), t("decidim.admin.organization.partner_organizations.actions.delete"), class: "action-icon action-icon", method: :delete, data: { confirm: t("decidim.admin.organization.partner_organizations.delete.confirm_delete") } %>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

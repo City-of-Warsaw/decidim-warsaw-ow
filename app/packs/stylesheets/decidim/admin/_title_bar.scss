@@ -1,0 +1,52 @@
+.logo {
+    @apply flex justify-center items-center p-1;
+
+    img {
+        @apply h-[60px];
+    }
+}
+
+.ow-logo {
+    @apply w-[88px] h-[25px] fill-white;
+}
+
+.layout-nav {
+    .logo {
+        @apply mx-auto;
+    }
+}
+
+.main {
+    .title-bar {
+        .dropdown {
+            &__trigger {
+                svg {
+                    @apply fill-white;
+                }
+            }
+        }
+    }
+}
+
+.title-bar {
+    .layout-content {
+        &__container {
+            @apply flex flex-wrap justify-between gap-4 bg-primary-800 text-white ml-0;
+        }
+    }
+
+    .logo {
+        @apply h-11 w-20 ml-4 bg-white min-h-0;
+    }
+}
+
+.tool-bar {
+
+    @apply gap-6 ml-0;
+
+    .button {
+        &__site {
+            @apply px-2.5 bg-tertiary-800 hover:bg-tertiary-600;
+        }
+    }
+}

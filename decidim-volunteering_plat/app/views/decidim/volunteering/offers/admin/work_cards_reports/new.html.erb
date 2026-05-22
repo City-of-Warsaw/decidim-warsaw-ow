@@ -1,0 +1,55 @@
+<% add_decidim_page_title(t("work_cards_reports", scope: "decidim.admin.titles")) %>
+
+<div class="card">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t("work_cards_reports", scope: "decidim.admin.titles") %>
+    </h1>
+  </div>
+  <div class="my-4 p-4 bg-warning-50 border border-warning-800 rounded-md text-warning-800">
+    <div class="flex items-center">
+      <div class="flex-shrink-0">
+        <%= icon "information-line", class: "w-5 h-5 fill-warning-800" %>
+      </div>
+      <div class="ml-3">
+        <p class="text-sm font-medium">
+          <%= t("work_cards.reports_message", scope: "decidim.volunteering.admin") %>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-col gap-4 mb-4 justify-center">
+    <span class="inline-flex items-center">
+    <h6 class="text-neutral-400 mr-2"><%= t("work_cards.name_header", scope: "decidim.volunteering.admin") %>:</h6>
+      <% @work_cards.each_with_index do |work_card, index| %>
+        <p><%= work_card.user.additional_data.first_name %> <%= work_card.user.additional_data.last_name %><%= index == @work_cards.length - 1 ? "" : "," %></p>
+      <% end %>
+    </span>
+  </div>
+  <div class="form__wrapper row column">
+    <%= decidim_form_for(@form, url: offer_work_cards_reports_path(offer_id: offer.id), method: :post, html: { class: "flex flex-col gap-4" }) do |f| %>
+    <%= hidden_field_tag "ids", session[:work_card_report_ids] %>
+    <h3 class="text-md font-medium mt-4"><%= t("work_cards.date_range", scope: "decidim.volunteering.admin") %></h3>
+    <div class="flex flex-row gap-4 justify-start">
+      <%= f.date_field :date_from, hide_help: true, label: false, class: "form-input" %>
+      <%= f.date_field :date_to, hide_help: true, label: false, class: "form-input" %>
+    </div>
+    <h3 class="text-md font-medium mt-4"><%= t("work_cards.report_format", scope: "decidim.volunteering.admin") %></h3>
+    <div class="flex gap-4 mt-2">
+      <%= f.radio_button :format, "pdf", class: "form-radio" %>
+      <%= f.radio_button :format, "xlsx", class: "form-radio" %>
+      <%= f.radio_button :format, "csv", class: "form-radio" %>
+    </div>
+    <div class="flex justify-end">
+      <%= f.submit t("work_cards.generate_report", scope: "decidim.volunteering.admin"), class: "ow-button ow-button-primary" %>
+    </div>
+    <% end %>
+  </div>
+    
+</div>
+<style>
+  .form-radio {
+    margin-top: 0 !important;
+  }
+</style>
+<%= append_javascript_pack_tag "decidim_volunteering_offers_work_cards_form" %>

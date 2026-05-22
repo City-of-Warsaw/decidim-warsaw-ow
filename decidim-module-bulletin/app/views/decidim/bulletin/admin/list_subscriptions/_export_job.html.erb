@@ -1,0 +1,56 @@
+<div class="mb-1 text-base font-medium text-gray-700" id="progress-status-label"></div>
+<div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+    <div class="bg-primary-600 h-2.5 rounded-full" id="progress-bar" style="width: 0%"></div>
+</div>
+<div class="flex justify-between text-sm text-gray-600">
+    <span id="progress-bar-percentage-value"></span>
+    <span id="progress-bar-progress-value-full"></span>
+</div>
+<div id="download-link" class="hidden mt-2">
+    <%= link_to t("download_export", scope: "decidim.admin.bulletin.lists.subscriptions.actions"),
+                export_download_bulletin_list_subscriptions_path(@bulletin_list, @job.provider_job_id),
+                class: "button button__sm button__secondary expanded small new"
+    %> 
+</div>
+
+<script type="application/javascript">
+    const statusUrl = "<%= export_status_bulletin_list_subscriptions_path(@bulletin_list, job_id: @job.provider_job_id) %>";
+    const statusLabelEl = document.getElementById('progress-status-label');
+    const progressBarValueEl = document.getElementById('progress-bar');
+    const progressBarTextValueEl = document.getElementById('progress-bar-percentage-value');
+    const progressBarTextValueFullEl = document.getElementById('progress-bar-progress-value-full');
+    const downloadLinkEl = document.getElementById('download-link');
+    const updateStatus = (data) => {
+        if(!data) {
+            return
+        }
+        if(data.details) {
+            const details = data.details
+            if(details.pct_complete) {
+                console.log("Updating percentage to: " + details.pct_complete + '%')
+                progressBarValueEl.style.width = details.pct_complete + '%';
+                progressBarTextValueEl.innerText = details.pct_complete + '%';
+            }
+            if(details.at && details.total) {
+                console.log("Updating percentage to: " + details.at + '/ ' + details.total)
+                progressBarTextValueFullEl.innerText = details.at + ' / ' + details.total;
+            }
+            if(details.total > 0 && details.total == details.at) {
+                downloadLinkEl.style.display = "flex";
+            }
+        }
+        if(data.status) {
+            statusLabelEl.innerText = data.status
+        }
+    } 
+    setInterval(() => {
+        fetch(statusUrl, {
+            credentials: 'same-origin',  // Include cookies
+            headers: {
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+            }
+        }).then(r => r.json()).then(data => updateStatus(data))
+    }, 1000);
+</script>

@@ -1,0 +1,143 @@
+---
+en:
+  activemodel:
+    attributes:
+      file:
+        alt: Image alternative text
+        author: Author
+        copyright: Copyright
+        decidim_repository_folder_id: Folder
+        description: Description
+        file: File
+        title: Name
+      folder:
+        title: Name
+  activerecord:
+    errors:
+      messages:
+        empty_file: The file is empty
+        invalid_file_content_type: "Allowed file types: %{valid_content_types}"
+        invalid_file_extension: "Allowed extensions: %{valid_extensions}"
+  decidim:
+    admin:
+      actions:
+        add_file: Add file
+        add_folder: Add folder
+        add_multiple_files: Add multiple files
+      filters:
+        search_placeholder:
+          title_or_description_cont: Search for a file by name or description
+      menu:
+        repository:
+          files: Files
+          folders: Folders
+          repository: Repository
+      models:
+        repository:
+          file:
+            fields:
+              actions: Actions
+              creator: Added by
+              created_at: Added at
+              file_name: Filename
+              folder: Folder
+              title: Name
+          folder:
+            fields:
+              actions: Actions
+              creator: Created by
+              created_at: Created at
+              files_count: Number of files
+              title: Name
+      repository:
+        files:
+          actions:
+            bulk_remove:
+              confirm_message: Are you sure you want to remove selected files?
+            copy_link:
+              copied: File link copied
+              copy_message: The file link has been copied to the clipboard
+              copy_link: Copy file link
+            remove:
+              confirm_message: Are you sure you want to remove this file?
+          create:
+            error: An error occurred while adding the file to the repository
+            success: The file was successfully added to the repository
+          destroy:
+            error: An error occurred while deleting the file from the repository
+            success: The file was successfully deleted from the repository
+          edit:
+            image_edit_disclaimer: "<b>Note:</b> Overwriting the file will cause it to disappear from the articles in which it was previously used. If the file is being used – save the edit as a new one to avoid losing content."
+            save_as_copy: Save as copy
+            title: Edit file
+            update: Update file
+          index:
+            check_all: Check all
+            delete_files: Delete files
+            no_files: There are no files
+            no_files_in_folder: There are no files in current folder
+            public_file_info: "<b>Note</b>: File links copied in this view are public. Anyone who receives it will be able to open the file without logging in. Do not share it unless the file is intended for publication."
+          new:
+            create: Create file
+            title: Add file
+          update:
+            error: An error occurred while updating the file
+            success: The file was successfully updated
+        folders:
+          actions:
+            remove:
+              confirm_message: Are you sure you want to delete the folder and all the files it contains?
+          create:
+            error: An error occurred while creating the folder
+            success: The folder was successfully created
+          destroy:
+            error: An error occurred while deleting the folder
+            success: The folder was successfully deleted
+          edit:
+            title: Edit folder
+            update: Update folder
+          index:
+            no_files: No folders
+          new:
+            create: Create folder
+            title: New folder
+          update:
+            error: An error occurred while updating the folder
+            success: The folder was successfully updated
+        multiple_files:
+          create:
+            error: An error occurred while adding the files to the repository
+            success: The files were successfully added to the repository
+          form:
+            add_files: Add files
+            attach_files: Attach files
+            attach_files_disclaimer: Click the "Attach files" button to add multiple files to the repository
+            files_help:
+              files_limit: "You can upload a maximum of %{files_limit} files at once."
+              max_file_size: "A single file must not exceed %{max_file_size} MB in size."
+          new:
+            create: Add files
+            title: Add multiple files
+      titles:
+        repository:
+          add_file: Add file
+          add_folder: Add folder
+          add_multiple_files: Add multiple files
+          edit_file: Edit file
+          edit_folder: Edit folder
+          files: Files repository
+    log:
+      value_types:
+        folder_presenter:
+          not_found: 'Folder was not found in the database (ID: %{id})'
+    repository:
+      admin:
+        admin_log:
+          file:
+            create: "%{user_name} added the file %{resource_name} to the repository"
+            update: "%{user_name} updated the file %{resource_name} in the repository"
+            delete: "%{user_name} deleted the file %{resource_name} from the repository"
+          folder:
+            create: "%{user_name} created the folder %{resource_name} in the repository"
+            update: "%{user_name} updated the folder %{resource_name} in the repository"
+            destroy: "%{user_name} deleted the folder %{resource_name} from the repository"

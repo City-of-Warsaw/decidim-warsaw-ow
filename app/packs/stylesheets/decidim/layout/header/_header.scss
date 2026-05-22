@@ -1,0 +1,302 @@
+header {
+    --omnipresent-banner-height: 0px;
+    --header-height: 68px;
+
+    a, button {
+        @apply inline-flex rounded;
+    }
+
+    .omnipresent-banner {
+        @apply rounded-none;
+    }
+
+    * {
+        @apply outline-none focus-visible:ring-2 focus-visible:ring-primary-800 focus-visible:ring-offset-2;
+    }
+
+    a,
+    .menu-bar__main-dropdown__menu,
+    .main-bar__dropdown-trigger {
+        @apply text-neutral-600;
+    }
+
+    [id*=dropdown-menu] {
+        @apply cursor-auto;
+    }
+
+    [data-target*=dropdown] {
+        > span {
+            @apply text-inherit;
+        }
+    }
+
+    [data-external-link] svg {
+        @apply size-3 fill-additional-blue;
+    }
+
+    .admin-bar {
+
+        &__button {
+            @apply text-inherit bg-primary-600 hover:bg-primary-400;
+        }
+
+        &__container {
+            @apply bg-primary-800 text-white;
+        }
+
+        &__title {
+            @apply text-inherit;
+        }
+    }
+
+    .dropdown {
+
+        &__bottom {
+            @apply -right-1.5;
+        }
+
+        &__item {
+            @apply text-inherit;
+        }
+    }
+
+    .main-bar {
+
+        @apply flex gap-x-7 items-center px-4 py-2 h-auto min-h-[66px] max-lg:shadow-[0_2px_12px_0_#00000026] lg:gap-x-12;
+
+        &__logo,
+        &__search,
+        &__links-desktop,
+        &__menu-mobile {
+            @apply col-auto justify-self-start;
+        }
+
+        &__control {
+            @apply grid grid-cols-1 gap-y-1 justify-items-center font-bold text-[12px] leading-tight text-additional-blue;
+
+            span {
+                @apply text-[12px] leading-tight;
+            }
+
+            svg {
+                @apply p-0.5 w-auto h-6;
+            }
+        }
+
+        &__council-logo {
+            @apply lg:mx-auto h-[52px];
+        }
+
+        &__dropdown-container {
+            .dropdown__bottom {
+                &::before {
+                    @apply right-[32%];
+                }
+            }
+        }
+
+        &__links-desktop {
+            &__item-account {
+                @apply mr-0;
+            }
+
+            &__item {
+                @apply text-[inherit] font-bold px-2.5 py-2;
+            }
+
+            svg {
+                @apply h-6 w-auto flex-shrink-0;
+            }
+
+            .arrow-icon {
+                @apply block flex-shrink-0 h-[13px];
+            }
+
+            >*:first-child {
+                @apply pl-2.5;
+            }
+
+            > :not([hidden]) ~ :not([hidden]) {
+                @apply border-none;
+            }
+        }
+
+        &__links-mobile {
+            @apply flex;
+
+            &__dropdown {
+                @apply -z-[1];
+            }
+
+            &__dropdown-before {
+                @apply before:content-none;
+            }
+
+            &__trigger {
+                @apply border-l-0 w-auto p-0 text-additional-blue;
+
+                svg {
+                    @apply text-inherit;
+                }
+            }
+
+            &__login {
+                @apply w-full;
+            }
+
+            svg {
+                @apply text-primary-800 h-6 w-auto;
+            }
+        }
+
+        &__logo {
+            @apply w-[198px] max-lg:flex-grow;
+
+            a {
+                @apply inline-flex items-center justify-self-start gap-x-2.5;
+            }
+
+            img {
+                @apply w-auto object-contain;
+            }
+        }
+
+        &__logo-desktop {
+            @apply lg:flex;
+        }
+
+        &__logo-mobile {
+            @apply flex lg:hidden;
+        }
+
+        &__organization-logo {
+            @apply h-[25px] relative pl-2.5;
+        }
+
+        &__organization-logo-wrapper {
+
+            @apply relative;
+
+            &::before {
+                @apply content-[''] w-px h-10 left-0 bg-additional-grey-medium absolute top-1/2 -translate-y-1/2;
+            }
+        }
+
+        &__search {
+            @apply flex ml-auto lg:ml-0 bg-inherit;
+
+            button[type=submit] {
+                @apply after:content-[''] grow fill-additional-blue ltr:right-0 rtl:left-0 top-0 py-2 px-3 size-[42px] flex items-center justify-center text-2xl overflow-hidden;
+
+                &:after {
+                    @apply absolute inset-0 z-[-1];
+                }
+            }
+
+            form {
+                @apply bg-[#F5F5F5] items-center absolute left-0 right-0 top-full rounded-none isolate max-lg:hidden max-lg:px-4 max-lg:py-1 max-lg:-z-10 lg:bg-white lg:max-w-[225px] lg:static;
+
+                &.open {
+                    @apply flex;
+                }
+
+                &:before {
+                    @apply content-[''] absolute inset-0 z-[-1] bg-inherit lg:hidden;
+                }
+
+                &:after {
+                    @apply content-[''] absolute w-full h-1/2 z-[-10] max-lg:shadow-[0_2px_12px_0_#00000026] inset-x-0 bottom-0 bg-inherit lg:hidden;
+                }
+
+                input,
+                button {
+                    @apply max-lg:ring-offset-1;
+                }
+            }
+
+            input[type=text],
+            input[type=search] {
+                @apply h-[42px] border border-[#D5D4D7] placeholder:text-[#73767A] rounded bg-white focus:border-additional-black;
+            }
+
+            .close-btn {
+                @apply ml-4 p-1 fill-additional-blue lg:hidden;
+            }
+        }
+
+        &__search-form-trigger {
+            @apply lg:hidden;
+        }
+
+        &__notification {
+            @apply -right-0.5;
+        }
+
+        .focusguard {
+            @apply absolute;
+        }
+
+        #dropdown-menu-account-mobile {
+            @apply overflow-auto;
+        }
+    }
+
+    .menu-bar {
+
+        &__a11y-control {
+            @apply text-[#0176AC];
+
+            svg {
+                @apply size-8 p-1;
+            }
+        }
+
+        &__extra-links {
+            @apply flex flex-wrap p-4 bg-white z-20;
+
+            .social-media {
+                @apply px-6 border-r border-neutral-50 basis-2/3 justify-evenly md:basis-auto;
+            }
+
+            .menu-bar__extra-control {
+                @apply flex basis-1/3 px-6 justify-evenly md:basis-auto;
+            }
+
+            svg {
+                @apply w-auto h-8;
+            }
+        }
+
+        &__main-dropdown {
+            @apply grid grid-cols-1 overflow-auto h-[calc(100dvh-var(--header-height)-var(--omnipresent-banner-height))];
+
+            &__menu a {
+                @apply text-[inherit];
+            }
+
+            &__top {
+                @apply flex flex-col p-0 max-lg:fixed max-lg:w-full max-lg:h-[inherit] max-lg:overflow-auto lg:flex-row;
+
+                [data-target*=dropdown] {
+                    @apply flex;
+
+                    span {
+                        @apply text-inherit;
+                    }
+                }
+            }
+        }
+    }
+
+    &.with-admin-bar {
+        .menu-bar {
+            &__main-dropdown {
+                --header-height: 112px;
+            }
+        }
+    }
+
+    #sticky-header-container {
+        @apply shadow-none lg:shadow-[0_2px_12px_0_#00000026];
+    }
+}

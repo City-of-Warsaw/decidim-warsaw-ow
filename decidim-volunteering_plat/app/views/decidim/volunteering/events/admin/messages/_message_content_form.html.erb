@@ -1,0 +1,52 @@
+<!-- Message content section -->
+<div class="space-y-6">
+  <!-- Subject field -->
+  <div class="space-y-2">
+    <%= form.text_field :title, 
+                        label: t("messages.form.subject", scope: "decidim.volunteering.events.admin"),
+                        class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-primary-500 focus:border-primary-500 sm:text-sm #{'border-red-300' if form.object.errors[:title].any?}",
+                        placeholder: t("messages.form.subject_placeholder", scope: "decidim.volunteering.events.admin"),
+                        maxlength: 500 %>
+    <% if form.object.errors[:title].any? %>
+      <p class="text-sm text-red-600">
+        <%= form.object.errors[:title].join(", ") %>
+      </p>
+    <% end %>
+  </div>
+
+  <!-- Content field -->
+  <div class="space-y-2">
+    <%= form.text_area :content, 
+                       label: t("messages.form.content", scope: "decidim.volunteering.events.admin"),
+                       rows: 8,
+                       class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-primary-500 focus:border-primary-500 sm:text-sm #{'border-red-300' if form.object.errors[:content].any?}",
+                       placeholder: t("messages.form.content_placeholder", scope: "decidim.volunteering.events.admin"),
+                       maxlength: 5000 %>
+    <% if form.object.errors[:content].any? %>
+      <p class="text-sm text-red-600">
+        <%= form.object.errors[:content].join(", ") %>
+      </p>
+    <% end %>
+  </div>
+
+  <!-- Options section -->
+  <div>
+    <h3 class="text-lg font-medium text-neutral-900 mb-4">
+      <%= t("messages.form.options_section", scope: "decidim.volunteering.events.admin") %>
+    </h3>
+    <div class="text-sm text-neutral-500 mb-8">
+      <%= t("messages.form.options_hint", scope: "decidim.volunteering.events.admin") %>
+    </div>
+
+    <div class="space-y-4">
+      <!-- Allow reply option -->
+      <div class="flex items-center">
+        <%= form.check_box :allow_reply, class: "form-checkbox h-4 w-4 text-primary-600 mr-2" %>
+      </div>
+      <!-- Send email notification option -->
+      <div class="flex items-center">
+        <%= form.check_box :send_email_notification, class: "form-checkbox h-4 w-4 text-primary-600 mr-2" %>
+      </div>
+    </div>
+  </div>
+</div>

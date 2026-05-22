@@ -1,0 +1,19 @@
+button.swiper-navigation-button {
+    @apply absolute z-20 top-1/2 -translate-y-1/2 rounded-full p-4 transition-opacity duration-300 ease-linear bg-primary-50 xl:hidden;
+
+    svg {
+        @apply h-3 w-auto;
+    }
+
+    &.swiper-button-next {
+        @apply -right-4;
+    }
+
+    &.swiper-button-prev {
+        @apply -left-4;
+    }
+
+    &[disabled] {
+        @apply opacity-0;
+    }
+}

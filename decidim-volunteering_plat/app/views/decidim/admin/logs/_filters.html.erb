@@ -1,0 +1,44 @@
+<div class="filters__section">
+  <div class="fcell search">
+    <%= search_form_for(query, url: url_for, html: { class: "form form-defaults" }) do |form| %>
+      <div class="form__wrapper">
+        <div class="card">
+          <div class="card-section">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 p-4 pb-0 gap-x-4">
+              <div class="row column">
+                <%= form.text_field :with_event_title_or_offer_title, placeholder: t("placeholders.event_title_or_offer_title", scope: "decidim.admin.logs.filters.fields") %>
+              </div>
+              <div class="row column">
+                <%= form.select :user_with_role, roles, { include_blank: t("placeholders.role",scope: "decidim.admin.logs.filters.fields") } %>
+              </div>
+              <div class="row column">
+                <%= form.select :user_id_eq, users, { include_blank: t("placeholders.user",scope: "decidim.admin.logs.filters.fields") } %>
+              </div>
+              <div class="row column">
+                <%= form.select :resource_type_eq, resource_types, { include_blank: t("placeholders.resource_type",scope: "decidim.admin.logs.filters.fields") } %>
+              </div>
+              <div class="row column">
+                <%= form.select :action_eq, resource_type_actions, { include_blank: t("placeholders.action_type",scope: "decidim.admin.logs.filters.fields") } %>
+              </div>
+              <div class="row column">
+                <%= form.datetime_field :created_at_dtgteq, hide_help: true %>
+              </div>
+              <div class="row column">
+                <%= form.datetime_field :created_at_dtlteq, hide_help: true, default_time: "23:59" %>
+              </div>
+              <div class="row column flex items-end">
+                <div class="grid grid-cols-[70%_30%] items-end gap-x-4">
+                  <div class="cell">
+                    <button type="submit" class="button button__sm button__secondary" aria-label="<%= t("decidim.search.term_input_placeholder") %>">
+                      <%= icon "search-line", class: "!fill-white w-4 h-4" %>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

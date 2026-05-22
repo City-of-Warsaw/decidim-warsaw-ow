@@ -1,0 +1,25 @@
+<div class="main-footer">
+  <div class="main-footer__top">
+    <div class="grid grid-cols-1 grid-rows-[1fr_auto] gap-y-6 max-w-72 lg:max-w-52 justify-between">
+      <div class="main-footer__logo-address">
+        <%= image_tag city_hall_vertical_logo_path,
+                      height: 150,
+                      alt: city_hall_logo_alternative_text,
+                      class: "main-footer__logo-image",
+                      loading: "lazy"
+        %>
+        <%= render partial: "layouts/decidim/footer/city_hall_data" %>
+      </div>
+      <% if has_any_social? %>
+        <%= render partial: "layouts/decidim/footer/social_media" %>
+      <% end %>
+    </div>
+    <%= render partial: "layouts/decidim/footer/navigation" %>
+  </div>
+  <div class="container">
+    <hr class="my-6 border-[#BCCBD2]" />
+  </div>
+  <nav class="container" role="navigation" aria-label="<%= t("layouts.decidim.footer.legal_information") %>">
+    <%= render partial: "layouts/decidim/footer/main_legal" %>
+  </nav>
+</div>

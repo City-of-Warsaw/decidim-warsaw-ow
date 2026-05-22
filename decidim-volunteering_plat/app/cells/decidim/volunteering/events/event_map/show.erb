@@ -1,0 +1,6 @@
+<div class="map-container rounded overflow-hidden">
+  <%= dynamic_map_for markers: [address], class: "h-[500px]" do %>
+    <%= render "tooltip_template" %>
+    <div class="offers-map h-[578px]"></div>
+  <% end.html_safe %>
+</div>

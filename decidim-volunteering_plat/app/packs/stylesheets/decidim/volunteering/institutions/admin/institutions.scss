@@ -1,0 +1,51 @@
+.institutions-page {
+    .card {
+        @apply my-8;
+
+        &-title {
+            @apply text-lg mr-4 font-medium;
+        }
+    }
+
+    .item_show__header-title {
+        @apply w-auto;
+    }
+    
+    &__list {
+
+    }
+
+    &__details {
+
+    }
+
+    &__edit {
+        
+    }
+
+    &__coordinators {
+
+    }
+}
+
+.institution_status {
+    @apply border px-2 py-1 rounded-md text-sm font-medium flex gap-1 items-center w-max;
+
+    &.new {
+        @apply border-primary-800 bg-primary-50 text-primary-800;
+    }
+
+    &.confirmed {
+        @apply border-secondary-800 bg-secondary-50 text-[#217875];
+    }
+
+    &.rejected {
+        @apply border-warning-800 bg-warning-100 text-warning-800;
+    }
+
+    &.requires_validation,
+    &.requires_cyclic_validation {
+        @apply border-warning-800 bg-warning-50 text-[#A75A01];
+    }
+}
+

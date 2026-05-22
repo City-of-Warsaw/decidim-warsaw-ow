@@ -1,0 +1,58 @@
+<% add_decidim_page_title(t("files.edit.title", scope: "decidim.volunteering.admin")) %>
+<div class="card-section p-4">
+  <div class="item_show__header justify-between flex-col lg:flex-row max-lg:!items-start">
+    <h3 class="item_show__header-title !w-fit">
+      <%= t("files.edit.title", scope: "decidim.volunteering.admin") %>
+    </h3>
+  </div>
+  <div class="flex flex-col gap-4 mb-4">
+    <%= decidim_form_for(@form, url: decidim_admin_volunteering_offers.offer_file_path(offer_id: @offer.id, id: @file.id), method: :put, html: { class: "ow-form form-defaults" }) do |f| %>
+      <div class="form__wrapper">
+        <%= f.text_field :name, class: "!max-w-[400px] text-neutral-800", label: t("files.name", scope: "decidim.volunteering.admin"), placeholder: t("files.name_placeholder", scope: "decidim.volunteering.admin"), label_options: { class: "form-label-primary" } %>
+      </div>
+      <div class="form__wrapper">
+        <%= label_tag nil, nil, class: "form-label-primary" do %>
+          <%= t("files.file", scope: "decidim.volunteering.admin") %><%= required_indicator %>
+        <% end %>
+        <% if @file&.offer_file&.filename %>
+          <p class="text-md text-neutral-600 mb-2">
+            <%= t("files.current_file", scope: "decidim.volunteering.admin", default: "Aktualny plik:") %> 
+            <span class="font-medium"><%= @file.offer_file.filename %></span>
+          </p>
+        <% else %>
+          <p class="text-md text-neutral-400 mb-2">
+            <%= t("files.no_file", scope: "decidim.volunteering.admin", default: "Brak pliku") %>
+          </p>
+        <% end %>
+        <%= f.upload :offer_file, label: false,
+                        help_i18n_messages: [],
+                        button_label: @file&.offer_file&.filename ? t("files.replace", scope: "decidim.volunteering.admin", default: "Zastąp plik") : t("files.new", scope: "decidim.volunteering.admin"),
+                        button_edit_label: t("files.edit_label", scope: "decidim.volunteering.admin"),
+                        button_class: "ow-button ow-button-outline ow-button-outline-primary text-primary-800 disabled:text-neutral-200" %>
+      </div>
+      <div class="form__wrapper">
+        <%= label_tag nil, nil, class: "form-label-primary" do %>
+          <%= t("files.catalog", scope: "decidim.volunteering.admin") %>
+        <% end %>
+        <%= f.label :decidim_volunteering_catalog_id, t("files.catalog_placeholder", scope: "decidim.volunteering.admin") %>
+        <%= f.select :decidim_volunteering_catalog_id,
+                     Decidim::Volunteering::Offers::OfferCatalog.where(decidim_volunteering_offer_id: @offer.id).map { |catalog| [catalog.name, catalog.id] },
+                     { label: false, include_blank: t("files.catalog_placeholder", scope: "decidim.volunteering.admin") },
+                     { class: "!max-w-[400px] text-neutral-800", id: "catalog-select", data: { multiple_select: true } } %>
+        <div class="disclaimer disclaimer--tertiary">
+          <%= ow_icon "info", class: "disclaimer__icon" %>
+          <p><%= t("files.share_information", scope: "decidim.volunteering.admin") %></p>
+        </div>
+      </div>
+      <%= render partial: "decidim/volunteering/offers/admin/shared/repository_resource_share", locals: { f:, hidden: @form.decidim_volunteering_catalog_id.present?  } %>
+      <div class="flex justify-end">
+        <%= f.submit t("files.edit.submit", scope: "decidim.volunteering.admin"), class: "ow-button ow-button-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+<script>
+  document.getElementById('file_offer_file_button').disabled = true
+</script>
+<%= append_javascript_pack_tag "decidim_volunteering_offers_files" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_offers_files" %>

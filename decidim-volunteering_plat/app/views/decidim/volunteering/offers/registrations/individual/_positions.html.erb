@@ -1,0 +1,26 @@
+<% if offer.positions.any? %>
+  <fieldset>
+    <legend class="text-primary-800 h5 mb-6"><%= t("section.positions.heading", scope: ) %><%= required_indicator %></legend>
+    <p class="text-sm text-neutral-600 mb-8"><%= t("section.positions.information", scope: ) %></p>
+    <div class="checkbox-group" data-checkbox-group-checked-min="1">
+      <%= form.collection_check_boxes :offer_positions, offer.positions, :id, :title do |option| %>
+        <div class="mb-2">
+          <%= option.label class: "ow-checkbox-wrapper label-md text-neutral-800" do %>
+            <%= option.check_box data: { validator: "checkboxGroupChecked" }, required: true, aria: { readonly: offer.positions.size == 1 }, checked: offer.positions.size == 1 %>
+            <%= ow_icon "checkbox-checked" %>
+            <span class="inline-flex items-center">
+              <%= translated_attribute(option.text) %>
+              <% if offer.positions.size == 1 %>
+                <span class="ml-1">
+                  <%= ow_icon_with_tooltip("info", t("section.positions.disabled_positions_help_text", scope:)) %>
+                </span>
+              <% end %>
+            </span>
+            <span class="form-error"><%= t("errors.attributes.offer_positions.required") %></span>
+          <% end %>
+          <p class="ml-[26px] text-neutral-400"><%= translated_attribute(option.object.description) %></p>
+        </div>
+      <% end %>
+    </div>
+  </fieldset>
+<% end %>

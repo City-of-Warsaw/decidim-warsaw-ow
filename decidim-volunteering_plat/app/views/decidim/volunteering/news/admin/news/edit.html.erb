@@ -1,0 +1,28 @@
+<% add_decidim_page_title(t("news.edit.title", scope: "decidim.admin")) %>
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("news.edit.title", scope: "decidim.admin") %>
+  </h1>
+</div>
+<div class="item__edit item__edit-1col">
+  <div class="item__edit-form">
+    <%= decidim_form_for(@form, html: { id: "news-form", class: "form-defaults form new_news" }) do |f| %>
+      <%= render partial: "decidim/volunteering/news/admin/news/form", object: f %>
+      <% unless news.deleted? %>
+        <div class="item__edit-sticky">
+          <div class="item__edit-sticky-container">
+            <% if news.published? %>
+              <%= link_to t("actions.unpublish_news", scope: "decidim.admin"), news_publish_path(news), method: :delete, class: "button button__sm button__secondary" %>
+            <% else %>
+              <%= link_to t("actions.publish_news", scope: "decidim.admin"), news_publish_path(news), method: :post, class: "button button__sm button__secondary" %>
+            <% end %>
+            <%= f.submit t("news.edit.update", scope: "decidim.admin"), class: "button button__sm button__secondary" %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_news_admin" %>
+<%= append_javascript_pack_tag "decidim_volunteering_news_form_admin" %>

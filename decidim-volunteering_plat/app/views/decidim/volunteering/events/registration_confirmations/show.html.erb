@@ -1,0 +1,20 @@
+<main>
+  <article class="py-[72px]">
+    <div class="container ow-form">
+      <article class="offer-registration max-w-[534px] text-center grid justify-items-center justify-center mx-auto">
+        <div class="text-neutral-600 grid justify-items-center justify-center">
+          <div class="size-[120px] flex items-center justify-center bg-gradient-to-br to-secondary-100 from-secondary-50 rounded-full mb-10">
+            <%= ow_icon "checkmark-flat", class: "w-auto h-[50px] fill-primary-800" %>
+          </div>
+          <h1 class="h5 text-primary-800 mb-6"><%= t("title", scope: ) %></h1>
+          <p class="mb-4"><%= t("message_row_1_html", scope: ) %></p>
+          <p><%= t("message_row_2_html", scope: ) %></p>
+        </div>
+        <div class="flex gap-4 mt-[52px]">
+          <%= link_to t("back_to_event", scope: "decidim.volunteering.events"), event_path(params[:event_id]), class: "ow-button ow-button-outline ow-button-outline-primary" %>
+          <%= link_to t("go_to_my_offer_applications", scope: ), active_user_events_path, class: "ow-button ow-button-primary" %>
+        </div>
+      </article>
+    </div>
+  </article>
+</main>

@@ -1,0 +1,35 @@
+.shape {
+    @apply absolute z-10;
+
+    &--circle {
+        @apply fill-pink-800;
+    }
+
+    &--dots {
+        @apply fill-secondary-800;
+    }
+
+    &--rectangle {
+        @apply stroke-pink-800 stroke-[8px] lg:stroke-[16px] fill-none rotate-45;
+    }
+
+    &--ribbon {
+        @apply rotate-[15deg] stroke-tertiary-800 fill-none stroke-[100px] xl:stroke-[120px];
+    }
+
+    &--ribbon-horizontal {
+        @apply stroke-tertiary-800 fill-none stroke-[100px] xl:stroke-[120px];
+    }
+
+    &--ring {
+        @apply stroke-secondary-800 fill-none stroke-[20px];
+    }
+
+    &--triangle {
+        @apply fill-pink-800 stroke-[16px];
+    }
+}
+
+.shapes-layer {
+    @apply absolute inset-0 -z-10;
+}

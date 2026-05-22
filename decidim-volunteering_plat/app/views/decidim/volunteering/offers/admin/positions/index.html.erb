@@ -1,0 +1,73 @@
+<% add_decidim_page_title(t("positions", scope: "decidim.admin.titles")) %>
+
+<div class="card" id="volunteering-offer-positions">
+  <div class="item_show__header justify-between flex-col lg:flex-row max-lg:!items-start">
+    <h1 class="item_show__header-title !w-fit">
+      <%= t("positions", scope: "decidim.admin.titles") %>
+    </h1>
+    <div class="item_show__header-actions">
+      <% if positions_limit_reached? %>
+        <button disabled class="ow-button ow-button-primary flex items-center justify-center gap-2 opacity-50 cursor-not-allowed" title="<%= t("max_positions_reached", scope: "decidim.admin.volunteering.offers.positions", max: Decidim::Volunteering::Offers::VolunteerLimits::MAX_POSITIONS_PER_OFFER) %>">
+          <%= ow_icon "plus" %>
+          <%= t("add_position", scope: "decidim.volunteering.offers.user_applications") %>
+        </button>
+      <% else %>
+        <%= link_to new_offer_position_path(offer_id: @offer.id), class: "ow-button ow-button-primary flex items-center justify-center gap-2" do %>
+          <%= ow_icon "plus" %>
+          <%= t("add_position", scope: "decidim.volunteering.offers.user_applications") %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+  <% if positions_limit_reached? %>
+    <div class="disclaimer disclaimer--warning mb-6">
+      <%= t("max_positions_reached", scope: "decidim.admin.volunteering.offers.positions", max: Decidim::Volunteering::Offers::VolunteerLimits::MAX_POSITIONS_PER_OFFER) %>
+    </div>
+  <% end %>
+  <div class="disclaimer disclaimer--tertiary mb-6">
+        <%= ow_icon "info", class: "disclaimer__icon" %>
+        <%= t("helper_text", scope: "decidim.admin.volunteering.offers.positions") %>
+  </div>
+  <div class="table-scroll">
+    <table class="table-ow">
+      <thead>
+      <tr>
+        <th>
+          <%= sort_link(query, :title, t("title", scope: "decidim.admin.volunteering.offers.positions")) %>
+        </th>
+        <th>
+            <%= sort_link(query, :description, t("description", scope: "decidim.admin.volunteering.offers.positions")) %>
+        </th>
+        <th>
+          <%= t("assigned_count", scope: "decidim.admin.volunteering.offers.positions") %>
+        </th>
+        <th class="actions">
+          <%= t("actions", scope: "decidim.admin.volunteering.offers.positions") %>
+        </th>
+      </tr>
+      </thead>
+      <tbody>
+      <% unless @positions.empty? %>
+        <% @positions.each do |position| %>
+          <tr>
+            <td>
+              <%= translated_attribute(position.title) %>
+            </td>
+            <td>
+              <%= translated_attribute(position.description) %>
+            </td>
+            <td>
+              <%= position.quantity %>
+            </td>
+            <td class="table-list__actions">
+              <%= link_to t("edit", scope: "decidim.admin.volunteering.offers.positions"), edit_offer_position_path(offer_id: @offer.id, id: position.id), class: "ow-button ow-button-link" %>
+              <%= link_to t("delete", scope: "decidim.admin.volunteering.offers.positions"), offer_position_path(offer_id: @offer.id, id: position.id), method: :delete, class: "ow-button ow-button-link", data: { confirm: t("confirm_delete", scope: "decidim.admin.volunteering.offers.positions") } %>
+              <%= link_to t("assigned_list", scope: "decidim.admin.volunteering.offers.positions"), offer_position_path(offer_id: @offer.id, id: position.id), class: "ow-button ow-button-link" %>
+            </td>
+          </tr>
+        <% end %>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

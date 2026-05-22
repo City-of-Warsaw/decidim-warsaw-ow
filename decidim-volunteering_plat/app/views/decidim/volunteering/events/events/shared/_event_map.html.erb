@@ -1,0 +1,21 @@
+<%= decidim_modal id: "event-map-dialog", class: "modal map-modal" do %>
+  <div data-dialog-container class="mt-4">
+    <div>
+      <h3 id="dialog-title-event-map" class="h5 bolded-text-color">
+        <%= t("location", scope: "decidim.volunteering.offers") %>
+      </h3>
+      <div class="grid">
+        <p><%= event.full_street_name %></p>
+        <p><%= format_zip_code(event.postal_code) %> <%= event.city %></p>
+      </div>
+    </div>
+    <div class="map-container rounded-xl">
+      <%= dynamic_map_for markers: [{ latitude: event.latitude, longitude: event.longitude }], class: "h-[500px]" do %>
+        <template id="marker-popup">
+          <div><%= translated_attribute(event.title) %></div>
+        </template>
+        <div class="offers-map h-[578px]"></div>
+      <% end.html_safe %>
+    </div>
+  </div>
+<% end %>

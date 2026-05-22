@@ -1,0 +1,53 @@
+---
+en:
+    layouts:
+        decidim:
+            data_consent:
+              details:
+                columns:
+                  description: Description
+                  name: Name
+                  service: Service
+                  type: Type
+                items:
+                  _session_id:
+                    description: Thanks to it, the website “remembers” the user when he or she moves between different subpages.
+                    service: This website
+                  decidim-consent:
+                    description: It will save information about what cookies you have accepted on this website.
+                    service: This website
+                  pwaInstallPromptSeen:
+                    description: It will remember if you've seen the PWA (Progressive Web App) installation prompt before. This will prevent it from appearing again.
+                    service: This website
+                types:
+                  cookie: Cookie
+                  local_storage: Local storage
+              dialog:
+                accept_all: Accept all
+                accept_only_essential: Accept only essential
+                description: <p>We use cookies on this website. They help the site function properly and make it more convenient to use.</p><p>Details about the cookies we use and the principles of personal data processing can be found in the <a class="ow-link" href="/pages/polityka-prywatnosci" title="Privacy Policy">Privacy Policy</a>.</p>
+                settings: Settings
+                title: Information about the cookies
+              modal:
+                accept_all: Accept all
+                accept_only_essential: Accept only essential
+                analytics:
+                  description: These cookies help us understand how many people visit the site and which features they use. This information is collected anonymously and helps us improve the site (e.g., using Matomo).
+                  title: Analytics
+                description: We use cookies on this website. They ensure the site functions properly and is secure. Cookies also help remember your settings and make using the site more convenient. We do not collect cookies for marketing purposes.<br /><br />You can change your consent to the use of cookies at any time.
+                essential:
+                  description: These cookies ensure the website functions properly and is secure. Without them, you won't be able to use basic features, such as logging in. These cookies are saved automatically and cannot be disabled.
+                  title: Essential
+                marketing:
+                  description: These cookies come from other websites, such as YouTube. They allow you to view their content on our site.<br /><br />These cookies remember your settings and activity on external websites. By enabling them, you agree to the privacy policy of the third-party website.
+                  title: External
+                preferences:
+                  description: These cookies remember your previous settings on the website, so you don't have to re-enter them the next time you visit.
+                  title: Functional
+                save_settings: Save settings
+                title: Cookie settings
+                toggle: Toggle %{consent_category}
+              warning:
+                all_categories: all cookies
+                change_settings: Change cookie settings
+                consent_required: You need to enable %{categories} in order to see this content.

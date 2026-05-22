@@ -1,0 +1,28 @@
+.article {
+    .container {
+        @apply max-w-[752px] mx-auto;
+    }
+
+    a {
+        @apply ow-link;
+    }
+
+    .editor-content {
+        --tw-prose-bold: theme('colors.neutral.600');
+        --tw-prose-bullets: theme('colors.neutral.600');
+
+        @apply leading-normal;
+
+        > *:last-child {
+            @apply mb-0;
+        }
+
+        .editor-content-videoEmbed {
+            @apply mx-0;
+
+            iframe {
+                @apply m-0;
+            }
+        }
+    }
+}

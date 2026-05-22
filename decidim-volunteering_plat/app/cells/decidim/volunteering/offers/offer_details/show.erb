@@ -1,0 +1,62 @@
+<div class="offer__card offer-details" data-section="details">
+  <div class="offer__card-content">
+    <h2 class="h5 mb-4 bolded-text-color"><%= t("offer_details", scope: "decidim.volunteering.offers") %></h2>
+    <h3 class="text-md mb-1 bolded-text-color"><%= t("description", scope: "decidim.volunteering.offers") %></h3>
+    <p class="mb-6 whitespace-pre-line"><%= translated_attribute(model.description) %></p>
+
+    <h3 class="text-md mb-1 bolded-text-color"><%= t("engagement_time", scope: "decidim.volunteering.offers") %></h3>
+    <p class="mb-6">
+      <% if model.engagement_time == Decidim::Volunteering::Offer::engagement_times[:determined_individually] %>
+        <%= t("determined_individually", scope: "decidim.volunteering.offers.engagement_times") %>
+      <% else %>
+        <span class="whitespace-pre-line"><%= translated_attribute(model.engagement_time_guidelines) %></span>
+      <% end %>
+    </p>
+
+    <h3 class="text-md mb-1 bolded-text-color"><%= t("tasks_performing_place", scope: "decidim.volunteering.offers") %></h3>
+    <% if model.online? %>
+      <p><%= t("away", scope: "decidim.volunteering.offers.offers.show.location_type") %></p>
+    <% else %>
+      <% if model.location_type_exact_address? || model.location_type_away? %>
+        <div>
+          <p>
+            <% if model.place_name.present? %>
+              <%= model.place_name %><br/>
+            <% end %>
+            <%= formatted_street %><br/>
+            <% if model.address_district %>
+              <%= I18n.t("districts.warsaw.#{model.address_district}", scope: "decidim.volunteering.offers") %><br/>
+            <% end %>
+            <%= model.address_postal_code %> <%= model.address_city %>
+          </p>
+          <% if model.location_type_exact_address? && model.geocoded? %>
+            <button class="ow-link mt-3"
+                    data-dialog-open="offer-map-dialog">
+              <%= t("show_on_map", scope: "decidim.volunteering.offers") %>
+            </button>
+            <%= cell "decidim/volunteering/offers/offer_locations_popup", address %>
+          <% end %>
+        </div>
+      <% elsif model.districts.any? %>
+        <ul>
+          <% model.districts.each do |key| %>
+            <li>
+              <%= t("decidim.volunteering_plat.districts.warsaw.#{key}") %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    <% end %>
+    <% if model.group_offer? %>
+      <h3 class="text-md bolded-text-color mt-6 mb-2"><%= t("decidim.volunteering.offers.groups_volunteering_title") %></h3>
+      <ul class="grid gap-y-3">
+        <% model.recipients.each do |recipient| %>
+          <li class="flex gap-4">
+            <%= ow_icon "tick-stroke", class: "text-secondary-800 text-lg fill-current flex-shrink-0 mt-0.5" %>
+            <%= t(recipient, scope: "decidim.volunteering.offers.type_of_recipients") %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+</div>

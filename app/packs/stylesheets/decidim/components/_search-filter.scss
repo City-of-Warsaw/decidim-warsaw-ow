@@ -1,0 +1,47 @@
+.search {
+    &__filter {
+        .filter {
+
+            @apply px-3 py-2 border border-primary-100 rounded hover:bg-primary-50 items-start;
+
+            span {
+                @apply text-md;
+            }
+
+            &.is-active {
+                @apply bg-primary-50 border-primary-50;
+
+                span {
+                    @apply font-normal text-inherit;
+                }
+            }
+
+            &__counter {
+                @apply bg-transparent p-0 overflow-auto flex-shrink-0 font-normal;
+            }
+
+            &__label {
+                @apply whitespace-normal;
+            }
+        }
+
+        [id*=dropdown-trigger] {
+            @apply px-0;
+        }
+
+        [id*=dropdown-menu] {
+            @apply mx-0;
+
+            > :not([hidden]) {
+
+                &:first-child {
+                    @apply border-b border-neutral-100 mb-3;
+                }
+
+                ~ :not([hidden]) {
+                    @apply border-y-0 py-1;
+                }
+            }
+        }
+    }
+}

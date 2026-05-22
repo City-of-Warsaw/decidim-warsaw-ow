@@ -1,0 +1,15 @@
+<% if local_assigns.has_key?(:f) && local_assigns.has_key?(:type) && local_assigns.has_key?(:name) && local_assigns.has_key?(:label) && local_assigns.has_key?(:placeholder) %>
+    <%= f.hidden_field name %>
+    <label>
+        <%= label %>
+        <% if type == "text" %>
+            <input autocomplete="off" placeholder="" type="text" name="institution[<%= name %>_readonly]" readonly />
+        <% elsif type == "textarea" %>
+            <textarea autocomplete="off" placeholder="" type="text" name="institution[<%= name %>_readonly]" readonly rows="8" class="form-control"></textarea>
+        <% end %>
+    </label>
+    <span class="help-text mt-2">
+        <%= ow_icon "info", class: "inline-block -mt-[2px]" %>
+        <%= t("gus_readonly", scope: "decidim.volunteering.registration.organizations.labels") %>
+    </span>
+<% end %>

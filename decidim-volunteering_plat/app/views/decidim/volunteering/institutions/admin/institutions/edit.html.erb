@@ -1,0 +1,63 @@
+<% provide(:title, t("decidim.admin.institutions.edit.title")) %>
+<%
+  messages = {
+    gus: t("decidim.volunteering.registration.organizations.labels.gus").transform_keys { |k| k.to_s.camelize(:lower) },
+  }
+%>
+<% push_extra_messages(messages) %>
+
+<%= append_javascript_pack_tag "decidim_volunteering_institution_edit" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_institution_edit" %>
+
+<div class="reset-item-show-wrapper">
+  <div class="ow-layout lg:mx-[72px] mr-auto">
+    <div>
+      <div class="item_show__header flex-col md:flex-row gap-4">
+        <h1 class="item_show__header-title">
+          <span><%= t("decidim.admin.institutions.edit.title") %></span>
+          <%= cell "decidim/volunteering/institutions/institution_status", @institution %>
+        </h1>
+      </div>
+
+      <% unless current_user.admin?%>
+        <p class="disclaimer disclaimer--tertiary">
+          <%= ow_icon "info", class: "disclaimer__icon" %>
+          <%= t("decidim.admin.institutions.edit.changes_info") %>
+        </p>
+      <% end %>
+
+      <div class="institutions-page__edit">
+        <%= decidim_form_for(@form, url: decidim_admin_volunteering_institutions.institution_path(@institution), method: :patch, html: { class: "form ow-form form-defaults edit_institution", multipart: true }) do |f| %>
+          <div class="card">
+            <%= render partial: "decidim/volunteering/institutions/admin/institutions/form/basic_information", locals: { f: } %>
+            <%= render partial: "decidim/volunteering/institutions/admin/institutions/form/additional_information", locals: { f: } %>
+          </div>
+
+          <!-- Logo -->
+          <div class="card">
+            <h3 class="h5 text-neutral-800 mb-4"><%= t("decidim.admin.institutions.form.logo") %></h3>
+            <div class="card-section">
+              <div class="row">
+                <div class="columns">
+                  <%= f.upload :logo, accept: "image/*", label: t("decidim.admin.institutions.form.current_logo"), button_class: "ow-button ow-button-primary", required: true %>
+                  <% if @form.errors[:logo].present? %>
+                    <p class="text-error-600 mt-2"><%= @form.errors[:logo].first %></p>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <%= render partial: "decidim/volunteering/institutions/admin/institutions/form/faq", locals: { f: } %>
+          <%= render partial: "decidim/volunteering/institutions/admin/institutions/form/contact_data", locals: { f: } %>
+
+          <!-- Akcje -->
+          <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-4">
+            <%= link_to t("decidim.admin.actions.cancel"), decidim_admin_volunteering_institutions.institutions_path, class: "ow-button ow-button-outline ow-button-outline-primary" %>
+            <%= f.submit t("decidim.admin.institutions.actions.update"), class: "ow-button ow-button-primary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

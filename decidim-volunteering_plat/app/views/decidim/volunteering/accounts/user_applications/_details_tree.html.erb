@@ -1,0 +1,154 @@
+<aside id="details-tree" class="bg-white fixed flex flex-col inset-0 z-[100] pt-0 lg:p-0 lg:static overflow-auto lg:overflow-visible hidden lg:block lg:w-[267px] focusguard">
+  <div class="flex items-center justify-between max-lg:bg-neutral-25 p-6 lg:hidden">
+    <p class="text-xl font-medium"><%= t("manage_offer", scope: "decidim.volunteering.offers.user_applications") %></p>
+    <button id="close-details-tree-btn" class="lg:hidden text-primary underline text-medium" type="button">
+      <span class="sr-only"><%= t("close_details_tree", scope: "decidim.volunteering.offers.user_applications") %></span>
+      <%= ow_icon "times", class: "w-3.5 h-3.5" %>
+    </button>
+  </div>
+  <% if @application.individual_application? %>
+    <%= link_to individuals_user_applications_path do %>
+      <div class="flex justify-start items-center w-full max-lg:p-4 p-2 gap-3 max-lg:hidden">
+        <%= ow_icon "arrow-left", class: "w-2.5 h-2.5" %>
+        <span class="text-start text-primary-800 underline"><%= t("back_to_offers", scope: "decidim.volunteering.offers.user_applications") %></span>
+      </div>
+    <% end %>
+  <% else %>
+    <%= link_to groups_user_applications_path do %>
+      <div class="flex justify-start items-center w-full max-lg:p-4 p-2 gap-3 max-lg:hidden">
+        <%= ow_icon "arrow-left", class: "w-2.5 h-2.5" %>
+        <span class="text-start text-primary-800 underline"><%= t("back_to_offers", scope: "decidim.volunteering.offers.user_applications") %></span>
+      </div>
+    <% end %>
+  <% end %>
+  <div class="divide-y divide-neutral-100 max-lg:p-6">
+    <div class="flex flex-col gap-2 py-6">
+      <%= link_to details_individual_user_applications_path(application_id: @application.id), class: "hover:bg-neutral-50" do %>
+        <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "szczegoly" %> border border-primary-100 rounded-sm py-2 px-3.5">
+          <span class="text-start"><%= t("details", scope: "decidim.volunteering.offers.user_applications.details") %></span>
+        </div>
+      <% end %>
+      <% if calendar_visible? %>
+        <%= link_to available_events_individual_user_applications_path(application_id: @application.id), class: "hover:bg-neutral-50" do %>
+          <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "dostepne-wydarzenia" %> border border-primary-100 rounded-sm py-2 px-3.5">
+            <span class="text-start"><%= t("available_events", scope: "decidim.volunteering.offers.user_applications.details") %></span>
+            <span>(<%= available_events_count %>)</span>
+          </div>
+        <% end %>
+        <%= link_to individual_user_calendar_path(application_id: @application.id), class: "hover:bg-neutral-50" do %>
+          <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "twoj-kalendarz" %> border border-primary-100 rounded-sm py-2 px-3.5">
+            <span class="text-start"><%= t("calendar", scope: "decidim.volunteering.offers.user_applications.details") %></span>
+            <span>(<%= calendar_events_count %>)</span>
+          </div>
+        <% end %>
+      <% end %>
+      <% if messages_visible? %>
+        <%= link_to messages_individual_user_applications_path(application_id: @application.id), class: "hover:bg-neutral-50" do %>
+          <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "wiadomosci" %> border border-primary-100 rounded-sm py-2 px-3.5">
+            <span class="text-start"><%= t("messages", scope: "decidim.volunteering.offers.user_applications.details") %></span>
+            <span>(<%= unread_messages_count %>)</span>
+          </div>
+        <% end %>
+      <% end %>
+
+      <% if documents_visible? %>
+        <%= link_to individual_documents_path(application_id: @application.id), class: "hover:bg-neutral-50" do %>
+          <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "dokumenty" %> border border-primary-100 rounded-sm py-2 px-3.5">
+            <span class="text-start"><%= t("documents", scope: "decidim.volunteering.offers.user_applications.details") %></span>
+          </div>
+        <% end %>
+      <% end %>
+      <% if task_teams_visible? %>
+        <%= link_to individual_task_teams_path(application_id: @application.id), class: "hover:bg-neutral-50" do %>
+          <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "zespoly-zadaniowe" %> border border-primary-100 rounded-sm py-2 px-3.5">
+            <span class="text-start"><%= t("task_teams", scope: "decidim.volunteering.offers.user_applications.details") %></span>
+          </div>
+        <% end %>
+      <% end %>
+      <% if positions_visible? %>
+        <%= link_to positions_individual_user_applications_path(application_id: @application.id), class: "hover:bg-neutral-50" do %>
+          <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "stanowiska" %> border border-primary-100 rounded-sm py-2 px-3.5">
+            <span class="text-start"><%= t("positions", scope: "decidim.volunteering.offers.user_applications.details") %></span>
+          </div>
+        <% end %>
+      <% end %>
+      <% if surveys_visible? %>
+        <%= link_to individual_surveys_path(application_id: @application.id), class: "hover:bg-neutral-50" do %>
+          <div class="flex justify-between items-start <%= "bg-primary-50" if request.path.include? "ankiety" %> border border-primary-100 rounded-sm py-2 px-3.5">
+            <span class="text-start"><%= t("surveys", scope: "decidim.volunteering.offers.user_applications.details") %></span>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+    <div class="flex flex-col gap-4 pt-6">
+      <h2 class="text-neutral-400 lg:text-neutral-800 text-sm lg:text-lg lg:font-medium mb-2"><%= t("available_actions", scope: "decidim.volunteering.offers.user_applications") %></h2>
+      <% if @application.offer.status_active? %>
+        <%= link_to t("offer_preview", scope: "decidim.volunteering.offers.user_applications.details"), decidim_volunteering_offers.offer_path(@application.offer), class: "text-primary-800 font-medium underline", target: "_blank" %>
+      <% elsif %w(expired archived).member?(@application.offer.status) %>
+        <div class="flex items-center gap-2">
+          <%= t("offer_preview", scope: "decidim.volunteering.offers.user_applications.details") %>
+          <%= with_tooltip t("decidim.volunteering.offers.user_applications.details.expired_offer_tooltip_message") do %>
+            <%= ow_icon "question-mark" %>
+          <% end %>
+        </div>
+      <% end %>
+      <% if allowed_to?(:leave_praise, :user_application, application: @application) %>
+        <button id="organizer-praise-btn" type="button" data-dialog-open="organizer-praise-modal" class="text-start text-primary-800 font-medium underline">
+          <%= t("leave_praise", scope: "decidim.volunteering.offers.user_applications") %>
+        </button>
+      <% end %>
+      <% if withdraw_organizer_praise_available? %>
+        <button id="withdraw-organizer-praise-btn" type="button" data-dialog-open="withdraw-organizer-praise-modal" class="text-start text-error-800 font-medium underline">
+          <%= t("withdraw_organizer_praise", scope: "decidim.volunteering.offers.user_applications") %>
+        </button>
+      <% end %>
+      <% if @application.application_status != "resignation" && !@application.offer.status_archived? %>
+        <button type="button" data-dialog-open="offer-resignation-modal" class="text-start text-error-800 font-medium underline">
+          <%= t("withdraw_application", scope: "decidim.volunteering.offers.user_applications") %>
+        </button>
+      <% end %>
+    </div>
+  </div>
+  <%= decidim_modal id: "offer-resignation-modal", class: "modal offer-resignation-modal" do %>
+    <div>
+      <h3 id="dialog-title-offer-resignation" class="h3 mb-6">
+        <%= t("offer_resignation", scope: "decidim.volunteering.offers.user_applications") %>
+      </h3>
+      <div class="inline text-neutral-600 text-sm mb-6">
+        <p class="inline"><%= t("offer_resignation_description", scope: "decidim.volunteering.offers.user_applications") %></p>
+      </div>
+      <div class="flex flex-wrap gap-4 mt-8 justify-end">
+        <button type="button" class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="offer-resignation-modal"><%= t("cancel") %></button>
+        <%= link_to t("offer_resignation_confirmation_button", scope: "decidim.volunteering.offers.user_applications"), resign_individual_user_applications_path(application_id: @application.id), method: :patch, class: "ow-button ow-button-primary" %>
+      </div>
+    </div>
+  <% end %>
+  <%= decidim_modal id: "organizer-praise-modal", class: "modal organizer-praise-modal" do %>
+    <div>
+      <h3 id="dialog-title-organizer-praise" class="h3 mb-6">
+        <%= t("leave_praise", scope: "decidim.volunteering.offers.user_applications") %>
+      </h3>
+      <p class="text-neutral-600 text-sm mb-6">
+        <%= t("leave_praise_description", scope: "decidim.volunteering.offers.user_applications") %>
+      </p>
+      <div class="flex flex-wrap gap-4 mt-8 justify-end">
+        <%= link_to t("confirm"), user_application_organizer_praise_path(user_application_id: @application.id), method: :post, class: "ow-button ow-button-primary" %>
+        <button type="button" class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="organizer-praise-modal"><%= t("back_to_offer", scope: "decidim.volunteering.offers.registration_modal") %></button>
+      </div>
+    </div>
+  <% end %>
+  <%= decidim_modal id: "withdraw-organizer-praise-modal", class: "modal withdraw-organizer-praise-modal" do %>
+    <div>
+      <h3 id="dialog-title-withdraw-organizer-praise" class="h3 mb-6">
+        <%= t("withdraw_organizer_praise", scope: "decidim.volunteering.offers.user_applications") %>
+      </h3>
+      <p class="text-neutral-600 text-sm mb-6">
+        <%= t("withdraw_organizer_praise_description", scope: "decidim.volunteering.offers.user_applications") %>
+      </p>
+      <div class="flex flex-wrap gap-4 mt-8 justify-end">
+        <%= link_to t("confirm"), user_application_organizer_praise_path(user_application_id: @application.id), method: :delete, class: "ow-button ow-button-primary" %>
+        <button type="button" class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="withdraw-organizer-praise-modal"><%= t("back_to_offer", scope: "decidim.volunteering.offers.registration_modal") %></button>
+      </div>
+    </div>
+  <% end %>
+</aside>

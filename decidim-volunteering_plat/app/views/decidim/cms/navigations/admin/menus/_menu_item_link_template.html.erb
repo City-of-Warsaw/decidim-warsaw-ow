@@ -1,0 +1,49 @@
+<li id="<%= id %>-list-item" class="nav-menu__item menu-item">
+  <div id="<%= id %>-field" class="p-4">
+    <div class="row column flex gap-6 nav-menu__item-bar">
+      <div class="menu-item-drag">
+        <%= icon "drag-drop-fill", class: "inline-block w-6 h-6" %>
+      </div>
+      <div class="flex flex-col">
+        <span class="nav-menu__item-title"><%= translated_attribute(form.object.title) %></span>
+      </div>
+      <div class="ml-auto text-2xl">
+        <%= button_tag type: "button",
+                       name: nil,
+                       class: "nav-menu__add-item #{"hidden" if form.object.decidim_menu_item_parent_id}",
+                       disabled: form.object.decidim_menu_item_parent_id do %>
+          <span class="sr-only"><%= t("menus.add_menu_item", scope: "decidim.cms.navigations.admin") %></span>
+          <%= icon_with_tooltip "add-line", t("menus.add_menu_item", scope: "decidim.cms.navigations.admin") %>
+        <% end %>
+        <button type="button" class="nav-menu__edit-item">
+          <span class="sr-only"><%= t("edit") %></span>
+          <%= icon_with_tooltip "pencil-line", t("edit") %>
+        </button>
+        <button type="button" class="nav-menu__remove-item">
+          <span class="sr-only"><%= t("remove") %></span>
+          <%= icon_with_tooltip "delete-bin-line", t("remove") %>
+        </button>
+      </div>
+    </div>
+    <fieldset class="<%= "hidden" unless form.object.errors.any? || form.object.id.nil? %> py-4">
+      <div class="row column">
+        <%= form.translated :text_field, :title, label: I18n.t("title"), class: "nav-menu__item-title-input" %>
+      </div>
+      <div class="row column">
+        <%= form.text_field :url, label: I18n.t("url") %>
+      </div>
+      <div class="row column">
+        <%= form.check_box :external_link, label: I18n.t("open_in_new_tab") %>
+      </div>
+    </fieldset>
+    <%= form.hidden_field :id %>
+    <%= form.hidden_field :deleted %>
+    <%= form.hidden_field :position %>
+    <%= form.hidden_field :decidim_menu_id %>
+    <%= form.hidden_field :decidim_menu_item_parent_id %>
+    <%= form.hidden_field :decidim_menu_item_temp_id %>
+  </div>
+  <% if defined?(children) && children.any? %>
+    <%= render "menu", menu: children %>
+  <% end %>
+</li>

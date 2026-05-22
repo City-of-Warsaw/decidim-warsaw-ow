@@ -1,0 +1,20 @@
+<p class="email-greeting">
+  <%= t("greeting", scope: "devise.mailer.confirmation_instructions") %>
+</p>
+<p>
+  <%= t("intro", scope: "devise.mailer.confirmation_instructions") %>
+</p>
+
+<p class="email-instructions">
+  <%= t("instruction", scope: "devise.mailer.confirmation_instructions") %>
+</p>
+
+<div class="email-button email-button__cta">
+  <a href="<%= confirmation_url(@resource, confirmation_token: @token) %>">
+    <%= t("action", scope: "devise.mailer.confirmation_instructions") %>
+  </a>
+</div>
+
+<p>
+  <%= t("volunteer_info", scope: "devise.mailer.confirmation_instructions") %>
+</p>

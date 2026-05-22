@@ -1,0 +1,9 @@
+<address class="city-hall">
+  <p class="city-hall__name">
+    <%= city_hall_data[:name] %>
+  </p>
+  <p class="city-hall__address">
+    <%= city_hall_data[:street_name] %> <%= city_hall_data[:building_no] %><%= ("/#{city_hall_data[:apartment_no]}" if city_hall_data[:apartment_no].present?) %><br />
+    <%= city_hall_data[:zip_code] %> <%= city_hall_data[:city] %>
+  </p>
+</address>

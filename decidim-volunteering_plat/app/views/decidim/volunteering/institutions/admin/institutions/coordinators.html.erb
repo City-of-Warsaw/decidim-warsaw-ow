@@ -1,0 +1,176 @@
+<% provide(:title, t("decidim.admin.menu.institution_submenu.coordinators")) %>
+
+<div class="item_show__header flex-col md:flex-row gap-4">
+  <h1 class="item_show__header-title">
+    <%= t("decidim.admin.menu.institution_submenu.coordinators") %>
+  </h1>
+</div>
+
+<div class="institutions-page__coordinators card">
+  <% if @coordinators.any? %>
+    <div class="table-scroll">
+      <table class="table-ow">
+        <thead>
+          <tr>
+            <th scope="col"><%= t("decidim.admin.institutions.coordinators.name") %></th>
+            <th scope="col"><%= t("decidim.admin.institutions.coordinators.email") %></th>
+            <th scope="col"><%= t("decidim.admin.institutions.coordinators.created_at") %></th>
+            <th scope="col"><%= t("decidim.admin.institutions.coordinators.last_sign_in") %></th>
+            <th scope="col"><%= t("decidim.admin.institutions.invitations.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @coordinators.each do |coordinator| %>
+            <tr>
+              <td>
+                <strong><%= coordinator.user&.additional_data&.full_name %></strong>
+              </td>
+              <td>
+                <%= mail_to coordinator.user.email %>
+              </td>
+              <td>
+                <%= l(coordinator.user.created_at, format: :decidim_short) %>
+              </td>
+              <td>
+                <% if coordinator.user.last_sign_in_at %>
+                  <%= l(coordinator.user.last_sign_in_at, format: :decidim_short) %>
+                <% else %>
+                  <span class="muted"><%= t("decidim.admin.institutions.coordinators.never_signed_in") %></span>
+                <% end %>
+              </td>
+              <td>
+                <% if allowed_to?(:remove_coordinator, :volunteering_institutions, institution: @institution) %>
+                  <button type="button" 
+                          class="ow-button ow-button-link" 
+                          data-dialog-open="remove-coordinator-modal"
+                          data-user-id="<%= coordinator.user.id %>"
+                          data-user-name="<%= coordinator.user.name %>"
+                          data-remove-url="<%= remove_coordinator_institution_path(@institution, user_id: coordinator.user.id) %>"
+                          data-confirm-text="<%= h(t("decidim.admin.institutions.remove_coordinator.confirm_text", user_name: coordinator.user.name)) %>"
+                          data-is-last-coordinator="<%= @coordinators.size == 1 ? "true" : "false" %>">
+                    <%= t("decidim.admin.institutions.remove_coordinator.title") %>
+                  </button>
+                  <%= icon_with_tooltip "question-line", t("decidim.admin.institutions.remove_coordinator.title_tooltip"), class: "w-3.5 h-3.5 ml-1" %>
+                <% else %>
+                  <span class="muted"><%= t("decidim.admin.institutions.remove_coordinator.no_actions") %></span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="card-section">
+      <div class="callout warning">
+        <p><%= t("decidim.admin.institutions.coordinators.no_coordinators") %></p>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Akcje -->
+  <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-4">
+    <%# <%= icon_link_to "plus", new_coordinator_invitation_institution_path(@institution), t("decidim.admin.institutions.coordinators.add_new_coordinator"), class: "ow-link" %>
+    <%= link_to new_coordinator_invitation_institution_path(@institution), class: "ow-link flex" do %>
+      <%= ow_icon "plus", class: "w-5 h-5 inline-block mr-2 bg-neutral-50 rounded-full border-4 border-neutral-50" %>
+      <span><%= t("decidim.admin.institutions.coordinators.add_new_coordinator") %></span>
+    <% end %>
+  </div>
+</div>
+
+
+<div class="item_show__header flex-col md:flex-row gap-4 mt-10">
+  <h1 class="item_show__header-title">
+    <%= t("decidim.admin.institutions.invitations.title") %>
+  </h1>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+  <% if @invitations.any? %>
+    <div class="table-scroll">
+      <table class="table-ow">
+        <thead>
+          <tr>
+            <th scope="col"><%= t("decidim.admin.institutions.invitations.email") %></th>
+            <th scope="col"><%= t("decidim.admin.institutions.invitations.sent_by") %></th>
+            <th scope="col"><%= t("decidim.admin.institutions.invitations.sent_at") %></th>
+            <th scope="col"><%= t("decidim.admin.institutions.invitations.expires_at") %></th>
+            <th scope="col"><%= t("decidim.admin.institutions.invitations.status") %></th>
+            <th scope="col"><%= t("decidim.admin.institutions.invitations.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @invitations.each do |invitation| %>
+            <tr>
+              <td>
+                <strong><%= invitation.email %></strong>
+              </td>
+              <td>
+                <%= invitation.invited_by.name %>
+              </td>
+              <td>
+                <%= l(invitation.created_at, format: :decidim_short) %>
+              </td>
+              <td>
+                <%= l(invitation.expires_at, format: :decidim_short) %>
+              </td>
+              <td>
+                <% if invitation.accepted? %>
+                  <span class="label success"><%= t("decidim.admin.institutions.invitations.status_accepted") %></span>
+                <% elsif invitation.expired? %>
+                  <span class="label alert"><%= t("decidim.admin.institutions.invitations.status_expired") %></span>
+                <% else %>
+                  <span class="label warning"><%= t("decidim.admin.institutions.invitations.status_pending") %></span>
+                <% end %>
+              </td>
+              <td>
+                <% if invitation.expired? && !invitation.accepted? %>
+                  <%= link_to t("decidim.admin.institutions.invitations.resend"),
+                              resend_invitation_institution_path(@institution, invitation_id: invitation.id),
+                              method: :post,
+                              class: "button tiny secondary",
+                              data: { confirm: "Czy na pewno chcesz ponownie wysłać zaproszenie?" } %>
+                <% else %>
+                  <span class="muted"><%= t("decidim.admin.institutions.remove_coordinator.no_actions") %></span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="card-section">
+      <div class="callout secondary">
+        <p><%= t("decidim.admin.institutions.invitations.no_invitations") %></p>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<!-- Modal do potwierdzenia usunięcia koordynatora -->
+<%= render "remove_coordinator_modal" %>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Obsługa przycisków usuwania koordynatora
+  const removeButtons = document.querySelectorAll('[data-dialog-open="remove-coordinator-modal"]');
+  const removeForm = document.getElementById('remove-coordinator-form');
+  const removeText = document.getElementById('remove-coordinator-text');
+  
+  removeButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      const userId = this.dataset.userId;
+      const userName = this.dataset.userName;
+      const removeUrl = this.dataset.removeUrl;
+      
+      // Ustaw akcję formularza
+      removeForm.action = removeUrl;
+      
+      // Ustaw tekst potwierdzenia
+      const confirmText = '<%= j raw t("decidim.admin.institutions.remove_coordinator.confirm_text", user_name: "USER_NAME_PLACEHOLDER") %>';
+      removeText.innerHTML = confirmText.replace('USER_NAME_PLACEHOLDER', userName);
+    });
+  });
+});
+</script>

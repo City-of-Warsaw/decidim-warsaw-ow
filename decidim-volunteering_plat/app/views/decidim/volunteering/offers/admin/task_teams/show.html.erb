@@ -1,0 +1,115 @@
+<% add_decidim_page_title(t("task_teams_assigned_members", scope: "decidim.admin.titles")) %>
+
+<div class="card" id="offer-task-teams">
+  <div class="item_show__header gap-4 justify-between">
+    <div>
+      <h1 class="h3 item_show__header-title">
+        <%= t("task_teams_assigned_members", scope: "decidim.admin.titles") %>
+      </h1>
+      <span class="h5 mt-2 inline-block">
+        <%= t("task_team_x", scope: "decidim.admin.volunteering.offers.task_teams", name: task_team.name) %>
+      </span>
+    </div>
+
+    <div class="flex flex-wrap gap-x-6 gap-y-4">
+      <button class="ow-button ow-button-outline flex items-center gap-x-2" id="export-members-trigger">
+        <%= ow_icon "download", class: "w-4.5" %>
+        <%= t("export_members_list", scope: "decidim.volunteering.admin.models.offer_task_team_members.actions") %>
+      </button>
+      <div id="mass-actions" class="relative inline-block text-left">
+        <span id="mass-actions-tooltip-wrapper">
+          <%= with_tooltip t("decidim.volunteering.offers.user_applications.mass_actions_tooltip") do %>
+            <button type="button" class="inline-flex items-center justify-center py-3 px-4 rounded-sm bg-tertiary-800 gap-2 disabled:opacity-50 disabled:cursor-not-allowed" id="mass-actions-button" aria-expanded="true" aria-haspopup="true" disabled>
+              <p><%= t("mass_actions", scope: "decidim.volunteering.offers.user_applications") %></p><%= ow_icon "arrow-down", class: "w-2 h-2" %>
+            </button>
+          <% end %>
+        </span>
+        <button type="button" class="hidden inline-flex items-center justify-center py-3 px-4 rounded-sm bg-tertiary-800 gap-2" id="mass-actions-button-active" aria-expanded="true" aria-haspopup="true">
+          <p><%= t("mass_actions", scope: "decidim.volunteering.offers.user_applications") %></p><%= ow_icon "arrow-down", class: "w-2 h-2" %>
+        </button>
+        <div class="origin-top-right z-[1000] absolute right-0 mt-2 w-[350px] rounded-md shadow-lg bg-white hidden" id="mass-actions-dropdown">
+          <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="mass-actions-button">
+            <button type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left" onclick="sendMessageToSelected()">
+              <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
+              <p class="!text-primary-800"><%= t("send_message", scope: "decidim.volunteering.offers.user_applications") %></p>
+            </button>
+          </div>
+        </div>
+      </div>
+      <%= link_to decidim_admin_volunteering_offers.edit_offer_task_team_path(offer, task_team), class: "ow-button ow-button-primary inline-flex items-center gap-x-2 flex-shrink-0" do %>
+        <%= ow_icon "pencil", class: "fill-white" %>
+        <%= t("edit_task_team", scope: "decidim.admin.volunteering.offers.task_teams.show") %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table class="table-ow has-check-all">
+      <thead>
+      <tr>
+        <th class="w-[50px] relative">
+          <div class="flex items-center justify-between w-full">
+            <span class="ow-checkbox-wrapper">
+              <input type="checkbox" class="js-check-all" id="js-check-all" aria-label="<%= t("check_all", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %>">
+              <%= ow_icon "checkbox-checked" %>
+            </span>
+            <div class="absolute right-[-4px]">
+                <%= with_tooltip t("decidim.volunteering.admin.accepted_volunteers.checkbox_tooltip") do %>
+                    <%= ow_icon "question-mark", class: "w-4 h-4" %>
+                <% end %>
+            </div>
+          </div>
+        </th>
+        <th><%= t("first_name", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+        <th><%= t("last_name", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+        <th><%= t("phone_number", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+        <th><%= t("email", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+        <th><%= t("leader", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+        <th><%= t("tags", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+        <th><%= t("actions", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% task_team_members.each do |member| %>
+        <tr>
+          <td>
+          <span class="ow-checkbox-wrapper">
+            <%= check_box_tag "member_ids[]", member.id, false, class: "js-check-all-members" %>
+            <%= ow_icon "checkbox-checked" %>
+          </span>
+          </td>
+          <td><%= member.user.additional_data.first_name %></td>
+          <td><%= member.user.additional_data.last_name %></td>
+          <td><%= format_phone_number(member.user.additional_data.phone_number) %></td>
+          <td><%= member.user.email %></td>
+          <td><%= t(member.leader?) %></td>
+          <td>
+            <% tags = member.user.offer_tags_for(offer) %>
+            <% if tags.any? %>
+              <ul class="flex flex-wrap gap-2 items-start max-w-96">
+                <% tags.each do |tag| %>
+                  <li class="inline-block px-2 py-1 text-neutral-800 border border-neutral-800 max-w-48 text-sm truncate rounded-full"><%= tag.name %></li>
+                <% end %>
+              </ul>
+            <% end %>
+          </td>
+          <td class="table-list__actions">
+            <%= render partial: "actions_dropdown", locals: {member: member, offer: offer, task_team: task_team} %>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_admin_offer_task_team_members" %>
+<%= decidim_paginate task_team_members %>
+
+<!-- Export Modal -->
+<%= render "decidim/volunteering/admin/shared/export_modal", 
+           modal_id: "export-members-modal",
+           export_url: export_members_offer_task_team_path(offer, task_team),
+           export_trigger_id: "export-members-trigger",
+           show_filtered_option: false,
+           show_selected_option: true %>

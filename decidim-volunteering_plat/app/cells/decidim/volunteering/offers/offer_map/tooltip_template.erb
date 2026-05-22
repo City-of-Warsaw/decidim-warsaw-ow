@@ -1,0 +1,8 @@
+<template id="marker-popup">
+  {{if place_name }}<p class="h4 tooltip-title">${place_name}</p>{{/if}}
+  <div class="mb-6">
+    ${full_street_name}<br />
+    {{if district }}${district}<br />{{/if}}
+    ${zip_code} ${city}
+  </div>
+</template>

@@ -1,0 +1,90 @@
+---
+en:
+    decidim:
+        admin:
+            logs:
+                filters:
+                    action_types:
+                        admin_force_disable: Multi-factor authentication disabled by administrator
+                        approve: Approval
+                        archive: Archiving
+                        block: Block
+                        cancel: Cancellation
+                        clone: Cloning
+                        create: Creation
+                        cyclic_verification_required: Cyclical verification required
+                        delete: Deletion
+                        duplicate: Duplication
+                        expire: Expiration
+                        finish: Finish
+                        invite: Invitation
+                        multi_factor_disabled: Multi-factor authentication disabled
+                        multi_factor_enabled: Multi-factor authentication enabled
+                        officialize: Officialization
+                        publish: Publication
+                        read: Reading
+                        reject: Rejection
+                        remove_coordinator: Remove coordinator
+                        remove_from_admin: Remove administrator
+                        reset_countdown: Reset countdown
+                        restore: Restoration
+                        restore_archived: Restore archived
+                        show_email: Show email address
+                        soft_delete: Move to trash
+                        suspend: Suspension
+                        unblock: Unblock
+                        unlock: Unlock
+                        unpublish: Unpublish
+                        update: Update
+                        verification_success: Success verification
+                    fields:
+                        placeholders:
+                            action_type: Select action type
+                            event_title_or_offer_title: Offer or event title
+                            resource_type: Select resource type
+                            role: Select role
+                            user: Select user
+                    resource_types:
+                        "Decidim::Attachment": Attachment
+                        "Decidim::Bulletin::Campaign": Newsletter campaign
+                        "Decidim::Bulletin::EmailServer": Newsletter mail server
+                        "Decidim::Bulletin::EmailTemplate": Newsletter email template
+                        "Decidim::Bulletin::List": Newsletter list
+                        "Decidim::Cms::Navigations::KnowledgeCategories": Knowledge base category
+                        "Decidim::Cms::Navigations::KnowledgeItem": Knowledge base article
+                        "Decidim::Cms::Navigations::Menu": Navigation menu
+                        "Decidim::Organization": Platform instance
+                        "Decidim::Repository::File": Repository file
+                        "Decidim::Repository::Folder": Repository folder
+                        "Decidim::StaticPage": Page
+                        "Decidim::User": User
+                        "Decidim::Volunteering::DocumentGenerator::DocumentTemplate": Document template
+                        "Decidim::Volunteering::DocumentGenerator::GeneratedDocument": Generated document
+                        "Decidim::Volunteering::Event": Event
+                        "Decidim::Volunteering::Events::EventApplication": Event application
+                        "Decidim::Volunteering::Institutions::Institution": Organizer
+                        "Decidim::Volunteering::News::News": News
+                        "Decidim::Volunteering::Offer": Volunteering offer
+                        "Decidim::Volunteering::Offers::OfferApplication": Volunteering offer application
+                        "Decidim::Volunteering::Offers::OfferApplicationNote": Volunteer offer application note
+                        "Decidim::Volunteering::Offers::OfferCatalog": Catalog in the offer
+                        "Decidim::Volunteering::Offers::OfferEvent": Offer event
+                        "Decidim::Volunteering::Offers::OfferFile": Offer file
+                        "Decidim::Volunteering::Offers::OfferSurvey": Offer survey
+                        "Decidim::Volunteering::Offers::OfferTaskTeam": Offer task team
+                        "Decidim::Volunteering::OrganizerPraise": Organizer praise
+                        "Decidim::Volunteering::PartnerOrganization": Partner organization
+                        "Decidim::Volunteering::Position": Offer position
+                        "Decidim::Volunteering::WorkCard": Work card
+                        "Decidim::Volunteering::WorkCardEntry": Work card entry
+                user: User
+    ransack:
+        attributes:
+            decidim/action_log:
+                action: Action type
+                action_eq: Action type
+                resource_type: Resource type
+                resource_type_eq: Resource type
+                with_event_title_or_offer_title: Offer or event title
+                user_id_eq: User
+                user_with_role: User role

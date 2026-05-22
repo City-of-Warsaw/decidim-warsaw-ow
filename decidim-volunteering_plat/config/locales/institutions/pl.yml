@@ -1,0 +1,418 @@
+pl:
+    activerecord:
+        attributes:
+            decidim/volunteering/accounts/institution:
+                name: Nazwa
+                short_name: Skrócona nazwa
+                regon: REGON
+                nip: NIP
+                krs: KRS
+                status: Status
+                institution_type: Typ organizacji
+                description: Opis
+                street_name: Nazwa ulicy
+                building_no: Numer budynku
+                apartment_no: Numer mieszkania
+                postal_code: Kod pocztowy
+                city: Miejscowość
+                email: Email
+                phone_number: Numer telefonu
+                website: Strona internetowa
+                verified_at: Zweryfikowano
+                verification_date: Ostatnia weryfikacja
+                validation_rejects_count: Liczba odrzuceń
+                is_branch: Typ
+                verification_comment: Komentarz weryfikacji
+                legal_form: Forma prawna
+                contact_email: Email kontaktowy instytucji
+                contact_phone: Telefon kontaktowy instytucji
+                contact_additional_info: Dodatkowe informacje kontaktowe instytucji
+                social_media: Media społecznościowe
+                faq_about_us: O nas
+                faq_mission_values: Nasza misja i wartości
+                faq_volunteers_role: Rola wolontariuszy
+                faq_what_makes_us_unique: Co nas wyróżnia
+                faq_volunteers_support: Jak dbamy o wolontariuszy
+                status_options:
+                    deleted: Organizator usunięty
+                    new: Nowy w trakcie weryfikacji
+                    confirmed: Zweryfikowany
+                    rejected: Wymagane zmiany
+                    requires_validation: Zmiany w trakcie weryfikacji
+                    requires_cyclic_validation: Wymaga cyklicznej walidacji
+                    draft: Wersja robocza
+                video: Materiał wideo
+        errors:
+            models:
+                decidim/volunteering/accounts/institution:
+                    attributes:
+                        regon:
+                            taken: "W systemie już istnieje Organizacja główna o podanym numerze REGON. Załóż konto placówki lub skontaktuj się ze swoją Organizacją"
+                decidim/volunteering/institutions/institution:
+                    attributes:
+                        regon:
+                            taken: "W systemie już istnieje Organizacja główna o podanym numerze REGON. Załóż konto placówki lub skontaktuj się ze swoją Organizacją"
+    activemodel:
+        attributes:
+            institution:
+                name: Nazwa
+                short_name: Skrócona nazwa
+                regon: REGON
+                nip: NIP
+                krs: KRS
+                status: Status
+                institution_type: Typ Organizacji
+                description: Opis
+                street_name: Nazwa ulicy
+                building_no: Numer budynku
+                apartment_no: Numer mieszkania
+                postal_code: Kod pocztowy
+                city: Miejscowość
+                email: Email
+                phone_number: Numer telefonu
+                website: Strona internetowa
+                verified_at: Zweryfikowano
+                verification_date: Ostatnia weryfikacja
+                validation_rejects_count: Liczba odrzuceń
+                is_branch: Typ
+                verification_comment: Komentarz weryfikacji
+                legal_form: Forma prawna
+                contact_email: Email kontaktowy instytucji
+                contact_phone: Telefon kontaktowy instytucji
+                contact_additional_info: Dodatkowe informacje kontaktowe instytucji
+                social_media: Media społecznościowe
+                faq_about_us: O nas
+                faq_mission_values: Nasza misja i wartości
+                faq_volunteers_role: Rola wolontariuszy
+                faq_what_makes_us_unique: Co nas wyróżnia
+                faq_volunteers_support: Jak dbamy o wolontariuszy
+                status_options:
+                    deleted: Organizator usunięty
+                    new: Nowy w trakcie weryfikacji
+                    confirmed: Zweryfikowany
+                    rejected: Wymagane zmiany
+                    requires_validation: Zmiany w trakcie weryfikacji
+                    requires_cyclic_validation: Wymaga cyklicznej walidacji
+                    draft: Wersja robocza
+                video: Materiał wideo
+        errors:
+            models:
+                decidim/volunteering/accounts/institution:
+                    attributes:
+                        regon:
+                            taken: "W systemie już istnieje Organizacja główna o podanym numerze REGON. Załóż konto placówki lub skontaktuj się ze swoją Organizacją"
+
+    decidim:
+        admin:
+            menu:
+                institutions:
+                    institutions: Organizatorzy
+                    my_institution: Moja organizacja
+                institution_submenu:
+                    institution_data: Dane organizatora
+                    edit_institution: Edycja danych organizatora
+                    coordinators: Koordynatorzy
+                    institution_card: Podgląd wizytówki
+            institutions:
+                common:
+                    branch_institution: Placówka
+                    main_institution: Organizacja główna
+                index:
+                    no_institutions: Brak organizacji
+                    search: Tytuł lub opis
+                    search_placeholder: Szukaj po nazwie lub opisie...
+                    filter_select_placeholder: Wszystkie
+                    filter_by_status: Po statusie organizacji
+                    filter_by_verification: Filtruj po weryfikacji
+                    filter_by_branch: Po typie organizacji
+                    verification_date: Ostatnia weryfikacja
+                    verified_by: Zweryfikowane przez
+                    never_verified: Nie zweryfikowano
+                    created_at: Data utworzenia
+                show:
+                    title: Dane organizatora
+                    full_address: Pełny adres
+                    yes_answer: Tak
+                    no_answer: Nie
+                edit:
+                    title: Edycja danych organizatora
+                    social_media: Media społecznościowe
+                    add_social_media: Dodaj media społecznościowe
+                    changes_info: "Zmiany wprowadzone w formularzu podlegają weryfikacji administratora, z wyjątkiem sekcji \"Dane kontaktowe\", która aktualizuje się natychmiast. Edycja danych organizacji nie wpływa na aktywne oferty i zgłoszenia wolontariuszy."
+                actions:
+                    title: Akcje
+                    search: Szukaj
+                    approve: Akceptuj
+                    reject: Odrzuć
+                    reject_permanently: Usuń organizatora
+                    delete_organization: Usuń organizację
+                    suspend: Wstrzymaj z komentarzem
+                    update: Aktualizuj
+                    approve_confirm: Czy na pewno chcesz zaakceptować tego organizatora?
+                    delete_organization_confirm: Czy na pewno chcesz usunąć tę organizację? Ta akcja jest nieodwracalna.
+                    request_changes: Zgłoś uwagi
+                    clear: Wyczyść
+                    created_at: Data utworzenia
+                    show: Pokaż
+                    more: Więcej
+                    go_to_verification: Przejdź do weryfikacji
+                    go_to_verification_compare: Przejdź do weryfikacji
+                    view_changes: Zobacz zmiany
+                    edit_institution_data: Edytuj dane organizatora
+                    manage_institution: Zarządzaj organizatorem
+                    reset_countdown: Zresetuj odliczanie
+                    reset_countdown_confirm: Czy na pewno chcesz zresetować odliczanie i zatwierdzić tego organizatora?
+                    unauthorized: Nie masz uprawnień do wykonania tej akcji
+                    cancel: Anuluj
+                request_changes:
+                    explanation: Podaj uwagi, które organizator powinien uwzględnić przed ponownym zatwierdzeniem.
+                    comment_label: Komentarz
+                    comment_placeholder: Wpisz uwagi dla organizatora...
+                    success: Uwagi zostały zgłoszone do organizatora
+                    error_no_comment: Komentarz jest wymagany
+                approve:
+                    title: Akceptacja orgnizatora
+                    explanation: Czy na pewno chcesz zaakceptować tego organizatora? Ta akcja zatwierdzi wprowadzone zmiany i aktywuje organizatora.
+                    confirm: Akceptuj organizatora
+                    cancel: Anuluj
+                    success: Organizator został zaakceptowany
+                reject:
+                    explanation: Podaj powód odrzucenia wniosku organizatora.
+                    comment_label: Powód odrzucenia
+                    comment_placeholder: Wpisz powód odrzucenia organizatora...
+                    success: Organizator został odrzucony
+                    error_no_comment: Powód odrzucenia jest wymagany
+                suspend:
+                    explanation: Podaj powód wstrzymania wniosku organizatora.
+                    comment_label: Powód wstrzymania
+                    comment_placeholder: Wpisz powód wstrzymania akceptacji organizatora...
+                    success: Organizator został wstrzymany
+                    error_no_comment: Powód wstrzymania jest wymagany
+                reject_permanently:
+                    explanation: Ta akcja spowoduje permanentne usunięcie organizatora i usunięcie wszystkich powiązanych koordynatorów. Organizator zostanie oznaczony jako usunięty i nie może być przywrócony.
+                reset_countdown:
+                    success: Odliczanie zostało zresetowane i organizator zatwierdzony
+                delete:
+                    success: Organizator został pomyślnie usunięty
+                    error: Wystąpił błąd podczas usuwania organizatora
+                    cannot_be_deleted: Nie można usunąć organizatora - usuń najpierw wszystkich koordynatorów i oferty
+                    not_found: Organizator nie został znaleziony
+                    explanation: Ta akcja spowoduje trwałe usunięcie organizacji oraz wszystkich powiązanych danych. Operacja jest nieodwracalna.
+                coordinators:
+                    name: Imię i nazwisko
+                    email: Email
+                    created_at: Data rejestracji
+                    last_sign_in: Ostatnie logowanie
+                    never_signed_in: Nigdy się nie zalogowano
+                    no_coordinators: Brak koordynatorów w tej organizacji
+                    add_new_coordinator: Dodaj koordynatora
+                invitations:
+                    title: Wysłane zaproszenia
+                    email: Adres email
+                    sent_by: Wysłane przez
+                    sent_at: Data wysłania
+                    expires_at: Wygasa
+                    status: Status
+                    actions: Akcje
+                    status_pending: Oczekuje
+                    status_expired: Wygasło
+                    status_accepted: Zaakceptowane
+                    resend: Wyślij ponownie
+                    no_invitations: Brak wysłanych zaproszeń
+                coordinator_invitation:
+                    title: Dodaj nowego koordynatora
+                    email_help: Podaj adres email osoby, którą chcesz zaprosić jako koordynatora tej organizacji
+                    email_consent_label: "Oświadczam, że osoba, której adres e-mail podaję, wyraziła zgodę na przetwarzanie jej adresu e-mail przez Prezydenta m.st. Warszawy w celu utworzenia konta koordynatora na Miejskim Portalu Wolontariatu."
+                    info_text: Po zatwierdzeniu na podany adres zostanie wysłany email z linkiem do samodzielnego uzupełnienia danych w formularzu rejestracji w ramach tej organizacji.
+                    send_invitation: Wyślij zaproszenie
+                    back_to_coordinators: Powrót do listy koordynatorów
+                    success: Zaproszenie zostało wysłane pomyślnie
+                    error: Wystąpił błąd podczas wysyłania zaproszenia
+                    cannot_resend: Nie można ponownie wysłać tego zaproszenia (może nie wygasło lub zostało już przyjęte)
+                    resent: Zaproszenie zostało ponownie wysłane
+                    errors:
+                        already_coordinator: Ta osoba jest już koordynatorem tej organizacji
+                        already_invited: Na ten adres email zostało już wysłane aktywne zaproszenie
+                        email_already_used_with_role: Ten adres email jest już wykorzystany w systemie przez użytkownika z rolą "%{role}"
+                        already_invited_to_other_institution: Na ten adres email zostało już wysłane aktywne zaproszenie do innego organizatora. Zaproszenie można wysłać ponownie dopiero po jego wygaśnięciu lub odrzuceniu.
+                remove_coordinator:
+                    title: Odłącz koordynatora
+                    title_tooltip: Odłączenie konta koordynatora będzie skutkowało jego utratą dostępu do zarządzania organizacją
+                    no_actions: Brak dostępnych akcji
+                    confirm_title: Potwierdzenie usunięcia koordynatora
+                    confirm_text: "Czy na pewno chcesz usunąć użytkownika <strong>%{user_name}</strong> z roli koordynatora tego organizatora?"
+                    confirm_description: "Ta akcja spowoduje:"
+                    consequence_institution: "Usunięcie powiązania użytkownika z organizatorem"
+                    consequence_role: "Usunięcie roli organizatora z konta użytkownika"
+                    consequence_access: "Utratę dostępu do panelu zarządzania organizacją"
+                    button_remove: Usuń koordynatora
+                    button_cancel: Anuluj
+                    success: "Koordynator %{user_name} został pomyślnie usunięty z organizacji"
+                    success_with_deletion: "Koordynator %{user_name} został pomyślnie usunięty. Organizacja nie posiadała już żadnych koordynatorów i została usunięta."
+                    error: Nie można usunąć koordynatora. Użytkownik może nie być powiązany z tą organizacją lub nie mieć odpowiednich uprawnień.
+                    user_not_found: Nie znaleziono użytkownika
+                    consequence_institution_deletion: "Usunięcie całej organizacji z systemu (usuwany użytkownik jest jej jedynym koordynatorem)"
+                form:
+                    additional_info:
+                        subtitle: Widoczne dla użytkowników w profilu organizatora na stronie publicznej.
+                        title: Dodatkowe informacje o organizatorze
+                    address: Adres
+                    basic_info: Podstawowe dane organizatora
+                    faq:
+                        no_answer: Brak odpowiedzi
+                        subtitle: Zachęcamy do odpowiedzi na popularne pytania od wolontariuszy dotyczące organizacji koordynującej wolontariat. Możliwość odpowiedzi na dowolną liczbę pytań.
+                        title: Najczęściej zadawane pytania
+                    legal_data: Dane prawne
+                    contact:
+                        subtitle: Widoczne dla użytkowników w wizytówce organizatora na stronie publicznej. Zmiany nie wymagają weryfikacji administratora.
+                        title: Dane kontaktowe
+                    logo: Logo
+                    current_logo: Obecne logo
+                    status_info: Informacje o statusie
+                    social_media: Media społecznościowe
+                    add_social_media: Dodaj media społecznościowe
+                    regon:
+                        fill_up_data: Uzupełnij dane
+                    video:
+                        helper_text: "Aby wyświetlić wideo w wizytówce, wklej link do filmu z YouTube lub Vimeo. Linki z innych serwisów będą widoczne w wizytówce jako zwykły link."
+                        placeholder: Podaj url filmu
+                    website:
+                        placeholder: Wprowadź adres swojej strony internetowej
+                update:
+                    success: Dane organizatora zostały pomyślnie zaktualizowane
+                    success_with_validation: Dane organizatora zostały pomyślnie zaktualizowane i wysłane do weryfikacji
+                    success_contact_updated: Dane kontaktowe zostały zaktualizowane.
+                    success_contact_updated_active: Dane kontaktowe zostały zaktualizowane. Organizacja pozostaje aktywna.
+                    success_contact_updated_pending: Dane kontaktowe zostały zaktualizowane. Organizacja nadal oczekuje na walidację.
+                    error: Wystąpił błąd podczas aktualizacji danych organizatora
+                filters:
+                    values:
+                        verification_date_null:
+                            'false': Zweryfikowane
+                            'true': Niezweryfikowane
+        volunteering:
+            institutions:
+                admin_log:
+                    institution:
+                        approve: "Organizator %{resource_name} został zaakceptowany przez %{user_name}"
+                        create: "Organizator %{resource_name} został utworzony przez %{user_name}"
+                        cyclic_verification_required: "Organizator %{resource_name} wymaga okresowej weryfikacji"
+                        delete: "Organizator %{resource_name} został usunięty przez %{user_name}"
+                        reject: "Organizator %{resource_name} został odrzucony przez %{user_name}"
+                        remove_coordinator: "Koordynator organizatora %{resource_name} został usunięty przez %{user_name}"
+                        reset_countdown: "Czas okresowej weryfikacji organizatora %{resource_name} został zresetowany przez %{user_name}"
+                        update: "Dane organizatora %{resource_name} zostały zaktualizowane przez %{user_name}"
+                faq:
+                    about_us: Czym się zajmujemy?
+                    mission_values: Nasza misja. Wartości, którymi się kierujemy.
+                    volunteers_role: Co robią, kim są nasi wolontariusze/ki?
+                    what_makes_us_unique: Co nas wyróżnia jako organizatora wolontariatu?
+                    volunteers_support: Jak dbamy o naszych wolontariuszy/ki?
+                    placeholders:
+                        faq_about_us: Napisz w prostych słowach, czym zajmuje się Twoja organizacja na co dzień.
+                        faq_mission_values: Podziel się tym, co jest dla Was najważniejsze – dlaczego robicie to, co robicie?
+                        faq_volunteers_role: Opisz, jaką rolę pełnią wolontariusze w Waszej organizacji i kto się do Was zgłasza.
+                        faq_what_makes_us_unique: Zastanów się, co robicie inaczej lub lepiej – z czego jesteście dumni?
+                        faq_volunteers_support: Opisz, jak wspieracie, wprowadzacie i doceniacie wolontariuszy.
+                filters:
+                    show_organizers_without_active_offers: Pokaż organizatorów bez aktywnych ofert
+                index:
+                    title: Organizatorzy wolontariatu
+                received_recommendations: Otrzymane pochwały
+                no_recommendations: Tu pojawią się pochwały
+                recommendations_tooltip_message: Pochwały przyznały osoby, które już brały udział w wolontariacie u tego organizatora. Są to oceny od wolontariuszek i wolontariuszy zadowolonych ze współpracy.
+                events:
+                    organizer_detached:
+                        title: "Twoje konto zostało odpięte"
+                        body: "Twoje konto zostało odpięte od organizacji %{institution_name}. Jeśli masz pytania, skontaktuj się z osobą odpowiedzialną za konto Twojej organizacji."
+                search:
+                    see_more: Sprawdź szczegóły
+                show:
+                    active_offers: Aktywne oferty
+                    additional_organizer_info: Więcej o organizatorze wolontariatu
+                    address: Adres siedziby
+                    base_info: Podstawowe informacje
+                    contact_email: Email
+                    contact_info: Informacje kontaktowe
+                    contact_phone: Telefon
+                    description: Opis
+                    faq: Najczęściej zadawane pytania
+                    open_external_video: Zobacz wideo (otwiera się w nowej karcie)
+                    organizer_full_name: Pełna nazwa organizatora wolontariatu
+                    recommendations: Otrzymane pochwały
+                    video: Materiał wideo
+                    website: Strona internetowa
+                show_organizer_details: Sprawdź szczegóły
+            admin:
+                actions:
+                    title: Akcje
+                    show: Pokaż
+                    edit: Edytuj
+                    update: Aktualizuj
+                    cancel: Anuluj
+                    created_at: Data utworzenia
+                    search: Szukaj
+                    clear: Wyczyść
+                    view_changes: Zobacz zmiany
+                    edit_institution_data: Edytuj dane organizatora
+                    back_to_institution: Powrót do organizatora
+                menu:
+                    institutions:
+                        institutions: Lista organizatorów
+                        my_institution: Moja organizacja
+                    institution_submenu:
+                        institution_data: Dane organizatora
+                        edit_institution: Edycja danych organizatora
+                        coordinators: Koordynatorzy
+                        institution_card: Podgląd wizytówki
+                filters:
+                    values:
+                        verification_date_null:
+                            'false': Zweryfikowane
+                            'true': Niezweryfikowane
+                        is_branch_eq:
+                            'false': Organizacja główna
+                            'true': Placówka
+                verification_mailer:
+                    footer: "To jest automatyczna wiadomość, prosimy nie odpowiadać na ten email."
+                    institution_approved:
+                        subject: "Inaczej być nie mogło – organizacja zatwierdzona"
+                        title: "Inaczej być nie mogło – organizacja zatwierdzona"
+                        greeting: "Hej, tu Twój Portal!"
+                        message: "Moi administratorzy wszystko zweryfikowali i zaakceptowali. Od teraz Twoja organizacja  \"%{institution_name}\" może korzystać z pełnej funkcjonalności swojego konta. Twórz oferty, przyjmuj zgłoszenia i zarządzaj swoim wolontariatem. Nie mogę się doczekać, aż zobaczę Twoje pierwsze ogłoszenie!"
+                    institution_rejected:
+                        subject: "Twoja organizacja została odrzucona"
+                        title: "Twoja organizacja została odrzucona"
+                        greeting: "Hej, tu Twój Portal!"
+                        message: "Z przykrością informujemy, że Twoja organizacja \"%{institution_name}\" została odrzucona podczas weryfikacji."
+                        next_steps: "Jeśli uważasz, że ta decyzja została podjęta błędnie lub chciałbyś się odwołać, skontaktuj się z administracją platformy."
+                    institution_changes_requested:
+                        subject: "Znajdź chwilę i popraw swoje informacje"
+                        title: "Znajdź chwilę i popraw swoje informacje"
+                        greeting: "Hej, tu Twój Portal!"
+                        message: "Administrator dał mi znać, że parę rzeczy musisz poprawić zanim zarejestruje Twoją organizację \"%{institution_name}\". Sprawdź szczegóły w swoim panelu i popraw/uzupełnij dane."
+                    admin_new_institution:
+                        subject: "Nowa organizacja czeka na Twoją weryfikację"
+                        greeting: "Hej, tu Twój Portal!"
+                        intro: "Ktoś zarejestrował nowe konto organizatora lub zaktualizował dotychczasowe dane. Zajrzyj do panelu, aby zatwierdzić zmiany."
+                version_diff:
+                    title: Porównanie zmian w danych organizatora
+                    description: Poniżej znajduje się porównanie poprzedniej wersji danych organizatora z aktualną wersją.
+                    field: Pole
+                    previous_value: Poprzednia wartość
+                    current_value: Aktualna wartość
+                    previous_version_date: Data poprzedniej wersji
+                    no_changes: Nie wykryto żadnych zmian w danych organizatora.
+                    empty_value: (brak wartości)
+                versions:
+                    empty_value: (brak wartości)
+                coordinator_invitation_mailer:
+                    subject: "Jesteś koordynatorem wolontariatu? Dobrze się składa!"
+                    greeting: "Hej, tu Miejski Portal Wolontariatu!"
+                    invitation_text: "Mam nadzieję, że wiesz kim jestem. Jeśli nie - ktoś zadbał o to, by to się zmieniło i zaprosił Cię do rejestracji w roli koordynatora wolontariatu w \"%{institution_name}\". Kliknij link, aby podjąć wyzwanie. Przyjmij zaproszenie i zarządzaj wolontariatem."
+                    instructions: "Kliknij poniższy przycisk, aby zaakceptować zaproszenie i rozpocząć rejestrację jako koordynator wolontariatu."
+                    registration_link_text: "Przyjmij zaproszenie i zarejestruj się"
+                coordinator_joined_mailer:
+                    subject: "Nowy koordynator dołączył do zespołu!"
+                    greeting: "Hej, tu Twój Portal!"
+                    intro: "Do Twojej organizacji właśnie dołączył nowy (przynajmniej dla mnie) koordynator wolontariatu - %{coordinator_name}. Razem raźniej, prawda?"

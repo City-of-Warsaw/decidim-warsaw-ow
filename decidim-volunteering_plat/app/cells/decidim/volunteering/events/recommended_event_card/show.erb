@@ -1,0 +1,20 @@
+<div class="resource-card recommended-event-card bg-white relative vertical hover-shadow resource-card--link">
+  <%= link_to "", event_path(model), title: t("see_details", scope: "decidim.volunteering.events"), class: "ow-button resource-card__link-area" %>
+  <div class="resource-card__title-container">
+    <%= cell "decidim/volunteering/events/event_type_icon", model %>
+    <h3 class="resource-card__title"><%= translated_attribute(model.title) %></h3>
+  </div>
+  <time class="resource-card__date" datetime="<%= model.event_start_date.iso8601 %>"><%= l(model.event_start_date.to_date) %></time>
+  <% if model.categories.present? %>
+    <ul class="resource-card__tags">
+      <% model.categories.each do |category| %>
+        <li class="resource-card__tag">
+          <%= link_to t(category, scope: "decidim.volunteering.events.categories"),
+                      category_link(category, model),
+                      class: "badge badge--tertiary max-w-[150px] truncate relative"
+          %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>

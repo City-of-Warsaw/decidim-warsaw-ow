@@ -1,0 +1,19 @@
+<tr>
+    <td>
+        <%= item.display_first_name.presence || t('anonymous', scope: "decidim.admin.bulletin.lists.subscriptions") %>
+    </td>
+    <td>
+        <%= item.display_last_name.presence || t('anonymous', scope: "decidim.admin.bulletin.lists.subscriptions") %>
+    </td>
+    <td><%= item.email %></td>
+    <td><%= t(item.display_gdpr_accepted) %></td>
+    <td><%= t(item.confirmed_at != nil) %></td>
+    <td class="table-list__actions">
+     <%= icon_link_to "delete-bin-line", bulletin_list_subscription_path(@bulletin_list, item),
+            t("actions.destroy", scope: "decidim.admin"), 
+            method: :delete,
+            data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") },
+            class: "action-icon--remove"
+        %>
+    </td>
+</tr>

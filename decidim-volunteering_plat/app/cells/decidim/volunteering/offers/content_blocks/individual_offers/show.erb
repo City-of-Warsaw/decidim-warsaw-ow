@@ -1,0 +1,41 @@
+<section id="<%= component_id %>" class="homepage-offers">
+  <div class="home__section">
+    <h2 id="<%= component_id %>-title" class="font-bold text-xl mb-4 text-neutral-800 lg:font-normal lg:text:2xl"><%= t("title", scope:) %></h2>
+    <div class="flex justify-between items-start gap-4 mb-4 md:items-center">
+      <p class="font-medium text-lg lg:font-normal"><%= t("subtitle", scope:) %></p>
+      <%= link_to t("see_more"), decidim_volunteering_offers.individuals_offers_path, class: "ow-link flex-shrink-0", aria: { describedby: "#{component_id}-title" } %>
+    </div>
+    <div class="relative swiper-container">
+      <button class="swiper-button-prev swiper-navigation-button ow-button ow-button-outline ow-button-outline-primary rounded-full p-3"
+              aria-label="<%= t("common.slider.scroll_left") %>"
+              aria-controls="<%= component_id %>-list"
+              disabled>
+        <%= ow_icon "arrow-left" %>
+      </button>
+      <div class="swiper -m-1 p-1 -mr-4 lg:-mr-6 pr-4">
+        <ul id="<%= component_id %>-list" class="homepage-offers__offers-list swiper-wrapper">
+          <% offers.each do |offer| %>
+            <li class="swiper-slide">
+              <%= cell "decidim/volunteering/offers/offer_card", offer, { card_classes: "vertical" } %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+      <button class="swiper-button-next swiper-navigation-button ow-button ow-button-outline ow-button-outline-primary rounded-full p-3"
+              aria-label="<%= t("common.slider.scroll_right") %>"
+              disabled>
+        <%= ow_icon "arrow-right" %>
+      </button>
+    </div>
+  </div>
+
+  <%= append_javascript_pack_tag "content_blocks_offers_homepage_offers" %>
+  <%= append_stylesheet_pack_tag "content_blocks_offers_homepage_offers" %>
+
+  <script type="module">
+      window.addEventListener('DOMContentLoaded', () => {
+          const offersList = document.querySelector('#<%= component_id %> .swiper')
+          window.createOffersSlider(offersList)
+      })
+  </script>
+</section>

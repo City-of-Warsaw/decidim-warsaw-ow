@@ -1,0 +1,62 @@
+<% add_decidim_page_title(t("page.title", scope: "decidim.admin.news.news_versions")) %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("page.title", scope: "decidim.admin.news.news_versions") %>
+  </h1>
+</div>
+<div class="ow-card">
+  <div class="table-scroll ow-details-list">
+    <table class="table table-striped">
+      <tbody>
+      <tr>
+        <td class="font-medium"><%= t("title", scope: "activemodel.attributes.news") %></td>
+        <td><%= translated_attribute(previous_news.title) %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("slug", scope: "activemodel.attributes.news") %></td>
+        <td><%= previous_news.slug %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("body", scope: "activemodel.attributes.news") %></td>
+        <td><%= translated_attribute(previous_news.body).html_safe %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("visibility_start_date", scope: "activemodel.attributes.news") %></td>
+        <td><%= previous_news.visibility_start_date.presence || '-' %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("visibility_end_date", scope: "activemodel.attributes.news") %></td>
+        <td><%= previous_news.visibility_end_date.presence || '-' %></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="ow-card">
+  <h2 class="ow-card__title text-lg mb-8 font-medium"><%= t("metadata", scope: "decidim.admin.shared.metadata_form") %></h2>
+  <div class="table-scroll ow-details-list">
+    <table class="table table-striped">
+      <tbody>
+      <tr>
+        <td class="font-medium"><%= t("title", scope: "decidim.admin.shared.metadata_form") %></td>
+        <td><%= translated_attribute(previous_news.meta_title.presence || '-') %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("description", scope: "decidim.admin.shared.metadata_form") %></td>
+        <td><%= translated_attribute(previous_news.meta_description || '-') %></td>
+      </tr>
+      <tr>
+        <td class="font-medium"><%= t("image", scope: "decidim.admin.shared.metadata_form") %></td>
+        <td>
+          <% if previous_meta_image.present? %>
+            <%= image_tag(previous_meta_image.url) %>
+          <% end %>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%= link_to t("restore_news_version", scope: "decidim.admin.news.news_versions"), news_version_restore_path(current_news, version), method: :patch, class: "ow-button ow-button-primary mt-6", data: { confirm: t("confirm_restore_news_version", scope: "decidim.admin.actions") } %>

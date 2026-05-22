@@ -1,0 +1,73 @@
+<div class="offer__card" data-section="details">
+  <div class="offer__card-content">
+    <h2 class="offer__card-title"><%= t("event_details", scope: "decidim.volunteering.events.event") %></h2>
+    <div class="group">
+      <span class="h5 group__title"><%= t("event_description", scope: "decidim.volunteering.events") %></span>
+      <div class="editor-content">
+        <%= decidim_sanitize_editor_admin translated_attribute(model.description) %>
+      </div>
+    </div>
+    <div class="group items-start">
+      <span class="h5 group__title"><%= t("event_place", scope: "decidim.volunteering.events.event") %></span>
+      <% if model.online? && !model.in_person? %>
+        <%= t("online_event", scope: "decidim.volunteering.events") %>
+      <% end %>
+      <% if model.in_person? %>
+        <% if model.location_type_exact_address? %>
+          <div>
+            <p><%= model.full_street_name %></p>
+            <p><%= model.formatted_postal_code %></p>
+            <p><%= model.city %></p>
+          </div>
+          <% if model.has_coordinate? %>
+            <button class="ow-link mt-3" data-dialog-open="event-map-dialog">
+              <%= t("show_on_map") %>
+            </button>
+            <%= cell "decidim/volunteering/events/event_location_popup", address %>
+          <% end %>
+        <% elsif model.districts.any? %>
+          <ul>
+            <% model.districts.each do |key| %>
+              <li>
+                <%= t("decidim.volunteering.offers.districts.warsaw.#{key}") %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      <% end %>
+    </div>
+    <div class="group">
+      <span class="h5 group__title"><%= t("registration_deadline", scope: "decidim.volunteering.events.event") %></span>
+      <%= t("until").downcase %> <%= l(model.registration_end_date.to_date) %>
+    </div>
+    <% if model.leading_person.present? %>
+      <div class="group">
+        <span class="h5 group__title"><%= t("leading_person", scope: "decidim.volunteering.events.event") %></span>
+        <%= model.leading_person %>
+      </div>
+    <% end %>
+    <% if model.volunteer_event? %>
+      <div class="group">
+        <span class="h5 group__title"><%= t("suggested_age", scope: "decidim.volunteering.events") %></span>
+        <%= t("decidim.volunteering.events.age.#{age_filter_key_from_age(model.age)}") %>
+      </div>
+    <% end %>
+    <% if model.sponsorships.any? || model.extra_sponsorships.any? %>
+      <div class="group">
+        <span class="h5 group__title"><%= t("financing", scope: "decidim.volunteering.events") %></span>
+        <ul>
+          <% if model.sponsorships.any? %>
+            <% model.sponsorships.each do |sponsorship| %>
+              <li><%= t(sponsorship, scope: "decidim.volunteering.events.sponsorship_type") %></li>
+            <% end %>
+          <% end %>
+          <% if model.extra_sponsorships.any? %>
+            <% model.extra_sponsorships.each do |sponsorship| %>
+              <li><%= translated_attribute(sponsorship.title) %></li>
+            <% end %>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,1 @@
+import "src/decidim/volunteering/user_application_details/user_application_details"

@@ -1,0 +1,7 @@
+<fieldset id="volunteering-type-group" class="mt-6">
+  <legend class="h5 text-primary-800 font-medium mb-6"><%= t("volunteering_type", scope:) %><%= required_indicator %></legend>
+  <%= form.collection_radio_buttons :application_type, offer.recipients, ->(type) { type }, ->(type) { t("decidim.volunteering.offers.type_of_recipients.#{type}")},
+                                    radio_group: { class: "grid gap-4 radio-button-collection" } do |option| %>
+    <%= option.label(for: nil, class: "form__wrapper-radio-label ow-radio") { option.radio_button(id: nil, required: true) + option.text } %>
+  <% end %>
+</fieldset>

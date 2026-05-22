@@ -1,0 +1,92 @@
+.tiptap {
+    &.resize-cursor {
+        @apply cursor-col-resize;
+    }
+}
+
+.editor {
+
+    .editor-container {
+        @apply bg-[#fafbfc];
+    }
+
+    .editor-toolbar {
+        @apply bg-white;
+    }
+
+    .editor-toolbar-control {
+        @apply fill-secondary;
+    }
+}
+
+.editor-container {
+
+    .editor-input .ProseMirror {
+
+        :where(hr):not(:where([class~="not-prose"],[class~="not-prose"] *)) {
+            @apply my-4;
+        }
+
+        :where(figcaption):not(:where([class~="not-prose"],[class~="not-prose"] *)) {
+            @apply font-semibold text-neutral-800 mb-2 text-md;
+        }
+
+        :where(table):not(:where([class~="not-prose"],[class~="not-prose"] *)) {
+            @apply table-fixed;
+        }
+
+        :where(tbody tr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+            @apply border-b border-neutral-100;
+        }
+
+        th, td {
+            @apply border-r last:border-r-0 border-neutral-100 p-2;
+        }
+
+        [data-image-resizer] {
+            &[style*="float: left;"] {
+                @apply mr-4 mb-4;
+            }
+
+            &[style*="float: right;"] {
+                @apply ml-4 mb-4;
+            }
+        }
+
+        .editor-content-videoEmbed {
+            @apply w-full;
+
+            &[style*="float: left"] {
+                @apply mr-4 mb-4;
+            }
+
+            &[style*="float: right"] {
+                @apply ml-4 mb-4;
+            }
+        }
+    }
+
+    .editor-toolbar {
+        @apply flex flex-wrap gap-y-2;
+
+        .editor-toolbar-group {
+            @apply flex flex-wrap gap-y-2;
+
+            select {
+                @apply px-4 py-0 mt-0 w-auto flex-grow;
+
+                &:first-child {
+                    @apply ml-2;
+                }
+            }
+        }
+    }
+
+    .selectedCell {
+        @apply bg-primary-50;
+    }
+}
+
+.source-code-editor {
+    @apply w-full h-[500px];
+}

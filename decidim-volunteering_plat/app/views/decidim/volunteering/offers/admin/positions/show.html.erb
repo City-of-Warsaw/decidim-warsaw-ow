@@ -1,0 +1,110 @@
+ <% add_decidim_page_title(t("position_details", scope: "decidim.admin.titles")) %>
+
+<div class="card" id="volunteering-offer-positions">
+  <div class="item_show__header justify-between flex-col lg:flex-row max-lg:!items-start">
+    <h1 class="item_show__header-title !w-fit">
+      <%= t("position_details", scope: "decidim.admin.titles") %>
+    </h1>
+    <div class="item_show__header-actions">
+      <%= link_to edit_offer_position_path(offer_id: @offer.id, id: @position.id), class: "ow-button ow-button-primary flex items-center justify-center gap-2" do %>
+        <%= ow_icon "pencil" %>
+        <%= t("edit_button", scope: "decidim.admin.volunteering.offers.positions") %>
+      <% end %>
+    </div>
+  </div>
+  <h2 class="text-md font-medium mb-4">
+    <%= t("position", scope: "decidim.admin.volunteering.offers.positions") %>: <%= translated_attribute(@position.title) %>
+  </h2>
+  <div class="table-scroll">
+    <table class="table-ow">
+      <thead>
+        <tr>
+          <th>
+            <%= t("first_name", scope: "decidim.admin.volunteering.offers.positions") %>
+          </th>
+          <th>
+            <%= t("surname", scope: "decidim.admin.volunteering.offers.positions") %>
+          </th>
+          <th>
+            <%= t("phone", scope: "decidim.admin.volunteering.offers.positions") %>
+          </th>
+          <th>
+            <%= t("email", scope: "decidim.admin.volunteering.offers.positions") %>
+          </th>
+          <th>
+            <%= t("status", scope: "decidim.admin.volunteering.offers.positions") %>
+          </th>
+          <th>
+            <%= t("tags", scope: "decidim.admin.volunteering.offers.positions") %>
+          </th>
+          <th>
+            <%= t("actions", scope: "decidim.admin.volunteering.offers.positions") %>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @applications.each do |application| %>
+          <tr>
+            <td><%= application.user.additional_data.first_name %></td>
+            <td><%= application.user.additional_data.last_name %></td>
+            <td><%= application.user.additional_data.phone_number %></td>
+            <td><%= application.user.email %></td>
+            <td><%= t(application.application_status, scope: "decidim.volunteering.offers.user_applications.statuses") %></td>
+            <td>
+                <div class="flex flex-wrap justify-start w-full gap-2">
+                    <% if application.offer_tags.length > 0 %>
+                        <% application.offer_tags.each_slice(5) do |tag_group| %>
+                        <div class="flex flex-wrap gap-2 max-w-96">
+                            <% tag_group.each do |tag| %>
+                            <span class="inline-block px-2 py-1 text-neutral-800 border border-neutral-800 max-w-48 text-sm truncate rounded-full"><%= tag.name %></span>
+                            <% end %>
+                        </div>
+                        <% end %>
+                    <% else %>
+                        <div class="flex justify-start w-full">
+                        <span class="inline-block text-neutral-800"><%= t("no_tags", scope: "decidim.volunteering.offers.user_applications") %></span>
+                        </div>
+                    <% end %>
+                </div>
+            </td>            
+            <td>
+              <div class="table-list__dropdown" data-dropdown>
+                <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= application.user.id %>" aria-haspopup="true" aria-expanded="false">
+                  <%= t("more", scope: "decidim.admin.volunteering.offers.positions") %>
+                </button>
+                <div class="dropdown-pane" id="actions-dropdown-<%= application.user.id %>" data-dropdown data-auto-focus="true">
+                  <ul class="menu whitespace-nowrap">
+                    <li class="!p-0">
+                      <%= link_to remove_assignment_offer_position_path(@offer, @position, application),
+                                  method: :delete, id: application.id, class: "w-full inline-block text-md p-2",
+                                  data: {
+                                    confirm: t("remove_assignment.confirmation_message", scope: "decidim.admin.volunteering.offers.positions", position: content_tag(:b, translated_attribute(@position.title)), user: content_tag(:b, "#{application.user.additional_data.first_name} #{application.user.additional_data.last_name}"))
+                                  } do %>
+                        <%= ow_icon "trash", class: "mr-2 size-5 basis-auto shrink-0" %>
+                        <%= t("remove_position_assignment", scope: "decidim.admin.volunteering.offers.positions") %>
+                      <% end %>
+
+                    </li>
+                    <li class="!p-0">
+                      <% if application.application_status == "accepted" %>
+                        <%= link_to volunteer_details_offer_accepted_volunteer_path(offer_id: @offer.id, id: application.id), class: "w-full inline-block text-md p-2" do %>
+                          <%= ow_icon "ongoing", class: "mr-2 size-5" %>
+                          <%= t("account_details", scope: "decidim.admin.volunteering.offers.positions") %>
+                        <% end %>
+                      <% else %>
+                        <%= link_to volunteer_details_offer_individual_application_path(offer_id: @offer.id, id: application.id), class: "w-full inline-block text-md p-2" do %>
+                          <%= ow_icon "ongoing", class: "mr-2 size-5" %>
+                          <%= t("account_details", scope: "decidim.admin.volunteering.offers.positions") %>
+                        <% end %>
+                      <% end %>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<aside class="filter-container search__filter">
+  <h2 class="h5 mb-6 hidden md:block"><%= t("decidim.searches.select_resources_type") %></h2>
+  <button id="dropdown-trigger-search" data-component="dropdown" data-target="dropdown-menu-search" data-auto-close="true">
+    <%= content_tag :span, t("decidim.searches.select_resources_type"), class: "#{"is-active" if params.dig(:filter, :with_resource_type).nil?}" %>
+    <% if @blocks.present? %>
+      <% @blocks.each do |elements| %>
+        <% elements.each do |type, results| %>
+          <%= content_tag :span, class: "#{"is-active" if params.dig(:filter, :with_resource_type) == type}" do %>
+            <span><%= t("decidim.searches.resource_types.#{type}") %></span>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <span><%= t("decidim.searches.filters_small_view.no_filters") %></span>
+    <% end %>
+    <%= ow_icon "filters", class: "w-8 h-8 ml-auto text-primary-600" %>
+    <%= ow_icon "filters", class: "w-8 h-8 ml-auto flex-none text-primary-800" %>
+  </button>
+  <div id="dropdown-menu-search" aria-hidden="true">
+    <div>
+      <%= link_to main_search_path, class: "filter#{" is-active" if params.dig(:filter, :with_resource_type).nil?}" do %>
+        <span class="filter__label"><%= t("decidim.searches.all") %></span>
+        <span class="filter__counter label ml-auto">(<%= @results_count %>)</span>
+      <% end %>
+    </div>
+    <% @blocks.each do |elements| %>
+      <div>
+        <% elements.each do |type, results| %>
+          <div>
+            <% if results[:count].positive? %>
+              <%= link_to search_path_by_resource_type(type), class: "filter#{" is-active" if params.dig(:filter, :with_resource_type) == type}" do %>
+                <span class="filter__label"><%= t("decidim.searches.resource_types.#{type}") %></span>
+                <span class="filter__counter label ml-auto">(<%= results[:count] %>)</span>
+              <% end %>
+            <% else %>
+              <%= content_tag :div, class: "filter#{" is-empty" if results[:count].zero?}" do %>
+                <span class="filter__label"><%= t("decidim.searches.resource_types.#{type}") %></span>
+                <span class="filter__counter label ml-auto">(<%= results[:count] %>)</span>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</aside>

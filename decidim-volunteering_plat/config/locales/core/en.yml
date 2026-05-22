@@ -1,0 +1,30 @@
+---
+en:
+    decidim:
+        volunteering:
+            mailer:
+                contact_us: Contact us
+                greeting: Hey there, it’s the City Volunteer Portal!
+                municipal_volunteering_portal: Municipal Volunteering Portal
+                visit_us: Visit the Municipal Volunteering Portal homepage
+            sitemap:
+                index:
+                    labels:
+                        about_us: About us
+                        accessibility_declaration: Accessibility declaration
+                        contact: Contact
+                        for_organizer: For organizer
+                        for_volunteer: For volunteer
+                        homepage: Homepage
+                        group_offers: For groups
+                        individual_offers: For individuals
+                        news: News
+                        organizer_events: Organizer events
+                        organizer_knowledge_base: Organizer knowledge base
+                        organizers: Organizers
+                        privacy_policy: Privacy policy
+                        terms_of_service: Terms of service
+                        volunteer_events: Volunteer events
+                        volunteer_knowledge_base: Volunteer knowledge base
+                        volunteering_offers: Volunteering offers
+                    title: Sitemap

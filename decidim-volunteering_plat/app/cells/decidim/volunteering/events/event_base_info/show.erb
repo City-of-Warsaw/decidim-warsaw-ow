@@ -1,0 +1,94 @@
+<div class="offer__card">
+  <div class="offer__card-content">
+    <div class="text-center flex justify-between gap-4">
+      <div class="flex flex-col items-start text-neutral-800 text-left">
+        <h1 class="h3 inline-block text-left">
+          <%= translated_attribute(model.title) %>
+        </h1>
+        <% if model.user.additional_data&.partner_organization&.present? %>
+          <p class="font-medium my-3">
+            <%= model.user.additional_data.partner_organization.name %>
+          </p>
+        <% end %>
+      </div>
+      <div class="w-20 h-20 flex-shrink-0">
+        <%= cell "decidim/volunteering/events/event_type_icon", model %>
+      </div>
+    </div>
+    <%= cell "decidim/volunteering/events/event_join", model %>
+
+    <hr class="h-px bg-neutral-100 my-8 border-none">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 font-medium bolded-text-color">
+      <div class="grid grid-cols-1 gap-y-6 self-start">
+        <% if model.in_person? %>
+          <div class="flex items-start">
+            <%= ow_icon "location", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
+            <% if model.location_type_exact_address? %>
+              <div class="inline-flex flex-wrap gap-x-2 [&>*]:shrink-0">
+                <span>
+                  <%= model.city %>, <%= t(model.district, scope: "decidim.volunteering_plat.districts.warsaw") %>
+                </span>
+                <button id="scroll-details-btn" class="ow-link">
+                  <%= t("details", scope: "decidim.volunteering.offers") %>
+                </button>
+              </div>
+            <% elsif model.districts.any? %>
+              <span class="mr-3">
+                <% if model.districts.size > 1 %>
+                  <%= t("multiple_locations", scope: "decidim.volunteering.events.events.show") %>
+                <% else %>
+                  <%= t(model.districts.first, scope: "decidim.volunteering_plat.districts.warsaw") %>
+                <% end %>
+              </span>
+              <button id="scroll-details-btn" class="ow-link">
+                <%= t("details", scope: "decidim.volunteering.offers") %>
+              </button>
+            <% end %>
+          </div>
+        <% end %>
+        <div class="flex items-start">
+          <%= ow_icon "time", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
+          <span>
+            <% if model.one_day_event? %>
+              <%= l(model.event_start_date.to_date) %>
+            <% else %>
+              <%= l(model.event_start_date.to_date) %> - <%= l(model.event_end_date.to_date) %>
+            <% end %>
+          </span>
+        </div>
+        <div class="flex items-start">
+          <%= ow_icon "tag", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
+          <div class="inline-block">
+            <span class="mr-2"><%= t("categories", scope: "decidim.volunteering.events.events.show") %></span>
+            <ul class="inline [&>*:not(:last-child)]:mr-2">
+              <% categories.each do |category| %>
+                <li class="inline"><%= link_to category[:label], category_link(category[:name], model), class: "ow-link" %></li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-y-6 self-start">
+        <div class="flex items-start">
+          <%= ow_icon "people", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
+          <ul>
+            <% model.recipients.each do |recipient| %>
+              <li><%= t(recipient, scope: "decidim.volunteering.events.event.event_for") %></li>
+            <% end %>
+          </ul>
+        </div>
+        <div class="flex items-start">
+          <%= ow_icon "navigation", class: "flex-shrink-0 mr-3 mt-0.5 fill-secondary-800" %>
+          <%= event_format.join(", ") %>
+        </div>
+        <div class="flex items-start">
+          <%= ow_icon "eye", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
+          <span><%= t("display_count", scope: "decidim.volunteering.offers") %>: <%= model.visits %></span>
+        </div>
+      </div>
+    </div>
+
+    <%= cell("decidim/volunteering/shared/offer_top_bar", model) %>
+  </div>
+</div>

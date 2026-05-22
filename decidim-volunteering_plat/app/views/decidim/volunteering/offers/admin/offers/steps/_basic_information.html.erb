@@ -1,0 +1,160 @@
+<section class="basic-information">
+  <h2 class="sr-only"><%= t("decidim.volunteering.offers.basic_section_label") %></h2>
+  <% if structure_frozen? %>
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between bg-tertiary-50 w-full p-[1rem] mb-6 overflow-hidden">
+      <p class="w-full restricted-text-width max-lg:order-2 text-primary-800 text-lg">
+        <%= t("decidim.volunteering.offers.edit_published_offer_banner") %>
+      </p>
+      <div class="p-1 lg:p-6 max-lg:mb-2 rounded-full max-lg:order-1 bg-tertiary-100 text-primary-800 lg:-my-8">
+        <%= ow_icon "info", class: "w-[24px] lg:w-[48px] h-[24px] lg:h-[48px]" %>
+      </div>
+    </div>
+  <% end %>
+  <%= render "decidim/volunteering/offers/admin/offers/partials/offer_info_banner" %>
+  <div class="card-section divide-y-2 divide-neutral-100">
+    <% if institutions_dropdown_visible? %>
+      <div class="row column form-group">
+        <%= form.select :decidim_volunteering_institution_id, organizer_select_options,
+                        { include_blank: t("decidim.volunteering.offers.admin.offers.new.select_organizer"), label: t("decidim.volunteering.offers.admin.offers.new.organizer") } %>
+      </div>
+    <% end %>
+    <div class="row column form-group title_input w-full restricted-controls-width">
+      <%= form.label :text_area, "#{t("decidim.volunteering.offers.offer_title")} <span class='inline text-alert'>*</span>".html_safe, class: "block my-3" %>
+      <%= form.translated :text_area, :title, required: true, label: t("decidim.volunteering.offers.offer_subtitle"), placeholder: t("decidim.volunteering.offers.offer_title_placeholder"), hashtaggable: true, aria: { label: t("decidim.volunteering.offers.offer_title") }, maxlength: 200 %>
+    </div>
+
+    <div id="registration-method-group" class="row column form-group registration-methods" data-invalid-group="<%= form.object.errors.include?(:registration_method) %>">
+      <%= field_set_tag form.label(:registration_method, "#{t("decidim.volunteering.offers.registration_method_title")} <span class='inline text-alert'>*</span> #{disabled_field_tooltip}".html_safe, for: nil), data: { registration_method: "decidim_form" } do %>
+        <p class="text-neutral-600 my-3">
+          <%= t("decidim.volunteering.offers.registration_method_subtitle") %>
+        </p>
+        <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+        <%= form.collection_radio_buttons :registration_method,
+                                          Decidim::Volunteering::Offer.registration_methods,
+                                          :first,
+                                          ->(method) { t("decidim.volunteering.offers.registration_method.#{method.first}") },
+                                          radio_group: { class: "ow-radio-group--three-cols" } do |builder| %>
+          <%= builder.label for: nil, class: "form__wrapper-radio-label has-[:checked]:border-2 has-[:checked]:border-primary-800 relative w-full px-[1rem] pt-[1rem] pb-[1rem] flex flex-col items-start text-neutral-600 rounded-sm border border-neutral-200 mt-3" do %>
+            <div class="radio-wrapper flex justify-start text-md">
+              <%= builder.radio_button(id: nil, disabled: structure_frozen?, required: true) %>
+              <%= builder.text %>
+            </div>
+            <% if builder.value == 'decidim_form' %>
+              <span class="absolute top-[-10px] left-[15px] bg-tertiary-800 text-black text-xs py-[2px] px-2 rounded-sm"><%= t("decidim.volunteering.offers.recommended") %></span>
+              <button class="ow-button ow-button-link text-md ml-4" type="button" data-dialog-open="advantages_modal"><%= t("decidim.volunteering.offers.recommended_link") %></button>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <div class="form-group registration-extra-email <%= "hidden" unless @form.email_registration? %>" data-registration-method="email">
+        <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.registration_extra_email") %><%= required_indicator %></p>
+        <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+        <%= form.email_field :registration_email, label: false, placeholder: t("decidim.volunteering.offers.registration_extra_email_placeholder"), id: "email_extra_data" %>
+      </div>
+      <div class="form-group registration-extra-external <%= "hidden" unless @form.url_registration? %>" data-registration-method="external">
+        <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.registration_extra_link") %><%= required_indicator %></p>
+        <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+        <%= form.url_field :registration_url, label: false, placeholder: t("decidim.volunteering.offers.registration_extra_link_placeholder"), id: "link_extra_data" %>
+      </div>
+    </div>
+    <%= render partial: "decidim/volunteering/offers/admin/offers/advantages_modal" %>
+
+    <div id="recipients-type-group" class="row column form-group" data-invalid-group="<%= form.object.errors.include?(:recipients_type) %>">
+      <%= field_set_tag form.label(:recipients_type, "#{t("decidim.volunteering.offers.recipients_title")} <span class='inline text-alert'>*</span> #{disabled_field_tooltip}".html_safe, for: nil) do %>
+        <div class="recipients_type">
+          <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.recipients_subtitle") %></p>
+          <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+          <%= form.collection_radio_buttons :recipients_type,
+                                            @form.type_of_recipients_types,
+                                            :last,
+                                            ->(method) { t("decidim.volunteering.offers.recipients_types.#{method.last}") },
+                                            radio_group: { class: "ow-radio-group--three-cols" } do |builder| %>
+            <% radio_id = "#{form.object_name}_recipients_type_#{builder.value}" %>
+            <%= builder.label(class: "form__wrapper-radio-label has-[:checked]:border-2 has-[:checked]:border-primary-800 relative w-full px-[1rem] pt-[1rem] pb-[1rem] flex flex-col items-start text-neutral-600 rounded-sm border border-neutral-200 mt-3", for: radio_id) do %>
+              <%= content_tag(:div, class: "radio-wrapper flex justify-start text-md") do %>
+                <%= builder.radio_button(checked: form.object.recipients_type?(builder.value), disabled: structure_frozen?, required: true, id: radio_id) + builder.text %>
+              <% end %>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="row column form-group">
+      <%= field_set_tag form.label(:categories, "#{t("decidim.volunteering.offers.categories_title")} <span class='inline text-alert'>*</span>".html_safe, for: nil) do %>
+        <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.categories_subtitle") %></p>
+        <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+        <div class="categories grid grid-cols-1 gap-x-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
+          <%= form.collection_check_boxes :categories, categories, :id, :title, include_hidden: false do |option| %>
+            <%= option.label class: "form__wrapper-checkbox-label" do %>
+                    <span class="ow-checkbox-wrapper">
+                      <%= option.check_box(checked: @form.category_checked?(option.value), required: true) %>
+                      <%= ow_icon "checkbox-checked" %>
+                    </span>
+              <%= translated_attribute(option.text) %>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="row column form-group">
+      <fieldset>
+        <%= form.label :offer_types, "#{t("decidim.volunteering.offers.offer_type_title")} <span class='inline text-alert'>*</span>".html_safe %>
+        <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.offer_type_subtitle") %></p>
+        <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+        <div class="offer-types">
+          <%= form.collection_check_boxes :offer_types, @form.type_of_offer_types_select, :first, :last do |option| %>
+            <%= option.label class: "form__wrapper-checkbox-label flex-col items-start" do %>
+              <div class="checkbox-wrapper flex align-center">
+              <span class="ow-checkbox-wrapper">
+                <%= option.check_box(checked: @form.offer_types_checked?(option.value), required: true) %>
+                <%= ow_icon "checkbox-checked" %>
+              </span>
+                <p class="text-md"><%= option.text %></p>
+              </div>
+            <% end %>
+            <p class="description-text py-2 pl-6 text-sm text-neutral-400">
+              <%= t("decidim.volunteering.offers.type_of_offers_description.#{option.value}") %>
+            </p>
+          <% end %>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="row column form-group">
+      <fieldset>
+        <legend class="form-group-label">
+          <%= t("decidim.volunteering.offers.visibility_time_title") %><span class='inline text-alert'>*</span>
+        </legend>
+        <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.visibility_time_subtitle") %></p>
+        <div class="w-full flex flex-col lg:flex-row gap-2 mt-3">
+          <div class="columns-datepicker w-full lg:w-fit">
+            <%= form.date_field :visibility_start_date, placeholder: t("date_input_placeholder", scope: "decidim.volunteering.offers"), hide_help: false %>
+          </div>
+          <div class="columns-datepicker w-full lg:w-fit">
+            <%= form.date_field :visibility_end_date, placeholder: t("date_input_placeholder", scope: "decidim.volunteering.offers"), hide_help: true %>
+          </div>
+        </div>
+      </fieldset>
+
+    </div>
+
+    <div id="group_recipients_options" class="group_recipients_options row column form-group <%= "hidden" unless @form.group_offer? %>">
+      <fieldset>
+        <%= form.label :recipients, "#{t("decidim.volunteering.offers.groups_volunteering_title")} <span class='inline text-alert'>*</span>".html_safe %>
+        <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.groups_volunteering_subtitle") %></p>
+        <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+        <%= form.collection_check_boxes :recipients, @form.type_of_recipients_groups, :first, :last do |option| %>
+          <%= option.label class: "form__wrapper-checkbox-label" do %>
+                <span class="ow-checkbox-wrapper">
+                  <%= option.check_box(checked: @form.recipient_checked?(option.value), disabled: structure_frozen?) %>
+                  <%= ow_icon "checkbox-checked" %>
+                </span>
+            <%= option.text %>
+          <% end %>
+        <% end %>
+      </fieldset>
+    </div>
+  </div>
+</section>

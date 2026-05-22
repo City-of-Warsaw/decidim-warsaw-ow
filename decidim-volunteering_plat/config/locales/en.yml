@@ -1,0 +1,998 @@
+---
+en:
+    layouts:
+        decidim:
+            footer:
+                legal_information: Legal information
+                cks_data:
+                    name: Centre for Public Communication
+                    street: "%{street_name}"
+            header:
+                close_menu_help_text: Click to close the search panel
+                collapse_submenu: "Collapse submenu: %{name}"
+                expand_submenu: "Expand submenu: %{name}"
+                menu: Menu
+                open_menu_help_text: Click to open the search panel
+            notifications_dashboard:
+              mark_all_as_read: Mark all as read and remove from list
+              mark_as_read: Mark as read and remove from list
+            user_menu:
+                admin_top_bar:
+                    roles:
+                        vplat_organizer: Organizer
+                        vplat_partner: Partner
+                applications: My volunteering offers
+                events: My events
+                management_panel: Management panel
+                my_account: My account
+                profile: Account
+            user_profile:
+                account: Account
+                multi_factor_auth: "Account Security"
+                title: My account
+    activemodel:
+        attributes:
+            language:
+                language: Language
+                language_proficiency_level: Proficiency level
+            settings:
+                accessibility_building_url: "URL to the \"Building Accessibility\" page"
+                accessibility_building_url_external: Open link in a new tab
+                accessibility_pjm_url: "URL to the \"PJM Interpreter\" page"
+                accessibility_pjm_url_external: Open link in a new tab
+                accessibility_missing_url: "URL to the \"Report Missing Accessibility\" page"
+                accessibility_missing_url_external: Open link in a new tab
+            user:
+                apartment_no: Apartment number
+                birth_date: Birth date
+                building_no: Building number
+                certificates: Certificates
+                city: Locality
+                description: Description
+                languages: "Languages proficiency"
+                first_name: First name
+                guardian_consent_email: Guardian consent email
+                id_type: Identification Method
+                institution_email: Organization email
+                institution_name: Organization name
+                institution_phone_number: Organization phone number
+                institution_short_name: Organization short name
+                institution_type: Organization type
+                krs: KRS
+                last_name: Last name
+                nip: NIP
+                no_pesel: I don't have a PESEL number
+                partner_organization: NPartner organization name
+                passport_number: Passport number
+                password_confirm: Confirm password
+                pesel: PESEL
+                phone_number: Phone number
+                postal_code: Postal code
+                registration_authority: Registration authority
+                registration_number: Registry number
+                regon: REGON
+                residence_card_number: Residence card number
+                street_name: Street name
+                website: Website URL
+            institution:
+                name: Name
+                short_name: Short Name
+                description: Description
+                email: Email
+                phone_number: Phone Number
+                website: Website
+                street_name: Street Name
+                building_no: Building Number
+                apartment_no: Apartment Number
+                postal_code: Postal Code
+                city: Locality
+                nip: NIP
+                krs: KRS
+                regon: REGON
+                is_branch: Is Branch
+                legal_form: Legal Form
+                video: Video
+                social_media: Social Media
+                logo: Logo
+                contact_email: Contact Email
+                contact_phone: Contact Phone
+                contact_additional_info: Additional Contact Information
+                faq_about_us: FAQ - About Us
+                faq_mission_values: FAQ - Mission and Values
+                faq_volunteers_role: FAQ - Volunteers Role
+                faq_what_makes_us_unique: FAQ - What Makes Us Unique
+                faq_volunteers_support: FAQ - Volunteers Support
+        errors:
+            messages:
+                date: Please enter the date in day/month/year format.
+                default_locale_required: The field in Polish has not been completed or contains errors
+                hoursMinutes: Entered time is invalid
+                url: "The entered url is invalid. Please enter the url in the \"https://domain.com\" format without spaces."
+                krs: KRS must consist of 10 digits
+                max_length: The text exceeds the maximum length allowed.
+                phone: "The entered phone number is invalid. Please enter the number in the \"123456789\" or \"+48123456789\" format."
+            models:
+                event:
+                    attributes:
+                        age:
+                            not_selected: Volunteer minimum age has not been selected
+    activerecord:
+        attributes:
+            user:
+                first_name: First name
+                last_name: Last name
+    cancel: Cancel
+    common:
+        deleted_user: Deleted user
+        filters:
+            clear_selected_filters: Clear selected filters
+            close: Close filters
+            collapse_filter_x: Collapse filter %{name}
+            expand_filter_x: Expand filter %{name}
+            filter: Filter
+        search:
+            close: Close search form
+        slider:
+            scroll_left: Scroll left
+            scroll_right: Scroll right
+        table:
+            a11y:
+                horizontal_scrolling: Table is horizontally scrollable
+        warsaw: Warsaw
+        "no": "No"
+        "yes": "Yes"
+    confirm: Confirm
+    criteria: Criteria
+    organization: "Organization"
+    accounts:
+        languages:
+            english: "English"
+            german: "German"
+            spanish: "Spanish"
+            french: "French"
+            ukrainian: "Ukrainian"
+            russian: "Russian"
+            label: "Foreign language skills"
+            placeholder: "Example:\nen: c2\nde: b1\nfr: native"
+            help: "Enter languages in format 'language_code: level' (one per line). Available languages: en (English), de (German), es (Spanish), fr (French), uk (Ukrainian), ru (Russian). Levels: a1, a2, b1, b2, c1, c2, native"
+    decidim:
+        shared:
+            share_modal:
+                copy_share_link: Copy link
+        user_update_mailer:
+            notify:
+                greeting: "Hey, this is your Portal!"
+                email_change:
+                    body: "This is to inform you that the email address assigned to your account has been changed."
+                    security_notice_html: 'If this change was not made by you, please contact us at: <a href="mailto:%{contact_email}">%{contact_email}</a>.'
+                    security_notice: "If this change was not made by you, please contact us at: %{contact_email}."
+                other_changes:
+                    body: 'This is to inform you that the data assigned to your account has been changed: %{updates}.'
+                    security_notice: "If these changes were not made by you, please log in to your account to change your password or contact platform support."
+                update_fields: "%{updates} and %{last_update}"
+            subject: Your account was updated
+        accessibility:
+            dialog_closed: "Dialog closed:"
+            dialog_opened: "Dialog opened:"
+            external_link: The link leads to an external page
+            opens_in_new_tab: The link opens in a new tab
+            skip_content_button: Skip to main content
+            skip_footer_button: Skip to site footer
+        multi_factor_promotion:
+            title: "Increase your account security"
+            message: "Increase your account security – enable two-factor authentication."
+            enable_now: "Enable now"
+            remind_later: "Remind me later"
+            dont_show_again: "Don't show again"
+        admin:
+            filters:
+                remove_all: Clear filters
+            actions:
+                created_at: Created at
+                more: More
+                new_event: New event
+            events:
+                categories: Categories
+                create:
+                    error: An error occurred while creating an event
+                    success: Event has been created successfully
+                index:
+                    published: Published
+                    unpublished: Unpublished
+                new:
+                    create: Create
+                    title: Create new event
+            forms:
+                field_type:
+                    files: File
+                    long_answer: Long text answer
+                    multiple_option: Multiple choice answer
+                    short_answer: Short text answer
+                    single_option: Single choice answer
+                save_and_exit: Save and close
+            models:
+                knowledge:
+                    fields:
+                        actions: Actions
+                        category: Category
+                        created_at: Created at
+                        status: Status
+                        title: Title
+                event:
+                    fields:
+                        actions: Actions
+                        created_at: Created at
+                        private: Private
+                        publish_status: Publish status
+                        published_at: Published at
+                        title: Title
+                user:
+                    fields:
+                        roles:
+                            vplat_organizer: Coordinator
+                            vplat_partner: Partner
+                            vplat_volunteer: Volunteer
+            users:
+                disable_multi_factor:
+                    title: "Disable Two-Factor Authentication"
+                    confirm: "Are you sure you want to disable two-factor authentication for user %{user_name}? This action will be logged."
+                    success: "Two-factor authentication has been disabled for user %{user_name}"
+                    error: "Failed to disable two-factor authentication"
+                    not_enabled: "Two-factor authentication is not enabled for this user"
+            shared:
+                location_preview:
+                    data_mismatch_message: "The address from the form differs from the data returned by the map. Please verify its correctness."
+                    location_help_text: To enable previewing the address on the map, enter the street name derived from a person’s surname using only the surname, e.g., "Skłodowskiej".
+                    location_not_found:
+                        message: Entered location not found
+                    show_on_map: Show on map
+                    show_on_map_tooltip_message: "To check the address on the map, the following fields must be filled in: %{street}, %{building_number}, %{postal_code} and %{city}"
+                    title: Location preview
+                metadata_form:
+                    add_image: Add image
+                    description: Description
+                    image: Image
+                    metadata: Metadata
+                    replace_image: Replace image
+                    title: Title
+            static_pages:
+                form:
+                    slug_help_html: Enter the URL ending. Only letters, numbers, and dashes are allowed, and must start with a letter, e.g., "new-edition-2026".
+            titles:
+                events: Events
+        forms:
+            errors:
+                error: This field has an error
+                logo: Organization logo is required
+                logo_validation: Organization logo is required
+                institution_form:
+                    logo: Organization logo is required. Please add an image file to continue.
+            file_validation:
+                max_file_dimension: 'Maximum image resolution: %{resolution} pixels'
+            upload:
+                too_many_files: File upload limit exceeded
+        devise:
+            registrations:
+                new:
+                    tos_agreement: "By registering, you accept &nbsp; %{link} &nbsp; and &nbsp; %{privacy_policy_link}."
+                    privacy_policy: "privacy policy"
+                    terms: "terms of service"
+        roles:
+            admin: Administrator
+            organizer: Coordinator
+            partner: Partner
+            volunteer: Volunteer
+        accounts:
+            form:
+                id_type:
+                    label: "ID Document Type"
+                    pesel: "PESEL"
+                    passport: "Passport"
+                    residence_card: "Residence Card"
+            id_type: "Identification Method"
+            pesel: "PESEL"
+            passport: "Passport"  
+            residence_card: "Residence Card"
+            residence_address: "Residence Address"
+            phone_number: "Phone Number"
+            birth_date: "Date of Birth"
+            street_name: "Street Name"
+            building_no: "Building Number"
+            apartment_no: "Apartment Number"
+            postal_code: "Postal Code"
+            city: "Locality"
+            certificates: "Certificates"
+            identification_photo: "Identification photo"
+            placeholders:
+                first_name: "First Name"
+                last_name: "Last Name"
+                phone_number: "Phone Number"
+                birth_date: "Date of Birth"
+                pesel: "PESEL"
+                passport: "Passport Number"
+                residence_card_number: "Residence Card Number"
+                street_name: "Street Name"
+                building_no: "Building Number"
+                apartment_no: "Apartment Number"
+                postal_code: "Postal Code"
+                city: "Locality"
+                certificates: "Certificates"
+            select_language: "Select language"
+            select_proficiency: "Select proficiency level"
+            add_language: "Add language"
+            remove: "Remove"
+            proficiency:
+                a1: "A1 – Beginner"
+                a2: "A2 – Elementary"
+                b1: "B1 – Intermediate"
+                b2: "B2 – Upper Intermediate"
+                c1: "C1 – Advanced"
+                c2: "C2 – Proficient"
+                native: "Native language"
+            mailers:
+                multi_factor_auth:
+                    activation_code:
+                        subject: "Your MFA activation code"
+                        title: "Your MFA activation code"
+                        intro: "Hey, this is your Portal!"
+                        body: "I have generated an MFA activation code for you."
+                    login_code:
+                        subject: "Your one-time login code"
+                        title: "Your one-time login code"
+                        intro: "Hey, this is your Portal!"
+                        body: "I have generated a one-time login code for you:"
+                    code_validity: "The code will be valid for %{minutes} minutes."
+                    admin_disabled:
+                        subject: "MFA authentication disabled"
+                        title: "MFA authentication disabled"
+                        intro: "Hey, this is your Portal!"
+                        body: "The administrator has disabled MFA authentication for your account."
+        notifications_settings:
+            show:
+                notifications_header: "I want to receive notifications about:"
+                # Volunteer notification settings
+                email_oferta_zgloszenie_o: "Confirmation of application submission to an offer"
+                email_oferta_wydarzenie_nadchodzace_w: "About upcoming events"
+                email_oferta_subscrypcja_w: "About new offers from subscriptions"
+                email_wiadomosc_w_o_p: "New messages received within offers or events"
+                email_wiadomosc_podsumowanie_w_o_p: "Daily summary of received messages"
+                
+                # Organizer notification settings
+                email_oferta_zgloszenie_o_org: "Applications to my offers"
+                email_oferta_ankieta_o: "New survey responses"
+                email_wydarzenie_nadchodzace_w_o_org: "About upcoming events"
+                email_wiadomosc_w_o_p_org: "New messages received within offers or events"
+                email_wiadomosc_podsumowanie_w_o_p_org: "Daily summary of received messages"
+                
+                # Partner notification settings
+                email_wydarzenie_zgloszenie_p: "New registrations for events or trainings"
+                email_wiadomosc_w_o_p_partner: "New messages received within events"
+                email_wiadomosc_podsumowanie_w_o_p_partner: "Daily summary of received messages"
+                
+                # Admin notification settings
+                email_oferta_nowa_a: "New offers submitted for verification"
+                email_rejestracja_nowa_o: "New institutions submitted for verification"
+                email_podsumowanie_zmian_a: "Weekly summary of new offers and institutions submitted"
+                
+                # Offer notification management
+                offer_subscription_management:
+                    title: "New Offer Notifications Management"
+                    has_active_subscription: "You have new offer notifications enabled. You can update your preferences below."
+                    no_subscription: "You don't have new offer notifications enabled. You can create them from the offers list."
+                    update_subscription: "Update preferences"
+                    unsubscribe: "Disable notifications"
+                    unsubscribe_confirm: "Are you sure you want to disable new offer notifications?"
+                    go_to_offers: "Go to offers"
+        volunteering:
+            invitations:
+                invitation_accepted_please_sign_in: "Your account has been successfully activated. You can now sign in."
+            age:
+                lt_13: Lower than 13 (with legal guardian)
+                bt_13_15: Between 13 and 15
+                bt_16_17: Between 16 and 17
+                gt_18: At least 18
+            events:
+                admin:
+                    events:
+                        send_message: Send message
+                        export_participants_list: Export participants list
+                        mass_actions: Mass actions
+                        send_message_to_participants: Send message to selected participants
+                        registration_form:
+                            first_name: First name
+                            last_name: Last name
+                            email: Email
+                            phone_number: Phone
+                            actions: Actions
+                    actions:
+                        show_details: Show details
+                        send_message: Send message
+                    participant_details:
+                        participant_data: Participant data
+                        registration_form: Registration form
+                        registration_form_title: Answers to registration form questions
+                        organization_name: Organization name
+                        age: Age
+                        amenities: Special amenities
+                        created_at: Application date
+            multi_factor_auth:
+                title: "Two-factor authentication"
+                description: "Enable two-factor authentication to increase the security of your account and protect personal data. Once enabled, a one-time code will be sent to your email address every time you log in."
+                status_title: "Two-factor authentication status"
+                status_enabled: "Enabled"
+                status_disabled: "Disabled"
+                toggle_enabled: "Two-factor authentication: enabled"
+                toggle_disabled: "Two-factor authentication: disabled"
+                locked_title: "Account temporarily locked"
+                locked_message: "The limit of incorrect attempts has been exceeded. Try again in %{minutes} minutes."
+                enable_instructions: "To enable two-factor authentication, click the button below. You will receive a verification code at your email address."
+                enable_button: "Enable two-factor authentication"
+                code_sent_message: "A verification code has been sent to %{email}. Enter it below to activate protection."
+                enter_code: "Verification code"
+                code_format_hint: "Enter the 6-digit code you received by email"
+                verify_and_enable: "Activate"
+                cancel: "Cancel"
+                resend_code: "Resend code"
+                sending: "Sending..."
+                disable_instructions: "To disable two-factor authentication, enter your password."
+                enter_password: "Password"
+                disable_button: "Disable two-factor authentication"
+                disable_confirmation: "Are you sure you want to disable two-factor authentication? Your account will be less secure."
+                info_title: "Important information"
+                info_1: "The verification code is valid for 5 minutes"
+                info_2: "After 3 incorrect attempts, the account will be locked for 15 minutes"
+                info_3: "If you lose access to your email inbox, contact the administrator to disable verification"
+                not_eligible: "Two-factor authentication is not available for your account type."
+                enable:
+                    code_sent: "A verification code has been sent to %{email}"
+                    not_eligible: "Two-factor authentication is not available for your account type."
+                    locked: "Account temporarily locked. Try again later."
+                    already_enabled: "Two-factor authentication is already enabled."
+                verify_enable:
+                    success: "Two-factor authentication has been enabled."
+                    success_close: "Close"
+                    invalid_code: "Invalid verification code. Try again."
+                    locked: "Your account has been locked after too many incorrect attempts."
+                    expired: "The verification code has expired. Send a new code."
+                    blank: "The verification code cannot be empty."
+                disable:
+                    success: "Two-factor authentication has been disabled."
+                    not_enabled: "Two-factor authentication is not enabled."
+                    invalid_password: "Invalid password."
+                resend:
+                    success: "A new verification code has been sent."
+                    locked: "Account temporarily locked."
+                    cooldown: "Please wait a moment before resending the code."
+            multi_factor_promotion:
+                title: "Increase your account security"
+                message: "Increase your account security — enable two-factor authentication."
+                enable_now: "Enable now"
+                remind_later: "Remind me later"
+                dont_show_again: "Don't show again"
+            multi_factor_verification:
+                page_title: "Two-Factor Verification"
+                title: "Two-Factor Verification"
+                subtitle: "Enter the code sent to your email address"
+                instructions: "To continue, enter the 6-digit verification code sent to %{email}"
+                enter_code: "Verification Code"
+                code_format_hint: "Enter 6-digit code"
+                code_expires: "Code expires in %{time}"
+                verify_button: "Verify and Login"
+                verifying: "Verifying..."
+                resend_code: "Didn't receive the code? Resend"
+                sending: "Sending..."
+                cancel_login: "Cancel login"
+                lost_access_html: "Lost access to email? Contact the administrator."
+                contact_admin: "Contact administrator"
+                locked_title: "Account Temporarily Locked"
+                locked_message: "Too many failed attempts. Please try again in %{minutes} minutes."
+                locked: "Account has been locked for %{minutes} minutes after too many failed attempts."
+                success: "Verification successful. Welcome!"
+                session_invalidated: "Session has been invalidated. Please log in again."
+                verification_required: "Multi-factor verification is required."
+                code_sent: "Verification code has been sent to your email."
+                no_pending_session: "No pending verification session."
+                not_enabled: "Two-factor authentication is not enabled."
+                send_failed: "Failed to send verification code."
+                invalid_code: "Invalid verification code. Attempts remaining: %{attempts}"
+                expired: "Verification code has expired. Send a new code."
+                blank: "Verification code cannot be empty."
+                resend_success: "A new verification code has been sent to your email address."
+                resend_locked: "Account temporarily locked."
+                resend_cooldown: "Please wait before requesting another code."
+            admin:
+                users:
+                    mfa_status:
+                        enabled: "Enabled"
+                        disabled: "Disabled"
+                    actions:
+                        disable_multi_factor: "Disable two-factor verification"
+                    disable_multi_factor:
+                        title: "Disable two-factor verification"
+                        confirm: "Are you sure you want to disable two-factor verification for user %{user_name}? This action will be logged."
+                        success: "Two-factor verification has been disabled for user %{user_name}"
+                        error: "Failed to disable two-factor verification"
+                        not_enabled: "Two-factor verification is not enabled for this user"
+                actions:
+                    back_to_institution: "Back to organization"
+                version_diff:
+                    title: "Compare versions"
+                    description: "Below you will find all changes made to the organization since the last verification. You can approve or reject the changes."
+                    field: "Field"
+                    previous_value: "Previous value"
+                    current_value: "Current value"
+                    no_changes: "No changes to display"
+                    previous_version_date: "Previous version date"
+                    empty_value: "No data"
+                    access_denied: "Access denied"
+                    logo_attached: "Logo attached"
+                    logo_attached_with_filename: "Logo attached:"
+                    logo_attached_no_preview: "Logo attached (preview not available)"
+                    no_logo: "No logo"
+                    previous_logo_not_available: "Previous logo not available after edit"
+                work_cards:
+                    filter_labels:
+                        search: Search by first name or last name
+                    reports:
+                        new:
+                            title: "Generate work cards report"
+                            description: "Generate a report of work cards for the selected date range in PDF or XLS format."
+                            form:
+                                date_from: "From date"
+                                date_to: "To date"
+                                format: "Format"
+                                generate: "Generate report"
+                        create:
+                            success: "Work cards report has been generated and downloaded successfully."
+                            error: "An error occurred while generating the report."
+                        formats:
+                            pdf: "PDF"
+                            xls: "Excel (XLS)"
+                        validations:
+                            date_from_required: "From date is required"
+                            date_to_required: "To date is required"
+                            invalid_date_range: "To date must be after from date"
+                            no_work_cards_found: "No work cards found for the selected date range"
+                            work_cards_without_entries: "Some work cards don't have any entries"
+            accounts:
+                mailer:
+                    account_deleted_by_admin:
+                        subject: "Your account has been deleted."
+                        greeting: "Good day,"
+                        intro: "The administrator has deleted your user account, you no longer have access to it. If you have any questions, please contact us. Our address ochotnicy@um.warszawa.pl."
+            content_blocks:
+                council_accessibility_info:
+                    blocks:
+                        buildings_accessibility: Buildings accessibility
+                        pjm_translator: PJM translator
+                        report_accessibility_lack: Report lack of accessibility
+                    name: Council accessibility info
+                    title: Learn more
+                how_to_start:
+                    action_button: Learn more
+                    name: How to start?
+                    settings:
+                        url: URL or slug
+                    text_row_1: You've come to the right place – we'll show you how to get involved in volunteering! See what you can gain by taking action – volunteering isn't just about helping, it's also a chance to meet new people, discover your strengths, and do something meaningful.
+                    text_row_2: It's simple! Volunteering is for everyone — including you.
+                    title: Not sure where to start?
+                volunteering_banner:
+                    group_offers_button: For a group
+                    individual_offers_button: Find volunteering for yourself
+                    name: Get involved
+                    or: or
+                    subtitle: from many offers from all over Warsaw
+                    title_row_1: Choose volunteering
+                    title_row_2: for yourself
+                why_join_us:
+                    completed_events: Completed events
+                    encouraging_text: Hundreds of organizations and thousands of Warsaw residents are already working together. See what it looks like in numbers.
+                    name: Why join us?
+                    events:
+                        counter_text: events held
+                        subtext: inspiring workshops, interesting training sessions, and meetings
+                    knowledge_base:
+                        counter_text: resources in the knowledge base
+                        subtext: from practical guides to volunteering best practices
+                    offers:
+                        counter_text: available volunteering offers
+                        subtext: in %{count} different categories
+                    organizers:
+                        counter_text: active organizers
+                        subtext: looking for volunteers in Warsaw
+            layout:
+                footer:
+                    follow_project: "Follow project<br />\"%{name}\""
+                    visit_us_on: Visit us on %{name}
+            mailers:
+                weekly_summary:
+                    subject: "Weekly Summary of Changes"
+                    greeting: "Hey, it's your Portal!"
+                    intro: "Here is a summary of changes made in the last week."
+                    section_new_offers: "New Offers"
+                    section_updated_offers: "Updated Offers"
+                    section_new_institutions: "New Institutions"
+                    section_updated_institutions: "Updated Institutions"
+                    no_changes: "No changes in this category"
+                    view_details: "Check the admin panel for more details."
+                    signature: "Warsaw Volunteering Portal – ochotnicy.waw.pl"
+                    offer_item: "%{title} (added by: %{institution})"
+                    institution_item: "%{name}"
+            offers:
+                offers_subscription:
+                    categories: Categories
+                    select_categories: Select categories
+                    districts: Districts
+                    select_districts: Select districts
+                    select_district: Select district
+                    editing_subscription_info: "You are editing an existing subscription"
+                    unsubscribe_information: "You can unsubscribe from notifications at any time by clicking the unsubscribe link in any email message."
+                    turn_on_alerts: "Turn on alerts"
+                    update_alerts: "Update alerts"
+                mailer:
+                    organizer_new_application:
+                        subject: "Someone just applied to your offer!"
+                        greeting: "Hey, it's your Portal"
+                        intro_html: "Great news – someone just applied to your offer: %{offer_title}!"
+                        cta: "Check your panel and view the application"
+                        encouragement: "Don't keep them waiting – review the application details now!"
+                        signature: "Warsaw Volunteering Portal – ochotnicy.waw.pl"
+                    organizer_offer_rejected:
+                        subject: "Your volunteering offer has been rejected"
+                type_of_offers_description:
+                    once: "If you need volunteers for a specific date – e.g. a festival, sports event, etc."
+                    permanent: "If you are looking for longer-term support from volunteers"
+                user_applications:
+                    page_title: "My Applications"
+                    work_card: "Work card"
+                    version: "version"
+                    work_card_withdrawn_title: "Work card - being updated"
+                    work_card_withdrawn_message: "The work card has been withdrawn and will reappear after changes are made by the organizer."
+                    download_work_card_pdf: "Download PDF"
+                    download_file: "Download file"
+                    download_pdf: "Download PDF"
+                    work_card_not_found: "Work card not found"
+                    work_card_not_ready: "Work card is not ready to download yet"
+                    work_card_pdf_error: "An error occurred while generating work card PDF"
+                    valid_until: "Valid until:"
+                    details:
+                        positions: Positions (assignment may be subject to change)
+                    document_content_error: "Error downloading document"
+                    download_error: "Download error"
+                    available_events:
+                        title: "Available Events"
+                        description: "Below you will find a list of events for which you can register."
+                        date: "Date"
+                        time: "Time" 
+                        capacity: "Capacity"
+                        offer: "Offer"
+                        capacity_full: "Full"
+                        almost_full: "Almost full"
+                        filling_up: "Filling up"
+                        register: "Register"
+                        no_events_title: "No available events"
+                        no_events_description: "Currently there are no events available for registration in this offer."
+                    calendar:
+                        title: "Your Calendar"
+                        description: "Events you are registered for."
+                        registered: "Registered"
+                        multiple_blocks: 
+                            one: "%{count} time block"
+                            other: "%{count} time blocks"
+                        registered_on: "Registered on"
+                        registered_blocks: "Registered blocks"
+                        view_details: "View details"
+                        no_events_title: "No registered events"
+                        no_events_description: "You haven't registered for any events yet. Check available events to sign up."
+                        status:
+                            upcoming: "Upcoming"
+                            in_progress: "In progress"
+                            completed: "Completed"
+            pdf_titles:
+                common:
+                    export_date: "Export Date"
+                    section_info: "Information"
+                    section_list: "List"
+                    section_data: "Data"
+                    section_answers: "Answers"
+                    section_report: "Report"
+                event_registrations:
+                    title: "List of Registered Participants"
+                    section_info: "Event Information"
+                    section_participants: "List of Participants"
+                    event: "Event"
+                    offer: "Offer"
+                    block: "Block"
+                    event_time: "Event Time"
+                    time_not_specified: "Not specified"
+                    count: "Number of Participants"
+                event_participants:
+                    title: "List of Event Participants"
+                    event: "Event"
+                    category: "Category"
+                    date: "Event Date"
+                    location: "Location"
+                    online: "Online"
+                    count: "Number of Participants"
+                volunteer_applications:
+                    title: "List of Volunteer Applications"
+                    offer: "Offer"
+                    organizer: "Organizer"
+                    count: "Number of Applications"
+                accepted_volunteers:
+                    title: "List of Accepted Volunteers"
+                    offer: "Offer"
+                    organizer: "Organizer"
+                    count: "Number of Volunteers"
+                task_team_members:
+                    title: "List of Task Team Members"
+                    team: "Team"
+                    offer: "Offer"
+                    count: "Number of Members"
+                volunteer_card:
+                    title: "Volunteer Card"
+                    volunteer_name: "Name"
+                    offer: "Offer"
+                    organizer: "Organizer"
+                    positions: "Positions"
+                    teams: "Teams"
+                survey_answers:
+                    title: "Survey Results"
+                    survey: "Survey"
+                    type: "Type"
+                    personal: "Personal"
+                    anonymous: "Anonymous"
+                    default_title: "Survey"
+                    count: "Number of Responses"
+                work_cards_report:
+                    title: "Work Cards Report"
+                    offer_name: "Offer"
+                    period: "Period"
+                    cards_count: "Number of Cards"
+                    total_hours: "Total Hours"
+                volunteer_data_export:
+                    title: "Volunteer Personal Data Export"
+                    volunteer_name: "Name"
+                    email: "Email"
+                    scope: "Data Scope"
+                    scope_text: "Data shared with organizers"
+            shared:
+                known_languages:
+                    language_row_added: "A new row has been added: the “Language” and “Proficiency level” fields."
+                    language_row_removed: "A row has been removed: the “Language” and “Proficiency level” fields."
+        volunteering_plat:
+            districts:
+                warsaw:
+                    all: Wszystkie dzielnice
+                    mokotov: Mokotów
+                    praga_south: Praga-Południe
+                    ursynow: Ursynów
+                    wola: Wola
+                    bielany: Bielany
+                    targowek: Targówek
+                    downtown: Śródmieście
+                    bemowo: Bemowo
+                    bialoleka: Białołęka
+                    ochota: Ochota
+                    wawer: Wawer
+                    praga_north: Praga-Północ
+                    ursus: Ursus
+                    zoliborz: Żoliborz
+                    wlochy: Włochy
+                    wilanow: Wilanów
+                    rembertow: Rembertów
+                    wesola: Wesoła
+            filters:
+                close: Close
+                districts: Districts
+                filters: Filters
+                show_more: Show more
+                show_less: Show less
+            results:
+                total_results: Total results
+            admin:
+                forms:
+                    registration_form_creator:
+                        add_question: Add question
+                        questions_limit_message: The limit of questions that can be added to a single registration form has been reached.
+                        select_question_type: Select field type
+                        title: Customize your signup form
+            more: More
+    districts: Districts
+    errors:
+        not_found:
+            title: The page you are looking for could not be found.
+            subtitle: Check the address for errors or go to the home page.
+            label: Warsaw City Hall
+            button: Return to home page
+        offer_not_found:
+            title: The volunteer opportunity you are looking for is no longer available.
+            subtitle: That's okay - you're just one click away from other opportunities you can apply for.
+            label: Warsaw City Hall
+            button: Go to home page
+        internal_server_error:
+            title: We're sorry, there's a technical problem with the website.
+            subtitle: Please come back later. We're currently undergoing maintenance.
+            english_note: Przepraszamy, wystąpił problem techniczny z serwisem. Wróć do nas za jakiś czas.
+            label: Warsaw City Hall
+        attributes:
+            district:
+                not_selected: District has not been selected
+            email:
+                invalid_email: "The entered email address is invalid. Please enter the address in the \"name@domain.com\" format."
+            postal_code:
+                invalid_postal_code: "The entered postal code is invalid. Please enter the code in the \"12-345\" format."
+            regon:
+                invalid_length: The REGON number must consist of 9 or 14 digits
+            tos_agreement:
+                accepted: Agreement must be accepted
+        messages:
+            model_invalid: "Validation failed: %{errors}"
+            inclusion: Is not included in the list
+            exclusion: Is reserved
+            invalid: Is invalid
+            confirmation: Doesn't match %{attribute}
+            accepted: Must be accepted
+            empty: Can't be empty
+            blank: Can't be blank
+            present: Must be blank
+            too_long:
+                one: Is too long (maximum is 1 character)
+                other: Is too long (maximum is %{count} characters)
+            password_too_long: Is too long
+            too_short:
+                one: Is too short (minimum is 1 character)
+                other: Is too short (minimum is %{count} characters)
+            wrong_length:
+                one: Is the wrong length (should be 1 character)
+                other: Is the wrong length (should be %{count} characters)
+            not_a_number: Is not a number
+            not_an_integer: Must be an integer
+            greater_than: Must be greater than %{count}
+            greater_than_or_equal_to: Must be greater than or equal to %{count}
+            equal_to: Must be equal to %{count}
+            less_than: Must be less than %{count}
+            less_than_or_equal_to: Must be less than or equal to %{count}
+            other_than: Must be other than %{count}
+            in: Must be in %{count}
+            odd: Must be odd
+            even: Must be even
+        required: Field is required
+    go_home: Go to homepage
+    roles:
+        admin: Administrator
+        organizer: Organizer
+        partner: Partner
+        volunteer: Volunteer
+    file_help:
+        document:
+            message_1: Max 3 documents
+            message_2: "Maximum size of a single file: 5MB"
+    volunteering_plat:
+        notices:
+            crud:
+                destroy:
+                    cannot: Could not delete
+                    success: Successfully deleted
+                form_invalid: Invalid form
+                save:
+                    success: Successfully saved
+    actions: Actions
+    attachments: Attachments
+    author: Author
+    viewers: Viewers
+    publication_status: Publication status
+    category: Category
+    general_category: General category
+    categories: Categories
+    contents: Contents
+    city_hall_logo_alternative_text: Logotype - Capital City of Warsaw
+    clear: Clear
+    clipboard:
+        copy:
+            failed: Error occurred!
+            successful: Copied!
+    close: Close
+    copy: Copy
+    copy_link: Copy link
+    created_at: Created at
+    edit: Edit
+    filters: Filters
+    from: From
+    hour: Hour
+    hours: Hours
+    date:
+        weekdays:
+            monday: Monday
+            tuesday: Tuesday
+            wednesday: Wednesday
+            thursday: Thursday
+            friday: Friday
+            saturday: Saturday
+            sunday: Sunday
+    id: ID
+    knowledge_base_title_organizers: For Organizer - Knowledge Base
+    knowledge_base_title_volunteers: For Volunteer - Knowledge Base
+    knowledge_base_desc:
+        faq_o: Answers to questions regarding the portal and cooperation with volunteers
+        organization: Best practices, guidelines, and standards for working with volunteers
+        legal: Regulations concerning volunteering and document templates
+        workers: Best practices and guidelines for employee volunteering
+        school: Ideas for engaging students and developing youth competencies
+        inspirations: Volunteer stories, interesting initiatives, and inspiration for action
+        rights_and_obligations: Rights and responsibilities of volunteers
+        psychological_support: Materials containing guidance on how to take care of your well-being in volunteering
+        tutorial: Guides and tips on volunteer activities
+        promotion_o: Materials related to the promotion of volunteering and volunteer projects
+        promotion_v: Examples of activities promoting volunteering
+        faq_v: Answers to questions regarding volunteering and the portal
+    knowledge_base_pick_article: Select an article from the list to view its content.
+    knowledge_base_no_faq: No frequently asked questions.
+    languages:
+        english: English
+        french: French
+        german: German
+        polish: Polish
+        spanish: Spanish
+        russian: Russian
+        ukrainian: Ukrainian
+    language_levels:
+        a1: "beginner"
+        a2: "elementary"
+        b1: "intermediate"
+        b2: "upper intermediate"
+        c1: "advanced"
+        c2: "proficient"
+        native: "Native language"
+    link: Link
+    locality: Locality
+    minute: Minute
+    minutes: Minutes
+    move_down: Move down
+    move_up: Move up
+    show: Show
+    name: Name
+    online: Online
+    open_in_new_tab: Open in new tab
+    optionally: Optionally
+    placeholders:
+        apartment_number: Enter apartment number
+        building_number: Enter building number
+        city: Enter city name
+        postal_code: Enter postal code
+        street_name: Enter street name
+        email: Enter your email address
+        phone_number: Enter phone number
+        url: Enter the full website address (e.g. https://domain.com)
+    preview: Preview
+    published_at: Published at
+    remove: Remove
+    search: Search
+    see_more: See more
+    select_district: Select district
+    select_districts: Select districts
+    select_categories: Select categories
+    select_language: Select language
+    select_language_proficiency_level: Select proficiency level
+    share: Share
+    show_on_map: Show on map
+    show_results: Show results
+    sort: Sort
+    title: Title
+    wc_datepicker:
+        labels:
+            clear_button: Clear
+            month_select: Select month
+            next_month_button: Next month
+            next_year_button: Next year
+            open_calendar: Open calendar
+            open_time_picker: Open time picker
+            picker: Picker
+            previous_month_button: Previous month
+            previous_year_button: Previous year
+            today_button: Today
+            year_select: Select year
+    until: Until
+    update: Update
+    url: URL address
+

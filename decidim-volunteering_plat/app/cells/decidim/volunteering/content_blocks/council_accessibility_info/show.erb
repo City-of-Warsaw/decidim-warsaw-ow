@@ -1,0 +1,15 @@
+<section class="council-accessibility">
+  <div class="container mb-6 lg:mb-10">
+    <h2 class="mb-4 lg:mb-8"><%= t("title", scope:) %></h2>
+    <ul class="council-accessibility__tiles">
+      <% links.each do |link| %>
+        <li class="council-accessibility__tile">
+          <%= link_to link[:href], target: link[:external] ? "_blank" : nil, class: "ow-link council-accessibility__tile-link" do %>
+            <h3 class="h5"><%= link[:title] %></h3>
+            <%= ow_icon link[:icon], class: "fill-white size-16 mt-8" %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</section>

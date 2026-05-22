@@ -1,0 +1,15 @@
+<%= decidim_modal id: "offers-subscription-dialog", class: "modal offers-subscription-dialog max-w-[914px]" do %>
+  <div>
+    <div>
+      <div class="max-w-xl">
+        <h3 id="dialog-title-offers-subscription" class="h3 bolded-text-color mb-6 text-black">
+          <%= t("title", scope: "decidim.volunteering.offers.offers_subscription") %>
+        </h3>
+        <p class="text-sm text-neutral-600 mb-10"><%= t("message", scope: "decidim.volunteering.offers.offers_subscription") %></p>
+      </div>
+      <div id="offers-subscription-form-container">
+        <%= render partial: "decidim/volunteering/offers/offers/shared/subscription_form", locals: { offers_subscription_form: @offers_subscription_form } %>
+      </div>
+    </div>
+  </div>
+<% end %>

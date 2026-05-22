@@ -1,0 +1,30 @@
+<% hidden = local_assigns[:hidden] %>
+
+<div id="share-options-container" class="share-options-container gap-2 <%= 'hidden' if hidden %>">
+  <%= label_tag nil, nil, class: "form-label-primary" do %>
+    <%= t("files.share_options_label", scope: "decidim.volunteering.admin") %><%= required_indicator %>
+  <% end %>
+
+  <%= f.collection_radio_buttons :share, share_options, :last, :first do |builder| %>
+    <div>
+      <%= builder.label class: "form__wrapper-radio-label flex flex-col items-start text-neutral-600" do %>
+        <div class="radio-wrapper flex justify-start text-md gap-2">
+          <%= builder.radio_button(checked: builder.value.to_s == @form.share.to_s) %>
+          <%= builder.text %>
+        </div>
+        <% if builder.value == Decidim::Volunteering::Offers::Enums::OfferRepositoryShareOption::TASK_TEAM %>
+          <div id="task-teams-select" class="hidden text-sm text-neutral-400 mt-3 ml-4 w-[400px]">
+            <%= f.label :task_team_ids, t("files.task_team_placeholder", scope: "decidim.volunteering.admin") %>
+            <%= f.select :task_team_ids, task_teams_options, { label: false }, { multiple: true, placeholder: t("files.task_team_placeholder", scope: "decidim.volunteering.admin"), data: { multiple_select: true } }  %>
+          </div>
+        <% end %>
+        <% if builder.value == Decidim::Volunteering::Offers::Enums::OfferRepositoryShareOption::POSITION %>
+          <div id="positions-select" class="hidden text-sm text-neutral-400 mt-3 ml-4 w-[400px]">
+            <%= f.label :position_ids, t("files.position_placeholder", scope: "decidim.volunteering.admin") %>
+            <%= f.select :position_ids, positions_options, { label: false }, { multiple: true, placeholder: t("files.position_placeholder", scope: "decidim.volunteering.admin"), data: { multiple_select: true } }  %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

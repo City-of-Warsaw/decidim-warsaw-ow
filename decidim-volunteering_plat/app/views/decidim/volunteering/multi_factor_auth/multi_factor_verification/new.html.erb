@@ -1,0 +1,94 @@
+<% add_decidim_page_title(t("decidim.volunteering.multi_factor_verification.page_title")) %>
+
+<%= render layout: "layouts/decidim/shared/layout_center", locals: { columns: 10 } do %>
+<div class="user-registration ow-card mt-10 layout-1col cols-6">
+  <div class="flex justify-center">
+    <h1 class="user-registration__title my-8"><%= t("decidim.volunteering.multi_factor_verification.title") %></h1>
+  </div>
+
+  <div class="px-6 pb-8">
+    <% if @mfa_locked %>
+      <div class="grid grid-cols-1 justify-items-center mb-6 px-6 py-4 text-center">
+        <%= icon "lock-line", class: "w-20 h-20 fill-error-800 color-error-800" %>
+        <h1 class="h3 my-4"><%= t("decidim.volunteering.multi_factor_verification.locked_title") %></h1>
+        <p class="text-neutral-600">
+          <%= t("decidim.volunteering.multi_factor_verification.locked_message", minutes: (@lockout_time_remaining / 60.0).ceil) %>
+        </p>
+      </div>
+    <% else %>
+      <div class="mb-6">
+        <p class="text-sm text-gray-700 mb-4 text-center">
+          <%= raw t("decidim.volunteering.multi_factor_verification.instructions", email: content_tag(:strong, @user&.email)) %>
+        </p>
+      </div>
+
+      <%= form_with url: decidim_volunteering_multi_factor_auth.multi_factor_verification_path, method: :post, html: { class: "ow-form space-y-6" } do |f| %>
+        <div>
+          <label for="mfa_code" class="block font-medium text-gray-700 mb-2">
+            <%= t("decidim.volunteering.multi_factor_verification.enter_code") %><%= required_indicator %>
+          </label>
+          <input
+            type="text"
+            name="mfa_code"
+            id="mfa_code"
+            maxlength="6"
+            pattern="[0-9]{6}"
+            class="ow-input w-full text-2xl text-center tracking-widest"
+            placeholder="• • • • • •"
+            autocomplete="one-time-code"
+            inputmode="numeric"
+            autofocus
+            required
+            aria-describedby="verification-code-format-hint"
+          />
+          <div id="verification-code-format-hint">
+            <p class="text-xs text-gray-500 mt-2 text-center">
+              <%= t("decidim.volunteering.multi_factor_verification.code_format_hint") %>
+            </p>
+
+            <% if @time_remaining && @time_remaining > 0 %>
+              <p class="text-xs text-gray-500 mt-1 text-center">
+                <%= t("decidim.volunteering.multi_factor_verification.code_expires", time: distance_of_time_in_words(@time_remaining)) %>
+              </p>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="form__wrapper buttons">
+          <button type="submit" class="ow-button ow-button-primary w-full" data-disable-with="<%= t("decidim.volunteering.multi_factor_verification.verifying") %>">
+            <%= t("decidim.volunteering.multi_factor_verification.verify_button") %>
+          </button>
+        </div>
+      <% end %>
+
+      <div class="mt-6 text-center">
+        <%= form_with url: decidim_volunteering_multi_factor_auth.resend_multi_factor_verification_path, method: :post, html: { class: "inline" } do |f| %>
+          <%= f.submit t("decidim.volunteering.multi_factor_verification.resend_code"),
+                      class: "text-sm ow-link",
+                      data: { disable_with: t("decidim.volunteering.multi_factor_verification.sending") } %>
+        <% end %>
+      </div>
+
+      <div class="mt-6 text-center">
+        <p class="text-sm text-neutral-600">
+          <%= t("decidim.volunteering.multi_factor_verification.lost_access_html") %>
+        </p>
+        <%= link_to t("decidim.volunteering.multi_factor_verification.cancel_login"), decidim_volunteering_multi_factor_auth.cancel_multi_factor_verification_path,
+                    class: "text-sm ow-link" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+<% end %>
+
+<script>
+  // Auto-format OTP input - only allow digits
+  document.addEventListener('DOMContentLoaded', function() {
+    const otpInput = document.getElementById('mfa_code');
+    if (otpInput) {
+      otpInput.addEventListener('input', function(e) {
+        this.value = this.value.replace(/[^0-9]/g, '');
+      });
+    }
+  });
+</script>

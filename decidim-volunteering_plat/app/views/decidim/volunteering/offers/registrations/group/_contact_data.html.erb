@@ -1,0 +1,9 @@
+<fieldset class="mt-6">
+  <legend class="h5 text-primary-800 font-medium mb-6"><%= t("contact_person_data", scope:) %></legend>
+  <div class="grid md:grid-cols-2 gap-x-4 lg:gap-x-8 gap-y-6">
+    <%= form.text_field :contact_first_name, label: t("first_name", scope: "activemodel.attributes.user"), class: "ow-input-text" %>
+    <%= form.text_field :contact_last_name, label: t("last_name", scope: "activemodel.attributes.user"), class: "ow-input-text" %>
+    <%= form.text_field :contact_phone_no, label: t("phone_number", scope: "activemodel.attributes.user"), class: "ow-input-text" %>
+    <%= form.text_field :contact_email, label: t("email", scope: "activemodel.attributes.user"), class: "ow-input-text" %>
+  </div>
+</fieldset>

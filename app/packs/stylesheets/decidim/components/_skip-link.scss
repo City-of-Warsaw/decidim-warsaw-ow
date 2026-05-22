@@ -1,0 +1,5 @@
+.layout-container {
+    &__skip {
+        @apply z-[100] left-2 top-2 rounded bg-primary-600 border-2 border-primary-800 translate-x-[calc(-100%-10px)];
+    }
+}

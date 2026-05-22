@@ -1,0 +1,15 @@
+<%= render layout: "layouts/decidim/shared/layout_center", locals: { columns: 10 } do %>
+  <div class="user-registration ow-card mt-10 layout-1col cols-10">
+    <div class="text-center py-12">
+        <h1 class="title-decorator inline-block text-left mb-12"><%= t "devise.invitations.edit.header" %></h1>
+        <p class="text-lg text-gray-2">
+            <%= t("devise.invitations.edit.subtitle").html_safe %>
+        </p>
+    </div>
+    <% if resource.roles.include?(Decidim::VolunteeringPlat.role("volunteer")) %>
+        <%= render "decidim/devise/invitations/volunteers_form", resource: resource %>
+    <% else %>
+        <%= render "decidim/devise/invitations/default_form", resource: resource %>
+    <% end %>
+  </div>
+<% end %>

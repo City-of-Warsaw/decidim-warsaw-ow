@@ -1,0 +1,37 @@
+<div id="registration-creator" class="questionnaire-form-creator form-wrapper form-creator text-neutral-600 hide">
+  <div class="form-group layout-content">
+    <h3 class="h3 text-primary-800 form-creator__title mb-8">
+      <%= t("title", scope: "decidim.volunteering_plat.admin.forms.registration_form_creator") %>
+    </h3>
+    <p>
+      <%= t("information_message", scope: "decidim.volunteering.offers.admin.offers.registration_form") %>
+    </p>
+
+    <div class="text-neutral-800 my-8">
+      <p class="font-normal h5 mb-4">
+        <%= t("fixed_fields", scope: "decidim.volunteering.offers.admin.offers.registration_form") %>
+      </p>
+      <ul id="registration-individual-questionnaire-fixed-fields" class="list-disc pl-5 grid grid-cols-1 md:grid-cols-2 grid-rows-[repeat(3,minmax(0,auto))] gap-x-6 gap-y-2 grid-flow-col content-start <%= 'hidden' if @form.group_offer? %>">
+        <li><%= t("first_name", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+        <li><%= t("last_name", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+        <li><%= t("birth_date", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+        <li><%= t("known_languages", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+        <li><%= t("phone_number", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+        <li><%= t("residential_address", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+        <li><%= t("pesel", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+      </ul>
+      <ul id="registration-group-questionnaire-fixed-fields" class="list-disc pl-5 grid grid-cols-1 md:grid-cols-2 grid-rows-[repeat(3,minmax(0,auto))] gap-x-6 gap-y-2 grid-flow-col content-start <%= 'hidden' unless @form.group_offer? %>">
+        <li><%= t("groups.institution_name", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+        <li><%= t("groups.first_name_and_last_name", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+        <li><%= t("groups.email", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+        <li><%= t("phone_number", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+        <li><%= t("groups.group_size", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+        <li><%= t("groups.group_age_range", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></li>
+      </ul>
+    </div>
+
+    <%= render partial: "decidim/shared/admin/forms/questionnaire_creator", locals: { questionnaire:, questions_limit: } %>
+  </div>
+</div>
+
+

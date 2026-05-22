@@ -1,0 +1,22 @@
+<div class="form-creator-bar <%= "invalid" if @questionnaire_form.errors.present? %>">
+  <%= ow_icon "questionnaire-checked", class: "fill-black text-[33px]" %>
+  <p><%= t("registration_form", scope: "decidim.volunteering.offers.admin.offers.registration_form") %></p>
+  <div class="flex flex-col lg:flex-row gap-4 ml-auto">
+    <% if field_disabled %>
+      <%= with_tooltip t("decidim.volunteering.offers.questionnaire_edit_disabled_tooltip") do %>
+        <button disabled id="registration-form-edit-btn" class="underline font-medium text-neutral-200" data-dialog-open="questionnaire-form-creator-modal" type="button">
+          <%= t("edit") %>
+        </button>
+      <%end%>
+    <% else %>
+      <button id="registration-form-edit-btn" class="text-primary-800 underline font-medium" data-dialog-open="questionnaire-form-creator-modal" type="button">
+        <%= t("edit") %>
+      </button>
+    <% end%>
+    <button id="registration-form-preview-btn" class="text-primary-800 underline font-medium" data-dialog-open="questionnaire-form-creator-preview-modal" type="button">
+      <%= t("preview") %>
+    </button>
+  </div>
+</div>
+
+<%= render partial: "decidim/volunteering/offers/admin/offers/registration_form" %>

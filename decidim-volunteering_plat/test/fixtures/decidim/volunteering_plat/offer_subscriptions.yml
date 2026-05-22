@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  email: MyString
+  offer_type: MyString
+  confirmation_token: MyString
+  confirmed_at: 2025-03-27 17:18:01
+
+two:
+  email: MyString
+  offer_type: MyString
+  confirmation_token: MyString
+  confirmed_at: 2025-03-27 17:18:01

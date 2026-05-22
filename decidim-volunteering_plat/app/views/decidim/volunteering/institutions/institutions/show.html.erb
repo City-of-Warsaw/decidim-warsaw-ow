@@ -1,0 +1,31 @@
+<% add_decidim_meta_tags(title: institution.display_name) %>
+<script type="application/ld+json">
+  <%= raw schema_json %>
+</script>
+<main>
+  <article class="bg-neutral-5 institution">
+    <div class="page-title text-left bg-neutral-25 py-6 lg:py-12 font-medium">
+      <div class="container">
+        <div class="flex items-center gap-x-[52px]">
+          <%= cell "decidim/volunteering/institutions/institution_logo", institution %>
+          <h1><%= institution.display_name %></h1>
+        </div>
+      </div>
+    </div>
+    <div class="container py-8">
+      <div class="grid xl:grid-cols-[655px_1fr] gap-6">
+        <div class="grid grid-cols-1 gap-2 xl:gap-6 self-start">
+          <%= render partial: "decidim/volunteering/institutions/institutions/base_info" %>
+          <%= render partial: "decidim/volunteering/institutions/institutions/faq" if faq.any? %>
+          <%= render partial: "decidim/volunteering/institutions/institutions/address" %>
+          <%= render partial: "decidim/volunteering/institutions/institutions/contact" if show_contact_section? %>
+          <%= render partial: "decidim/volunteering/institutions/institutions/additional_info" if institution.social_media.any? || institution.website.present? %>
+          <%= render partial: "decidim/volunteering/institutions/institutions/video" if institution.video.present? %>
+        </div>
+        <div class="grid grid-cols-1 gap-10 content-start">
+          <%= render partial: "decidim/volunteering/institutions/institutions/active_offers" %>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>

@@ -1,0 +1,13 @@
+<%= link_to "", class: "editor-file-item max-w-full border border-neutral-50 rounded bg-neutral-25 flex-grow cursor-pointer hover:outline-primary-400 grid-rows-[1fr_auto] break-words", data: data_for_file(file) do %>
+  <div class="aspect-[4/3] flex items-center justify-center bg-white">
+    <% if file.image? %>
+      <%= image_tag file.attached_uploader(:file).variant_url(:thumb) %>
+    <% elsif file.video? %>
+      <%= video_tag active_storage_blob_path(file.file), preload: "metadata" %>
+    <% end %>
+  </div>
+  <div class="p-4 border-t border-t-neutral-50">
+    <%= file.title.present? ? translated_attribute(file.title) : file.file.filename %>
+  </div>
+<% end %>
+

@@ -1,0 +1,16 @@
+---
+en:
+  decidim:
+    components:
+      ldapadminauth:
+        title: AD Admin Sign In
+        form:
+          login: Pass Your Login to AD Account
+          password: Passsword
+          singIn: Sign In
+          success: User successfully logged in
+          errors:
+            formValidaton: Sign In form contains validation errors
+            invalidCredentials: Invalid credentials
+            serviceUnavailable: Authentication service is temporarily unavailable. Please try again in a moment.
+          

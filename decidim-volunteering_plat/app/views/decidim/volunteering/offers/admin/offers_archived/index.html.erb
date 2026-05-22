@@ -1,0 +1,33 @@
+<% add_decidim_page_title(t("volunteering_offers", scope: "decidim.admin.titles")) %>
+
+<div class="card" id="volunteering-offers">
+  <div class="page_header">
+    <% if current_user.admin? %>
+      <h1 class="page_header__title"><%= t("offers", scope: "decidim.volunteering.admin.offers_list.actions.admin") %></h1>
+    <% else %>
+      <h1 class="page_header__title"><%= t("my_offers", scope: "decidim.volunteering.admin.offers_list.actions") %></h1>
+    <% end %>
+    <%= render partial: "decidim/volunteering/offers/admin/offers/offers_filters" %>
+  </div>
+
+  <div class="table-scroll">
+    <table class="table-ow">
+      <%= render partial: "decidim/volunteering/offers/admin/offers/offers_thead" %>
+      <tbody>
+      <% @volunteering_offers.each do |offer| %>
+        <%= render partial: "decidim/volunteering/offers/admin/offers/offers_row", locals: { offer: } %>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if @volunteering_offers.length == 0 %>
+    <p class="my-4 p-4 bg-warning-50 border border-warning-900 rounded-md text-warning-900">
+      <%= t("no_offers", scope: "decidim.volunteering.admin.offers_list") %>
+    </p>
+  <% end %>
+
+  <%= decidim_paginate @volunteering_offers %>
+
+  <%# <%= @volunteering_offers[0].inspect %>
+</div>

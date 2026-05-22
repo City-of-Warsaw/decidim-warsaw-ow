@@ -1,0 +1,71 @@
+<% add_decidim_page_title(t("offer_events.index.title", scope: "decidim.volunteering.offers.admin")) %>
+
+<div class="card offer-events" id="offer-events">
+  <div class="item_show__header gap-4 items-center">
+    <h1 class="h3 item_show__header-title">
+      <%= t("offer_events.index.title", scope: "decidim.volunteering.offers.admin") %>
+    </h1>
+  </div>
+
+  <div class="flex items-center justify-between gap-6">
+    <%= render partial: "filters" %>
+
+  </div>
+  <div class="card-section">
+
+    <% if @offer_events.any? %>
+      <div class="table-scroll">
+        <table class="table-ow">
+          <thead>
+          <tr>
+            <th class="w-[380px]"><%= sort_link(query, :title, t("offer_events.events_table.name", scope: "decidim.volunteering.offers.admin")) %></th>
+            <th class="w-[200px]"><%= sort_link(query, :status, t("offer_events.events_table.status", scope: "decidim.volunteering.offers.admin")) %></th>
+            <th class="w-[180px]"><%= sort_link(query, :created_at, t("offer_events.events_table.creation_date", scope: "decidim.volunteering.offers.admin")) %></th>
+            <th class="w-[180px]"><%= sort_link(query, :start_date, t("offer_events.events_table.event_date", scope: "decidim.volunteering.offers.admin")) %></th>
+            <th class="w-[180px]"><%= t("offer_events.events_table.registration_period", scope: "decidim.volunteering.offers.admin") %></th>
+            <th class="w-[180px]"><%= sort_link(query, :registrations_count, t("offer_events.events_table.registered_count", scope: "decidim.volunteering.offers.admin")) %></th>
+            <th class="w-[180px]"><%= t("offer_events.events_table.available_places", scope: "decidim.volunteering.offers.admin") %></th>
+            <th><%= t("offer_events.events_table.actions", scope: "decidim.volunteering.offers.admin") %></th>
+          </tr>
+          </thead>
+          <tbody>
+          <% @offer_events.each do |offer_event| %>
+            <%= render partial: "offer_events_row", locals: { offer_event: } %>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+
+      <%= decidim_paginate @offer_events if respond_to?(:paginate) %>
+    <% else %>
+      <% if @offer_events.empty? %>
+        <p class="my-4 p-4 bg-warning-50 border border-warning-800 rounded-md text-warning-800">
+          <%= t("offer_events.index.no_events", scope: "decidim.volunteering.offers.admin") %>
+        </p>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<% content_for :javascript do %>
+  <script>
+      document.addEventListener('DOMContentLoaded', function() {
+          // Auto-submit form when filters change
+          const filterForm = document.querySelector('.filters');
+          if (filterForm) {
+              const selectElements = filterForm.querySelectorAll('select, input[type="date"]');
+              selectElements.forEach(element => {
+                  element.addEventListener('change', function() {
+                      // Small delay to allow for multiple quick changes
+                      setTimeout(() => {
+                          filterForm.submit();
+                      }, 300);
+                  });
+              });
+          }
+      });
+  </script>
+<% end %>
+
+<%= append_javascript_pack_tag "decidim_volunteering_admin_offer_events" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_admin_offer_events" %>

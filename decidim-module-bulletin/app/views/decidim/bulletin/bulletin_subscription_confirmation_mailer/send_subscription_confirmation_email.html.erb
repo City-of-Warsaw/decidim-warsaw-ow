@@ -1,0 +1,15 @@
+<p class="email-greeting">
+  <%= t("decidim.bulletin.mailer.subscription_confirmation.greeting") %>
+</p>
+
+<p>
+  <%= t("decidim.bulletin.mailer.subscription_confirmation.intro") %>
+</p>
+
+<div class="email-button email-button__cta">
+  <%= link_to t("decidim.bulletin.mailer.subscription_confirmation.link_text"), @confirmation_url %>
+</div>
+
+<p>
+  <%= t("decidim.bulletin.mailer.subscription_confirmation.body") %>
+</p>

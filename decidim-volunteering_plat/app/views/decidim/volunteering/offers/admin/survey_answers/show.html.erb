@@ -1,0 +1,36 @@
+<% add_decidim_page_title(t("decidim.volunteering.offers.admin.offer_survey_answers.show.title")) %>
+
+<div class="card" id="events">
+  <div class="item_show__header gap-4 items-center md:justify-between flex-wrap">
+    <h1 class="h3 item_show__header-title">
+      <%= t("decidim.volunteering.offers.admin.offer_survey_answers.show.answer") %> #<%= current_idx + 1 %> (<%= @participant.session_token %>)
+    </h1>
+    <div class="flex gap-2">
+      <button type="button" class="ow-button ow-button-icon ow-button-primary" onclick="document.getElementById('export-answer-modal').classList.remove('hidden')">
+        <%= ow_icon "download", class: "fill-white" %>
+        <%= t("export_single", scope: "decidim.volunteering.offers.admin.offer_survey_answers.export") %>
+      </button>
+      <%= link_to t("actions.back", scope: "decidim.forms.admin.questionnaires.answers"), questionnaire_participants_url, class: "ow-button ow-button-primary back" %>
+    </div>
+  </div>
+  <div class="card-section">
+    <dl class="py-4 [&_ul]:list-disc [&_ul]:pl-4">
+      <% @participant.answers.each do |answer| %>
+        <div class="mb-6 last:mb-0">
+          <dt class="font-semibold"><%= answer.question %></dt>
+          <dd><%= answer.body %></dd>
+        </div>
+      <% end %>
+    </dl>
+    <div class="flex flex-wrap justify-center gap-4 mt-8">
+      <%= link_to t("actions.next", scope: "decidim.volunteering.offers.admin.offer_survey_answers"), next_url, rel: "next", class: "ow-button ow-button-primary next" unless last? %>
+      <%= link_to t("actions.previous", scope: "decidim.volunteering.offers.admin.offer_survey_answers"), prev_url, rel: "prev", class: "ow-button ow-button-primary prev" unless first? %>
+    </div>
+  </div>
+</div>
+
+<!-- Export single answer modal -->
+<%= render "decidim/volunteering/offers/admin/shared/survey_export_modal", 
+    modal_id: "export-answer-modal",
+    export_url: decidim_admin_volunteering_offers.export_single_answer_offer_survey_path(offer, survey, session_token: @participant.session_token),
+    title: t("export_single", scope: "decidim.volunteering.offers.admin.offer_survey_answers.export") %>

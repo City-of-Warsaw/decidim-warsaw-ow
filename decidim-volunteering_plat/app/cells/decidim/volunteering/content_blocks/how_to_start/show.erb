@@ -1,0 +1,38 @@
+<section class="bg-tertiary-800 relative min-h-[503px] overflow-hidden">
+  <picture class="relative h-[503px] flex w-full before:-bottom-px before:content-[''] before:absolute before:inset-0 before:bg-gradient-to-t before:from-tertiary-800 before:from-[2%] before:to-[40%] lg:absolute lg:right-0 lg:top-0 lg:before:bg-gradient-to-r lg:before:from-tertiary-800 lg:before:from-[45%] lg:before:to-[80%] xl:before:from-[35%] xl:before:to-[60%] lg:max-w-[1220px]">
+    <source srcset="<%= image_pack_path("media/images/how_to_start_768w.webp") %>" type="image/webp" media="(max-width: 768px)">
+    <source srcset="<%= image_pack_path("media/images/how_to_start_1200w.webp") %>" type="image/webp" media="(max-width: 1023px)">
+    <source srcset="<%= image_pack_path("media/images/how_to_start_1920w.webp") %>" type="image/webp" media="(max-width: 1920px)">
+    <source srcset="<%= image_pack_path("media/images/how_to_start_2560w.webp") %>" type="image/webp">
+    <img
+      src="<%= image_pack_path("media/images/how_to_start_1920w.jpg") %>"
+      alt=""
+      class="w-full h-full object-cover object-[center_top] lg:object-[180px_-35px]"
+      loading="lazy"
+      srcset="
+        <%= image_pack_path("media/images/how_to_start_768w.jpg") %> 768w,
+        <%= image_pack_path("media/images/how_to_start_1200w.jpg") %> 1200w,
+        <%= image_pack_path("media/images/how_to_start_1920w.jpg") %> 1920w,
+        <%= image_pack_path("media/images/how_to_start_2560w.jpg") %> 2560w
+      "
+      sizes="(max-width: 768px) 768px,
+              (max-width: 1023px) 1200px,
+              (max-width: 1920px) 1920px,
+              2560px"
+      />
+  </picture>
+  <div class="home__section pt-2 pb-14 lg:py-[96px] relative">
+    <div class="lg:max-w-[562px] lg:ml-[95px]">
+      <div class="max-w-[562px] grid grid-cols-1 gap-6 mb-8 text-lg leading-snug">
+        <h2 id="how-to-start-title" class="text-2xl font-medium text-neutral-800">
+          <%= t("title", scope:) %>
+        </h2>
+        <p><%= t("text_row_1", scope:) %></p>
+        <p><%= t("text_row_2", scope:) %></p>
+      </div>
+      <div class="flex flex-col text-center gap-x-6 gap-y-3 lg:flex-row lg:items-center">
+        <%= link_to t("action_button", scope:), url, class: "ow-button ow-button-primary", aria: { describedby: "how-to-start-title" } %>
+      </div>
+    </div>
+  </div>
+</section>

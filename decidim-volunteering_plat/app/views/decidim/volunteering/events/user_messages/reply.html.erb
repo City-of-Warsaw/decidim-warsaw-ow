@@ -1,0 +1,65 @@
+<% add_decidim_page_title(t("reply.title", scope: "decidim.volunteering.events.user_messages")) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: t("reply.title", scope: "decidim.volunteering.events.user_messages") } %>
+  <div class="container py-12">
+    <div class="grid grid-cols gap-y-6 lg:grid-cols-[auto_1fr] lg:gap-10 items-start">
+      <div class="lg:w-[267px]">
+        <%= link_to message_user_events_path(@original_message, tab: @current_tab), class: "ow-link ow-button-icon" do %>
+          <%= ow_icon "arrow-left", class: "w-3 h-3" %>
+          <%= t("reply.back_to_message", scope: "decidim.volunteering.events.user_messages") %>
+        <% end %>
+      </div>
+      <div class="grid grid-cols-1 gap-y-6">
+        <section id="message-reply" class="flex flex-col lg:border lg:border-neutral-50 rounded-md lg:py-6 lg:px-8 gap-8">
+
+          <!-- Reply form -->
+          <%= decidim_form_for(@form, url: send_message_reply_user_events_path(@original_message, tab: @current_tab),
+                               method: :post, local: true,
+                               html: { class: "ow-form form-defaults" }) do |form| %>
+            <div class="original-message">
+              <h2 class="h5 mb-8"><%= t("reply.title", scope: "decidim.volunteering.events.user_messages") %></h2>
+              <dl class="key-value-list">
+                <div class="key-value-list__row">
+                  <dt class="key-value-list__label">
+                    <%= t("show.sender", scope: "decidim.volunteering.events.user_messages") %>
+                  </dt>
+                  <dd class="key-value-list__value"><%= message_sender_name %></dd>
+                </div>
+                <div class="key-value-list__row">
+                  <dt class="key-value-list__label">
+                    <%= t("user_messages.reply.context", scope: "decidim.volunteering.offers") %>
+                  </dt>
+                  <dd class="key-value-list__value"><%= decidim_sanitize message_scope_with_context(@original_message) %></dd>
+                </div>
+                <div class="key-value-list__row">
+                  <dt class="key-value-list__label">
+                    <%= t("user_messages.reply.title", scope: "decidim.volunteering.offers") %>
+                  </dt>
+                  <dd class="key-value-list__value"><%= @original_message.title %></dd>
+                </div>
+                <div class="key-value-list__row">
+                  <dt class="key-value-list__label">
+                    <%= t("user_messages.reply.content", scope: "decidim.volunteering.events") %>
+                  </dt>
+                  <dd class="key-value-list__value">
+                    <%= form.text_area :content,
+                                    placeholder: t("user_messages.reply.content_placeholder", scope: "decidim.volunteering.events"),
+                                    label: false,
+                                    rows: 8 %>
+                    <%= form.hidden_field :send_email_notification, value: true %>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="flex justify-end mt-8">
+              <%= form.submit t("reply.send", scope: "decidim.volunteering.events.user_messages"),
+                           class: "ow-button ow-button-primary" %>
+            </div>
+          <% end %>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>

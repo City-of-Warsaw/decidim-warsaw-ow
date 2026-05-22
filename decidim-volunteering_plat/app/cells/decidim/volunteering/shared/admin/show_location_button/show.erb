@@ -1,0 +1,8 @@
+<div class="flex items-center mt-4">
+  <button id="show-location-preview-btn" type="button" class="ow-button ow-button-primary flex-grow mr-4">
+    <%= t("location_preview.show_on_map", scope: "decidim.admin.shared") %>
+  </button>
+  <%= with_tooltip tooltip_message do %>
+    <%= ow_icon "question-mark", class: "w-5 h-5" %>
+  <% end %>
+</div>

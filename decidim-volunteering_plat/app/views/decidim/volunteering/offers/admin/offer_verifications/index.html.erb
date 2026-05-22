@@ -1,0 +1,12 @@
+<% add_decidim_page_title(t("volunteering_offers_verifications", scope: "decidim.admin.titles")) %>
+<% append_javascript_pack_tag "decidim_volunteering_admin_offer_verifications_list" %>
+
+<div class="card" id="volunteering-offers">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t("titles.volunteering_offers_verifications", scope: "decidim.admin") %>
+    </h1>
+  </div>
+  <%= render partial: "decidim/volunteering/offers/admin/offer_verifications/partials/offers_list", locals: { offers: } %>
+</div>
+<%= render partial: "decidim/volunteering/offers/admin/offer_verifications/partials/institution_data_modal" %>

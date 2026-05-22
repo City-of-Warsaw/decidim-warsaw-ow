@@ -1,0 +1,14 @@
+<% form.fields_for :settings, form.object.settings do |settings_fields| %>
+  <div class="row column">
+    <%= settings_fields.text_field :accessibility_building_url %>
+    <%= settings_fields.check_box :accessibility_building_url_external %>
+  </div>
+  <div class="row column">
+    <%= settings_fields.text_field :accessibility_pjm_url %>
+    <%= settings_fields.check_box :accessibility_pjm_url_external %>
+  </div>
+  <div class="row column">
+    <%= settings_fields.text_field :accessibility_missing_url %>
+    <%= settings_fields.check_box :accessibility_missing_url_external %>
+  </div>
+<% end %>

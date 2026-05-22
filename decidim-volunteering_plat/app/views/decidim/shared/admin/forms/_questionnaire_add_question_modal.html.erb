@@ -1,0 +1,17 @@
+<%= decidim_modal id: "questionnaire-add-question-modal", class: "modal questionnaire-add-question-modal" do %>
+  <div class="form-defaults">
+    <h3 id="dialog-title-questionnaire-add-question" class="h5 text-primary-800 mb-6">
+      <%= t("select_question_type", scope: "decidim.volunteering_plat.admin.forms.registration_form_creator") %>
+    </h3>
+    <div class="add-question-btn-group grid gap-4">
+      <% Decidim::Forms::Extended::Admin::FormHelper::QUESTION_TYPE.each do |key, value| %>
+        <button class="flex items-center font-medium justify-start add-question border border-neutral-100 rounded overflow-hidden" type="button" data-field-type="<%= key %>">
+            <span class="add-question-icon questionnaire-question-type-icon inline-flex items-center justify-center align-center text-primary-800 w-12 h-12 p-2" data-field-type="<%= key %>">
+              <%= ow_icon(value[:icon_name]) %>
+            </span>
+          <span class="add-question-label mx-3 my-1"><%= t("field_type.#{key}", scope: "decidim.admin.forms") %></span>
+        </button>
+      <% end %>
+    </div>
+  </div>
+<% end %>

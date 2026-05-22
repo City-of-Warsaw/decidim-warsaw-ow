@@ -1,0 +1,42 @@
+[data-dialog] {
+    .share-modal {
+        @apply p-8;
+
+        &__title {
+            @apply h5;
+        }
+
+        &__copy-button {
+            @apply text-sm font-normal;
+
+            svg {
+                @apply text-xl mr-1;
+            }
+        }
+
+        &__input {
+            @apply flex gap-6 relative mt-0 xs:flex-1 xs:min-w-[300px];
+
+            #urlShareLink {
+                @apply p-2 pt-8 border border-neutral-800 text-neutral-800 font-normal text-sm rounded bg-neutral-25;
+            }
+        }
+
+        &__input-label {
+            @apply absolute top-2 left-2 text-neutral-400;
+        }
+
+        &__list {
+            @apply mt-8 grid grid-cols-[repeat(auto-fit,minmax(120px,max-content))] text-nowrap gap-x-2 gap-y-4;
+
+            > * {
+                @apply flex-col border-none shadow-none font-normal !px-3 hover:!text-neutral-400 text-sm;
+
+                img,
+                svg {
+                    @apply flex-none w-10 h-10 fill-current;
+                }
+            }
+        }
+    }
+}

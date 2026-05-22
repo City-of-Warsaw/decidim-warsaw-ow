@@ -1,0 +1,30 @@
+<% add_decidim_page_title(t("news_deleted", scope: "decidim.admin.titles")) %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title min-h-8">
+    <%= t "news.manage_trash.title", scope: "decidim.admin" %>
+  </h1>
+  <div class="flex gap-4 flex-wrap flex-shrink-0">
+    <%= render partial: "decidim/volunteering/news/admin/news/bulk_actions/delete",
+               locals: {
+                 news: trashable_deleted_collection,
+                 delete_path: decidim_admin_volunteering_news.bulk_delete_path,
+                 delete_method: :delete
+               } %>
+    <%= render partial: "decidim/volunteering/news/admin/news/bulk_actions/restore", locals: { news: trashable_deleted_collection } %>
+  </div>
+</div>
+<%= render partial: "decidim/volunteering/news/admin/news/filters" %>
+<div class="table-scroll">
+  <table class="table-ow news-list">
+    <%= render partial: "news_thead" %>
+    <tbody>
+    <%= render partial: "decidim/volunteering/news/admin/news/news_row",
+               collection: trashable_deleted_collection,
+               as: :news,
+               locals: { view: :deleted } %>
+    </tbody>
+  </table>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_news_trash_admin" %>

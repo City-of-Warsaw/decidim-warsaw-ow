@@ -1,0 +1,7 @@
+<% if items.any? %>
+  <ul class="nav__list" data-level="<%= level %>">
+    <% items.each do |menu_item| %>
+      <%= render partial: "layouts/decidim/footer/navigation_item", locals: { menu_item: } %>
+    <% end %>
+  </ul>
+<% end %>

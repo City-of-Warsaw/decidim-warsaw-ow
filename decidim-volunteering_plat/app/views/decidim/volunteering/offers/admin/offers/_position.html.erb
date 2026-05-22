@@ -1,0 +1,45 @@
+<div class="offer-position" id="<%= id %>-field">
+  <% disabled = local_assigns.fetch(:disabled, false) %>
+  <div class="card-divider !p-0">
+    <h2 class="card-title mb-4">
+      <span class="text-neutral-600 my-4"><%= t(".title") %><span class="counter"></span></span>
+      <% unless disabled %>
+        <button class="ow-button ow-button-link remove-position button--title ml-auto !px-0 !text-alert">
+          <%= t(".remove") %>
+        </button>
+      <% end %>
+    </h2>
+  </div>
+
+  <div class="card-section row">
+    <div>
+      <%=
+        form.translated(
+          :text_field,
+          :title,
+          tabs_id: id,
+          label: t(".title_field"),
+          maxlength: 70,
+          readonly: disabled,
+          required: true
+        )
+      %>
+    </div>
+
+    <div>
+      <%=
+        form.translated(
+          :text_area,
+          :description,
+          tabs_id: id,
+          label: t(".description"),
+          maxlength: 300,
+          readonly: disabled,
+          required: true
+        )
+      %>
+    </div>
+  </div>
+
+  <%= form.hidden_field :deleted, value: false %>
+</div>

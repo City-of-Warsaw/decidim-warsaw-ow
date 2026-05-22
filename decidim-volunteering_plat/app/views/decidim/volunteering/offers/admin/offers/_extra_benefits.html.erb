@@ -1,0 +1,22 @@
+<div id="panel-extra-benefits" class="card-section" data-invalid-group="<%= form.object.errors.include?(:extra_benefits) %>">
+  <div class="offer-extra-benefits w-full restricted-controls-width">
+    <script type="text/template" class="decidim-template">
+      <%= fields_for "offer[extra_benefits][#{blank_extra_benefit.to_param}]", blank_extra_benefit do |extra_benefit_form| %>
+        <%= render "extra_benefit", form: extra_benefit_form, id: tabs_id_for_extra_benefit(blank_extra_benefit) %>
+      <% end %>
+    </script>
+
+    <div class="offer-extra-benefits-list" data-required="true">
+      <% form.object.extra_benefits.each do |extra_benefit| %>
+        <%= fields_for "offer[extra_benefits][]", extra_benefit do |extra_benefit_form| %>
+          <%= render "extra_benefit", form: extra_benefit_form, id: tabs_id_for_extra_benefit(extra_benefit) %>
+        <% end %>
+      <% end %>
+    </div>
+    <button class="ow-button ow-button-link add-extra-benefit !flex !px-0 items-center gap-2" type="button" data-focus-on-invalid-form>
+      <div class="inline-block bg-neutral-50 p-1 rounded-full">
+        <%= ow_icon "plus", class: "w-3.5 h-3.5" %>
+      </div>
+      <%= t(".add_extra_benefit") %></button>
+  </div>
+</div>

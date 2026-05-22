@@ -1,0 +1,27 @@
+<div class="form__wrapper">
+  <div class="card pt-4">
+    <%= render partial: "decidim/volunteering/events/admin/events/partials/basic_information", locals: { form: } %>
+  </div>
+  <div class="card pt-4">
+    <%= render partial: "decidim/volunteering/events/admin/events/partials/recipients", locals: { form: } %>
+    <%= render partial: "decidim/volunteering/events/admin/events/partials/registration_method", locals: { form: } %>
+  </div>
+  <div id="panel-categories" class="card pt-4">
+    <%= render partial: "decidim/volunteering/events/admin/events/partials/categories", locals: { form: } %>
+  </div>
+  <div class="card pt-4">
+    <%= render partial: "decidim/volunteering/events/admin/events/partials/event_location", locals: { form: } %>
+  </div>
+  <div class="card pt-4">
+    <%= render partial: "decidim/volunteering/events/admin/events/partials/event_dates", locals: { form: } %>
+  </div>
+  <div class="card pt-4">
+    <%= render partial: "decidim/volunteering/events/admin/events/partials/event_extra_sponsorships", locals: { form: } %>
+  </div>
+  <%= render partial: "decidim/volunteering/events/admin/events/partials/attachment_and_gallery", locals: { form: } %>
+
+  <%= render partial: "decidim/volunteering/events/admin/events/creator_form_preview" %>
+  <%= render partial: "decidim/volunteering/events/admin/events/registration_creator_bar" %>
+  <%= form.hidden_field :event_status %>
+</div>
+<%= append_javascript_pack_tag "decidim_volunteering_events_admin" %>

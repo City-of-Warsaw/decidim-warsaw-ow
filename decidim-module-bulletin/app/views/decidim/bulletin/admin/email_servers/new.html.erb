@@ -1,0 +1,31 @@
+<% add_decidim_page_title(t("add_email_serwer", scope: "decidim.admin.bulletin.email_servers.index")) %>
+
+<% content_for :breadcrumb_context_menu do %>
+  <div class="process-title-content-breadcrumb-container-right">
+    <%= link_to bulletin_email_servers_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "arrow-left-line", class: "w-4 h-4" %>
+      <span><%= t("back", scope: "decidim.admin.bulletin") %></span>
+    <% end %>
+  </div>
+<% end %>
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("add_email_serwer",   scope: "decidim.admin.bulletin.email_servers.index") %>
+  </h1>
+</div>
+<div class="item__edit item__edit-1col">
+  <div class="item__edit-form">
+    <%= decidim_form_for(
+        @form, 
+        url: bulletin_email_servers_path,
+        html: { id: "email-server-form", class: "form-defaults form email_server" }) do |f| %>
+            <%= render partial: "decidim/bulletin/admin/email_servers/email_server_form", locals: { f: } %>
+           
+            <div class="item__edit-sticky">
+                <div class="item__edit-sticky-container">
+                <%= f.submit t("submit", scope: "decidim.admin.bulletin.email_servers.create"), class: "button button__sm button__secondary" %>
+                </div>
+            </div>
+    <% end %>    
+  </div>
+</div>

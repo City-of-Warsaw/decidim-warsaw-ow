@@ -1,0 +1,36 @@
+<% add_decidim_page_title(t("repository.add_multiple_files", scope: "decidim.admin.titles")) %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("repository.multiple_files.new.title", scope: "decidim.admin") %>
+  </h1>
+</div>
+<div class="item__edit item__edit-1col p-8 bg-white">
+  <div class="item__edit-form">
+    <%= decidim_form_for(@form, url: new_multiple_files_submit_path, html: { class: "form" }) do |form| %>
+      <div class="flex flex-col gap-4 text-center">
+        <p class="text-xl"><%= t("decidim.admin.repository.multiple_files.form.attach_files_disclaimer") %></p>
+        <%= form.attachment :files,
+                            multiple: true,
+                            files_limit: Decidim::Repository::File::MAX_MULTIPLE_UPLOADS_FILE,
+                            label: false,
+                            button_label: t("decidim.admin.repository.multiple_files.form.attach_files"),
+                            button_edit_label: t("decidim.admin.repository.multiple_files.form.attach_files"),
+                            button_class: "button button__sm button__transparent-secondary",
+                            help_i18n_messages: [],
+                            extra_help_messages: [
+                              t("decidim.admin.repository.multiple_files.form.files_help.files_limit", files_limit: Decidim::Repository::File::MAX_MULTIPLE_UPLOADS_FILE),
+                              t("decidim.admin.repository.multiple_files.form.files_help.max_file_size", max_file_size: maximum_upload_file_size_for_organization),
+                            ]%>
+      </div>
+      <div class="form-actions item__edit-sticky">
+        <div class="item__edit-sticky-container">
+          <%= form.submit t("repository.multiple_files.new.create", scope: "decidim.admin"), class: "button button__sm button__secondary" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_repository_multiple_files_upload_admin" %>
+<%= append_stylesheet_pack_tag "decidim_repository_multiple_files_upload_admin" %>

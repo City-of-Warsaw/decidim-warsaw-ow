@@ -1,0 +1,110 @@
+<div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+  <h3 class="text-lg font-medium text-blue-900 mb-4">
+    <%= t("messages.form.recipients_section", scope: "decidim.volunteering.events.admin") %>
+  </h3>
+  
+  <!-- Show validation errors for recipients -->
+  <% if form.object.errors[:recipient_ids].any? %>
+    <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <div class="ml-3">
+          <p class="text-sm text-red-800">
+            <%= form.object.errors[:recipient_ids].join(", ") %>
+          </p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="space-y-4">
+    <label class="block text-sm font-medium text-gray-700">
+      <%= t("messages.form.choose_recipients", scope: "decidim.volunteering.events.admin") %>
+    </label>
+    
+    <div class="space-y-3 max-h-64 overflow-y-auto border border-gray-200 rounded-lg p-4 bg-white">
+      <% available_recipients.each do |recipient| %>
+        <div class="flex items-start space-x-2">
+          <% if recipient[:type] == :group %>
+            <!-- Group checkbox -->
+            <div class="flex items-center h-5">
+              <%= form.check_box :recipient_ids,
+                                 { multiple: true,
+                                   label: false,
+                                   checked: form.object.recipient_ids&.include?(recipient[:id]),
+                                   class: "focus:ring-primary-500 h-4 w-4 text-primary-600 border-gray-300 rounded group-checkbox",
+                                   data: { group_users: recipient[:user_ids].join(',') } }, 
+                                 recipient[:id], 
+                                 "" %>
+            </div>
+            <div class="min-w-0 flex-1">
+              <label for="<%= "message_recipient_ids_#{recipient[:id]}" %>" class="text-sm font-medium text-gray-900 cursor-pointer">
+                <%= recipient[:name] %>
+              </label>
+              <p class="text-xs text-gray-500">
+                <%= t("messages.form.group_description", scope: "decidim.volunteering.events.admin") %>
+              </p>
+            </div>
+          <% else %>
+            <!-- Individual checkbox -->
+            <div class="flex items-center h-5">
+              <%= form.check_box :recipient_ids,
+                                 { multiple: true,
+                                   label: false,
+                                   checked: form.object.recipient_ids&.include?(recipient[:id]),
+                                   class: "focus:ring-primary-500 h-4 w-4 text-primary-600 border-gray-300 rounded individual-checkbox" }, 
+                                 recipient[:id],
+                                 "" %>
+            </div>
+            <div class="min-w-0 flex-1">
+              <label for="<%= "message_recipient_ids_#{recipient[:id]}" %>" class="text-sm text-gray-700 cursor-pointer">
+                <%= recipient[:name] %>
+              </label>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Handle group checkbox selection
+    document.querySelectorAll('.group-checkbox').forEach(function(groupCheckbox) {
+      groupCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+          const userIds = this.dataset.groupUsers.split(',');
+          
+          // Uncheck all individual checkboxes for users in this group
+          document.querySelectorAll('.individual-checkbox').forEach(function(individualCheckbox) {
+            if (userIds.includes(individualCheckbox.value)) {
+              individualCheckbox.checked = false;
+            }
+          });
+        }
+      });
+    });
+
+    // Handle individual checkbox selection
+    document.querySelectorAll('.individual-checkbox').forEach(function(individualCheckbox) {
+      individualCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+          const userId = this.value;
+          
+          // Uncheck group checkboxes that contain this user
+          document.querySelectorAll('.group-checkbox').forEach(function(groupCheckbox) {
+            const userIds = groupCheckbox.dataset.groupUsers.split(',');
+            if (userIds.includes(userId)) {
+              groupCheckbox.checked = false;
+            }
+          });
+        }
+      });
+    });
+  });
+</script>

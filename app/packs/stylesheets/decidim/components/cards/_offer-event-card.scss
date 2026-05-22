@@ -1,0 +1,15 @@
+.resource-card-offer-event {
+    .resource-card {
+
+        &__content {
+            @apply grid-cols-1 @xl:grid-cols-[1fr_auto];
+        }
+
+        &__column {
+
+            &:last-child {
+                @apply col-auto;
+            }
+        }
+    }
+}

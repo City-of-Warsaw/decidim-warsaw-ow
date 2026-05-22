@@ -1,0 +1,12 @@
+<fieldset>
+  <legend class="font-medium mb-4"><%= t("offer_events.form.tags", scope: "decidim.volunteering.offers.admin") %></legend>
+  <div class="checkbox-group">
+    <% @offer.offer_tags.each do |tag| %>
+      <label class="ow-checkbox-wrapper">
+        <%= form.check_box "offer_tag_ids", { multiple: true, checked: Array(form.object.offer_tag_ids).include?(tag.id), label: false }, tag.id, "" %>
+        <%= ow_icon "checkbox-checked" %>
+        <%= tag.name %>
+      </label>
+    <% end %>
+  </div>
+</fieldset>

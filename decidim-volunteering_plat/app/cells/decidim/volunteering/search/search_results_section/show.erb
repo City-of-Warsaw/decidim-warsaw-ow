@@ -1,0 +1,39 @@
+<section class="search__result">
+  <h2 class="h5">
+    <%= t("decidim.searches.resource_types.#{class_name}") %>&nbsp;(<%= results_count %>)
+  </h2>
+
+  <ul class="search__result-list">
+    <% results.each do |result| %>
+      <li class="grid">
+        <% if result.is_a?(Decidim::Volunteering::Offer) %>
+          <%= cell "decidim/volunteering/offers/offer_card", result %>
+        <% elsif result.is_a?(Decidim::Volunteering::Event) %>
+          <%= cell "decidim/volunteering/events/event_card", result %>
+        <% elsif result.is_a?(Decidim::Cms::Navigations::KnowledgeItem) %>
+          <%= cell "decidim/volunteering/knowledge_base/knowledge_base_item_search_card", result, { class_name: } %>
+        <% elsif result.is_a?(Decidim::Volunteering::Institutions::Institution) %>
+          <%= cell "decidim/volunteering/institutions/institution_card", result %>
+        <% elsif result.is_a?(Decidim::Volunteering::News::News) %>
+          <%= cell "decidim/volunteering/news/news_search_card", result %>
+        <% else %>
+          <%= cell "decidim/volunteering/unknown/unknown_card", result %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+  <% if results_count > Decidim::SearchesController::HIGHLIGHTED_RESULTS_COUNT && !paginated? %>
+    <div class="text-center my-8">
+      <%= link_to(
+            t("decidim.searches.results.view_all"),
+            search_path_by_resource_type(class_name),
+            class: "ow-link"
+          ) %>
+    </div>
+  <% end %>
+
+  <% if paginated? %>
+    <%= decidim_paginate results %>
+  <% end %>
+</section>

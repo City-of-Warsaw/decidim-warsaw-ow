@@ -1,0 +1,5 @@
+<% if file.image? %>
+  <div class="mb-10">
+    <%= image_tag file.file.attachment.url, width: file.file.metadata[:width], height: file.file.metadata[:height] %>
+  </div>
+<% end %>

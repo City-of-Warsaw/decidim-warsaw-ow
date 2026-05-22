@@ -1,0 +1,32 @@
+<% add_decidim_meta_tags(
+     title: translated_attribute(@event.title),
+     description: translated_attribute(@event.description),
+     resource: @event,
+     url: event_url(@event)
+) %>
+<script type="application/ld+json">
+  <%= raw schema_json %>
+</script>
+<main>
+  <article class="py-12">
+    <div class="container">
+      <div class="offer event">
+        <div class="grid grid-cols-1 gap-2 xl:gap-6 self-start">
+          <div class="space-y-6">
+            <%= cell "decidim/volunteering/events/event_base_info", @event %>
+            <%= cell "decidim/volunteering/events/event_details", @event %>
+            <%= cell "decidim/volunteering/shared/files", @event %>
+            <%= cell "decidim/volunteering/shared/gallery", @event %>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-10 content-start">
+          <%= render partial: "decidim/volunteering/events/events/shared/recommended_events", locals: { recommended_events: @recommended_events } %>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<%= append_javascript_pack_tag "decidim_volunteering_event" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_offer" %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_event" %>

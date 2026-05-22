@@ -1,0 +1,32 @@
+.badge {
+    --badge-border-color: currentColor;
+    --badge-bg-color: theme("colors.neutral.25");
+    --badge-fg-color: theme("colors.neutral.800");
+
+    @apply px-3 py-[7px] inline-flex items-center text-sm whitespace-nowrap fill-[var(--badge-fg-color)] text-[var(--badge-fg-color)] bg-[var(--badge-bg-color)] font-bold rounded border border-[var(--badge-border-color)];
+
+    &__icon {
+        @apply size-5 mr-2 p-0.5 shrink-0;
+    }
+
+    &--error {
+        --badge-fg-color: theme("colors.error.900");
+        --badge-bg-color: theme("colors.error.50");
+    }
+
+    &--neutral {
+        --badge-fg-color: theme("colors.neutral.400");
+        --badge-bg-color: theme("colors.neutral.25");
+    }
+
+    &--success {
+        --badge-fg-color: theme("colors.success.900");
+        --badge-bg-color: theme("colors.secondary.50");
+        --badge-border-color: theme("colors.success.800");
+    }
+
+    &--warning {
+        --badge-fg-color: theme("colors.warning.900");
+        --badge-bg-color: theme("colors.warning.50");
+    }
+}

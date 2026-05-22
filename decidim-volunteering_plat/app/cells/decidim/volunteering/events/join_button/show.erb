@@ -1,0 +1,31 @@
+<% if model.registration_method_decidim_form? %>
+  <% if model.applied_by?(current_user) %>
+    <button id="join-btn" type="button" class="ow-button ow-button-primary" data-dialog-open="already-registered-dialog">
+      <%= t("join", scope: "decidim.volunteering.offers") %>
+    </button>
+    <%= render :already_registered_popup if render_popup? %>
+  <% else %>
+    <% if private_data_not_set? %>
+      <button id="join-btn" type="button" class="ow-button ow-button-primary" data-dialog-open="incomplete-profile-dialog">
+        <%= t("join", scope: "decidim.volunteering.offers") %>
+      </button>
+      <%= cell "decidim/volunteering/events/incomplete_profile_dialog", model %>
+    <% elsif current_user.blank? || !has_required_role? %>
+      <button id="join-btn" type="button" class="ow-button ow-button-primary" data-dialog-open="not-allowed-dialog">
+        <%= t("join", scope: "decidim.volunteering.offers") %>
+      </button>
+      <%= cell "decidim/volunteering/events/not_allowed_dialog", model if render_popup? %>
+    <% elsif !has_required_age? %>
+      <button id="join-btn" type="button" class="ow-button ow-button-primary" data-dialog-open="minimum-age-dialog">
+        <%= t("join", scope: "decidim.volunteering.offers") %>
+      </button>
+      <%= render :age_popup if render_popup? %>
+    <% else %>
+      <%= link_to t("join", scope: "decidim.volunteering.offers"), decidim_volunteering_events.new_event_registration_path(model), class: "ow-button ow-button-primary" %>
+    <% end %>
+  <% end %>
+<% else %>
+  <button id="join-btn" type="button" class="ow-button ow-button-primary" data-dialog-open="offer-registration-dialog">
+    <%= t("join", scope: "decidim.volunteering.offers") %>
+  </button>
+<% end %>

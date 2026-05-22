@@ -1,0 +1,34 @@
+.upload-modal {
+
+    [data-dialog-closable] {
+        @apply text-black;
+    }
+
+    .button {
+        @apply outline-primary-600;
+
+        &__transparent-secondary {
+            @apply border-primary-800 text-primary-800;
+        }
+
+        &__secondary {
+            @apply bg-primary-800 text-white;
+        }
+    }
+
+    &__dropzone {
+        [data-filename] {
+            button {
+                @apply border-primary-800 text-primary-800 focus:outline-primary-600;
+
+                &:not([disabled]):not([class*=button__text]):not(label):hover {
+                    @apply text-primary-800;
+                }
+            }
+
+            progress::-webkit-progress-value {
+                @apply bg-success-800;
+            }
+        }
+    }
+}

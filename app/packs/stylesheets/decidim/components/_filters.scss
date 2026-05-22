@@ -1,0 +1,88 @@
+.filter-container {
+  @apply border-0 lg:border-none !mt-0;
+
+  &__panel-dropdown {
+    @apply mb-8;
+  }
+
+  legend {
+    @apply flex items-center justify-between w-full lg:items-start;
+
+    > span {
+      @apply my-6 lg:mt-1.5 inline-block;
+    }
+  }
+
+  &:not(:first-child) {
+    legend {
+      @apply border-t border-t-neutral-50 lg:border-none;
+    }
+  }
+
+  /* Checked state */
+  input[type="radio"] {
+    @apply appearance-none w-[18px] h-[18px] cursor-pointer flex-shrink-0 rounded-[50%] border-2 border-solid border-[theme('colors.neutral.200')] checked:bg-transparent checked:border-[7px] checked:border-solid checked:border-[black];
+    -webkit-appearance: none;
+    -moz-appearance: none;
+  }
+
+  input[type="radio"] {
+    @apply top-0.5;
+  }
+
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    &:checked,
+    &:indeterminate {
+      @apply accent-auto;
+    }
+
+    &:checked {
+      + span {
+        @apply text-neutral-800 font-normal;
+
+          + span {
+              @apply static w-auto h-auto bg-transparent rounded-none;
+          }
+      }
+    }
+  }
+}
+
+.form-defaults .datepicker__datepicker-row input[type="text"] {
+  @apply border-0 bg-transparent mt-0;
+
+  &:not(.reset-defaults) {
+    @apply pl-[22px] pr-0;
+  }
+}
+
+.datepicker__calendar-button {
+  @apply left-0 right-auto;
+}
+
+.datepicker__calendar-button svg {
+  @apply w-[18px] h-[18px] fill-[theme("colors.neutral.400")];
+}
+
+.filters {
+  @apply bg-white fixed flex flex-col inset-0 z-[100] pt-0 lg:p-0 lg:static overflow-auto lg:overflow-visible;
+
+  &__heading,
+  &__body {
+    @apply px-6 lg:px-0;
+  }
+
+  [id*=dropdown-menu] {
+    @apply mx-0;
+  }
+
+  .ow-checkbox-wrapper {
+      @apply flex-nowrap;
+  }
+}
+
+.counter-label {
+    @apply shrink-0 ml-2;
+}

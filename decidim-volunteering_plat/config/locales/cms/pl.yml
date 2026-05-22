@@ -1,0 +1,278 @@
+---
+pl:
+    activemodel:
+        errors:
+            models:
+                language:
+                    attributes:
+                        language:
+                            duplicated_language: Języki nie mogą się powtarzać
+                user:
+                    passwords_mismatch: Podane hasła różnią się od siebie
+                    attributes:
+                        base:
+                            identification_data_required: "Co najmniej jedno z pól: %{fields} musi być wypełnione"
+        attributes:
+            knowledge_item:
+                body: Treść
+                slug: Przyjazny URL
+                title: Tytuł
+                visibility_end_date: Widoczny do
+                visibility_start_date: Widoczny od
+            partner_organization:
+                name: Nazwa organizacji
+    decidim:
+        admin:
+            breadcrumb:
+                home: Strona główna
+            volunteers_data:
+                title: Dane wolontariuszy
+            tutorial:
+                title: Instrukcje i wskazówki
+                private: Administrator nie opublikował tego materiału lub jest on przeznaczony dla wolontariuszy
+                title_column: Tytuł
+                category_column: Kategoria
+                actions: Akcje
+                open: Otwórz
+                helper_text: Materiały wspierające organizację wolontariatu i obsługę systemu.
+            filters:
+                blocked_at_null:
+                    label: Status użytkownika
+                    values:
+                        'false': Zablokowany
+                        'true': Niezablokowany
+                officialized:
+                    label: Oficjalizacja
+                    values:
+                        'false': Nie
+                        'true': Tak
+                with_role:
+                    label: Rola
+                    values:
+                        admin: Administratorzy
+                        vplat_organizer: Koordynatorzy
+                        vplat_partner: Partnerzy
+                        vplat_volunteer: Wolontariusze
+                search_placeholder:
+                    email_or_additional_data_first_name_or_additional_data_last_name_cont: Szukaj po adresie e-mail, imieniu lub nazwisku
+            officializations:
+                account_deleted: Konto użytkownika zostało usunięte pomyślnie
+                account_unlocked:
+                    error: Wystąpił błąd podczas odblokowywania konta
+                    success: Konto użytkownika zostało odblokowane pomyślnie
+                account_update:
+                    error: Wystąpił błąd podczas aktualizacji konta
+                    success: Konto zostało zaktualizowane
+                blocked_at: Data zablokowania
+                confirm_delete: Czy na pewno chcesz usunąć tego użytkownika?
+                confirm_unlock: Czy na pewno chcesz odblokować to konto użytkownika? Zostaną usunięte blokady za błędne logowanie oraz błędne próby weryfikacji dwuetapowej (MFA).
+                delete: Usuń konto użytkownika
+                edit: Edytuj konto użytkownika
+                unlock: Odblokuj konto
+                edit_account:
+                    select_partner_organization: Wybierz organizację partnera
+                    title: Edycja konta użytkownika
+                    update: Aktualizuj
+                email: Email
+                first_name: Imię
+                last_name: Nazwisko
+                role: Rola
+            organization:
+                partner_organizations:
+                    actions:
+                        edit: Edytuj
+                        delete: Usuń
+                    create:
+                        error: Wystąpił błąd podczas tworzenia organizacji partner
+                        success: Organizacja partnera została utworzona
+                    delete:
+                        confirm_delete: Czy na pewno chcesz usunąć organizację partnera?
+                    destroy:
+                        error: Wystąpił błąd podczas usuwania organizacji partnera
+                        success: Organizacja partnera została usunięta
+                    index:
+                        title: Lista organizacji partnerskich
+                    edit:
+                        title: Edycja organizacji partnera
+                        update: Aktualizuj
+                    new:
+                        create: Utwórz
+                        title: Tworzenie organizacji partnera
+                    update:
+                        error: Wystąpił błąd podczas aktualizacji organizacji partner
+                        success: Organizacja partnera została zaktualizowana
+            actions:
+                confirm_restore_knowledge_version: Czy na pewno chcesz przywrócić zaznaczoną wersję treści?
+                new_menu: Nowe menu
+                new_knowledge_base: Nowy wpis w bazie wiedzy
+                knowledge_base_categories: Kategorie
+                new_knowledge_base_category: Nowa kategoria
+                partner:
+                    new: Dodaj partnera
+            menu:
+                edit: Edytuj menu
+                delete: Usuń menu
+                menu: Konfiguracja menu
+                new_menu_creating: Tworzenie nowego menu nawigacyjnego
+                partners: Organizacje partnerskie
+            knowledge:
+                edit: Edytuj wpis bazy wiedzy
+                delete: Przenieś do kosza
+                clone: Duplikuj wpis bazy wiedzy
+                copy_to_news: Skopiuj do aktualności
+                title: Baza wiedzy
+                new_knowledge_creating: Tworzenie nowego wpisu w bazie wiedzy
+                knowledge_base_visibility: Czas widoczności wpisu bazy wiedzy
+                tutorial: Widoczność w samouczku organizatora
+                end_date_too_early: Data zakończenia widoczności musi być po dacie rozpoczęcia
+                knowledge_base_submenu:
+                    active_knowledge_base: Aktywne
+                    archived_knowledge_base: Archiwalne
+                    deleted_knowledge_base: Kosz
+                knowledge_versions:
+                    page:
+                        title: Poprzednia wersja artykułu
+                    previous_version: Poprzednia wersja
+                    restore_knowledge_version: Przywróć wersję
+                archive: Archiwizuj
+                published: Opublikowany
+                unpublished: Nieopublikowany
+                organizers: Organizatorzy
+                volunteers: Wolontariusze
+                no_knowledge_items: Brak wpisów bazy wiedzy
+                add_category: Dodaj kategorię
+                move_up: Przenieś w górę
+                move_down: Przenieś w dół
+                show: Pokaż
+                restore: Przywróć
+                publish: Publikuj
+                restore_version:
+                    error: Wystąpił błąd podczas przywracania poprzedniej wersji artykułu
+                    success: Poprzednia wersja artykułu została przywrócona
+                unpublish: Cofnij publikację
+                titles:
+                    knowledge_versions_previous_version: Poprzednia wersja artykułu
+                    knowledge_items_deleted: Usunięte wpisy bazy wiedzy
+                fields:
+                    actions: Akcje
+                    category: Kategoria
+                    created_at: Data utworzenia
+                    title: Tytuł
+                    visibility_end_date: Widoczny do
+                    visibility_start_date: Widoczny od
+                    status: Status
+                status:
+                  published: Opublikowany
+                  unpublished: Nieopublikowany
+                form:
+                    title: Tytuł
+                    base: Treść
+                    slug: Przyjazny URL
+                    viewers: Odbiorcy
+                    private: Prywatne
+                    category: Kategoria
+                viewers_types:
+                    organizers: Organizatorzy
+                    volunteers: Wolontariusze
+                private_options:
+                    true: Tak
+                    false: Nie
+                categories:
+                    title: Kategorie bazy wiedzy
+                    new_knowledge_category_creating: Tworzenie nowej kategorii
+                    edit: Edytuj kategorię
+                    delete: Usuń kategorię
+                actions:
+                    confirm_bulk_delete_knowledges: Czy na pewno chcesz usunąć zaznaczone wpisy bazy wiedzy?
+                    delete_knowledge: Przenieś do kosza
+                    confirm_delete_knowledge_items: Czy na pewno chcesz przenieść zaznaczone wpisy bazy wiedzy do kosza?
+                index:
+                    delete_knowledge: Usuń z kosza
+                manage_trash:
+                    restore_knowledges: Przywróć wpisy bazy wiedzy
+                    confirm_bulk_restore_knowledge: Czy na pewno chcesz przywrócić zaznaczone wpisy bazy wiedzy?
+                    title: Usunięte wpisy bazy wiedzy
+            models:
+                partner_organization:
+                    fields:
+                        actions: Akcje
+                        created_at: Data utworzenia
+                        name: Nazwa
+        cms:
+            navigations:
+                admin:
+                    menus:
+                        add_menu_item: Dodaj element menu
+                        create:
+                            error: Nie udało się utworzyć menu nawigacyjnego
+                            success: Pomyślnie utworzono menu nawigacyjne
+                        destroy:
+                            success: Pomyślnie usunięto menu nawigacyjne
+                        edit:
+                            title: Edycja menu nawigacyjnego
+                            update: Aktualizuj
+                        menu_settings:
+                            choose_menu: Wybierz menu
+                            site_footer_menu: Menu w stopce strony
+                            site_header_menu: Menu w nagłówku strony
+                            title: Ustawienia
+                        new:
+                            create: Utwórz
+                            title: Nowe menu nawigacyjne
+                        update:
+                            error: Nie udało się zaktualizować menu nawigacyjnego
+                            success: Pomyślnie zaktualizowano menu nawigacyjne
+                    knowledge:
+                        form:
+                            slug_help_html: Wpisz końcówkę adresu URL. Dozwolone są tylko litery, cyfry i myślniki, musi zaczynać się od litery, np. "nowa-edycja-2026".
+                        edit:
+                            title: Edycja wpisu w bazie wiedzy
+                            update: Aktualizuj
+                        create:
+                            slug_already_used: Przyjazny URL jest już używany
+                            error: Nie udało się utworzyć wpisu bazy wiedzy
+                            success: Pomyślnie utworzono wpis bazy wiedzy
+                        destroy:
+                            success: Pomyślnie usunięto wpis bazy wiedzy
+                            error: Nie udało się usunąć wpisu bazy wiedzy
+                        new:
+                            title: Nowy wpis bazy wiedzy
+                            create: Utwórz
+                        update:
+                            error: Nie udało się zaktualizować wpisu bazy wiedzy
+                            success: Pomyślnie zaktualizowano wpis bazy wiedzy
+                            slug_already_used: Przyjazny URL jest już używany
+                        bulk_destroy:
+                            success: Pomyślnie usunięto zaznaczone wpisy
+                            error: Wystąpił błąd podczas usuwania zaznaczonych wpisów
+                        categories:
+                            organizers:
+                                faq_o: Najczęściej zadawane pytania (FAQ)
+                                organization: Organizacja wolontariatu
+                                legal: Podstawy prawne i wzory dokumentów
+                                workers: Wolontariat pracowniczy
+                                psychological_support: Wsparcie psychologiczne
+                                school: Wolontariat szkolny i młodzieżowy
+                                promotion_o: Promocja wolontariatu
+                            volunteers:
+                                faq_v: Najczęściej zadawane pytania (FAQ)
+                                rights_and_obligations: Prawa i obowiązki
+                                psychological_support: Wsparcie psychologiczne
+                                tutorial: Poradniki i wskazówki
+                                promotion_v: Promocja wolontariatu
+                                inspirations: Inspiracje do działania
+                        knowledge_categories:
+                            create:
+                                error: Nie udało się utworzyć kategorii bazy wiedzy
+                                success: Pomyślnie utworzono kategorię bazy wiedzy
+                            destroy:
+                                success: Pomyślnie usunięto kategorię bazy wiedzy
+                                error: Nie udało się usunąć kategorii
+                            new:
+                                title: Nowa kategoria
+                                create: Utwórz
+                            edit:
+                                title: Edytuj kategorię
+                                update: Aktualizuj
+        volunteering:
+            sr_empty_heaeder: Pusty nagłówek

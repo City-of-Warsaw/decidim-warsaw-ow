@@ -1,0 +1,19 @@
+pl:
+  decidim:
+    searches:
+      reindex_success: Reindeksacja zakończona pomyślnie
+      all: Wszystkie zasoby
+      no_results_found_for_term: "Brak wyników wyszukiwania dla frazy %{term}"
+      results:
+        view_all: Przejdź do wszystkich wyników
+      select_resources_type: Wybierz typ zasobów
+      results_found_for_term: "Wyniki wyszukiwania dla frazy %{term}."
+      resource_types:
+        OffersIndividual: Oferty wolontariatu dla osób indywidualnych
+        OffersGroup: Oferty wolontariatu dla grup
+        EventsVolunteers: Wydarzenia dla wolontariuszy
+        EventsOrganizers: Wydarzenia dla organizatorów
+        KnowledgeBaseVolunteers: Baza wiedzy dla wolontariuszy
+        KnowledgeBaseOrganizers: Baza wiedzy dla organizatorów
+        News: Aktualności
+        Institutions: Organizatorzy wolontariatu

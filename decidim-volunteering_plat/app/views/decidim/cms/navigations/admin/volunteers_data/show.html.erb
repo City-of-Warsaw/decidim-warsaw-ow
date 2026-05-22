@@ -1,0 +1,127 @@
+<% content_for :title, t("volunteers_data.show.title", scope: "decidim.volunteering.admin", name: "#{@volunteer.additional_data&.first_name} #{@volunteer.additional_data&.last_name}") %>
+<%= append_stylesheet_pack_tag "decidim_volunteering_admin_volunteers_data" %>
+
+<div class="volunteers-data-container">
+  <div class="card">
+    <div class="card-divider">
+      <h2 class="card-title">
+        <%= t("volunteers_data.show.title", scope: "decidim.volunteering.admin", name: "#{@volunteer.additional_data&.first_name} #{@volunteer.additional_data&.last_name}") %>
+      </h2>
+      
+      <div class="flex gap-x-4" style="margin-top: 1rem;">
+        <%= link_to t("volunteers_data.show.back", scope: "decidim.volunteering.admin"),
+                    decidim_cms_navigations_admin.volunteers_data_path,
+                    class: "button secondary" %>
+        <button type="button" class="button button--sc" data-dialog-open="export-volunteer-modal">
+          <%= t("volunteers_data.show.export_data", scope: "decidim.volunteering.admin") %>
+        </button>
+      </div>
+    </div>
+
+  <div class="card-section">
+    <h3 class="h4"><%= t("volunteers_data.show.volunteer_info", scope: "decidim.volunteering.admin") %></h3>
+    <div class="grid-x grid-margin-x">
+      <div class="cell medium-6">
+        <dl class="data-list">
+          <dt><b><%= t("volunteers_data.show.user_id", scope: "decidim.volunteering.admin") %></b></dt>
+          <dd><%= @volunteer.id %></dd>
+          
+          <dt><b><%= t("volunteers_data.show.name", scope: "decidim.volunteering.admin") %></b></dt>
+          <dd><%= "#{@volunteer.additional_data&.first_name} #{@volunteer.additional_data&.last_name}" %></dd>
+        </dl>
+      </div>
+      <div class="cell medium-6">
+        <dl class="data-list">
+          <dt><b><%= t("volunteers_data.show.email", scope: "decidim.volunteering.admin") %></b></dt>
+          <dd><%= @volunteer.email %></dd>
+          
+          <dt><b><%= t("volunteers_data.show.account_created_at", scope: "decidim.volunteering.admin") %></b></dt>
+          <dd><%= @volunteer.created_at.strftime("%d.%m.%Y %H:%M") %></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-section data-table-section">
+    <h3 class="h4"><%= t("volunteers_data.show.applications_title", scope: "decidim.volunteering.admin") %></h3>
+    
+    <% if @applications.any? %>
+      <div class="table-scroll">
+        <table class="table-list">
+          <thead>
+            <tr>
+              <th><%= t("volunteers_data.show.table.data_shared_at", scope: "decidim.volunteering.admin") %></th>
+              <th><%= t("volunteers_data.show.table.offer_name", scope: "decidim.volunteering.admin") %></th>
+              <th><%= t("volunteers_data.show.table.organizer_name", scope: "decidim.volunteering.admin") %></th>
+              <th><%= t("volunteers_data.show.table.organizer_id", scope: "decidim.volunteering.admin") %></th>
+              <th><%= t("volunteers_data.show.table.shared_data_scope", scope: "decidim.volunteering.admin") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @applications.each do |application| %>
+              <tr>
+                <td><%= application.created_at.strftime("%d.%m.%Y %H:%M") %></td>
+                <td><%= application.offer.title[I18n.locale.to_s] || application.offer.title.values.first %></td>
+                <td><%= application.offer.institution.display_name %></td>
+                <td><%= application.offer.institution.id %></td>
+                <td><%= t("volunteers_data.export.shared_data_scope_text", scope: "decidim.volunteering.admin") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-muted"><%= t("volunteers_data.show.no_applications", scope: "decidim.volunteering.admin") %></p>
+    <% end %>
+  </div>
+</div>
+
+<!-- Export Modal -->
+<%= decidim_modal id: "export-volunteer-modal", class: "modal export-modal" do %>
+  <div>
+    <h3 id="dialog-title-export" class="confirm-modal__title" tabindex="-1">
+      <%= t("volunteers_data.show.export_modal.title", scope: "decidim.volunteering.admin") %>
+    </h3>
+    <p class="text-neutral-400 text-sm mb-6">
+      <%= t("volunteers_data.show.export_modal.description", scope: "decidim.volunteering.admin") %>
+    </p>
+    
+    <div class="field mb-6">
+      <label for="export-format" class="block text-sm font-medium mb-2">
+        <%= t("volunteers_data.show.export_modal.format_label", scope: "decidim.volunteering.admin") %>
+      </label>
+      <select id="export-format" class="w-full p-2 border border-gray-300 rounded">
+        <option value="csv"><%= t("volunteers_data.show.export_modal.csv", scope: "decidim.volunteering.admin") %></option>
+        <option value="xlsx"><%= t("volunteers_data.show.export_modal.excel", scope: "decidim.volunteering.admin") %></option>
+        <option value="pdf"><%= t("volunteers_data.show.export_modal.pdf", scope: "decidim.volunteering.admin") %></option>
+      </select>
+    </div>
+    
+    <div class="confirm-modal__actions">
+      <button type="button" class="button hollow" data-dialog-close="export-volunteer-modal">
+        <%= t("volunteers_data.show.export_modal.cancel", scope: "decidim.volunteering.admin") %>
+      </button>
+      <button id="confirm-export-btn" type="button" class="button button--sc">
+        <%= t("volunteers_data.show.export_modal.export", scope: "decidim.volunteering.admin") %>
+      </button>
+    </div>
+  </div>
+<% end %>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const confirmBtn = document.getElementById('confirm-export-btn');
+    const formatSelect = document.getElementById('export-format');
+    
+    if (confirmBtn && formatSelect) {
+      confirmBtn.addEventListener('click', function() {
+        const format = formatSelect.value;
+        const exportUrl = '<%= decidim_cms_navigations_admin.export_volunteer_data_volunteers_datum_path(@volunteer) %>';
+        window.location.href = exportUrl + '?format=' + format;
+      });
+    }
+  });
+</script>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_admin_volunteers_data" %>

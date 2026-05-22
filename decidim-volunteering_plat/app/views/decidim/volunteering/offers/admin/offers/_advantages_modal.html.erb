@@ -1,0 +1,9 @@
+<%= decidim_modal id: "advantages_modal", class: "modal advantages_modal border-t-8 border-primary-800 rounded-b-md w-[60%] md:w-[632px] p-6" do %>
+  <h2 id="dialog-title-advantages_modal" class="text-lg text-black font-medium"><%= t("decidim.volunteering.offers.advantages_modal.title") %></h2>
+  <ul class="my-4">
+    <li class="mb-3"><%= ow_icon "circle-checkmark", class: "inline w-[20px] h-[20px] fill-tertiary-800 mr-2" %> <%= t("decidim.volunteering.offers.advantages_modal.ad_1") %></li>
+    <li class="mb-3"><%= ow_icon "circle-checkmark", class: "inline w-[20px] h-[20px] fill-tertiary-800 mr-2" %> <%= t("decidim.volunteering.offers.advantages_modal.ad_2") %></li>
+    <li class="mb-3"><%= ow_icon "circle-checkmark", class: "inline w-[20px] h-[20px] fill-tertiary-800 mr-2" %> <%= t("decidim.volunteering.offers.advantages_modal.ad_3") %></li>
+  </ul>
+  <p class="text-sm text-neutral-400"><%= t("decidim.volunteering.offers.advantages_modal.footer") %></p>
+<% end %>

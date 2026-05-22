@@ -1,0 +1,110 @@
+<% if event %>
+  <% add_decidim_page_title(t("messages.new.title", scope: "decidim.volunteering.events.admin")) %>
+  <% add_secondary_root_menu(:admin_events_menu) %>
+<% else %>
+  <% add_decidim_page_title(t("messages.new.title_global", scope: "decidim.volunteering.events.admin")) %>
+  <% add_secondary_root_menu(:admin_events_menu) %>
+<% end %>
+
+<div class="card" id="new-message-form">
+  <!-- Header -->
+  <div class="item_show__header">
+    <div class="w-full flex items-center justify-end">
+
+      <h1 class="item_show__header-title">
+        <% if event %>
+          <%= t("messages.new.title", scope: "decidim.volunteering.events.admin") %>
+        <% else %>
+          <%= t("messages.new.title_global", scope: "decidim.volunteering.events.admin") %>
+        <% end %>
+      </h1>
+    </div>
+  </div>
+
+  <!-- Form content -->
+  <div class="w-full">
+    <% if event %>
+      <%= decidim_form_for(@form, url: event_event_messages_path(event, tab: current_tab), method: :post, html: { class: "ow-form form-defaults space-y-6" }) do |form| %>
+        <%= form.hidden_field :tab, value: current_tab if current_tab %>
+        <%= form.hidden_field :return_to, value: @return_to if @return_to.present? %>
+        <%= form.hidden_field :scope, value: @form.scope if @form.scope.present? %>
+        <%= form.hidden_field :scope_id, value: @form.scope_id if @form.scope_id.present? %>
+        
+        <!-- Recipients section for specific event -->
+        <% if @preselected_recipients.present? && @preselected_recipients.any? %>
+          <!-- Show preselected recipients (read-only) -->
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+            <h3 class="text-lg font-medium text-blue-900 mb-4">
+              <%= t("messages.form.recipients_section", scope: "decidim.volunteering.events.admin") %>
+            </h3>
+            <%= render "recipients_readonly", recipients: @preselected_recipients, form: form %>
+          </div>
+        <% else %>
+          <!-- Recipients selection form -->
+          <%= render "recipients_form", form: form, available_recipients: @available_recipients %>
+        <% end %>
+
+        <!-- Message content form -->
+        <%= render "message_content_form", form: form %>
+
+        <!-- Form actions -->
+        <%= render "form_actions", form: form, event: event, current_tab: current_tab, return_to: @return_to %>
+      <% end %>
+    <% else %>
+      <%= decidim_form_for(@form, url: messages_path(tab: current_tab), method: :post, html: { class: "ow-form space-y-6" }) do |form| %>
+        <%= form.hidden_field :tab, value: current_tab if current_tab %>
+        <%= form.hidden_field :return_to, value: @return_to if @return_to.present? %>
+        
+        <!-- Events selection for global message -->
+        <div class="">
+          <h3 class="text-lg font-medium text-green-900 mb-4">
+            <%= t("messages.form.events_section", scope: "decidim.volunteering.events.admin") %>
+          </h3>
+          <% if @available_events.any? %>
+            <div class="space-y-3">
+              <label class="block text-sm font-medium text-gray-700">
+                <%= t("messages.form.select_events", scope: "decidim.volunteering.events.admin") %>
+              </label>
+              <div class="max-h-48 overflow-y-auto">
+                <% @available_events.each do |available_event| %>
+                  <label class="flex items-center space-x-3 p-3 border border-neutral-50 rounded-lg bg-neutral-50/25 hover:bg-neutral-50 cursor-pointer mb-1">
+                    <%= check_box_tag "message[event_ids][]", available_event.id, false, 
+                                      class: "h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded" %>
+                    <div class="flex-1">
+                      <div class="text-sm font-medium text-gray-900">
+                        <%= translated_attribute(available_event.title) %>
+                      </div>
+                      <div class="text-xs text-gray-500">
+                        <%= t("messages.form.participants_count", 
+                              count: available_event.applications.count, 
+                              scope: "decidim.volunteering.events.admin") %>
+                      </div>
+                    </div>
+                  </label>
+                <% end %>
+              </div>
+            </div>
+          <% else %>
+            <p class="my-4 p-4 bg-warning-50 border border-warning-800 rounded-md text-warning-800">
+             <%= t("messages.form.no_events_available", scope: "decidim.volunteering.events.admin") %>
+            </p>
+          <% end %>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-normal text-primary-800 mb-4">
+            <%= t("messages.form.content_section", scope: "decidim.volunteering.events.admin") %>
+          </h3>
+          <div class="text-sm text-neutral-500 mb-8">
+            <%= t("messages.form.content_hint", scope: "decidim.volunteering.events.admin") %>
+          </div>
+          <!-- Message content form -->
+          <%= render "message_content_form", form: form %>
+        </div>
+
+        <!-- Form actions -->
+        <%= render "form_actions", form: form, event: nil, current_tab: current_tab, return_to: @return_to %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

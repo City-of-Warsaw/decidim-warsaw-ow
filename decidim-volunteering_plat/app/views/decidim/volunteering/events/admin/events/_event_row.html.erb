@@ -1,0 +1,79 @@
+<tr>
+  <td id="event-<%= event.id %>">
+    <%= translated_attribute(event.title) %>
+  </td>
+  <td>
+    <%= t(event.recipients.first, scope: "decidim.volunteering.events.event_recipients") %>
+  </td>
+  <td>
+    <%= t(event.registration_method, scope: "decidim.volunteering.events.registration_method") %>
+  </td>
+  <td>
+    <%= event.created_at? ? l(event.created_at) : "-" %>
+  </td>
+  <td>
+    <%= l(event.event_start_date.to_date) %>
+  </td>
+  <td>
+    <%= event.applications_count %>
+  </td>
+  <td class="table-list__actions">
+    <div class="table-list__actions__wrapper">
+      <div class="table-list__dropdown" data-dropdown>
+        <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= event.id %>" aria-haspopup="true" aria-expanded="false">
+          <%= t("more", scope: "decidim.admin.actions") %>
+        </button>
+        <div class="dropdown-pane" id="actions-dropdown-<%= event.id %>" data-dropdown data-auto-focus="true">
+          <ul class="menu">
+            <% if event.incoming_event? %>
+              <li>
+                <%= link_to decidim_volunteering_events.event_path(event), class: "action-icon--preview", target: "_blank", data: { "external-link": false } do %>
+                  <%= icon "eye-line", class: "size-4 mr-2"%>
+                  <%= with_tooltip t("decidim.accessibility.opens_in_new_tab") do %>
+                    <%= t("actions.preview", scope: "decidim.admin") %>
+                    <%= ow_icon "external-link", class: "external-link-icon external-link-icon--xs" %>
+                  <% end %>
+                <% end %>
+              </li>
+            <% end %>
+            <li>
+              <%= link_to "#", class: "action-icon--copy", data: { "clipboard-copy" => "#event-#{event.id}", "clipboard-content" => event_public_url(event), "clipboard-copy-label" => t("copied", scope: "decidim.volunteering.events.admin.event.copy_link"), "clipboard-copy-message" => t("copy_message", scope: "decidim.volunteering.events.admin.event.copy_link") } do %>
+                <%= icon "clipboard-line", class: "size-4 mr-2"%>
+                <%= t("actions.copy_link", scope: "decidim.volunteering.events.admin") %>
+              <% end %></li>
+            <% if allowed_to?(:update, :volunteering_events, event: event) %>
+              <li>
+                <%= link_to edit_event_path(event), class: "action-icon--new" do %>
+                  <%= icon "pencil-line", class: "size-4 mr-2"%>
+                  <%= t("actions.configure", scope: "decidim.admin") %>
+                <% end %>
+              </li>
+            <% end %>
+            <% if allowed_to?(:create, :volunteering_events) %>
+              <li>
+                <%= link_to new_event_duplicate_path(event), class: "action-icon--new" do %>
+                  <%= icon "file-copy-line", class: "size-4 mr-2"%>
+                  <%= t("actions.duplicate", scope: "decidim.admin") %>
+                <% end %>
+              </li>
+            <% end %>
+            <% unless event.event_status_canceled? %>
+              <li>
+                <%= link_to event_cancel_path(event), class: "action-icon--new", method: :put, data: { confirm: t("actions.confirm_cancel_event", scope: "decidim.volunteering.events.admin") } do %>
+                  <%= icon "calendar-close-line", class: "size-4 mr-2"%>
+                  <%= t("actions.cancel_event", scope: "decidim.volunteering.events.admin") %>
+                <% end %>
+              </li>
+            <% end %>
+            <li>
+              <%= link_to event_participants_path(event), class: "action-icon--new" do %>
+                <%= icon "user-line", class: "size-4 mr-2"%>
+                <%= t("actions.participants", scope: "decidim.volunteering.events.admin") %>
+              <% end %>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </td>
+</tr>

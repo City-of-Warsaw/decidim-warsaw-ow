@@ -1,0 +1,385 @@
+<%= render layout: "layouts/decidim/shared/layout_user_profile" do %>
+  <% add_decidim_page_title(t("notifications_settings", scope: "layouts.decidim.user_profile")) %>
+  <% content_for(:subtitle) { t("notifications_settings", scope: "layouts.decidim.user_profile") } %>
+
+  <%= decidim_form_for(@notifications_settings, url: notifications_settings_path, method: :put) do |f| %>
+    <div class="form__wrapper pt-0">
+      <label>
+        <%= t("notifications_header", scope: "decidim.notifications_settings.show") %>
+      </label>
+      <!-- For Volunteers -->
+      <% if current_user.volunteer? %>
+        <div class="space-y-4">
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_oferta_zgloszenie_o" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_oferta_zgloszenie_o,
+                                label: false,
+                                id: "notifications_settings_form_new_email_oferta_zgloszenie_o",
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_oferta_zgloszenie_o", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_oferta_wydarzenie_nadchodzace_w" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_oferta_wydarzenie_nadchodzace_w,
+                                id: "notifications_settings_form_new_email_oferta_wydarzenie_nadchodzace_w",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_oferta_wydarzenie_nadchodzace_w", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_oferta_subscrypcja_w" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_oferta_subscrypcja_w,
+                                id: "notifications_settings_form_new_email_oferta_subscrypcja_w",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_oferta_subscrypcja_w", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_wiadomosc_w_o_p" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_wiadomosc_w_o_p,
+                                id: "notifications_settings_form_new_email_wiadomosc_w_o_p",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_wiadomosc_w_o_p", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_wiadomosc_podsumowanie_w_o_p" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_wiadomosc_podsumowanie_w_o_p,
+                                id: "notifications_settings_form_new_email_wiadomosc_podsumowanie_w_o_p",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_wiadomosc_podsumowanie_w_o_p", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- For Organizers -->
+      <% if current_user.organizer? %>
+        <div class="space-y-4">
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_oferta_zgloszenie_o_org" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_oferta_zgloszenie_o_org,
+                                id: "notifications_settings_form_new_email_oferta_zgloszenie_o_org",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_oferta_zgloszenie_o_org", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_oferta_ankieta_o" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_oferta_ankieta_o,
+                                id: "notifications_settings_form_new_email_oferta_ankieta_o",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_oferta_ankieta_o", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_wydarzenie_nadchodzace_w_o_org" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_wydarzenie_nadchodzace_w_o_org,
+                                id: "notifications_settings_form_new_email_wydarzenie_nadchodzace_w_o_org",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_wydarzenie_nadchodzace_w_o_org", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_wiadomosc_w_o_p_org" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_wiadomosc_w_o_p_org,
+                                id: "notifications_settings_form_new_email_wiadomosc_w_o_p_org",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_wiadomosc_w_o_p_org", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_wiadomosc_podsumowanie_w_o_p_org" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_wiadomosc_podsumowanie_w_o_p_org,
+                                id: "notifications_settings_form_new_email_wiadomosc_podsumowanie_w_o_p_org",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_wiadomosc_podsumowanie_w_o_p_org", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- For Partners -->
+      <% if current_user.partner? %>
+        <div class="space-y-4">
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_wydarzenie_zgloszenie_p" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_wydarzenie_zgloszenie_p,
+                                id: "notifications_settings_form_new_email_wydarzenie_zgloszenie_p",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_wydarzenie_zgloszenie_p", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_wiadomosc_w_o_p_partner" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_wiadomosc_w_o_p_partner,
+                                id: "notifications_settings_form_new_email_wiadomosc_w_o_p_partner",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_wiadomosc_w_o_p_partner", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_wiadomosc_podsumowanie_w_o_p_partner" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_wiadomosc_podsumowanie_w_o_p_partner,
+                                id: "notifications_settings_form_new_email_wiadomosc_podsumowanie_w_o_p_partner",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_wiadomosc_podsumowanie_w_o_p_partner", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- For Admins -->
+      <% if current_user.admin? %>
+        <div class="space-y-4">
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_oferta_nowa_a" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_oferta_nowa_a,
+                                id: "notifications_settings_form_new_email_oferta_nowa_a",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_oferta_nowa_a", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_rejestracja_nowa_o" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_rejestracja_nowa_o,
+                                id: "notifications_settings_form_new_email_rejestracja_nowa_o",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_rejestracja_nowa_o", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+          <div class="toggle__switch-trigger">
+            <label for="notifications_settings_form_new_email_podsumowanie_zmian_a" class="toggle__switch-toggle">
+              <span>
+                <%= f.check_box :email_podsumowanie_zmian_a,
+                                id: "notifications_settings_form_new_email_podsumowanie_zmian_a",
+                                label: false,
+                                class: "toggle__switch-input" %>
+                <span class="toggle__switch-toggle-content">
+                </span>
+                <%= icon "check-line", class: "toggle__switch-toggle-icon" %>
+                <%= icon "close-line", class: "toggle__switch-toggle-icon" %>
+              </span>
+              <span class="toggle__switch-trigger-text">
+                <%= t("email_podsumowanie_zmian_a", scope: "decidim.notifications_settings.show") %>
+              </span>
+            </label>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="form__wrapper-block mt-8">
+        <%= f.submit t("update_notifications_settings", scope: "decidim.notifications_settings.show"), class: "ow-button ow-button-primary mr-auto !ml-0" %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Offer Subscription Management (Volunteers only) -->
+  <% if current_user.volunteer? %>
+    <div class="mt-8">
+      <h3 class="text-xl font-bold mb-6 pb-4 border-b border-gray-200">
+        <%= t("offer_subscription_management.title", scope: "decidim.notifications_settings.show") %>
+      </h3>
+
+      <% if @offer_subscription.present? %>
+        <!-- Existing subscription - show edit form -->
+        <div class="disclaimer disclaimer--tertiary mb-6">
+          <p class="disclaimer__content"><%= t("offer_subscription_management.has_active_subscription", scope: "decidim.notifications_settings.show") %></p>
+        </div>
+
+        <%= form_for @offer_subscription_form,
+                     url: decidim_volunteering_offers.offers_subscription_path,
+                     method: :put,
+                     html: { class: "ow-form", id: "offer-subscription-settings-form" } do |sub_f| %>
+
+          <p class="font-medium mb-6 text-black"><%= t("criteria") %>:</p>
+
+          <div class="grid md:grid-cols-2 gap-4 mb-6">
+            <div>
+              <%= sub_f.label :categories, t("categories", scope: "decidim.volunteering.offers.offers_subscription") + required_indicator %>
+              <%= sub_f.select :categories,
+                               @offer_subscription_form.categories_select,
+                               { label: false },
+                               { multiple: true,
+                                 class: "subscription-categories-select",
+                                 data: { multiple_select: true, placeholder: t("select_categories", scope: "decidim.volunteering.offers.offers_subscription") } } %>
+            </div>
+            <div>
+              <%= sub_f.label :districts, t("districts", scope: "decidim.volunteering.offers.offers_subscription") + required_indicator %>
+              <%= sub_f.select :districts,
+                               @offer_subscription_form.districts_select,
+                               { include_blank: t("select_districts", scope: "decidim.volunteering.offers.offers_subscription"), label: false },
+                               { multiple: false,
+                                 class: "subscription-districts-select",
+                                 data: { multiple_select: true } } %>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <%= label_tag :offer_type, t("offers_type_title", scope: "decidim.volunteering.offers"), class: "mb-4 block font-medium" %>
+            <%= sub_f.collection_radio_buttons :offer_type,
+                                               @offer_subscription_form.offer_type_options,
+                                               :first, :last,
+                                               radio_group: { class: "flex flex-wrap gap-x-8 gap-y-2" } do |builder| %>
+              <%= builder.label(for: nil, class: "flex items-center") { builder.radio_button(id: nil) + " " + builder.text } %>
+            <% end %>
+          </div>
+
+          <div class="mb-4 flex gap-4">
+            <%= sub_f.submit t("offer_subscription_management.update_subscription", scope: "decidim.notifications_settings.show"),
+                             class: "ow-button ow-button-primary" %>
+            <%= link_to t("offer_subscription_management.unsubscribe", scope: "decidim.notifications_settings.show"),
+                        decidim_volunteering_offers.offers_subscription_path,
+                        method: :delete,
+                        class: "ow-button ow-button-outline ow-button-outline-primary",
+                        data: { confirm: t("offer_subscription_management.unsubscribe_confirm", scope: "decidim.notifications_settings.show"), turbo_method: :delete } %>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="callout warning">
+          <p><%= t("offer_subscription_management.no_subscription", scope: "decidim.notifications_settings.show") %></p>
+        </div>
+        <p class="mb-4">
+          <%= link_to t("offer_subscription_management.go_to_offers", scope: "decidim.notifications_settings.show"),
+                      decidim_volunteering_offers.individuals_offers_path,
+                      class: "ow-button ow-button-primary" %>
+        </p>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

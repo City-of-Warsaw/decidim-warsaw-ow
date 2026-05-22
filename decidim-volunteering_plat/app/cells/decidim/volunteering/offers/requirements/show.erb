@@ -1,0 +1,30 @@
+<div class="offer__card offer-requirements">
+  <div class="offer__card-content">
+    <h2 class="h5 mb-6 bolded-text-color"><%= t("requirements", scope: "decidim.volunteering.offers") %></h2>
+    <div class="grid gap-y-6">
+      <div>
+        <p class="h5 text-md bolded-text-color mb-2"><%= t("minimal_volunteer_age", scope: "decidim.volunteering.offers") %></p>
+        <p><%= t(minimal_age, scope: "decidim.volunteering.offers.volunteer_age") %></p>
+      </div>
+      <% if model.group_offer? %>
+        <div>
+          <p class="text-md font-medium mb-2 bolded-text-color"><%= t("number_of_people_in_group", scope: "decidim.volunteering.offers") %></p>
+          <p><%= t("number_of_people_in_group_min_max", scope: "decidim.volunteering.offers", min: model.group_min_size, max: model.group_max_size) %></p>
+        </div>
+      <% end %>
+      <% if requirements.any? %>
+        <div>
+          <p class="text-md font-medium mb-2 bolded-text-color"><%= t("additional_requirements", scope: "decidim.volunteering.offers") %></p>
+          <ul class="grid gap-3">
+            <% requirements.each do |requirement| %>
+              <li class="flex gap-4">
+                <%= ow_icon "checkmark", class: "text-secondary-800 text-lg fill-current flex-shrink-0 mt-0.5" %>
+                <%= translated_attribute(requirement.title) %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

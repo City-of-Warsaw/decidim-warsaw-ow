@@ -1,0 +1,66 @@
+footer {
+
+    @apply bg-[#EEF2F3];
+
+    .ow-link, a {
+        @apply  text-neutral-600 font-light outline-offset-4;
+    }
+
+    .city-hall {
+        @apply not-italic leading-5 text-sm;
+
+        &__address {
+            @apply grid grid-cols-1 text-neutral-600;
+        }
+
+        &__name {
+            @apply font-bold mb-1.5;
+        }
+    }
+
+    .main-footer {
+        @apply bg-inherit text-neutral-800;
+
+        [data-target*=dropdown] {
+            > svg, span {
+                @apply text-neutral-800 fill-neutral-800;
+            }
+        }
+
+        &__down {
+            @apply text-inherit;
+        }
+
+        &__language-container {
+            @apply col-span-full justify-self-end;
+        }
+
+        &__language-trigger {
+            @apply text-neutral-800 border-current;
+        }
+
+        &__logo-address {
+            @apply flex gap-6 items-start;
+        }
+
+        &__logo-image {
+            @apply w-14 h-auto;
+        }
+
+        &__top {
+            @apply grid grid-cols-1 pb-0 lg:grid-cols-[auto_1fr] gap-x-16 gap-y-8;
+        }
+    }
+
+    .mini-footer {
+        @apply bg-neutral-25 text-neutral-800 py-6;
+
+        img {
+            @apply invert;
+        }
+
+        &__content {
+            @apply text-inherit;
+        }
+    }
+}

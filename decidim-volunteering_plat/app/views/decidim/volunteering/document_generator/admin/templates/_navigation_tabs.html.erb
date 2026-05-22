@@ -1,0 +1,12 @@
+<div class="w-full mb-6">
+  <nav class="flex gap-x-10 overflow-auto relative isolate after:content-[''] after:-z-[1] after:absolute after:w-full after:h-0.5 after:bottom-0 after:bg-primary-50 text-primary-800" aria-label="<%= t("document_generator", scope: "decidim.admin.menu.offer_submenu") %>">
+    <%= link_to templates_path(offer_id: params[:offer_id]),
+                class: "py-2 flex-shrink-0 border-b-2 font-medium #{'border-primary-800' if !request.path.include?('templates') && !request.path.include?('generated_documents') || request.path.include?('templates') && !request.path.include?('generated_documents')} #{'border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300' unless request.path.include?('templates') && !request.path.include?('generated_documents') || !request.path.include?('templates') && !request.path.include?('generated_documents')}" do %>
+      <%= t("templates", scope: "decidim.volunteering.document_generator.menu") %>
+    <% end %>
+    <%= link_to generated_documents_templates_path(offer_id: params[:offer_id]),
+                class: "py-2 flex-shrink-0 border-b-2 font-medium #{'border-primary-800' if request.path.include?('generated_documents')} #{'border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300' unless request.path.include?('generated_documents')}" do %>
+      <%= t("generated_documents", scope: "decidim.volunteering.document_generator.menu") %>
+    <% end %>
+  </nav>
+</div>

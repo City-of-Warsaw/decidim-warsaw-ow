@@ -1,0 +1,22 @@
+en:
+  activemodel:
+    attributes:
+      account:
+        password: New password
+      questionnaire_question:
+        min_characters: Minimum required characters
+  decidim:
+    forms:
+      extended:
+        admin:
+          errors:
+            characters_range:
+              min_characters: Minimum number of characters must be less than maximum number of characters
+              max_characters: Maximum number of characters must be greater than minimum number of characters
+        short_answer_formats:
+          email: Email
+          phone_number: Phone number
+      question_types:
+        date_range: Date range
+        time_range: Time range
+        short_answer_with_format: Short answer with format

@@ -1,0 +1,12 @@
+<tr>
+    <td><%= item.name %></td>
+    <td class="table-list__actions">
+        <%= icon_link_to "pencil-line", edit_email_template_path(item), t("actions.edit", scope: "decidim.admin"), class: "action-icon--new" %>
+        <%= icon_link_to "delete-bin-line", email_template_path(item),
+            t("actions.destroy", scope: "decidim.admin"), 
+            method: :delete,
+            data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") },
+            class: "action-icon--remove"
+        %>
+    </td>
+</tr>

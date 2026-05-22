@@ -1,0 +1,164 @@
+.wc-datepicker,
+.datepicker__container,
+.datepicker__container wc-datepicker {
+    @apply h-auto;
+}
+
+.wc-datepicker,
+.sc-wc-datepicker-h {
+    @apply static;
+}
+
+.wc-datepicker {
+
+    @apply rounded border-neutral-50 text-neutral-800;
+
+    font-family: inherit;
+
+    &__previous-month-button,
+    &__next-month-button,
+    &__previous-year-button,
+    &__next-year-button {
+        @apply text-primary-600;
+    }
+
+    &__body {
+        @apply pb-6 px-6;
+    }
+
+    &__date {
+        @apply rounded;
+
+        &:focus-visible > * {
+            @apply outline-none ring-1 ring-primary-600;
+        }
+
+        > * {
+            @apply font-medium;
+        }
+
+        &--today {
+            em {
+                @apply bg-neutral-25;
+            }
+        }
+    }
+
+    &__date--selected {
+        > * {
+            @apply bg-tertiary-800 text-neutral-800 border-transparent;
+        }
+
+        &:hover > * {
+            @apply bg-tertiary-600;
+        }
+    }
+
+    &__date--selected > *,
+    &__date--selected:hover > * {
+        @apply text-neutral-800;
+    }
+
+    &__header {
+        @apply px-4;
+    }
+
+    &__weekday > span {
+        @apply font-normal text-[10px] uppercase;
+    }
+}
+
+.datepicker {
+
+    &__calendar-button {
+        @apply top-1/2 mt-0 -translate-y-1/2;
+    }
+
+    &__close-calendar {
+        @apply right-4;
+    }
+
+    &__container {
+
+        .button {
+            &__secondary {
+                @apply bg-primary-600 text-white;
+
+                &:focus {
+                    @apply outline-primary-600;
+                }
+            }
+
+            &__transparent-secondary {
+                @apply border-primary-600 text-primary-600;
+
+                &:focus {
+                    @apply outline-primary-600;
+                }
+            }
+        }
+    }
+
+    &__control-wrapper {
+        @apply flex flex-col;
+
+        label, input {
+            @apply max-w-full;
+        }
+    }
+
+    &__date-column {
+        input {
+            @apply text-sm placeholder:text-neutral-200;
+        }
+    }
+
+    &__date-column-wrapper,
+    &__time-column-wrapper {
+        @apply grid flex-grow items-start;
+
+        > * {
+            @apply w-full;
+        }
+    }
+
+    &__pick-calendar {
+        @apply static right-[6.5rem];
+
+        &.ow-button {
+            @apply flex mx-auto mt-[42px] text-md;
+        }
+
+        &:disabled {
+            @apply border-primary-200 bg-primary-200;
+        }
+    }
+
+    &__title {
+        @apply font-medium text-md text-center mt-6 mb-9;
+    }
+}
+
+.form-defaults {
+    .datepicker {
+        &__datepicker-row {
+            input[type="text"] {
+                @apply w-full;
+            }
+        }
+    }
+
+    .wc-datepicker__current-month {
+
+        input, select {
+            @apply mb-0;
+        }
+    }
+
+    wc-datepicker {
+        select:not(.reset-defaults),
+        input[type=number]:not(.reset-defaults) {
+            @apply outline-neutral-200;
+        }
+    }
+}

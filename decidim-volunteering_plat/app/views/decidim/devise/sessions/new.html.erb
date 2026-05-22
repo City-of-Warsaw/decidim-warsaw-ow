@@ -1,0 +1,51 @@
+<% add_decidim_page_title(t("devise.sessions.new.log_in")) %>
+
+<%= render layout: "layouts/decidim/shared/layout_center", locals: { columns: 10 } do %>
+<div class="user-registration ow-card mt-10 layout-1col cols-6">
+  <div class="flex justify-center">
+    <h1 class="user-registration__title my-8"><%= t("devise.sessions.new.log_in") %></h1>
+  </div>
+
+  <div class="login__info">
+    <% if current_organization.sign_up_enabled? %>
+      <p>
+        <%= t("decidim.devise.sessions.new.are_you_new?") %>
+        <%= link_to t("decidim.devise.sessions.new.register"), new_user_registration_path, class: "ow-button ow-button-link" %>
+      </p>
+    <% elsif current_organization.sign_in_enabled? %>
+      <p>
+        <%= t("decidim.devise.sessions.new.sign_up_disabled") %>
+      </p>
+    <% else %>
+      <p>
+        <%= t("decidim.devise.sessions.new.sign_in_disabled") %>
+      </p>
+    <% end %>
+  </div>
+
+  <span class="login__info-separator"></span>
+
+  <% if current_organization.sign_in_enabled? %>
+    <%= decidim_form_for(resource, namespace: "session", as: resource_name, url: session_path(resource_name), html: {class: "ow-form"}) do |f| %>
+      <div class="form__wrapper">
+        <%= f.email_field :email, autocomplete: "email", placeholder: t("placeholder_email", scope: "decidim.devise.shared"), required: true %>
+
+        <%= render partial: "decidim/account/password_fields", locals: { form: f } %>
+      </div>
+      <div class="form__wrapper buttons">
+        <% if devise_mapping.rememberable? %>
+          <%= f.check_box :remember_me, label_options: { class: "" } %>
+        <% end %>
+        <button type="submit" class="ow-button ow-button-primary">
+          <%= t("devise.sessions.new.log_in") %>
+        </button>
+      </div>
+
+      <div class="login__links">
+        <%= render "decidim/devise/shared/links" %>
+      </div>
+    <% end %>
+
+  <% end %>
+</div>
+<% end %>

@@ -1,0 +1,35 @@
+@mixin form-input {
+    input[type="number"],
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        &:not(.reset-defaults).ow-input-text {
+            @apply border border-neutral-100 bg-neutral-5 rounded px-4 py-3 text-neutral-800 placeholder:text-neutral-400;
+
+            &:hover {
+                @apply border-neutral-400;
+            }
+
+            &:focus {
+                @apply border-primary-800 shadow-[0px_0px_4px_0px] shadow-primary-800 outline-1;
+            }
+
+            &[disabled],
+            &[readonly],
+            &:disabled,
+            &:read-only {
+                @apply bg-neutral-50 border-neutral-50 cursor-not-allowed;
+            }
+
+            &.is-invalid-input {
+                @apply border-error-800 focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2;
+            }
+        }
+    }
+}
+
+@include form-input;
+
+.form-defaults {
+    @include form-input;
+}

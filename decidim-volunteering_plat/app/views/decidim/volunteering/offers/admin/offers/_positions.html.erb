@@ -1,0 +1,29 @@
+<div id="panel-positions" class="card-section" data-invalid-group="<%= form.object.errors.include?(:positions_enabled) %>">
+  <% positions_disabled = local_assigns.fetch(:disabled, false) %>
+  <div class="offer-positions w-full restricted-controls-width">
+    <p class="text-neutral-600 my-4"><%= t("decidim.volunteering.offers.positions_add_subtitle") %></p>
+    <div class="form-error" data-form-error-on="required"><%= t("decidim.volunteering.offers.admin.errors.positions.min") %></div>
+    <script type="text/template" class="decidim-template">
+      <%= fields_for "offer[positions][#{blank_position.to_param}]", blank_position do |position_form| %>
+        <%= render "position", form: position_form, id: tabs_id_for_position(blank_position) %>
+      <% end %>
+    </script>
+    <div class="offer-positions-list form-group">
+      <% form.object.positions.each do |position| %>
+        <%= fields_for "offer[positions][]", position do |position_form| %>
+          <%= render "position", form: position_form, id: tabs_id_for_position(position), disabled: positions_disabled %>
+        <% end %>
+      <% end %>
+    </div>
+    <% unless positions_disabled %>
+        <button class="ow-button ow-button-link add-position !flex !px-0 items-center gap-2" type="button" data-focus-on-invalid-form>
+          <div class="inline-block bg-neutral-50 p-1 rounded-full">
+            <%= ow_icon "plus", class: "w-3.5 h-3.5" %>
+          </div>
+          <%= with_tooltip t("decidim.volunteering.offers.positions_add_position_disabled_tooltip_message"), disabled: !form.object.max_positions_reached? do %>
+            <%= t(".add_position") %>
+          <% end %>
+        </button>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<div class="form__wrapper">
+  <div class="card pt-4">
+    <div class="card-section p-4">
+      <div class="row column mb-4 ">
+        <%= form.translated :text_field, :title, label: I18n.t("title", scope: "decidim.admin.knowledge.form") %>
+      </div>
+      <div class="row column mb-4">
+        <%= form.translated :editor, :body, label: I18n.t("base", scope: "decidim.admin.knowledge.form") %>
+      </div>
+      <div class="row column mb-4">
+        <% if faq == "faq_v" || faq == "faq_o" %>
+          <%= form.hidden_field :slug, value: (faq || params[:faq]) %>
+        <% else %>
+          <%= form.text_field :slug,
+                             help_text: t(".slug_help_html"),
+                             placeholder: t("slug", scope: "decidim.admin.knowledge.form"), 
+                             label: t("slug", scope: "decidim.admin.knowledge.form"),
+                             pattern: "^(?!faq_[vo]$).*$",
+                             title: "Cannot use faq_v or faq_o as slug" %>
+        <% end %>
+      </div>
+      <div class="row column">
+        <%= form.label :visibility_start_date, "#{t("knowledge_base_visibility", scope: "decidim.admin.knowledge")}".html_safe %>
+        <div class="w-full flex flex-col lg:flex-row gap-2 mt-3">
+          <div class="columns-datepicker w-full lg:w-fit">
+            <%= form.date_field :visibility_start_date, placeholder: t("date_input_placeholder", scope: "decidim.volunteering.offers"), label: t("from"), hide_help: false %>
+          </div>
+          <div class="columns-datepicker w-full lg:w-fit">
+            <%= form.date_field :visibility_end_date, placeholder: t("date_input_placeholder", scope: "decidim.volunteering.offers"), label: t("until"), hide_help: true %>
+          </div>
+        </div>
+      </div>
+      <% unless faq  == "faq_v" || faq == "faq_o" %>
+        <div class="row column mb-4">
+          <%= form.select :decidim_knowledge_base_category_id, categories_options, { label: t("decidim.admin.knowledge.form.category") }%>
+        </div>
+        <%= form.hidden_field :faq, value: nil %>
+      <% else %>
+        <%= form.hidden_field :decidim_knowledge_base_category_id, value: nil %>
+        <%= form.hidden_field :faq, value: faq %>
+      <% end %>
+      <div id="show-in-tutorial-group" class="row column mb-4 <%= 'hidden' unless @form.organizer_category_selected? %>" data-organizer-categories="<%= organizer_category_ids %>">
+        <%= form.check_box :tutorial, label: I18n.t("tutorial", scope: "decidim.admin.knowledge") %>
+      </div>
+      <%= render partial: "decidim/shared/admin/forms/metadata_form", locals: { form:, resource: knowledge_resource } %>
+    </div>
+  </div>
+</div>
+<script>
+  const showIntTutorialFormGroup = document.getElementById('show-in-tutorial-group');
+  const knowledgeBaseTutorialCheckbox = document.getElementById('knowledge_base_tutorial');
+  const organizerCategories = JSON.parse(showIntTutorialFormGroup.dataset.organizerCategories);
+  const categorySelectElement = document.getElementById('knowledge_base_decidim_knowledge_base_category_id');
+
+  categorySelectElement.addEventListener('change', event => handleCategoryChangeEvent(event));
+
+  function handleCategoryChangeEvent(event) {
+      const organizerCategorySelected = organizerCategories.some(category => category.toString() === event.target.value);
+      showIntTutorialFormGroup.classList.toggle('hidden', !organizerCategorySelected);
+      if (!organizerCategorySelected) {
+          knowledgeBaseTutorialCheckbox.checked = false;
+      }
+  }
+</script>

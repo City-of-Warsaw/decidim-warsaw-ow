@@ -1,0 +1,24 @@
+$(() => {
+    const $institutions = $("#institutions");
+    const districtCounters = <%= @district_counters.to_json.html_safe %>;
+
+    $institutions.html('<%= j(render partial: "decidim/volunteering/institutions/institutions/institutions").strip.html_safe %>');
+    updateFieldsGroupCounters(document.getElementById('district-filters'), districtCounters);
+
+    function updateFieldsGroupCounters(filterGroup, counters) {
+        if (!filterGroup) {
+            return;
+        }
+        const labels = filterGroup.querySelectorAll('label');
+        labels.forEach(element => {
+            const counterLabel = element.querySelector('.counter-value');
+            if (!counterLabel) {
+                return;
+            }
+            const name = element.dataset.filterName;
+            counterLabel.innerHTML = counters[name];
+        });
+    }
+
+    document.dispatchEvent(new Event('ajax:loaded'));
+})

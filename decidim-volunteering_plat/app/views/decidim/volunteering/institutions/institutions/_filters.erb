@@ -1,0 +1,38 @@
+<aside id="filters" class="filters hidden lg:block lg:w-[267px] focusguard">
+  <div class="filters__heading flex items-center justify-between mb-6 max-lg:bg-neutral-5 py-4 lg:py-0">
+    <p class="text-2xl"><%= t("filters") %></p>
+    <button id="close-filters-btn" class="lg:hidden text-primary underline text-medium" type="button">
+      <span class="sr-only"><%= t("common.filters.close") %></span>
+      <%= ow_icon "times", class: "w-6 h-6" %>
+    </button>
+    <div class="max-lg:hidden">
+      <%= link_to t("clear"),
+                  decidim_volunteering_institutions.institutions_path,
+                  class: "ow-button-link",
+                  aria: { label: t("common.filters.clear_selected_filters") }
+      %>
+    </div>
+  </div>
+  <div class="filters__body">
+    <%= filter_form_for filter, url_for, data: { component: "accordion" } do |form| %>
+      <div class="divide-y divide-neutral-50">
+        <div>
+          <label class="ow-checkbox-wrapper no-wrap center-vertically mb-6">
+            <%= form.check_box :without_offers, label: false, class: "show-without-offers-checkbox" %>
+            <%= ow_icon "checkbox-checked" %>
+            <%= t("show_organizers_without_active_offers", scope: "decidim.volunteering.institutions.filters") %>
+          </label>
+        </div>
+        <%= render partial: "decidim/volunteering/institutions/institutions/filters/districts", locals: { form: } %>
+      </div>
+    <% end %>
+  </div>
+  <div class="lg:hidden w-full flex justify-around items-center mt-auto bg-neutral-5 py-4">
+    <%= link_to t("clear"), decidim_volunteering_institutions.institutions_path, class: "ow-button-link",
+                aria: { label: t("common.filters.clear_selected_filters") } %>
+    <button id="close-filters-btn" class="ow-button ow-button-primary py-3 px-6" type="button">
+      <span class="sr-only"><%= t("common.filters.close") %></span>
+      <%= t("filter", scope: "common.filters") %>
+    </button>
+  </div>
+</aside>

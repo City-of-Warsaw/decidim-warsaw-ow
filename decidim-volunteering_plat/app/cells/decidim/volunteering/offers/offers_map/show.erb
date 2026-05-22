@@ -1,0 +1,10 @@
+<%= decidim_modal id: "offers-map-dialog", class: "modal map-modal" do %>
+  <div>
+    <h2 id="dialog-title-offers-map" class="h3"><%= t("offers_map_dialog.title", scope: "decidim.volunteering.offers") %></h2>
+    <p class="my-6 text-sm"><%= t("offers_map_dialog.description", scope: "decidim.volunteering.offers") %></p>
+  </div>
+  <%= dynamic_map_for markers: offers, class: "h-[500px]" do %>
+    <%= render "tooltip_template" %>
+    <div class="offers-map h-[578px] rounded overflow-hidden"></div>
+  <% end.html_safe %>
+<% end %>

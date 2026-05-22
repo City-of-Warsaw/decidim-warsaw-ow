@@ -1,0 +1,14 @@
+<div class="mt-12 xl:mt-0 offer__recommended-offers sticky">
+  <h2 class="h5 mb-8 bolded-text-color"><%= t("recommended_events", scope: "decidim.volunteering.events") %></h2>
+  <% if recommended_events.any? %>
+    <ul class="grid grid-cols-1 gap-6">
+      <% recommended_events.each do |event| %>
+        <li>
+          <%= cell "decidim/volunteering/events/recommended_event_card", event %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="offer__card offer__card-content"><%= t("no_events", scope: "decidim.volunteering.events") %></p>
+  <% end %>
+</div>

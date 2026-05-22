@@ -1,0 +1,14 @@
+<% question = form.object %>
+
+<div class="questionnaire-question-short-answer-with-format">
+  <div class="row column">
+    <%=
+      form.select(
+        :short_answer_formats,
+        [[:option_1, :option_1], [:option_2, :option_2]],
+        {},
+        disabled: !editable
+      )
+    %>
+  </div>
+</div>

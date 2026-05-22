@@ -1,0 +1,15 @@
+<%= decidim_modal id: "offer-remove-confirm-modal", class: "modal confirm-modal" do %>
+  <div>
+    <h3 id="dialog-title-offer-remove-confirm" class="confirm-modal__title" id="dialog-title-show-email-modal">
+      <%= t("title", scope: "decidim.admin.volunteering.offer_verification.remove") %>
+    </h3>
+    <%= decidim_form_for(@form, url: offer_verification_remove_path(offer), method: :put, html: { class: "ow-form" }) do |form| %>
+      <%= form.hidden_field :action_type, value: 'remove' %>
+      <%= form.text_area :admin_note, label: t("admin_note", scope: "decidim.volunteering.offers"), class: "ow-input-text block w-full mb-4 min-h-20 h-40 max-h-40" %>
+      <div class="confirm-modal__actions">
+        <button type="button" class="ow-button ow-button-outline ow-button-outline-primary" data-dialog-close="offer-remove-confirm-modal"><%= t("cancel") %></button>
+        <%= form.submit t("confirm"), class: "ow-button ow-button-primary" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

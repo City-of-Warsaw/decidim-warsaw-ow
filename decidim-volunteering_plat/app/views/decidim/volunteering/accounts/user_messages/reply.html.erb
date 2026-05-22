@@ -1,0 +1,84 @@
+<% add_decidim_page_title(t("user_messages.reply.title", scope: "decidim.volunteering.offers")) %>
+<% add_decidim_page_title(t("page_title", scope: "decidim.volunteering.offers.user_applications")) %>
+
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: t("page_title", scope: "decidim.volunteering.offers.user_applications") } %>
+  <div class="container py-12">
+    <div class="grid grid-cols gap-y-6 lg:grid-cols-[auto_1fr] lg:gap-10 items-start">
+      <div class="lg:w-[267px]">
+        <%= link_to messages_individual_user_applications_path(application_id: @application.id), class: "ow-link ow-button-icon" do %>
+          <%= ow_icon "arrow-left", class: "w-3 h-3" %>
+          <%= t("user_messages.show.back_to_messages", scope: "decidim.volunteering.offers") %>
+        <% end %>
+      </div>
+      <div class="grid grid-cols-1 gap-y-6">
+        <button id="manage-application-button" class="w-full bg-primary-50 rounded-md p-3 mb-4 flex justify-between items-center lg:hidden">
+          <%= t("manage_offer", scope: "decidim.volunteering.offers.user_applications") %>
+        </button>
+        <%= render partial: "decidim/shared/user_application_header", locals: { application: application } %>
+        <section id="message-reply" class="flex flex-col lg:border lg:border-neutral-50 rounded-md lg:py-6 lg:px-8 gap-8">
+          <!-- Original message info -->
+          <%= decidim_form_for(@form,
+                               url: message_send_reply_individual_user_applications_path(application_id: application.id, id: @original_message.id),
+                               method: :patch,
+                               html: { class: "ow-form form-defaults" }) do |f| %>
+            <div class="original-message">
+              <h2 class="h5 mb-8"><%= t("user_messages.reply.reply_to_message", scope: "decidim.volunteering.offers") %></h2>
+              <dl class="key-value-list">
+                <div class="key-value-list__row">
+                  <dt class="key-value-list__label">
+                    <%= t("user_messages.reply.recipient", scope: "decidim.volunteering.offers") %>
+                  </dt>
+                  <dd class="key-value-list__value"><%= message_sender_name(@original_message) %></dd>
+                </div>
+                <div class="key-value-list__row">
+                  <dt class="key-value-list__label">
+                    <%= t("user_messages.reply.context", scope: "decidim.volunteering.offers") %>
+                  </dt>
+                  <dd class="key-value-list__value"><%= decidim_sanitize message_scope_with_context(@original_message) %></dd>
+                </div>
+                <div class="key-value-list__row">
+                  <dt class="key-value-list__label">
+                    <%= t("user_messages.reply.title", scope: "decidim.volunteering.offers") %>
+                  </dt>
+                  <dd class="key-value-list__value"><%= @original_message.title %></dd>
+                </div>
+                <div class="key-value-list__row">
+                  <dt class="key-value-list__label">
+                    <%= t("user_messages.reply.content", scope: "decidim.volunteering.offers") %>
+                  </dt>
+                  <dd class="key-value-list__value">
+                    <%= f.text_area :content,
+                                    placeholder: t("user_messages.reply.content_placeholder", scope: "decidim.volunteering.offers"),
+                                    label: false,
+                                    rows: 8 %>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <% if can_send_email_notifications? %>
+              <div class="flex items-center mt-4 space-x-2">
+                <%= f.check_box :send_email_notification,
+                                checked: true,
+                                class: "rounded border-neutral-300 text-primary-600 focus:ring-primary-500" %>
+                <%= f.label :send_email_notification,
+                            t("user_messages.reply.send_email_notification", scope: "decidim.volunteering.offers"),
+                            class: "text-sm text-neutral-700" %>
+              </div>
+              <p class="text-xs text-neutral-600 ml-6">
+                <%= t("user_messages.reply.send_email_notification_help", scope: "decidim.volunteering.offers") %>
+              </p>
+            <% else %>
+              <%= f.hidden_field :send_email_notification, value: true %>
+            <% end %>
+
+            <div class="flex justify-end mt-8">
+              <%= f.submit t("user_messages.reply.send", scope: "decidim.volunteering.offers"),
+                           class: "ow-button ow-button-primary" %>
+            </div>
+          <% end %>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>

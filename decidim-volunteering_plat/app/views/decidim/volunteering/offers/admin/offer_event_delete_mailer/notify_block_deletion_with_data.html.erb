@@ -1,0 +1,37 @@
+<p class="email-greeting">
+  <%= t("greeting", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer") %>
+</p>
+
+<p>
+  <%= t("block_deletion.intro_message", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer",
+        block_title: highlight_text(translated_attribute(@block_data[:title])),
+        event_title: highlight_text(translated_attribute(@offer_event.title))).html_safe %>
+</p>
+
+<div class="highlighted-block highlighted-block--error">
+  <p class="highlighted-block__title"><%= translated_attribute(@block_data[:title]) %></p>
+  <p>
+    <strong>
+      <%= t("block_deletion.block_time", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer") %>:
+    </strong>
+    <%= l(@block_data[:start_at], format: :short) if @block_data[:start_at] %>
+    <% if @block_data[:end_at] %>
+      - <%= l(@block_data[:end_at], format: :short) %>
+    <% end %>
+  </p>
+  <p>
+    <strong>
+      <%= t("block_deletion.event_title", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer") %>:
+    </strong>
+    <%= translated_attribute(@offer_event.title) %>
+  </p>
+</div>
+
+<p>
+  <%= t("block_deletion.outro_message", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer",
+        offer_title: highlight_text(translated_attribute(@offer.title))).html_safe %>
+</p>
+
+<div class="email-button email-button__cta">
+  <%= link_to t("block_deletion.offer_link", scope: "decidim.volunteering.offers.admin.mailer.offer_event_delete_mailer"), decidim_volunteering_offers.offer_url(@offer, host: @organization.host) %>
+</div>

@@ -1,0 +1,69 @@
+---
+pl:
+    activemodel:
+        attributes:
+            offer_application:
+                group_size: Liczebność grupy
+                group_volunteer_max_age: Do
+                group_volunteer_min_age: Od
+                institution_name: Nazwa organizatora
+        errors:
+            messages:
+                max_age_lower_than_min_age: Maksymalny wiek nie może być mniejszy od minimalnego wieku
+                min_age_greater_than_max_age: Minimalny wiek nie może być większy od maksymalnego wieku
+                postalCode: "Wprowadzony kod pocztowy jest nieprawidłowy. Wprowadź kod w formacie \"12-345\""
+    decidim:
+        volunteering:
+            offers:
+                back_to_offer: Wróć do oferty
+                registration_confirmation:
+                    go_to_my_offer_applications: Przejdź do moich zgłoszeń
+                    message_row_1_html: Organizator oferty otrzymał Twoje zgłoszenie.<br />Jeśli spełniasz wymagania, skontaktuje się z Tobą w wybrany sposób.
+                    message_row_2_html: Możesz sprawdzić status zgłoszenia w swoim profilu.
+                    title: Twoje zgłoszenie zostało wysłane!
+                registration_form:
+                    add_language: Dodaj język
+                    agreement: Zgoda na przetwarzanie danych osobowych przez organizatora
+                    consent_individual_adult_1: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych zawartych w niniejszym formularzu. Zgody udzielam w celu umożliwienia mi wzięcia udziału w wolontariacie."
+                    consent_individual_adult_2: "Wyrażam zgodę na udostępnienie przez Prezydenta m.st. Warszawy moich danych osobowych zawartych w niniejszym formularzu podmiotowi, który organizuje ten wolontariat. Zgody udzielam w celu umożliwienia mi wzięcia udziału w wolontariacie."
+                    consent_individual_minor_1: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy danych osobowych mojego dziecka / podopiecznego zawartych w niniejszym formularzu. Zgody udzielam w celu umożliwienia wzięcia udziału przez moje dziecko/podopiecznego w wolontariacie."
+                    consent_individual_minor_2: "Wyrażam zgodę na udostępnienie przez Prezydenta m.st. Warszawy danych osobowych mojego dziecka / podopiecznego zawartych w niniejszym formularzu podmiotowi, który organizuje ten wolontariat. Zgody udzielam w celu umożliwienia wzięcia udziału przez moje dziecko/podopiecznego w wolontariacie."
+                    consent_group_1: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych zawartych w niniejszym formularzu. Zgody udzielam w celu umożliwienia mi wzięcia udziału w wolontariacie."
+                    consent_group_2: "Wyrażam zgodę na udostępnienie przez Prezydenta m.st. Warszawy moich danych osobowych zawartych w niniejszym formularzu podmiotowi, który organizuje ten wolontariat. Zgody udzielam w celu umożliwienia mi wzięcia udziału w wolontariacie."
+                    basic_informations: Informacje podstawowe
+                    contact_person_data: Dane osoby kontaktowej
+                    form_auto_fill_disclaimer: Dane zostały uzupełnione na podstawie Twojego profilu. Aby edytować imię, nazwisko, sposób identyfikacji lub datę urodzenia, zmień je w ustawieniach profilu.
+                    group:
+                        application_to_offer: Grupowe zgłoszenie do oferty
+                        volunteering_group_type: Typ wolontariatu grupowego
+                    group_age_range: Przedział wieku osób w grupie
+                    individual:
+                        application_to_offer: Zgłoszenie do oferty
+                    institution_name: Nazwa organizacji biorącej udział
+                    known_languages: Znajomość języków
+                    known_languages_disclaimer: Podaj wszystkie języki, którymi się posługujesz – także język polski
+                    organizational_information: Informacje organizacyjne
+                    registration:
+                        error: Wystąpił błąd podczas próby wysłania zgłoszenia
+                        success: Twoje zgłoszenie zostało wysłane do organizatora
+                    remove_language: Usuń język
+                    residential_address: Adres zamieszkania
+                    section:
+                        positions:
+                            disabled_positions_help_text: W ramach tej oferty dostępne jest tylko jedno stanowisko, dlatego zostało wybrane automatycznie.
+                            heading: Wybór stanowisk
+                            information: Wybierz wszystkie preferowane stanowiska wolontariackie (maksymalnie 5). Organizator weźmie pod uwagę Twój wybór przydzielając Cię do zadań wolontariackich na podstawie aktualnych potrzeb.
+                    send_form: Wyślij zgłoszenie
+                    volunteering_type: Typ wolontariatu grupowego
+    errors:
+        attributes:
+            language:
+                invalid: Wybrany język jest nieprawidłowy
+            language_proficiency_level:
+                invalid: Wybrany poziom jest nieprawidłowy
+            application_type:
+                invalid_application_type: Nieprawidłowy typ wolontariatu
+            group_size:
+                between_min_and_max: Liczebność grupy musi być pomiędzy %{min} a %{max}
+            offer_positions:
+                required: Co najmniej jedno stanowisko musi być wybrane

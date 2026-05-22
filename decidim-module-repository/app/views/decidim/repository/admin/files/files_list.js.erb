@@ -1,0 +1,4 @@
+$(() => {
+    const filesList = "<%= j(render partial: "decidim/repository/admin/files/file_tiles", locals: { files: @files }) %>"
+    document.dispatchEvent(new CustomEvent('ajax:loaded', { detail: filesList }))
+})

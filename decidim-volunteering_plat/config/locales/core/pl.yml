@@ -1,0 +1,64 @@
+---
+pl:
+    decidim:
+        accessibility:
+            logo: "Logotyp - %{organization}"
+        admin_log:
+            organization:
+                update: "Ustawienia organizacji zostały zaktualizowane przez %{user_name}."
+                update_external_domain: "Zewnętrzne domeny organizacji zostały zaktualizowane przez %{user_name}."
+            static_page:
+                create: "Strona statyczna %{resource_name} została utworzona przez %{user_name}."
+                delete: "Strona statyczna %{resource_name} została usunięta przez %{user_name}."
+                update: "Strona statyczna %{resource_name} została zaktualizowana przez %{user_name}."
+            user:
+                block: "Użytkownik %{resource_name} został zablokowany przez %{user_name}."
+                invite: "Użytkownik %{resource_name} został zaproszony do roli %{role} przez %{user_name}."
+                remove_from_admin: "Użytkownik %{resource_name} został usunięty z roli %{role} przez %{user_name}."
+                show_email: "Adres e-mail uczestnika %{resource_name} został pobrany przez %{user_name}."
+                unblock: "Użytkownik %{resource_name} został odblokowany przez %{user_name}."
+                unofficialize: "Status użytkownika %{resource_name} został usunięty przez %{user_name}"
+        devise:
+            sessions:
+                new:
+                    are_you_new?: Po raz pierwszy na platformie?
+                user:
+                    timed_out: Nastąpiło automatyczne wylogowanie z powodu zbyt długiej nieaktywności. Aby kontynuować korzystanie z portalu, zaloguj się ponownie.
+        volunteering:
+            mailer:
+                contact_us: Skontaktuj się z nami
+                greeting: Hej, tu Twój Portal!
+                municipal_volunteering_portal: Miejski Portal Wolontariatu
+                visit_us: Odwiedź stronę główną Miejskiego Portalu Wolontariatu
+            sitemap:
+                index:
+                    labels:
+                        about_us: O nas
+                        accessibility_declaration: Deklaracja dostępności
+                        contact: Kontakt
+                        homepage: Strona główna
+                        for_organizer: Dla organizatora
+                        for_volunteer: Dla wolontariusza
+                        group_offers: Dla grup
+                        individual_offers: Dla osób indywidualnych
+                        news: Aktualności
+                        organizer_events: Wydarzenia dla organizatora
+                        organizer_knowledge_base: Baza wiedzy dla organizatora
+                        organizers: Organizatorzy
+                        privacy_policy: Polityka prywatności
+                        terms_of_service: Regulamin serwisu
+                        volunteer_events: Wydarzenia dla wolontariusza
+                        volunteer_knowledge_base: Baza wiedzy dla wolontariusza
+                        volunteering_offers: Oferty wolontariatu
+                    title: Mapa strony
+    devise:
+        passwords:
+            new:
+               forgot_your_password: Nie pamiętasz hasła?
+            signed_up: Witamy! Rejestracja przebiegła pomyślnie.
+            signed_up_but_inactive: Rejestracja przebiegła pomyślnie. Nie możesz się jednak zalogować, ponieważ Twoje konto nie zostało jeszcze aktywowane.
+            signed_up_but_locked: Rejestracja przebiegła pomyślnie. Nie możesz się jednak zalogować, ponieważ Twoje konto jest zablokowane.
+            updated: Twoje hasło zostało zmienione. Zalogowano Cię.
+        shared:
+            links:
+                didn_t_receive_confirmation_instructions: Nie dotarła instrukcja potwierdzenia?

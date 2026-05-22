@@ -1,0 +1,38 @@
+<% add_decidim_page_title(t("title", scope: "decidim.cms.navigations.admin.menus.menu_settings")) %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t("title", scope: "decidim.cms.navigations.admin.menus.menu_settings") %>
+  </h1>
+</div>
+<div class="item__edit-form">
+  <%= decidim_form_for(@menu_settings_form, url: menu_settings_path, method: :patch, html: { class: "form-defaults form" }) do |form| %>
+    <div class="form__wrapper">
+      <div class="card pt-4">
+        <div class="card-section">
+          <div class="row column">
+            <%= form.select :site_header_menu_id,
+                            menus_for_select,
+                            label: I18n.t("menu_settings.site_header_menu", scope: "decidim.cms.navigations.admin.menus"),
+                            include_blank: t("choose_menu", scope: "decidim.cms.navigations.admin.menus.menu_settings"),
+                            selected: selected_menu(@menu_settings_form.site_header_menu_id)
+            %>
+          </div>
+          <div class="row column">
+            <%= form.select :site_footer_menu_id,
+                            menus_for_select,
+                            label: I18n.t("menu_settings.site_footer_menu", scope: "decidim.cms.navigations.admin.menus"),
+                            include_blank: t("choose_menu", scope: "decidim.cms.navigations.admin.menus.menu_settings"),
+                            selected: selected_menu(@menu_settings_form.site_footer_menu_id)
+            %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="item__edit-sticky">
+      <div class="item__edit-sticky-container">
+        <%= form.submit t("update"), class: "button button__sm button__secondary" %>
+      </div>
+    </div>
+  <% end %>
+</div>

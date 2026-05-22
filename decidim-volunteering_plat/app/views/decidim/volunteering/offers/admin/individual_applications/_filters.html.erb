@@ -1,0 +1,33 @@
+<%= search_form_for(query, url: url_for, html: { class: "filters ow-form" }) do |form| %>
+  <div id="filters-section" class="<%= "hidden" unless applied_filter? %>">
+    <div class="filters__list">
+      <div class="filters__filter row column">
+        <%= form.label :application_status, t("status", scope: "decidim.volunteering.admin.offers_list.filter_labels") %>
+        <%= form.select :application_status, status_dropdown_options, {
+          include_blank: t("all", scope: "decidim.volunteering.offers.user_applications"),
+          label: false,
+          selected: filter_params.dig(:application_status)
+        }, { data: { multiple_select: true } } %>
+      </div>
+      <div class="filters__filter row column">
+        <%= form.label :offer_position, t("position", scope: "decidim.volunteering.admin.offers_list.filter_labels") %>
+        <%= form.select :offer_position, position_dropdown_options, {
+          include_blank: t("all", scope: "decidim.volunteering.offers.user_applications"),
+          label: false,
+          selected: filter_params.dig(:offer_position)
+        }, { data: { multiple_select: true } } %>
+      </div>
+      <div class="filters__filter row column">
+        <%= form.label :offer_tags, t("tags", scope: "decidim.volunteering.admin.offers_list.filter_labels") %>
+        <%= form.select :offer_tags, tags_dropdown_options, {
+          label: false,
+          selected: filter_params.dig(:offer_tags)
+        }, { multiple: true, data: { multiple_select: true, placeholder: t("all", scope: "decidim.volunteering.offers.user_applications") } } %>
+      </div>
+      <button type="submit" class="button button__sm button__secondary h-9">
+        <%= t("common.filters.filter") %>
+      </button>
+    </div>
+  </div>
+<% end %>
+

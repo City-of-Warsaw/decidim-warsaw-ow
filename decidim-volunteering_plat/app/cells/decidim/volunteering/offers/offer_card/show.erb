@@ -1,0 +1,59 @@
+<article class="resource-card offer-card relative hover-shadow <%= card_css_classes %>">
+  <div class="offer-card__metadata">
+    <div class="offer-card__type <%= offer_type %>">
+      <%= ow_icon offer_type_icon, class: "offer-card__type-icon" %>
+      <% if offer.individual_offer? %>
+        <%= t("decidim.volunteering.offers.for_individuals") %>
+      <% else %>
+        <%= t("decidim.volunteering.offers.group_offer") %>
+      <% end %>
+    </div>
+    <%= title_tag %>
+    <div class="offer-card__institution">
+      <div class="offer-card__institution-logo">
+        <% if offer.institution.attached_uploader(:logo).present? %>
+          <%= image_tag offer.institution.attached_uploader(:logo).variant_url(:profile).presence || "", alt: "", class: "ow-logo-img" %>
+        <% end %>
+      </div>
+      <span class="offer-card__institution-name"><%= offer.institution.display_name %></span>
+    </div>
+    <ul class="offer-card__tags">
+      <% if has_district? %>
+        <li class="offer-card__tag">
+          <% district_tooltip = content_tag(:div,
+                                            t(district, scope: "decidim.volunteering.offers.districts.warsaw"),
+                                            class: "bottom", role: "tooltip", aria: { hidden: true })
+          %>
+          <%= link_to t(district, scope: "decidim.volunteering.offers.districts.warsaw"),
+                      offer_district_path(district, offer),
+                      class: "badge badge--tertiary truncate relative",
+                      data: { tooltip: district_tooltip }
+          %>
+        </li>
+      <% end %>
+      <% categories.each do |category| %>
+        <li class="offer-card__tag">
+          <% category_tooltip = content_tag(:div, translated_attribute(category.title), class: "bottom", role: "tooltip", aria: { hidden: true }) %>
+          <%= link_to translated_attribute(category.title),
+                      category_path(translated_attribute(category)),
+                      class: "badge badge--tertiary truncate relative",
+                      data: { tooltip: category_tooltip }
+          %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+  <div class="flex flex-col gap-4 flex-shrink-0">
+    <div class="offer-card__bottom">
+      <p class="offer-card__remaining-time">
+        <span class="text-neutral-600"><%= t("decidim.volunteering.offers.remaining_time_to_join.text", count: dates_diff) %></span>
+        <span class="offer-card__remaining-time-counter"><%= t("decidim.volunteering.offers.remaining_time_to_join.time", count: dates_diff) %></span>
+      </p>
+      <%= link_to t("see_details", scope: "decidim.volunteering.offers"),
+                  decidim_volunteering_offers.offer_path(offer),
+                  class: "ow-button ow-button-primary details-button",
+                  aria: { describedby: "offer-#{offer.id}-title" }
+      %>
+    </div>
+  </div>
+</article>

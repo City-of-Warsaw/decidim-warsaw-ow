@@ -1,0 +1,34 @@
+<ul class="social-media social-media__list">
+  <% if current_organization.twitter_handler.present? %>
+    <li>
+      <a target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://twitter.com/<%= current_organization.twitter_handler %>">
+        <span class="sr-only"><%= t("layouts.decidim.social_media_links.x", organization: current_organization_name) %></span>
+        <%= icon "twitter-x-line", class: "w-6 h-6 fill-current", "aria-label": "X" %>
+      </a>
+    </li>
+  <% end %>
+  <% if current_organization.instagram_handler.present? %>
+    <li>
+      <a target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://www.instagram.com/<%= current_organization.instagram_handler %>">
+        <span class="sr-only"><%= t("layouts.decidim.social_media_links.instagram", organization: current_organization_name) %></span>
+        <%= ow_icon "instagram", class: "w-6 h-6", "aria-label": "Instagram" %>
+      </a>
+    </li>
+  <% end %>
+  <% if current_organization.facebook_handler.present? %>
+    <li>
+      <a target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://www.facebook.com/<%= current_organization.facebook_handler %>">
+        <span class="sr-only"><%= t("layouts.decidim.social_media_links.facebook", organization: current_organization_name) %></span>
+        <%= ow_icon "facebook", class: "w-6 h-6", "aria-label": "Facebook" %>
+      </a>
+    </li>
+  <% end %>
+  <% if current_organization.youtube_handler.present? %>
+    <li>
+      <a target="_blank" data-external-link="false" rel="noopener noreferrer" href="https://www.youtube.com/<%= current_organization.youtube_handler %>">
+        <span class="sr-only"><%= t("layouts.decidim.social_media_links.youtube", organization: current_organization_name) %></span>
+        <%= icon "youtube-line", class: "w-6 h-6 fill-current", "aria-label": "YouTube" %>
+      </a>
+    </li>
+  <% end %>
+</ul>

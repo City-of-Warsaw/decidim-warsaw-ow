@@ -1,0 +1,15 @@
+<p class="email-greeting">
+  <%= t("decidim.volunteering.offers.mailer.team_leader_assigned.greeting") %>
+</p>
+
+<p>
+  <%= t("decidim.volunteering.offers.mailer.team_leader_assigned.intro") %>
+</p>
+
+<div class="email-button email-button__cta">
+  <%= link_to @offer_title, decidim_volunteering_accounts.details_individual_user_applications_url(application_id: @application.id, host: @organization.host) %>
+</div>
+
+<p>
+  <%= t("decidim.volunteering.offers.mailer.team_leader_assigned.congrats") %>
+</p>

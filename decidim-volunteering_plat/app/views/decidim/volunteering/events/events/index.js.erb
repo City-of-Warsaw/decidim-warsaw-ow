@@ -1,0 +1,24 @@
+$(() => {
+    const categoryCounters = <%= @category_counters.to_json.html_safe %>;
+    const ageCounters = <%= @age_counters.to_json.html_safe %>;
+    const formatTypeCounters = <%= @format_type_counters.to_json.html_safe %>;
+    const $events = $("#events");
+
+    $events.html('<%= j(render partial: "decidim/volunteering/events/events/shared/events").strip.html_safe %>');
+
+    updateFieldsGroupCounters(document.getElementById('age-filters'), ageCounters);
+    updateFieldsGroupCounters(document.getElementById('category-filters'), categoryCounters);
+    updateFieldsGroupCounters(document.getElementById('format-type-filters'), formatTypeCounters);
+
+    function updateFieldsGroupCounters(filterGroup, counters) {
+        if (!filterGroup) {
+            return;
+        }
+        const labels = filterGroup.querySelectorAll('label');
+        labels.forEach(element => {
+            const counterLabel = element.querySelector('.counter-value');
+            const name = element.dataset.filterName;
+            counterLabel.innerHTML = counters[name];
+        });
+    }
+})

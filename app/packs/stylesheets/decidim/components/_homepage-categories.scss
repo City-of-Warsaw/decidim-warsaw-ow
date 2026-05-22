@@ -1,0 +1,32 @@
+.home__categories {
+    @apply overflow-hidden;
+
+    .shape {
+
+        @apply h-auto lg:w-auto transition-[opacity,top,left,right,bottom,transform] duration-500 ease-in-out;
+
+        &--dots {
+            @apply w-[70px] left-[90%] -translate-y-[60%] xl:-translate-x-full lg:w-auto xl:left-2 xl:-translate-y-[50px];
+        }
+
+        &--rectangle {
+            @apply top-0 -left-7 w-20 lg:w-auto xl:-translate-x-full xl:-left-[45px];
+        }
+
+        &--ribbon {
+            @apply opacity-0 w-auto min-h-full right-0 top-1/2 translate-x-[58%] -translate-y-[50%] xl:opacity-100;
+        }
+
+        &--ribbon-horizontal {
+            @apply w-auto opacity-100 -translate-x-[15%] -translate-y-[49%] -rotate-[35deg] right-0 md:h-[37vw] sm:-translate-x-[20%] sm:-translate-y-[13%] sm:rotate-0 xl:min-h-full left-0 xl:-translate-x-[76%] xl:-translate-y-[45%] lg:h-auto;
+        }
+
+        &--ring {
+            @apply w-[229px] h-auto -bottom-[66px] -right-[86px] lg:w-auto xl:-right-[65px] xl:top-[50%] xl:translate-x-full;
+        }
+    }
+
+    .home__section {
+        @apply py-20;
+    }
+}

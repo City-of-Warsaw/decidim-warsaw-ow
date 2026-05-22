@@ -1,0 +1,73 @@
+<p class="email-greeting">
+  <%= t("decidim.volunteering.mailers.weekly_summary.greeting") %>
+</p>
+
+<p>
+  <%= t("decidim.volunteering.mailers.weekly_summary.intro") %>
+</p>
+
+<hr />
+
+<% if @new_offers.any? %>
+  <p>
+    <strong><%= t("decidim.volunteering.mailers.weekly_summary.section_new_offers") %></strong>
+  </p>
+  <ul>
+    <% @new_offers.each do |offer| %>
+      <li>
+        <%= t("decidim.volunteering.mailers.weekly_summary.offer_item",
+              title: translated_attribute(offer.title),
+              institution: translated_attribute(offer.institution.name)) %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% if @updated_offers.any? %>
+  <p>
+    <strong><%= t("decidim.volunteering.mailers.weekly_summary.section_updated_offers") %></strong>
+  </p>
+  <ul>
+    <% @updated_offers.each do |offer| %>
+      <li>
+        <%= t("decidim.volunteering.mailers.weekly_summary.offer_item",
+              title: translated_attribute(offer.title),
+              institution: translated_attribute(offer.institution.name)) %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% if @new_institutions.any? %>
+  <p>
+    <strong><%= t("decidim.volunteering.mailers.weekly_summary.section_new_institutions") %></strong>
+  </p>
+  <ul>
+    <% @new_institutions.each do |institution| %>
+      <li>
+        <%= t("decidim.volunteering.mailers.weekly_summary.institution_item",
+              name: translated_attribute(institution.name)) %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% if @updated_institutions.any? %>
+  <p>
+    <strong><%= t("decidim.volunteering.mailers.weekly_summary.section_updated_institutions") %></strong>
+  </p>
+  <ul>
+    <% @updated_institutions.each do |institution| %>
+      <li>
+        <%= t("decidim.volunteering.mailers.weekly_summary.institution_item",
+              name: translated_attribute(institution.name)) %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<hr />
+
+<p>
+  <%= t("decidim.volunteering.mailers.weekly_summary.view_details") %>
+</p>

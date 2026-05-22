@@ -1,0 +1,78 @@
+<%
+  extra_messages = try(:extra_messages) || {}
+  character_messages = {
+    "charactersAtLeast": {
+      one: t("forms.length_validator.minimum.one", count: "%count%", default: "forms.length_validator.minimum.other"),
+      other: t("forms.length_validator.minimum.other", count: "%count%")
+    },
+    "charactersLeft": {
+      one: t("decidim.components.add_comment_form.remaining_characters_1", count: "%count%"),
+      other: t("decidim.components.add_comment_form.remaining_characters", count: "%count%")
+    }
+  }
+  js_configs = {
+    api_path: decidim_api.root_path(locale: nil),
+    currentUser: {
+      role: current_user.admin? ? "admin" : current_user.roles.first
+    },
+    default_locale: current_organization.default_locale,
+    icons_path: Decidim.cors_enabled ? "" : asset_pack_path("media/images/remixicon.symbol.svg"),
+    ow_icons_path: Decidim.cors_enabled ? "" : asset_pack_path("media/images/ow-icon.symbol.svg"),
+    messages: {
+      "selfxssWarning": t("decidim.security.selfxss_warning"),
+      characterMessages: character_messages,
+      decidim: {
+        dialogs: {
+          confirmDialog: {
+            cancel: t("cancel", scope: "decidim.shared.confirm_modal"),
+            ok: t("ok", scope: "decidim.shared.confirm_modal"),
+            title: t("title", scope: "decidim.shared.confirm_modal"),
+          },
+          closed: t("decidim.accessibility.dialog_closed"),
+          opened: t("decidim.accessibility.dialog_opened"),
+        },
+        forms: {
+          errors: {
+            error: t("decidim.forms.errors.error"),
+          },
+          labels:{
+            date: t("form.labels.date"),
+            time: t("form.labels.time"),
+          }
+        }
+      },
+      editor: t("editor"),
+      date: t("date"),
+      table: {
+        a11y: {
+          horizontalScrolling: I18n.t("horizontal_scrolling", scope: "common.table.a11y")
+        }
+      },
+      time: t("time"),
+      timepicker: {
+        hour: t("hour"),
+        minute: t("minute"),
+      },
+      wc_datepicker: {
+        labels: {
+          clearButton: I18n.t("clear_button", scope: "wc_datepicker.labels"),
+          monthSelect: I18n.t("month_select", scope: "wc_datepicker.labels"),
+          nextMonthButton: I18n.t("next_month_button", scope: "wc_datepicker.labels"),
+          nextYearButton: I18n.t("next_year_button", scope: "wc_datepicker.labels"),
+          openCalendar: I18n.t("open_calendar", scope: "wc_datepicker.labels"),
+          openTimePicker: I18n.t("open_time_picker", scope: "wc_datepicker.labels"),
+          picker: I18n.t("picker", scope: "wc_datepicker.labels"),
+          previousMonthButton: I18n.t("previous_month_button", scope: "wc_datepicker.labels"),
+          previousYearButton: I18n.t("previous_year_button", scope: "wc_datepicker.labels"),
+          todayButton: I18n.t("today_button", scope: "wc_datepicker.labels"),
+          yearSelect: I18n.t("year_select", scope: "wc_datepicker.labels")
+        }
+      }
+    }.deep_merge(extra_messages.deep_symbolize_keys)
+  }
+%>
+
+<script>
+    Decidim.config.set(<%== js_configs.to_json %>);
+    Decidim.InputCharacterCounter.configureMessages(<%== character_messages.to_json %>);
+</script>

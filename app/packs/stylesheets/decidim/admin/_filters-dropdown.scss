@@ -1,0 +1,59 @@
+.filters {
+    @apply w-full items-center mt-2;
+
+    &__filter {
+
+        @apply flex flex-col flex-1 basis-full sm:basis-0 sm:max-w-[400px];
+
+        > select, .ms-parent {
+            @apply grow min-w-[200px] max-w-full lg:grow-0 lg:w-[400px];
+        }
+
+        .datepicker {
+            &__date-column {
+                @apply min-w-[150px] grow lg:grow-0;
+            }
+
+            &__time-column {
+                @apply min-w-[100px] grow lg:grow-0;
+            }
+        }
+    }
+
+    &__list {
+        @apply min-w-0 flex flex-wrap gap-4 [&>*:not(:last-child)]:flex-grow sm:[&>*:not(:last-child)]:basis-0 mb-4;
+    }
+
+    button[type="submit"] {
+        @apply w-full self-end ml-auto sm:w-auto h-[46px];
+    }
+}
+
+.layout-content .ow-form.filters {
+    input[type="text"],
+    input[type="date"],
+    input[type="datetime"],
+    input[type="time"],
+    input[type="number"],
+    input[type="search"] {
+        @apply m-0 min-h-[46px];
+    }
+
+    select {
+        @apply h-[46px] m-0;
+    }
+
+    .column > label {
+        @apply mb-2 inline-block;
+    }
+
+    .ms-choice {
+        @apply m-0;
+    }
+
+    .ow-search {
+        button[type="submit"] {
+            @apply w-auto;
+        }
+    }
+}

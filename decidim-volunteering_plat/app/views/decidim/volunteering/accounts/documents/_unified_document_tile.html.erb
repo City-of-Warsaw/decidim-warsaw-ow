@@ -1,0 +1,44 @@
+<div id="<%= document.tile_id %>" class="<%= document.css_classes.join(' ') %> document-tile" data-created-at="<%= document.created_at.iso8601 %>">
+  <div class="flex flex-col gap-3">
+    <h3 id="document-name-<%= document.id %>" class="document-name text-neutral-800 text-lg">
+      <%= document.name %>
+    </h3>
+    <div class="flex flex-col gap-1 text-sm text-neutral-600">
+      <span>
+        <%= t("added_date", scope: "decidim.volunteering.offers.user_applications") %> 
+        <%= l(document.created_at, format: :short) %>
+      </span>
+      <% if document.additional_info.present? %>
+        <span class="text-neutral-600">
+          <%= document.additional_info %>
+        </span>
+      <% end %>
+    </div>
+  </div>
+  <div>
+    <% if document.can_download? %>
+      <%= link_to document.download_url(@application.id), 
+          class: "ow-button ow-button-outline gap-2", 
+          target: (document.has_external_link? ? "_blank" : "_self"),
+          data: { "external-link": false } do %>
+        <%= ow_icon "download", class: "w-4.5" %>
+        <%= document.download_label %>
+      <% end %>
+    <% else %>
+      <% tooltip_text = case document.type
+                       when :work_card
+                         t("work_card_not_downloadable", scope: "decidim.volunteering.offers.user_applications", default: "Karty pracy nie są jeszcze dostępne do pobrania")
+                       when :offer_file
+                         t("file_not_available", scope: "decidim.volunteering.offers.user_applications", default: "Plik nie jest dostępny")
+                       when :generated_document
+                         t("document_not_available", scope: "decidim.volunteering.offers.user_applications", default: "Dokument nie jest dostępny")
+                       end %>
+      <span class="ow-button ow-button-outline gap-2 opacity-50 cursor-not-allowed" 
+            title="<%= tooltip_text %>">
+        <%= ow_icon "download", class: "w-4.5" %>
+        <%= document.download_label %>
+      </span>
+    <% end %>
+  </div>
+  <span class="document-date hidden"><%= document.created_at %></span>
+</div>

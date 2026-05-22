@@ -1,0 +1,194 @@
+<% add_decidim_page_title(@message.title) %>
+<% add_secondary_root_menu(:admin_events_menu) %>
+
+<div class="card" id="event-message-show">
+
+  <!-- Header with navigation -->
+  <div class="item_show__header">
+    <div class="flex items-center justify-between w-full">
+      <div class="flex items-center space-x-4">
+        <% if event %>
+          <%= link_to @current_tab == :sent ? sent_event_event_messages_path(event) : received_event_event_messages_path(event),
+                class: "inline-flex items-center justify-center py-3 px-4 gap-2 ow-button ow-button-outline ow-button-outline-primary" do %>
+            <%= ow_icon "arrow-left", class: "w-3.5 h-3.5" %>
+            <%= t("messages.actions.back_to_list", scope: "decidim.volunteering.events.admin") %>
+          <% end %>
+        <% else %>
+          <%= link_to @current_tab == :sent ? sent_messages_path : received_messages_path, 
+                class: "inline-flex items-center justify-center py-3 px-4 gap-2 ow-button ow-button-outline ow-button-outline-primary" do %>
+            <%= ow_icon "arrow-left", class: "w-3.5 h-3.5" %>
+            <%= t("messages.actions.back_to_list", scope: "decidim.volunteering.events.admin") %>
+          <% end %>
+        <% end %>
+      </div>
+      <div class="flex items-center space-x-2">
+        <% if @current_tab == :received && can_reply_to_message?(@message) %>
+            <% if event %>
+              <%= link_to reply_event_event_message_path(event, @message, tab: @current_tab),
+                  class: "inline-flex items-center justify-center py-3 px-4 gap-2 ow-button ow-button-primary" do %>
+                <%= icon "reply-line", class: "w-3.5 h-3.5 fill-white" %>
+                <%= t("messages.actions.reply", scope: "decidim.volunteering.events.admin") %>
+              <% end %>
+            <% else %>
+              <%= link_to reply_message_path(@message, tab: @current_tab),
+                  class: "inline-flex items-center justify-center py-3 px-4 gap-2 ow-button ow-button-primary" do %>
+                <%= icon "reply-line", class: "w-3.5 h-3.5 fill-white" %>
+                <%= t("messages.actions.reply", scope: "decidim.volunteering.events.admin") %>
+              <% end %>
+            <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message details -->
+  <div class="item_show__content" style="display: block;">
+    <!-- Message header info -->
+    <div class="mb-6 w-full">
+      <div class="grid grid-cols-1 gap-4">
+        <!-- Event name -->
+        <% if @message.event.present? %>
+          <div>
+            <h3 class="text-sm font-medium text-neutral-600 mb-1">
+              <%= t("messages.show.event_name", scope: "decidim.volunteering.events.admin") %>
+            </h3>
+            <p class="text-base text-neutral-900 py-2 px-3 mb-1 bg-neutral-25/40">
+              <%= translated_attribute(@message.event.title) %>
+            </p>
+          </div>
+        <% end %>
+        
+        <div>
+          <h3 class="text-sm font-medium text-neutral-600 mb-1">
+            <%= t("messages.show.from", scope: "decidim.volunteering.events.admin") %>
+          </h3>
+          <p class="text-base text-neutral-900 py-2 px-3 mb-1 bg-neutral-25/40">
+            <%= message_sender_name(@message) %>
+          </p>
+        </div>
+        
+        <div>
+          <h3 class="text-sm font-medium text-neutral-600 mb-1">
+            <%= t("messages.show.date", scope: "decidim.volunteering.events.admin") %>
+          </h3>
+          <p class="text-base text-neutral-900 py-2 px-3 mb-1 bg-neutral-25/40">
+            <%= l(@message.created_at) %>
+          </p>
+        </div>
+        
+        <% if @current_tab == :sent && @message.message_recipients.any? %>
+          <div>
+            <h3 class="text-sm font-medium text-neutral-600 mb-1">
+              <%= t("messages.show.recipients_list", scope: "decidim.volunteering.events.admin") %>
+            </h3>
+            <div class="text-base text-neutral-900">
+              <% @message.message_recipients.includes(:recipient).each do |recipient_record| %>
+                <% if recipient_record.recipient.present? %>
+                  <div class="flex items-center justify-between py-2 px-3 mb-1 bg-neutral-25/40">
+                    <div class="flex items-center space-x-2">
+                      <span class="text-neutral-700">👤</span>
+                      <span class="font-medium text-neutral-900">
+                        <%= recipient_record.recipient.name %>
+                      </span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium <%= recipient_record.read_at.present? ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
+                        <span class="mr-1">
+                          <%= recipient_record.read_at.present? ? '✓' : '○' %>
+                        </span>
+                        <%= t("messages.show.#{recipient_record.read_at.present? ? 'read_at' : 'unread'}", scope: "decidim.volunteering.events.admin") %>
+                      </span>
+                      <% if recipient_record.read_at.present? %>
+                        <span class="text-xs text-neutral-500">
+                          <%= l(recipient_record.read_at, format: :short) %>
+                        </span>
+                      <% end %>
+                    </div>
+                  </div>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+        
+        <% if @current_tab == :sent %>
+          <div>
+            <h3 class="text-sm font-medium text-neutral-600 mb-1">
+              <%= t("messages.show.recipients_count", scope: "decidim.volunteering.events.admin") %>
+            </h3>
+            <p class="text-base text-neutral-900 py-2 px-3 mb-1 bg-neutral-25/40">
+              <%= @message.message_recipients.count %>
+            </p>
+          </div>
+        <% end %>
+        
+        <div>
+          <h3 class="text-sm font-medium text-neutral-600 mb-1">
+            <%= t("messages.show.reply_allowed", scope: "decidim.volunteering.events.admin") %>
+          </h3>
+          <p class="text-base text-neutral-900 py-2 px-3 mb-1 bg-neutral-25/40">
+            <% if @message.allow_reply? %>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                ✓ <%= t("messages.show.reply_allowed", scope: "decidim.volunteering.events.admin") %>
+              </span>
+            <% else %>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                ✗ <%= t("messages.show.reply_not_allowed", scope: "decidim.volunteering.events.admin") %>
+              </span>
+            <% end %>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message content -->
+    <div class="bg-white border border-l-4 border-primary-100 px-4 py-4 w-full">
+      <!-- Message title -->
+      <div class="mb-6 pb-4 border-b border-neutral-200">
+        <h1 class="text-lg text-neutral-900 break-all">
+          <%= @message.title %>
+        </h1>
+      </div>
+      
+      <!-- Message body -->
+      <div class="prose max-w-none p-4 mb-1 bg-neutral-25/40 break-all">
+        <%= simple_format(@message.content) %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action buttons at bottom -->
+  <div class="item_show__footer">
+    <div class="w-full flex items-center justify-between mt-8">
+      <% if event %>
+        <%= link_to @current_tab == :sent ? sent_event_event_messages_path(event) : received_event_event_messages_path(event), 
+                    class: "inline-flex items-center justify-center py-3 px-4 gap-2 ow-button ow-button-outline ow-button-outline-primary" do %>
+          <%= ow_icon "arrow-left", class: "w-3.5 h-3.5" %>
+          <%= t("messages.actions.back_to_list", scope: "decidim.volunteering.events.admin") %>
+        <% end %>
+      <% else %>
+        <%= link_to @current_tab == :sent ? sent_messages_path : received_messages_path, 
+                  class: "inline-flex items-center justify-center py-3 px-4 gap-2 ow-button ow-button-outline ow-button-outline-primary" do %>
+          <%= ow_icon "arrow-left", class: "w-3.5 h-3.5" %>
+          <%= t("messages.actions.back_to_list", scope: "decidim.volunteering.events.admin") %>
+        <% end %>
+      <% end %>
+      
+      <% if @current_tab == :received && can_reply_to_message?(@message) %>
+        <% if event %>
+          <%= link_to reply_event_event_message_path(event, @message, tab: @current_tab),
+                    class: "inline-flex text-white items-center justify-center py-3 px-4 gap-2 ow-button ow-button-primary" do %>
+            <%= icon "reply-line", class: "w-3.5 h-3.5 fill-white" %>
+            <%= t("messages.actions.reply", scope: "decidim.volunteering.events.admin") %>
+          <% end %>
+        <% else %>
+          <%= link_to reply_message_path(@message, tab: @current_tab),
+                      class: "inline-flex text-white items-center justify-center py-3 px-4 gap-2 ow-button ow-button-primary" do %>
+            <%= icon "reply-line", class: "w-3.5 h-3.5 fill-white" %>
+            <%= t("messages.actions.reply", scope: "decidim.volunteering.events.admin") %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

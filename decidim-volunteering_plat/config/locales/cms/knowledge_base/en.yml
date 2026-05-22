@@ -1,0 +1,13 @@
+en:
+  decidim:
+    cms:
+      knowledge_base:
+        search:
+          see_more: See details
+      navigations:
+        admin:
+          knowledge:
+            bulk_destroy:
+              success: Successfully deleted selected articles
+              error: An error occurred while deleting selected articles
+

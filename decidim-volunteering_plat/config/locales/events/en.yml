@@ -1,0 +1,569 @@
+---
+en:
+    activemodel:
+        attributes:
+            event:
+                age: Minimum age
+                apartment_no: Apartment number
+                building_no: Building number
+                categories: Additional categories
+                city: Locality
+                content: Content
+                description: Description
+                district: District
+                event_image: Event image
+                event_end_date: Event end date
+                event_start_date: Event start date
+                in_person: In person
+                leading_person: Leading person
+                location_type: Location type
+                main_category: Main category
+                not_allowed_volunteer:
+                    title: Event for organizers only
+                    message: Log in to your organizer account or create one to apply for this event.
+                not_allowed_organizer:
+                    title: Event for volunteers only
+                    message: Log in to your volunteer account or create one to apply for this event.
+                online: Online
+                place_name: Place name
+                postal_code: Postal code
+                registration_method: Registration method
+                registration_end_date: Event registration end date
+                registration_end_time: Event registration end time
+                registration_start_date: Event registration start date
+                registration_start_time: Event registration start time
+                registration_url: Registration URL
+                sponsorships: Sponsorship
+                street_name: Street
+                title: Title
+            user:
+                age: Age
+                amenities: Amenities
+                application_to_event: Application to event
+                send_form: Send application
+        errors:
+            models:
+                event:
+                    attributes:
+                        categories:
+                            too_long: You can select at most %{count} categories
+                        districts:
+                            required: At least one district must be selected
+                        event_end_date:
+                            date_in_past: Event end date cannot be in the past
+                        event_start_date:
+                            date_in_past: Event start date cannot be in the past
+                        registration_end_date:
+                            date_in_past: Registration end date cannot be in the past
+                        registration_start_date:
+                            date_in_past: Registration start date cannot be in the past
+    activerecord:
+        attributes:
+            decidim/volunteering/event:
+                created_at: Published at
+    decidim:
+        events:
+            volunteering:
+                events:
+                    event_canceled:
+                        notification_title: 'Event %{resource_title} has been cancelled'
+                    event_deleted:
+                        notification_title: 'The event or its block <q>%{resource_title}</q>, for which you were registered, has been deleted.'
+        admin:
+            actions:
+                new_event: New event
+                send_messages: Send messages
+            events:
+                categories: Categories
+                create:
+                    error: An error occurred while creating an event
+                    success: Event has been created successfully
+                delete:
+                    error: An error occurred while deleting an event
+                    success: Event has been deleted
+                edit:
+                    see_event: See event
+                    title: Edit event
+                    update: Update
+                form:
+                    additional_categories: Additional categories (optional)
+                    additional_categories_help_message: Choose a maximum of two.
+                    attachments: Attachments
+                    attachments_information: Add additional documents available for download by volunteers, such as a parental/guardian consent form or an informational brochure.
+                    event_dates: Event dates
+                    gallery: Gallery
+                    gallery_information: Add a promotional graphic, poster, or photo encouraging participation in volunteering.
+                    recipients: Recipients
+                    registration_dates: Event registration dates
+                    select_a_location_type: Select an event location
+                    select_main_category: Select main category
+                    sponsorship: Sponsorship
+                    sponsorships: Sponsorships
+                index:
+                    published: Published
+                    unpublished: Unpublished
+                new:
+                    create: Create
+                    title: Create new event
+                sponsorship_type:
+                    none: None of the following
+                    city_partial_sponsorship: The event is co-financed by the Capital City of Warsaw, as part of the implementation of the "Ochotnicy warszawscy" project.
+                    city_full_sponsorship: The event is financed by the Capital City of Warsaw, as part of the implementation of the "Ochotnicy warszawscy" project.
+                update:
+                    error: An error occurred while updating an event
+                    success: Event has been updated
+            filters:
+                created_at_dtgteq:
+                    label: Published at (from)
+                created_at_dtlteq:
+                    label: Published at (to)
+                registration_method_eq:
+                    blank_option_text: Select registration method
+                    label: Registration method
+                title_or_description_cont:
+                    label: Title or description
+                    placeholder: Search event by title or description
+            menu:
+                events:
+                    active: Active
+                    archived: Archived
+                    events: Events
+                    messages: Messages
+                event_submenu:
+                    event_details: Event Details
+                    participants: Participants
+                    messages: Messages
+            models:
+                event:
+                    fields:
+                        actions: Actions
+                        application_count: Applications count
+                        created_at: Created at
+                        event_start_date: Event start date
+                        private: Private
+                        publish_status: Publish status
+                        recipients: Recipients
+                        registration_method: Registration method
+                        title: Title
+                        visits: Displays count
+            titles:
+                events:
+                    active: Active events
+                    archived: Archived events
+        volunteering:
+            archived: Archived
+            events:
+                admin:
+                    actions:
+                        participants: Participants
+                        send_messages: Send messages
+                        cancel_event: Cancel event
+                        confirm_cancel_event: Are you sure you want to cancel this evnet?
+                        confirm_destroy: Are you sure you want to remove this event?
+                        copy_link: Copy link
+                    admin:
+                        errors:
+                            category_not_selected: At least one category must be checked
+                        event_location_not_selected: At least one event location form must be checked
+                    event:
+                        copy_link:
+                            copied: Copied
+                            copy_message: Event link has been copied
+                        event_dates_day_difference_too_big: The event can last for a maximum of %{days} days
+                        event_start_date_greater_than_event_end_date: Event start date cannot be later than event end date
+                        event_start_date_lower_than_today: Event start date cannot be earlier than today date
+                        event_end_date_lower_than_event_start_date: Event end date cannot be earlier than event start date
+                        event_end_date_lower_than_today: Event end date cannot be earlier than today date
+                        event_extra_sponsorship:
+                            up: Up
+                            down: Down
+                            remove: Remove
+                            title: Title
+                        form:
+                            add_event_sponsorship: Add other option
+                            add_attachments: Add attachments
+                            edit_attachments: Edit attachments
+                            event_format: Event format
+                            registration_email: Registration e-mail
+                            registration_url: Registration URL
+                            select_a_location_type: Select event location
+                            select_main_category: Select an event location
+                            sponsorship: Sponsorship
+                            sponsorships: Sponsorships
+                            errors:
+                                category_not_selected: At least one category must be checked
+                                recipient_not_selected: At least one recipient must be checked
+                        max_sponsorships: You can add a maximum of %{max_sponsorships} of sponsorships
+                        no_results: No events
+                        registration_end_date_greater_than_event_end_date: Registration end date must be prior to the event end date.
+                        registration_end_date_lower_than_registration_start_date: Registration end date cannot be earlier than registration start date
+                        registration_start_date_greater_than_event_start_date: Registration start date must be prior to the event start date
+                        registration_start_date_greater_than_registration_end_date: Registration start date cannot be later than registration end date
+                        sponsorship_type:
+                            none: None of the following
+                            city_partial_sponsorship: The event is co-financed by the capital city of Warsaw, as part of the implementation of the "Ochotnicy warszawscy" project
+                            city_full_sponsorship: The event is co-financed by the capital city of Warsaw, as part of the implementation of the "Ochotnicy warszawscy" project
+                        status:
+                            canceled: Canceled
+                    event_participants:
+                        index:
+                            title: Event participants
+                    events:
+                        send_message_to_participants: Send message to all
+                        send_message_to_participants_tooltip: Select at least one person to proceed to sending a message
+                        export_participants_list: Export participants list
+                        index:
+                            title: Events
+                        registration_form:
+                            age: Age
+                            email: Email
+                            first_name: First Name
+                            fixed_fields: Fixed Fields
+                            information_message: By default, the registration form includes the basic questions required for all applications. You can add additional questions if you want to gather more information from volunteers.
+                            last_name: Last Name
+                            organization_name: Organization Name
+                            phone_number: Phone Number
+                            registration_form_label: Registration Form
+                            special_facilities: Special Facilities
+                            title: Customize Registration Form
+                    events_archived:
+                        index:
+                            title: Archived events
+                    messages:
+                        send_new_message: Send new message
+                        empty_received: No received messages
+                        empty_sent: No sent messages
+                        sent: Sent
+                        read: Read
+                        unread: Unread
+                        read_status_format: "%{read_count}/%{total_count} read"
+                        sent_to_count: Sent to %{count} recipients
+                        actions:
+                            back_to_list: Back
+                            back_to_message: Back to message
+                            reply: Reply
+                            show: Show
+                            cancel: Cancel
+                        tabs:
+                            navigation: Navigation
+                            received: Received
+                            sent: Sent
+                        new:
+                            title: New message
+                            title_global: New message
+                        form:
+                            recipients_section: Recipients
+                            events_section: Select events
+                            select_events: Select events to send message to
+                            participants_count:
+                                one: "%{count} participant"
+                                other: "%{count} participants"
+                            no_events_available: No events available
+                            choose_recipients: Choose message recipients
+                            group_description: Recipient group
+                            selected_recipients: Selected recipients
+                            subject: Message subject
+                            subject_placeholder: Enter message subject
+                            subject_help: Maximum 500 characters
+                            content: Message content
+                            content_placeholder: Enter message content
+                            content_help: Maximum 5000 characters
+                            reply_content: Reply content
+                            reply_content_placeholder: Type your reply content...
+                            reply_options: Reply options
+                            options: Message options
+                            allow_reply: Allow replies
+                            allow_reply_help: Recipients will be able to reply to this message
+                            send_email_notification: Send email notification
+                            send_email_notification_help: Recipients will receive an email notification about the new message
+                            send_message: Send message
+                            send_reply: Send reply
+                        create:
+                            success: Message sent successfully
+                            error: Failed to send message
+                            no_events_selected: No events selected
+                            no_recipients: Cannot send message - no recipients selected or event is empty
+                            all_events_empty: Cannot send messages - all selected events have no participants
+                            success_multiple: "Successfully sent %{count} messages"
+                            partial_success: "Sent %{success_count} messages. Errors for events: %{failed_events}"
+                            skipped_empty_events: "Skipped events with no participants: %{skipped_events}"
+                            failed_events: "Failed to send to events: %{failed_events}"
+                        reply:
+                            title: Reply to message
+                            success: Reply sent successfully
+                            error: Failed to send reply
+                            not_allowed: You cannot reply to this message
+                            original_message: Original message
+                        table:
+                            subject: Subject
+                            sender: Sender
+                            event: Event
+                            scope: Scope
+                            date: Date
+                            status: Status
+                            read_status: Read status
+                            event_not_found: Event not found
+                        show:
+                            event_name: Event name
+                            from: From
+                            date: Date
+                            scope: Scope
+                            global: Global
+                            event_specific: Event specific
+                            subject: Subject
+                            content: Content
+                            recipients_count: Recipients count
+                            reply_allowed: Replies allowed
+                            reply_not_allowed: Replies not allowed
+                            recipients_list: Recipients list
+                            read_at: Read at
+                            unread: Unread
+                            back_to_list: Back to message list
+                    models:
+                        events:
+                            name: Event
+                mailer:
+                    event_cancel_mailer:
+                        subject_volunteer: "Unfortunately, the event has been cancelled"
+                        subject_organizer: Unfortunately, the event has been cancelled
+                        greeting: Hey, this is your Portal!
+                        intro_message_volunteer: "Unfortunately, your registration for %{event_name} is no longer valid. The event (or its block) has been cancelled by the Organizer"
+                        intro_message_organizer: "Unfortunately, your registration for %{event_name} is no longer valid. The event (or its block) has been cancelled by"
+                        outro_message: But there's good news too – you now have some free time. Check out other available events and volunteering offers!
+                        outro_message_organizer: But there's good news too – you now have some free time. Check out other available events!
+                    partner_new_event_application:
+                        subject: "I heard you're organizing something…"
+                        greeting: "Hey, it's your Portal!"
+                        intro: "I’ve noticed that registration for your event: %{event_title} is going strong! Word has it that a new application just rolled in. Don’t believe me? Go check your dashboard."
+                    resignation_notify_mailer:
+                        greeting: "Hey, it’s your Portal!"
+                        intro: "%{user} has resigned from participation in the %{event_name} event"
+                    volunteer_event_application_confirmation:
+                        subject: "Application sent!"
+                        greeting: "Hey, it's your Portal!"
+                        intro: "Your application for the event: %{event_title} has been sent! All details can be found in your application."
+                    partner_event_reminder:
+                        subject: "Time to prepare! Your event is coming up soon!"
+                        greeting: "Hey, it's your Portal!"
+                        intro: "Your event: %{event_title} starts in 2 days. Check the details and get ready for action!"
+                    volunteer_account_deleted_mailer:
+                        greeting: "Greetings"
+                        intro_html: "%{user} deleted their account and simultaneously resigned from participating in %{title}"
+                admin_log:
+                    event:
+                        cancel: "%{user_name} canceled the %{resource_name} event"
+                        create: "%{user_name} created the %{resource_name} event"
+                        delete: "%{user_name} deleted the %{resource_name} event"
+                        duplicate: "%{user_name} duplicated the %{resource_name} event"
+                        update: "%{user_name} updated the %{resource_name} event"
+                    event_application:
+                        create: "%{user_name} has applied to the event %{event_title}"
+                        delete: "%{user_name} has withdrawn their application from the event %{event_title}"
+                events:
+                    show:
+                        categories: "Categories:"
+                        multiple_locations: Multiple locations
+                archived: Archived
+                events_list_disclaimer: Unfortunately, we currently do not have any propositions for events conducted in languages other than Polish.
+                registration_form:
+                    consent_adult: "I consent to the processing by the Mayor of the capital city of Warsaw of my personal data contained in this form and to share it with the entity organising this event. I grant my consent to participate in the event."
+                    consent_minor: "I consent to the processing by the Mayor of the capital city of Warsaw of my child's/ward's personal data contained in this form and to share it with the entity organising this event. I grant my consent to enable my child/ward to participate in the event."
+                    registration:
+                        error: The form contains errors
+                user_events:
+                    title: My events and trainings
+                    active: Upcoming
+                    archived: Archived
+                    messages: Messages
+                user_messages:
+                    messages: Messages
+                    tabs:
+                        navigation: Messages navigation
+                        received: Received
+                        sent: Sent
+                    table:
+                        event_organizer: Event organizer
+                        subject: Subject
+                        sender: Sender
+                        event: Event
+                        date: Date
+                        status: Status
+                        read: Read
+                        unread: Unread
+                        event_not_found: Event not found
+                    show:
+                        title: Event schedule change information
+                        back_to_list: Back to message list
+                        sender: Sender
+                        within: Within
+                        sent: Sent
+                        content_label: Content
+                        event_not_found: Event not found
+                        reply_allowed: Replies allowed
+                        "yes": "Yes"
+                        "no": "No"
+                        back_to_message: Back to message
+                    reply:
+                        title: Reply to message
+                        original_message: Original message
+                        content: Reply content
+                        content_placeholder: Type your reply content...
+                        content_help: Maximum 5000 characters
+                        send_email_notification: Send email notification
+                        send_email_notification_help: Recipient will receive an email notification about your reply
+                        send: Send
+                        cancel: Cancel
+                        success: Reply sent successfully
+                        error: Failed to send reply
+                        not_allowed: You cannot reply to this message
+                        back_to_message: Back to message
+                    actions:
+                        title: Actions
+                        show: View
+                        reply: Reply
+                    empty:
+                        title: No messages
+                        description: You have no messages in this folder
+                    errors:
+                        original_message_required: Original message is required
+                age:
+                    lt_13: No age requirement
+                    bt_13_15: From 13 years
+                    bt_16_17: From 16 years
+                    gt_18: From 18 years
+                categories:
+                    training: Training
+                    study_visit: Study visit
+                    conference: Conference
+                    workshop: Workshop
+                    special_event: Special event
+                event:
+                    event_details: Event details
+                    event_for:
+                        vplat_organizer: Event for organizers
+                        vplat_volunteer: Event for volunteers
+                    event_place: Event place
+                    leading_person: Leading person
+                    registration_deadline: Registration deadline
+                    registration_modal:
+                        email:
+                            description: "To join, contact the organizer via the email address below:"
+                            title: Registration for this event is done via email
+                        external:
+                            action_button_label: Go to form
+                            help_message: By clicking "Go to form" or pasting the copied link into your browser, you will leave the portal.
+                            title: Registration for this event is done through a form on the organizer’s website
+                back_to_event: Back to event
+                event_date: Event date
+                event_description: Event description
+                event_registration_ends_at: Event registration ends at
+                event_registration_starts_at: Event registration starts at
+                number_of_events: Number of events
+                no_applications: No applications
+                description: In this panel you can manage your participation in events and trainings organized by the Capital City of Warsaw. These events are not related to volunteering offers.
+                description_archived: In this panel you can view your archived events and trainings.
+                applications_title: Upcoming events and trainings
+                archived_applications_title: Archived events and trainings
+                available_actions: Available actions
+                resign: Resign
+                resign_confirmation: Are you sure you want to resign from the event?
+                event_details: View event details
+                event_end_date: Event end date
+                event_start_date: Event start date
+                registration_modal:
+                    back: Back
+                    back_to_event: Back to event
+                    already_registered:
+                        message: Your application for this event has already been submitted. Thank you for your commitment!
+                        title: Application already submitted
+                    incomplete_profile:
+                        complete_profile: Complete profile
+                        message: To register for the event, please complete the missing information in your profile. After saving the changes, you will be redirected to the event registration form.
+                        title: Complete your profile details
+                    minimum_age:
+                        message_row_1: Unfortunately, this event is only available to people aged %{age} and over.
+                        message_row_2: Go back to the events and use the age filter to find the event for you.
+                        title: You do not meet the required age
+                    sign_in_or_create_account: Sign in or create account
+                registration_confirmation:
+                    go_to_my_offer_applications: Go to my applications
+                    message_row_1_html: The event organizer has received your application.<br />If you meet the requirements, they will contact you in the chosen way.
+                    message_row_2_html: You can check the status of your application in your profile.
+                    title: Your application has been sent!
+                filters:
+                    age:
+                        your_age: Your age
+                    date_input_placeholder: Select
+                    end_date: End date
+                    start_date: Start date
+                financing: Financing
+                format: Form
+                format_type:
+                    in_person: In person
+                    online: Online
+                in_progress: In progress
+                no_entries: No entries
+                notifications:
+                    cancel_event:
+                        title: "Event cancelled"
+                        body: "Your event %{event_name} has been cancelled."
+                    delete_event:
+                        title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                        title: "Event deleted"
+                        body: "Unfortunately, your registration for the event %{event_name} is no longer valid. The event (or its block) has been deleted by the Organizer."
+                    new_event_registration:
+                        title: "New registration for your event"
+                        body: "Someone has signed up for your event: %{event_name}. Check the details in your dashboard."
+                    participant_resignation:
+                        title: "Participant resigned from the event"
+                        body: "One of the participants has withdrawn from your event: %{event_name}."
+                        volunteers: "Volunteers"
+                        organizers: "Organizers"
+                        participants: "Participants"
+                    new_offer_event:
+                        title_and_body: "<p><strong>%{title}</strong></p>%{body}"
+                        title: "New event available in your volunteering"
+                        body: "A new event has appeared: %{event_name} in your selected volunteering offer %{offer_title}. Be sure to check the details."
+                recommended_offers: Recommended volunteering offers
+                registration_method:
+                    decidim_form: Via the portal
+                    email: Via email address
+                    external: Via external form
+                no_events: There are no events
+                online_event: On-line event
+                onsite_event: On-site event
+                page:
+                    title:
+                        default: Events and Training
+                        organizer: For Organizer – Events and Training
+                        volunteer: For Volunteer – Events and Training
+                recommended_events: Recommended events
+                registration_remaining_time: Remaining %{remaining_time} time to join
+                see_details: See details
+                sponsorship_type:
+                    city_partial_sponsorship: The event is co-financed by the capital city of Warsaw, as part of the implementation of the "Ochotnicy warszawscy" project
+                    city_full_sponsorship: The event is co-financed by the capital city of Warsaw, as part of the implementation of the "Ochotnicy warszawscy" project
+                suggested_age: Suggested age
+                total_results: Total results
+                events_training_disclaimer:
+                    link_label: Find out more
+                    message: Warsaw City Training is a chance to develop and meet other volunteers - choose a topic and learn on your own terms!
+                    organizer_recipient: For an organizer
+                    volunteer_recipient: For a volunteer
+                    title: Events and training
+                event_recipients:
+                    vplat_organizer: Volunteering Organizers
+                    vplat_volunteer: Volunteers
+                    vplat_partner: Partners
+                    organizer: Volunteering Organizers
+                    volunteer: Volunteers
+                    partner: Partners
+                event_form_recipients:
+                    organizer: Volunteering Organizers
+                    volunteer: Volunteers
+                    partner: Partners
+    errors:
+        attributes:
+            age:
+                min: Age cannot be lower than %{min_age} years
+                negative: Age cannot be negative

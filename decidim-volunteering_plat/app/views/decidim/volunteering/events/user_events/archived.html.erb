@@ -1,0 +1,24 @@
+<% add_decidim_page_title(@title) %>
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: @title } %>
+  <div class="container py-12">
+    <div class="grid grid-cols lg:grid-cols-[auto_1fr] lg:gap-10">
+      <div class="lg:w-[267px]">
+        <%= render "decidim/volunteering/events/user_events/navigation" %>
+      </div>
+      <div id="main-content-container">
+        <h2 class="text-neutral-800 text-2xl font-medium mb-2"><%= t("archived_applications_title", scope: "decidim.volunteering.events") %></h2>
+        <p class="text-neutral-600 text-lg mb-4"><%= t("description_archived", scope: "decidim.volunteering.events") %></p>
+        <p class="text-neutral-800 text-lg my-8"><%= t("number_of_events", scope: "decidim.volunteering.events") %>: <%= archived_count %></p>
+        <ul id="user-events-list" class="flex flex-col gap-4">
+          <% @applications.each do |application| %>
+            <%= render "decidim/volunteering/events/user_events/event_card", application: application, locals: { type: "archived" } %>
+          <% end %>
+        </ul>
+        <% if @applications.length == 0 %>
+          <p class="text-xl"><%= t("no_applications", scope: "decidim.volunteering.offers.user_applications") %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,10 @@
+<fieldset class="mt-6">
+  <legend class="h5 text-primary-800 font-medium mb-6"><%= t("residential_address", scope:) %><%= required_indicator %></legend>
+  <div class="grid md:grid-cols-2 gap-x-4 lg:gap-x-8 gap-y-6">
+    <%= form.text_field :street_name, label: t("street_name", scope: "activemodel.attributes.user"), placeholder: t("placeholders.street_name"), class: "ow-input-text" %>
+    <%= form.text_field :building_no, label: t("building_no", scope: "activemodel.attributes.user"), placeholder: t("placeholders.building_number"), class: "ow-input-text" %>
+    <%= form.text_field :apartment_no, label: t("apartment_no", scope: "activemodel.attributes.user"), placeholder: t("placeholders.apartment_number"), class: "ow-input-text" %>
+    <%= form.text_field :postal_code, label: t("postal_code", scope: "activemodel.attributes.user"), placeholder: t("placeholders.postal_code"), class: "ow-input-text", data: { validator: "postalCode" } %>
+    <%= form.text_field :city, label: t("locality"), placeholder: t("placeholders.city"), class: "ow-input-text" %>
+  </div>
+</fieldset>

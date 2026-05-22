@@ -1,0 +1,39 @@
+<% is_editing = defined?(@existing_subscription) && @existing_subscription.present? %>
+<% if is_editing %>
+  <div class="disclaimer disclaimer--tertiary mb-6">
+    <p class="disclaimer__content"><%= t("editing_subscription_info", scope: "decidim.volunteering.offers.offers_subscription") %></p>
+  </div>
+<% end %>
+
+<%= decidim_form_for(@offers_subscription_form, url: offers_subscription_path, method: :post, remote: true, html: { class: "ow-form", data: { edit_mode: is_editing } }) do |form| %>
+  <div class="grid max-w-[400px] gap-4 column row mb-8">
+    <%= form.email_field :email, class: "ow-input-text", readonly: current_user.present? %>
+  </div>
+  <p class="font-medium mb-6 text-black"><%= t("criteria") %>:</p>
+  <div class="grid md:grid-cols-2 gap-4 mb-6">
+    <div>
+      <%= form.label :categories, t("categories") %>
+      <%= form.select :categories, @offers_subscription_form.categories_select, { label: false }, { multiple: true, data: { multiple_select: true, placeholder: t("select_categories") } } %>
+    </div>
+    <div>
+      <%= form.label :districts, t("districts") %>
+      <%= form.select :districts, @offers_subscription_form.districts_select, { include_blank: t("select_districts"), label: false }, { multiple: false, data: { multiple_select: true } } %>
+    </div>
+  </div>
+  <fieldset class="mb-6">
+    <legend class="text-sm text-neutral-600">
+      <%= t("offers_type_title", scope: "decidim.volunteering.offers") %>
+    </legend>
+    <%= form.collection_radio_buttons :offer_type, @offers_subscription_form.offer_type_options, :first, :last, radio_group: { class: "flex flex-wrap gap-x-8 gap-y-2 subscription-options mt-4" } do |builder| %>
+      <%= builder.label(for: nil, class: "flex items-center") { builder.radio_button(id: nil) + builder.text } %>
+    <% end %>
+  </fieldset>
+  <%= form.checkbox :offers_subscription_consent, label: t("offers_subscription_consent", scope: "decidim.volunteering.offers.offers_subscription") + required_indicator, required: true %>
+  <p class="my-10 text-neutral-400 max-w-xl"><%= t("unsubscribe_information", scope: "decidim.volunteering.offers.offers_subscription") %></p>
+  <div class="flex flex-wrap gap-4 justify-end">
+    <button class="ow-button ow-button-outline ow-button-outline-primary" type="button" data-dialog-close="offers-subscription-dialog">
+      <%= t("cancel") %>
+    </button>
+    <%= form.submit is_editing ? t("update_alerts", scope: "decidim.volunteering.offers.offers_subscription") : t("turn_on_alerts", scope: "decidim.volunteering.offers.offers_subscription"), class: "ow-button ow-button-primary" %>
+  </div>
+<% end %>

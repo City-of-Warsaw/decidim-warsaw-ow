@@ -1,0 +1,23 @@
+<div class="bg-neutral-25 px-4 py-6 rounded">
+  <p class="uppercase text-sm">
+    <% if @context == :organizer %>
+      <%= t("organizer_recipient", scope: "decidim.volunteering.events.events_training_disclaimer") %>
+    <% else %>
+      <%= t("volunteer_recipient", scope: "decidim.volunteering.events.events_training_disclaimer") %>
+    <% end %>
+  </p>
+  <p class="h5 text-primary-800 mb-4"><%= t("title", scope: "decidim.volunteering.events.events_training_disclaimer") %></p>
+  <p class="text-neutral-800 mb-6 text-sm leading-normal"><%= t("message", scope: "decidim.volunteering.events.events_training_disclaimer") %></p>
+
+  <% if @context == :organizer %>
+    <%= link_to t("link_label", scope: "decidim.volunteering.events.events_training_disclaimer"),
+                decidim.page_path("wydarzenia-i-szkolenia-organizatora-strona-informacyjna"),
+                class: "ow-link"
+    %>
+  <% else %>
+    <%= link_to t("link_label", scope: "decidim.volunteering.events.events_training_disclaimer"),
+                decidim.page_path("wydarzenia-i-szkolenia-wolontariusza-strona-informacyjna"),
+                class: "ow-link"
+    %>
+  <% end %>
+</div>

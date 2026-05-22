@@ -1,0 +1,144 @@
+<% add_decidim_page_title(t("messages.reply.title", scope: "decidim.volunteering.events.admin")) %>
+<% add_secondary_root_menu(:admin_events_menu) %>
+
+<div class="card" id="reply-message-form">
+  <!-- Header -->
+  <div class="item_show__header">
+    <div class="w-full flex items-center justify-end">
+      <h1 class="item_show__header-title">
+        <%= t("messages.reply.title", scope: "decidim.volunteering.events.admin") %>
+      </h1>
+      <div class="flex items-center space-x-4">
+        <% if event %>
+          <%= link_to event_event_message_path(event, @original_message, tab: @current_tab), 
+                      class: "inline-flex text-white items-center justify-center py-3 px-4 rounded-sm bg-error-800 gap-2" do %>
+              <%= ow_icon "times", class: "w-3.5 h-3.5 fill-white" %>
+              <%= t("messages.actions.cancel", scope: "decidim.volunteering.events.admin") %>
+          <% end %>
+        <% else %>
+          <%= link_to message_path(@original_message, tab: @current_tab), 
+                      class: "inline-flex text-white items-center justify-center py-3 px-4 rounded-sm bg-error-800 gap-2" do %>
+              <%= ow_icon "times", class: "w-3.5 h-3.5 fill-white" %>
+              <%= t("messages.actions.cancel", scope: "decidim.volunteering.events.admin") %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form content -->
+  <div class="item_show__content" style="display: block;">
+    <!-- Original message context -->
+    <div class="mb-6 bg-white border border-l-4 border-primary-100 px-4 py-4 w-full">
+      <h3 class="text-lg font-medium text-neutral-900 mb-2">
+        <%= t("messages.reply.original_message", scope: "decidim.volunteering.events.admin") %>
+      </h3>
+      <div class="grid grid-cols-1 gap-4">
+        <div>
+          <h4 class="text-sm font-medium text-neutral-600 mb-1 break-all">
+            <%= t("messages.show.subject", scope: "decidim.volunteering.events.admin") %>
+          </h4>
+          <p class="text-base text-neutral-900">
+            <%= @original_message.title %>
+          </p>
+        </div>
+        <div>
+          <h4 class="text-sm font-medium text-neutral-600 mb-1">
+            <%= t("messages.show.from", scope: "decidim.volunteering.events.admin") %>
+          </h4>
+          <p class="text-base text-neutral-900">
+            <%= message_sender_name(@original_message) %>
+          </p>
+        </div>
+        <div>
+          <h4 class="text-sm font-medium text-neutral-600 mb-1">
+            <%= t("messages.show.date", scope: "decidim.volunteering.events.admin") %>
+          </h4>
+          <p class="text-base text-neutral-900">
+            <%= l(@original_message.created_at) %>
+          </p>
+        </div>
+        <div>
+          <h4 class="text-sm font-medium text-neutral-600 mb-1">
+            <%= t("messages.show.content", scope: "decidim.volunteering.events.admin") %>
+          </h4>
+          <div class="p-4 mb-1 bg-neutral-25/40 break-all">
+            <%= simple_format(truncate(strip_tags(@original_message.content), length: 200)) %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reply form -->
+    <div class="w-full">
+      <% form_url = event ? send_reply_event_event_message_path(event, @original_message, tab: @current_tab) : send_reply_message_path(@original_message, tab: @current_tab) %>
+      <%= decidim_form_for(@form, url: form_url, method: :post, html: { class: "ow-form space-y-6" }) do |form| %>
+      
+      <!-- Reply title (read-only display) -->
+      <div class="field">
+        <%= form.label :title, t("messages.form.subject", scope: "decidim.volunteering.events.admin") %>
+        <div class="p-4 mb-1 bg-neutral-25/40 break-all">
+          <%= @form.title %>
+        </div>
+      </div>
+
+      <!-- Reply content -->
+      <div class="field">
+        <%= form.label :content, t("messages.form.reply_content", scope: "decidim.volunteering.events.admin") %>
+        <%= form.text_area :content, 
+            label: "",
+            rows: 8,
+            class: "form-control",
+            placeholder: t("messages.form.reply_content_placeholder", scope: "decidim.volunteering.events.admin") %>
+        <% if form.object.errors[:content].any? %>
+          <div class="form-error">
+            <%= form.object.errors[:content].first %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="text-lg font-medium text-neutral-900 mb-4">
+          <%= t("messages.form.options_section", scope: "decidim.volunteering.offers.admin") %>
+        </h3>
+        
+        <!-- Send email notification -->
+        <div class="field">
+          <div class="check_boxes_tree">
+            <%= form.check_box :send_email_notification, 
+                label: t("messages.form.send_email_notification", scope: "decidim.volunteering.events.admin"),
+                class: "form-checkbox mr-2" %>
+          </div>
+        </div>
+
+        <!-- Allow reply -->
+        <div class="field">
+          <div class="check_boxes_tree">
+            <%= form.check_box :allow_reply, 
+                label: t("messages.form.allow_reply", scope: "decidim.volunteering.events.admin"),
+                class: "form-checkbox mr-2" %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form actions -->
+      <div class="w-full flex items-center justify-between mt-8">
+        <% if event %>
+          <%= link_to event_event_message_path(event, @original_message, tab: @current_tab), 
+                      class: "inline-flex text-white items-center justify-center py-3 px-4 rounded-sm bg-error-800 gap-2" do %>
+              <%= ow_icon "times", class: "w-3.5 h-3.5 fill-white" %>
+              <%= t("messages.actions.cancel", scope: "decidim.volunteering.events.admin") %>
+          <% end %>
+        <% else %>
+          <%= link_to message_path(@original_message, tab: @current_tab), 
+                      class: "inline-flex text-white items-center justify-center py-3 px-4 rounded-sm bg-error-800 gap-2" do %>
+              <%= ow_icon "times", class: "w-3.5 h-3.5 fill-white" %>
+              <%= t("messages.actions.cancel", scope: "decidim.volunteering.events.admin") %>
+          <% end %>
+        <% end %>
+        <%= form.submit t("messages.form.send_reply", scope: "decidim.volunteering.events.admin"), 
+                        class: "inline-flex text-white items-center justify-center py-3 px-4 rounded-sm bg-primary-800 gap-2" %>
+      </div>
+    <% end %>
+  </div>
+</div>

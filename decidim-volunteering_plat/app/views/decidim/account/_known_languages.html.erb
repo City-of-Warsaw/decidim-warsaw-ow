@@ -1,0 +1,51 @@
+<%
+  messages = {
+    knownLanguages: {
+      languageRowAdded: t("language_row_added", scope: "decidim.volunteering.shared.known_languages"),
+      languageRowRemoved: t("language_row_removed", scope: "decidim.volunteering.shared.known_languages")
+    },
+  }
+%>
+<% push_extra_messages(messages) %>
+
+<fieldset class="offer__languages">
+  <script type="text/template" class="decidim-template">
+    <%= fields_for "user[languages][#{blank_language.to_param}]", blank_language do |language_form| %>
+      <%= render "decidim/account/known_language",
+                 form: language_form,
+                 id: id_for_language(language_form),
+                 removable: true,
+                 required: form.object.user_additional_data_required?
+      %>
+    <% end %>
+  </script>
+  <legend class="h5 text-primary-800 font-medium mb-6"><%= t("known_languages", scope: "decidim.volunteering.offers.registration_form") %><%= required_indicator if form.object.user_additional_data_required? %></legend>
+  <div class="mb-6 offer__languages-list grid gap-y-4">
+    <div id="langLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <% if form.object.languages.any? %>
+      <% form.object.languages.each_with_index do |language, index| %>
+        <%= fields_for "user[languages][#{language.to_param}]", language do |language_form| %>
+          <%= render "decidim/account/known_language",
+                     form: language_form,
+                     id: id_for_language(language_form),
+                     removable: !index.zero?,
+                     required: form.object.user_additional_data_required?
+          %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <%= fields_for "user[languages][#{blank_language.to_param}]", blank_language do |language_form| %>
+        <%= render "decidim/account/known_language",
+                   form: language_form,
+                   id: id_for_language(language_form),
+                   removable: false,
+                   required: form.object.user_additional_data_required?
+        %>
+      <% end %>
+    <% end %>
+  </div>
+  <button id="add-language-btn" class="ow-button ow-button-outline ow-button-outline-primary" type="button">
+    <%= ow_icon "plus", class: "mr-2 text-sm self-center" %>
+    <%= t("add_language", scope: "decidim.volunteering.offers.registration_form") %>
+  </button>
+</fieldset>

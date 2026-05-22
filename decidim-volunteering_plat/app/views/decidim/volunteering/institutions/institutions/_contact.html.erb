@@ -1,0 +1,28 @@
+<div class="resource-card px-8 py-6">
+  <h2 class="h5 mb-4 bolded-text-color"><%= t("contact_info", scope: "decidim.volunteering.institutions.show") %></h2>
+  <% if institution.contact_phone.present? || institution.contact_email.present? %>
+    <dl class="flex flex-wrap gap-x-6 gap-y-4 mb-4">
+      <% if institution.contact_phone.present? %>
+        <div class="flex-grow">
+          <dt>
+            <h3 class="text-md mb-1 bolded-text-color"><%= t("contact_phone", scope: "decidim.volunteering.institutions.show") %></h3>
+          </dt>
+          <dd><%= phone_to institution.contact_phone, institution.formatted_contact_phone, class: "ow-link" %></dd>
+        </div>
+      <% end %>
+      <% if institution.contact_email.present? %>
+        <div class="flex-grow">
+          <dt>
+            <h3 class="text-md mb-1 bolded-text-color"><%= t("contact_email", scope: "decidim.volunteering.institutions.show") %></h3>
+          </dt>
+          <dd>
+            <%= mail_to institution.contact_email, class: "ow-link" %>
+          </dd>
+        </div>
+      <% end %>
+    </dl>
+  <% end %>
+  <% if translated_attribute(institution.contact_additional_info).present? %>
+    <p class="whitespace-pre-line"><%= translated_attribute(institution.contact_additional_info) %></p>
+  <% end %>
+</div>

@@ -1,0 +1,55 @@
+<section class="max-w-[740px]">
+  <h2 class="h5 text-primary-800 font-medium mb-8"><%= t("offer_events.form.event_division.title", scope: "decidim.volunteering.offers.admin") %></h2>
+  <div class="row">
+    <fieldset role="radiogroup" aria-required="true" class="columns">
+      <legend class="font-medium flex flex-col gap-2">
+        <span><%= t("offer_events.form.event_division.block_division_legend", scope: "decidim.volunteering.offers.admin") %><%= required_indicator %></span>
+        <span class="font-normal text-neutral-600"><%= t("offer_events.form.event_division.block_division_legend_helper_text", scope: "decidim.volunteering.offers.admin") %></span>
+      </legend>
+      <% if offer_event_registrations_count.positive? %>
+        <div class="disclaimer disclaimer--tertiary mt-4">
+          <p class="disclaimer__content">
+            <%= t("offer_events.edit.blocks_division_not_editable", scope: "decidim.volunteering.offers.admin") %>
+          </p>
+        </div>
+      <% end %>
+      <div class="radio-button-collection">
+        <label class="ow-radio ow-radio-outline">
+          <%= form.radio_button :has_blocks, true, { id: "has_blocks_yes", label: false, required: true, disabled: offer_event_registrations_count.positive? } %>
+          <%= t("common.yes") %>
+        </label>
+        <label class="ow-radio ow-radio-outline">
+          <%= form.radio_button :has_blocks, false, { id: "has_blocks_no", label: false, required: true, disabled: offer_event_registrations_count.positive? } %>
+          <%= t("common.no") %>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset id="multiple-block-registrations-section" role="radiogroup" aria-required="true" class="columns">
+      <legend class="font-medium">
+        <%= t("offer_events.form.event_division.multiple_blocks_join_legend", scope: "decidim.volunteering.offers.admin") %><%= required_indicator %>
+      </legend>
+      <div class="radio-button-collection">
+        <label class="ow-radio ow-radio-outline">
+          <%= form.radio_button :allow_multiple_block_registrations, true, { id: "allow_multiple_block_registrations_yes", label: false, required: true } %>
+          <%= t("common.yes") %>
+        </label>
+        <label class="ow-radio ow-radio-outline">
+          <%= form.radio_button :allow_multiple_block_registrations, false, { id: "allow_multiple_block_registrations_no", label: false, required: true } %>
+          <%= t("common.no") %>
+        </label>
+      </div>
+    </fieldset>
+  </div>
+  <div id="no-blocks-section" class="row mt-7 <%= "hidden" if form.object.has_blocks.nil? || form.object.has_blocks.present? %>" data-event-registrations-count="<%= offer_event_registrations_count %>">
+    <fieldset>
+      <legend class="font-medium mb-4">
+        <%= t("offer_events.form.event_duration", scope: "decidim.volunteering.offers.admin") %>
+      </legend>
+      <div id="single-event-block" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <%= form.time_field :start_time, label: t("offer_events.form.start_time", scope: "decidim.volunteering.offers.admin"), required: true, include_seconds: false, placeholder: t("offer_events.form.block_time_placeholder", scope: "decidim.volunteering.offers.admin"), data: { validator: "hoursMinutes" } %>
+        <%= form.time_field :end_time, label: t("offer_events.form.end_time", scope: "decidim.volunteering.offers.admin"), required: true, include_seconds: false, placeholder: t("offer_events.form.block_time_placeholder", scope: "decidim.volunteering.offers.admin"), data: { validator: "hoursMinutes" } %>
+        <%= form.number_field :total_capacity, min: 1, label: t("offer_events.form.total_capacity", scope: "decidim.volunteering.offers.admin"), required: true, placeholder: t("offer_events.form.block_capacity_placeholder", scope: "decidim.volunteering.offers.admin") %>
+      </div>
+    </fieldset>
+  </div>
+</section>

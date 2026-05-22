@@ -1,0 +1,75 @@
+<div class="relative inline-block text-left">
+  <button type="button" class="inline-flex items-center justify-center text-primary-800 gap-2 underline" id="actions-button-<%= application.id %>" aria-expanded="true" aria-haspopup="true">
+    <p><%= t("actions", scope: "decidim.volunteering.offers.user_applications") %></p><%= ow_icon "arrow-down", class: "w-3 h-3" %>
+  </button>
+  <div class="origin-top-right z-[1000] absolute right-0 mt-2 w-[350px] rounded-md bg-white shadow-lg hidden" id="actions-dropdown-<%= application.id %>">
+    <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="mass-actions-button">
+<!--      Zmiany statusu-->
+      <% if application.application_status == "awaiting" %>
+        <%= link_to change_status_offer_individual_application_path(offer_id: offer.id, id: application.id, application_status: "accepted"), method: :patch, data: { confirm: "#{t("status_change_confirmation", scope: "decidim.volunteering.offers.user_applications")} #{t("statuses.accepted", scope: "decidim.volunteering.offers.user_applications")}?" }, class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2" do %>
+          <%= ow_icon "tick-stroke", class: "w-3 h-3 text-neutral-800" %>
+          <p class="!text-primary-800"><%= t("status_change", scope: "decidim.volunteering.offers.user_applications") %> <q><%= t("statuses.accepted", scope: "decidim.volunteering.offers.user_applications") %></q></p>
+        <% end %>
+        <%= link_to change_status_offer_individual_application_path(offer_id: offer.id, id: application.id, application_status: "rejected"), method: :patch, data: {
+          confirm: "#{t("reject_confirmation_message", scope: "decidim.volunteering.offers.user_applications")}",
+          "confirm-dialog-title": t("reject_confirmation", scope: "decidim.volunteering.offers.user_applications"),
+          "confirm-ok-label": t("reject_confirmation_confirm_button", scope: "decidim.volunteering.offers.user_applications")
+        }, class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2" do %>
+          <%= ow_icon "times", class: "w-3 h-3 text-neutral-800" %>
+          <p class="!text-primary-800"><%= t("status_change", scope: "decidim.volunteering.offers.user_applications") %> <q><%= t("statuses.rejected", scope: "decidim.volunteering.offers.user_applications") %></q></p>
+        <% end %>
+        <%= link_to change_status_offer_individual_application_path(offer_id: offer.id, id: application.id, application_status: "in_recruitment"), method: :patch, data: { confirm: "#{t("status_change_confirmation", scope: "decidim.volunteering.offers.user_applications")} #{t("statuses.in_recruitment", scope: "decidim.volunteering.offers.user_applications")}?" }, class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2" do %>
+          <%= ow_icon "clock", class: "w-4 h-4 text-neutral-800" %>
+          <p class="!text-primary-800"><%= t("status_change", scope: "decidim.volunteering.offers.user_applications") %> <q><%= t("statuses.in_recruitment", scope: "decidim.volunteering.offers.user_applications") %></q></p>
+        <% end %>
+      <% elsif application.application_status == "in_recruitment" %>
+        <%= link_to change_status_offer_individual_application_path(offer_id: offer.id, id: application.id, application_status: "accepted"), method: :patch, data: { confirm: "#{t("status_change_confirmation", scope: "decidim.volunteering.offers.user_applications")} #{t("statuses.accepted", scope: "decidim.volunteering.offers.user_applications")}?" }, class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal no-underline gap-2" do %>
+          <%= ow_icon "tick-stroke", class: "w-4 h-4 text-neutral-800" %>
+          <p class="!text-primary-800"><%= t("status_change", scope: "decidim.volunteering.offers.user_applications") %> <q><%= t("statuses.accepted", scope: "decidim.volunteering.offers.user_applications") %></q></p>
+        <% end %>
+        <%= link_to change_status_offer_individual_application_path(offer_id: offer.id, id: application.id, application_status: "rejected"), method: :patch, data: { confirm: "#{t("reject_confirmation", scope: "decidim.volunteering.offers.user_applications")}" }, class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md hover:bg-gray-100 !no-underline !font-normal gap-2" do %>
+          <%= ow_icon "times", class: "w-3 h-3 text-neutral-800" %>
+          <p class="!text-primary-800"><%= t("status_change", scope: "decidim.volunteering.offers.user_applications") %> <q><%= t("statuses.rejected", scope: "decidim.volunteering.offers.user_applications") %></q></p>
+        <% end %>
+      <% elsif application.application_status == "accepted" %>
+        <%= link_to change_status_offer_individual_application_path(offer_id: offer.id, id: application.id, application_status: "awaiting"), method: :patch, data: { confirm: "#{t("status_change_confirmation", scope: "decidim.volunteering.offers.user_applications")} #{t("statuses.awaiting", scope: "decidim.volunteering.offers.user_applications")}?" }, class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2" do %>
+          <%= ow_icon "time", class: "w-4 h-4 text-neutral-800" %>
+          <p class="!text-primary-800"><%= t("status_change", scope: "decidim.volunteering.offers.user_applications") %> <q><%= t("statuses.awaiting", scope: "decidim.volunteering.offers.user_applications") %></q></p>
+        <% end %>
+      <% elsif application.application_status == "rejected" %>
+        <%= link_to change_status_offer_individual_application_path(offer_id: offer.id, id: application.id, application_status: "awaiting"), method: :patch, data: { confirm: "#{t("status_change_confirmation", scope: "decidim.volunteering.offers.user_applications")} #{t("statuses.awaiting", scope: "decidim.volunteering.offers.user_applications")}?" }, class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2" do %>
+          <%= ow_icon "time", class: "w-4 h-4 text-neutral-800" %>
+          <p class="!text-primary-800"><%= t("status_change", scope: "decidim.volunteering.offers.user_applications") %> <q><%= t("statuses.awaiting", scope: "decidim.volunteering.offers.user_applications") %></q></p>
+        <% end %>
+      <% end %>
+      <% unless application.application_status == "rejected" || application.application_status == "resignation" %>
+        <span class="block w-full h-px bg-neutral-100 my-2"></span>
+      <% end %>
+      <% unless application.application_status == "rejected" %>
+        <%= link_to volunteer_details_offer_individual_application_path(offer_id: offer.id, id: application.id), class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2" do %>
+          <%= ow_icon "ongoing", class: "w-4 h-4 text-neutral-800" %>
+          <span class="!text-primary-800"><%= t("profile_details", scope: "decidim.volunteering.admin.accepted_volunteers") %></span>
+        <% end %>
+        <%= link_to send_message_to_user_offer_individual_application_path(offer_id: offer.id, id: application.id), class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2" do %>
+          <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
+          <p class="!text-primary-800"><%= t("send_message", scope: "decidim.volunteering.offers.user_applications") %></p>
+        <% end %>
+        <button id="user_info_modal_button" type="button" data-user-id="<%= application.decidim_user_id %>" data-dialog-open="user-modal-<%= application.id %>" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left">
+          <%= ow_icon "user-info", class: "w-4 h-4 text-neutral-800" %>
+          <span class="!text-primary-800"><%= t("contact_details", scope: "decidim.volunteering.offers.user_applications") %></span>
+        </button>
+        <%= link_to offer_individual_application_path(id: application.id), class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2" do %>
+          <%= ow_icon "eye", class: "w-4 h-4 text-neutral-800" %>
+          <span class="!text-primary-800"><%= t("application_form", scope: "decidim.volunteering.offers.user_applications") %></span>
+        <% end %>
+        <% if application.application_status == "accepted" %>
+          <%= link_to offer_accepted_volunteers_path(offer_id: @offer.id), class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2" do %>
+            <%= icon "user-line", class: "w-4 h-4 text-neutral-800" %>
+            <span class="!text-primary-800"><%= t("volunteer_list", scope: "decidim.volunteering.offers.user_applications") %></span>
+          <% end %>  
+        <%end%>
+      <% end %>
+    </div>
+  </div>
+  <%= render partial: "user_info_modal", locals: {user_data: user_data_for_application(application.decidim_user_id), user_email: application.user.email, modal_id: "user-modal-#{application.id}"} %>
+</div>

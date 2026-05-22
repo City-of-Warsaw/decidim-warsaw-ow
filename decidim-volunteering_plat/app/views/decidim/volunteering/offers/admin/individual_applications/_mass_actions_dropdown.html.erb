@@ -1,0 +1,47 @@
+<div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="mass-actions-button">
+    <button id="bulk-accept-button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left">
+      <%= ow_icon "tick-stroke", class: "w-3 h-3 text-neutral-800" %>
+      <span class="!text-primary-800"><%= t("status_change", scope: "decidim.volunteering.offers.user_applications") %> <q><%= t("statuses.accepted", scope: "decidim.volunteering.offers.user_applications") %></q></span>
+    </button>
+    <button id="bulk-reject-button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left">
+      <%= ow_icon "times", class: "w-3 h-3 text-neutral-800" %>
+      <span class="!text-primary-800"><%= t("status_change", scope: "decidim.volunteering.offers.user_applications") %> <q><%= t("statuses.rejected", scope: "decidim.volunteering.offers.user_applications") %></q></span>
+    </button>
+    <button id="bulk-in-recruitment-button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left">
+      <%= ow_icon "clock", class: "w-4 h-4 text-neutral-800" %>
+      <span class="!text-primary-800"><%= t("status_change", scope: "decidim.volunteering.offers.user_applications") %> <q><%= t("statuses.in_recruitment", scope: "decidim.volunteering.offers.user_applications") %></q></span>
+    </button>
+    <button id="bulk-awaiting-button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left">
+      <%= ow_icon "time", class: "w-4 h-4 text-neutral-800" %>
+      <span class="!text-primary-800"><%= t("status_change", scope: "decidim.volunteering.offers.user_applications") %> <q><%= t("statuses.awaiting", scope: "decidim.volunteering.offers.user_applications") %></q></span>
+    </button>
+    <div id="no-status-change" class="hidden text-neutral-400 text-xs px-4 py-2 italic"><%= t("no_status_change", scope: "decidim.volunteering.offers.user_applications") %></div>
+    <span class="block w-full h-px bg-neutral-100 my-2"></span>
+    <button id="bulk-add-tags-button" type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left" data-dialog-open="add-tags-modal">
+      <%= ow_icon "tag", class: "w-4 h-4 text-neutral-800" %>
+      <p class="!text-primary-800"><%= t("assign_tag", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+    </button>
+    <button id="bulk-delete-tags-button" type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left" data-dialog-open="delete-tags-modal">
+      <%= ow_icon "times", class: "w-4 h-4 text-neutral-800" %>
+      <p class="!text-primary-800"><%= t("remove_tag", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+    </button>
+    <button id="bulk-add-positions-button" type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left" data-dialog-open="add-positions-modal">
+      <%= ow_icon "pencil", class: "w-4 h-4 text-neutral-800" %>
+      <p class="!text-primary-800"><%= t("assign_position", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+    </button>
+    <button id="bulk-delete-positions-button" type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left" data-dialog-open="delete-positions-modal">
+      <%= ow_icon "times", class: "w-4 h-4 text-neutral-800" %>
+      <p class="!text-primary-800"><%= t("remove_position", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+    </button>
+    <%= form_with url: send_message_to_selected_offer_individual_applications_path, method: :post, id: "bulk-send-message-form", local: true do %>
+      <button type="submit" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left">
+        <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
+        <p class="!text-primary-800"><%= t("send_message", scope: "decidim.volunteering.offers.user_applications") %></p>
+      </button>
+    <% end %>
+</div>
+
+<%= render partial: "add_tag_bulk_modal", locals: {modal_id: "add-tags-modal"} %>
+<%= render partial: "add_position_bulk_modal", locals: {modal_id: "add-positions-modal"} %>
+<%= render partial: "remove_position_bulk_modal", locals: {modal_id: "delete-positions-modal"} %>
+<%= render partial: "remove_tag_bulk_modal", locals: {modal_id: "delete-tags-modal"} %>

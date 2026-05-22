@@ -1,0 +1,100 @@
+.cookies {
+    &__left {
+        @media (min-width: 768px) {
+            @apply w-[66%];
+        }
+    }
+
+    &__right {
+        #dc-dialog-accept {
+            @apply ow-button ow-button-primary;
+        }
+
+        #dc-dialog-reject {
+            @apply ow-button ow-button-outline ow-button-outline-primary;
+        }
+
+        #dc-dialog-settings {
+            @apply ow-button ow-button-outline ow-button-outline-primary;
+        }
+    }
+
+    &__category {
+        &-panel {
+
+            tbody {
+                .cookies__category-panel__tr {
+                    @apply first-of-type:bg-inherit;
+                }
+            }
+        }
+    }
+}
+
+#dc-modal {
+    @apply rounded;
+
+    [data-dialog-container] {
+        @apply flex flex-col;
+
+        [data-dialog-title] {
+            @apply w-full mt-4;
+        }
+    }
+
+    [data-dialog-actions] {
+        button {
+            @media (min-width: 768px) {
+                @apply text-md w-[32%];
+            }
+        }
+
+        #dc-modal-accept {
+            @apply ow-button ow-button-outline ow-button-outline-primary;
+        }
+
+        #dc-modal-reject {
+            @apply ow-button ow-button-outline ow-button-outline-primary;
+        }
+        
+        #dc-modal-save {
+            @apply ow-button ow-button-primary;
+
+            >svg {
+                @apply hidden;
+            }
+        }
+    }
+
+    .cookies {
+        &__category {
+            @apply border-none;
+
+            + .cookies__category {
+                @apply border-t-neutral-200;
+            }
+
+            &-trigger-title,
+            &-trigger-arrow {
+                @apply text-neutral-800 font-medium;
+            }
+
+            input:checked ~ .cookies__category-toggle-content {
+                @apply bg-primary-800;
+            }
+            
+            input:disabled {
+                & ~ .cookies__category-toggle-content {
+                    @apply opacity-50;
+
+                    &::before {
+                        @apply bg-white border-white;
+                    }
+                }
+                & ~ .cookies__category-toggle-icon {
+                    @apply text-white;
+                }
+            }
+        }
+    }
+}

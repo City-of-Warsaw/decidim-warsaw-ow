@@ -1,0 +1,27 @@
+<fieldset id="<%= id %>-filters" class="filter-container">
+  <legend>
+    <span class="font-medium"><%= label %></span>
+    <button id="trigger-menu-<%= id %>" class="ml-4" aria-label="<%= t("common.filters.collapse_filter_x", name: label) %>"
+            data-controls="panel-dropdown-menu-<%= id %>"
+            data-open="true" data-open-md="true"
+            data-collapse-label="<%= t("common.filters.expand_filter_x", name: label) %>"
+            data-expand-label="<%= t("common.filters.collapse_filter_x", name: label) %>"
+    >
+      <%= ow_icon "arrow-up" %>
+      <%= ow_icon "arrow-down" %>
+    </button>
+  </legend>
+  <div id="panel-dropdown-menu-<%= id %>" class="filter-container__panel-dropdown">
+    <%= yield %>
+  </div>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      const filterTriggerBtn = document.getElementById('trigger-menu-<%= id %>');
+      const { collapseLabel, expandLabel } = filterTriggerBtn.dataset
+      filterTriggerBtn.addEventListener('click', () => {
+        const expanded = filterTriggerBtn.getAttribute('aria-expanded') === 'true';
+        filterTriggerBtn.setAttribute('aria-label', expanded ? collapseLabel : expandLabel);
+      });
+    })
+  </script>
+</fieldset>

@@ -1,0 +1,22 @@
+<% if organization %>
+  <%= link_to decidim.root_url(host: organization.host), "aria-label": t("front_page_link", scope: "decidim.accessibility") do %>
+    <%= image_tag city_hall_logo_path,
+                  width: 89,
+                  height: 52,
+                  alt: city_hall_logo_alternative_text,
+                  class: "main-bar__council-logo" %>
+    <% if organization.logo.attached? %>
+      <div class="main-bar__organization-logo-wrapper">
+        <%= image_tag organization.attached_uploader(:logo).variant_url(:medium),
+                      alt: t("logo", scope: "decidim.accessibility", organization: current_organization_name),
+                      width: organization.attached_uploader(:logo).variant(:medium).blob.metadata[:width],
+                      class: "main-bar__organization-logo"
+        %>
+      </div>
+    <% else %>
+      <span><%= current_organization_name %></span>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= Decidim.application_name %>
+<% end %>

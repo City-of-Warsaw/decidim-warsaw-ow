@@ -1,0 +1,18 @@
+<div class="mb-4">
+  <h4 class="h5"><%= t("institution_full_name", scope: "decidim.volunteering.offers.admin.offer_verifications.institution_data_modal") %></h4>
+  <p><%= institution.display_name %></p>
+</div>
+<% if institution.short_name.present? %>
+  <div class="mb-4">
+    <h4 class="h5"><%= t("institution_short_name", scope: "decidim.volunteering.offers.admin.offer_verifications.institution_data_modal") %></h4>
+    <p><%= institution.short_name %></p>
+  </div>
+<% end %>
+<div class="mb-4">
+  <h4 class="h5"><%= t("institution_email", scope: "decidim.volunteering.offers.admin.offer_verifications.institution_data_modal") %></h4>
+  <%= phone_to institution.phone_number, format_phone_number(institution.phone_number), class: "ow-link" %>
+</div>
+<div class="mb-4">
+  <h4 class="h5"><%= t("institution_phone_number", scope: "decidim.volunteering.offers.admin.offer_verifications.institution_data_modal") %></h4>
+  <%= mail_to institution.email, class: "ow-link" %>
+</div>

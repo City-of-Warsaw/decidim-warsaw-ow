@@ -1,0 +1,34 @@
+<% add_decidim_page_title(t("menu", scope: "decidim.admin.menu")) %>
+<div class="card" id="menus">
+  <div class="table-scroll">
+    <table class="table-list">
+      <thead>
+      <tr>
+        <th><%= t("name") %></th>
+        <th><%= t("author") %></th>
+        <th><%= t("created_at") %></th>
+        <th><%= t("actions") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% menus.each do |menu| %>
+        <tr>
+          <td><%= translated_attribute(menu.title) %></td>
+          <td><%= menu.user.nickname %></td>
+          <td><%= l(menu.created_at, format: :short) %></td>
+          <td>
+            <div class="flex items-center gap-x-3">
+              <% if allowed_to? :manage, :menus %>
+                <%= icon_link_to "pencil-line", decidim_cms_navigations_admin.edit_menu_path(menu), t("edit", scope: "decidim.admin.menu") %>
+              <% end %>
+              <% if allowed_to? :manage, :menus %>
+                <%= icon_link_to "delete-bin-line", menu, t("delete", scope: "decidim.admin.menu"), class: "action-icon--remove", method: :delete, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") } %>
+              <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

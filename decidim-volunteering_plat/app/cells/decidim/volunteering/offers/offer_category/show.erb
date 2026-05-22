@@ -1,0 +1,8 @@
+<%= link_to category_link, class: "ow-link rounded min-h-[184px] grid grid-cols-1 grid-rows-2 items-center justify-items-center p-4 no-underline focus:outline-offset-4 border border-transparent hover:shadow-[0_0_20px_0_rgba(148,152,185,0.2)] hover:outline hover:outline-1 hover:outline-primary-800 #{category_color}" do %>
+  <div class="text-[60px] mt-4">
+    <%= category_icon category %>
+  </div>
+  <h3 class="inline-block mt-5 h5">
+    <%= translated_attribute(category.title) %>
+  </h3>
+<% end %>

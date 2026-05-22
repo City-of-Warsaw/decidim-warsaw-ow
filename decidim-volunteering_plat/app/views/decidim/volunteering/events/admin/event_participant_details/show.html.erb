@@ -1,0 +1,46 @@
+<% add_decidim_page_title(t("participant_details", scope: "decidim.admin.titles")) %>
+<% add_secondary_root_menu(:admin_events_menu) %>
+
+<div class="card">
+    <div class="item_show__header flex flex-row gap-4 items-center justify-between">
+        <div class="flex gap-2">
+            <h1 class="text-2xl font-medium">
+                <%= t("participant_details", scope: "decidim.admin.titles") %>
+            </h1>
+        </div>
+        <div class="item_show__header-actions self-end">
+            <div class="flex flex-col lg:flex-row gap-2 max-lg:items-end">
+                <%= link_to send_message_to_event_user_path(@event, participant_id: @participant.id), 
+                            method: :post,
+                            class: "ow-button ow-button-primary flex items-center justify-center gap-2" do %>
+                    <%= t("send_message", scope: "decidim.volunteering.events.admin.events") %>
+                <% end %>
+            </div>
+        </div>
+    </div>
+    <h5 class="text-lg font-medium mb-6"><%= @participant.first_name %> <%= @participant.last_name %></h5>
+    <div class="w-full flex items-center justify-start gap-6 border-b border-primary-50">
+        <button id="participant-data" class="text-primary-800 pb-1 border-b-2 border-primary-800">
+            <%= t("participant_data", scope: "decidim.volunteering.events.admin.participant_details") %>
+        </button>
+        <% if @event.questionnaire&.questions&.any? %>
+            <button id="registration-form" class="text-primary-800 pb-1">
+                <%= t("registration_form", scope: "decidim.volunteering.events.admin.participant_details") %>
+            </button>
+        <% end %>
+    </div>
+    <div class="mt-6">
+        <%= render partial: "participant_data" %>
+        <% if @event.questionnaire&.questions&.any? %>
+            <%= render partial: "registration_form" %>
+        <% end %>
+    </div>
+</div>
+
+<style>
+    .item_show__wrapper {
+        background-color: transparent;
+    }
+</style>
+
+<%= append_javascript_pack_tag "decidim_volunteering_events_admin_participant_details" %>

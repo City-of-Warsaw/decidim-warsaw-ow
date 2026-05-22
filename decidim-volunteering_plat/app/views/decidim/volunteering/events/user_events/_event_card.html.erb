@@ -1,0 +1,49 @@
+<li class="grid w-full bg-neutral-5">
+  <article class="w-full flex max-sm:flex-wrap justify-between p-4 border border-neutral-50 gap-6">
+    <div class="w-20 h-20 flex-shrink-0 rounded border border-neutral-50 flex items-center justify-center">
+        <%= ow_icon event_icon_name(application.event.main_category), class: "w-20 h-20 flex-shrink-0" %>
+    </div>
+    <div class="w-full flex flex-col justify-between">
+      <p class="text-lg font-bold text-neutral-800"><%= translated_attribute(application.event.title) %></p>
+      <ul class="flex flex-wrap gap-2">
+        <li>
+          <%= link_to t(application.event.main_category, scope: "decidim.volunteering.events.categories"), category_link(application.event.main_category, application.event), class: "badge badge--tertiary max-w-[140px] truncate font-normal" %>
+          </li>
+        <% application.event.categories.each do |category| %>
+          <li>
+            <%= link_to t(category, scope: "decidim.volunteering.events.categories"), category_link(category, application.event), class: "badge badge--tertiary max-w-[140px] truncate font-normal" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+    <div class="flex flex-col gap-3 min-w-[30%] items-start lg:items-center">
+      <div class="text-neutral-600 text-sm text-center">
+        <p class="inline text-neutral-800 font-bold text-sm"><%= application.event.event_start_date.to_date %></p>
+        <p class="inline text-neutral-600 text-sm">(<%= l(application.event.event_start_date, format: "%A").downcase %>)</p>
+      </div>
+      <div class="relative inline-block text-left">
+        <button type="button" class="event-actions-button flex flex-row gap-4 border border-neutral-800 rounded-sm px-4 py-3 font-medium items-center justify-center hover:bg-neutral-50" aria-expanded="true" aria-haspopup="true">
+          <%= t("available_actions", scope: "decidim.volunteering.events") %> <%= ow_icon "arrow-down", class: "w-3 h-3" %>
+        </button>
+        <div class="event-actions-content origin-top-right z-[1000] absolute left-0 mt-2 w-full rounded-md shadow-lg bg-white hidden">
+          <div class="py-1" role="menu" aria-orientation="vertical">
+            <%= link_to t("event_details", scope: "decidim.volunteering.events"), 
+                        event_path(application.event),
+                        class: "block hover:bg-neutral-50 px-4 py-2 text-sm text-primary-800 hover:bg-gray-100",
+                        role: "menuitem" %>
+            <% if locals[:type] == "active" %>
+              <%= link_to t("resign", scope: "decidim.volunteering.events"),
+                          resignation_user_event_path(application),
+                          class: "block hover:bg-neutral-50 px-4 py-2 text-sm text-error-800 hover:bg-gray-100",
+                          data: { confirm: t("resign_confirmation", scope: "decidim.volunteering.events") },
+                          method: :delete,
+                          role: "menuitem" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</li>
+<%= append_javascript_pack_tag "decidim_volunteering_events_application" %>
+

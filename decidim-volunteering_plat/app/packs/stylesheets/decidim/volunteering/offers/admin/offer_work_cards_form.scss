@@ -1,0 +1,68 @@
+.work-card-entry {
+
+    @apply border border-primary-100 rounded px-6 py-4;
+
+    &__actions {
+        @apply flex gap-6;
+    }
+
+    &__date {
+        @apply flex flex-col;
+    }
+
+    &__header {
+        @apply flex justify-between items-center gap-6 mb-6;
+    }
+
+    &__title {
+        @apply font-medium text-lg text-neutral-800;
+    }
+
+    .datepicker {
+        &__datepicker-row {
+            @apply flex flex-wrap items-start;
+
+            > * {
+                @apply flex-1 min-w-[150px];
+            }
+        }
+    }
+
+    .remove-work-card-entry {
+        @apply text-error-800 hover:text-error-600;
+    }
+
+    .input-character-counter__container {
+        @apply hidden;
+    }
+
+    input {
+        @apply w-full;
+    }
+
+    .label--tabs {
+        @apply mb-2;
+    }
+
+    .datepicker {
+        &__date-column,
+        &__time-column {
+            @apply flex;
+
+            > input {
+                @apply h-auto min-w-[145px];
+            }
+        }
+
+        &__time-row {
+            input {
+                @apply w-auto left-2 right-2 bg-transparent;
+            }
+        }
+
+        &__calendar-button,
+        &__clock-button {
+            @apply flex items-center;
+        }
+    }
+}

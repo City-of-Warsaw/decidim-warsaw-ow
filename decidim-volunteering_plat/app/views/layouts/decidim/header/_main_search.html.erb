@@ -1,0 +1,35 @@
+<button id="search-toggle-btn"
+        class="main-bar__search-form-trigger main-bar__control lg:hidden text-additional-blue flex flex-col items-center gap-1"
+        aria-expanded="false"
+        aria-controls="form-search_topbar"
+        aria-label="<%= t("open_menu_help_text", scope: "layouts.decidim.header") %>"
+        data-close-help-text="<%= t("close_menu_help_text", scope: "layouts.decidim.header") %>"
+        data-open-help-text="<%= t("open_menu_help_text", scope: "layouts.decidim.header") %>"
+>
+  <%= ow_icon "magnifier", class: "fill-current text-lg" %>
+  <span class="max-[375px]:sr-only lg:sr-only"><%= t("decidim.search.name") %></span>
+</button>
+<%= form_tag(decidim.search_path, method: :get, id: "form-search_topbar", class: "hidden") do %>
+  <div class="relative grow">
+    <%= text_field_tag(
+          :term,
+          nil,
+          id: "input-search",
+          class: "reset-defaults",
+          value: params[:term] || params.dig(:filter, :term),
+          placeholder: t("decidim.search.term_input_placeholder"),
+          title: t("decidim.search.term_input_placeholder"),
+          "aria-label": t("decidim.search.term_input_placeholder")
+        ) %>
+    <button type="submit" aria-label="<%= t("decidim.search.term_input_placeholder") %>">
+      <%= ow_icon "magnifier" %>
+      <span class="sr-only"><%= t("decidim.search.name") %></span>
+    </button>
+  </div>
+  <button id="close-search-btn" class="close-btn"
+          type="button"
+          aria-label="<%= t("common.search.close") %>"
+          aria-controls="form-search_topbar">
+    <%= ow_icon "times" %>
+  </button>
+<% end %>

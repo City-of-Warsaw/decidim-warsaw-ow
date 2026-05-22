@@ -1,0 +1,33 @@
+<!-- Message title and content form fields partial -->
+<div class="space-y-6">
+
+  <div class="field">
+    <%= form.text_field :title, 
+        label: t("messages.form.title", scope: "decidim.volunteering.offers.admin"),
+        class: "input w-full", 
+        placeholder: t("messages.form.title_placeholder", scope: "decidim.volunteering.offers.admin"),
+        maxlength: 500,
+        required: true %>
+    <% if form.object.errors[:title].any? %>
+      <div class="form-error">
+        <%= form.object.errors[:title].first %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="field">
+    <%= form.text_area :content, 
+        label: t("messages.form.content", scope: "decidim.volunteering.offers.admin"),
+        class: "textarea w-full", 
+        rows: 8,
+        placeholder: t("messages.form.content_placeholder", scope: "decidim.volunteering.offers.admin"),
+        maxlength: 5000,
+        required: true %>
+   
+    <% if form.object.errors[:content].any? %>
+      <div class="form-error">
+        <%= form.object.errors[:content].first %>
+      </div>
+    <% end %>
+  </div>
+</div>

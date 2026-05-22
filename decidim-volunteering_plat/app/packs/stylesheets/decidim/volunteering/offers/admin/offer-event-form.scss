@@ -1,0 +1,75 @@
+.offer-event-form {
+
+    hr {
+        @apply border-neutral-200;
+    }
+
+    .checkbox-group {
+        @apply grid grid-cols-[repeat(auto-fit,minmax(200px,0))] gap-4;
+    }
+
+    .columns {
+        @apply mb-6;
+    }
+
+    .datepicker {
+        &__calendar-button,
+        &__clock-button {
+            @apply top-[calc(50%+.25rem)];
+        }
+    }
+
+    .ow-checkbox-wrapper {
+        @apply text-md flex-nowrap;
+    }
+
+    .radio-button-collection {
+        @apply grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-4 mt-1;
+    }
+}
+
+.event-block {
+    @apply border border-primary-100 rounded px-6 py-4;
+
+    &__actions {
+        @apply flex gap-6;
+    }
+
+    &__date {
+        @apply flex flex-col;
+    }
+
+    &__header {
+        @apply flex justify-between items-center gap-6 mb-6;
+    }
+
+    &__title {
+        @apply font-medium text-lg text-neutral-800;
+    }
+
+    .datepicker {
+        &__datepicker-row {
+            @apply grid grid-cols-1 grid-rows-2 items-start flex-grow;
+        }
+    }
+
+    .remove-block-btn {
+        @apply text-error-800;
+    }
+}
+
+.layout-content .offer-event-form {
+
+    .ow-form {
+        .form__wrapper {
+            @apply gap-10;
+        }
+    }
+
+    .form__wrapper {
+
+        label:not(.layout-content .form__wrapper-checkbox-label) {
+            @apply text-md;
+        }
+    }
+}

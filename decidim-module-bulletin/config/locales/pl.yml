@@ -1,0 +1,361 @@
+pl:
+  true: Prawda
+  false: Fałsz
+
+  errors:
+    messages:
+      list_name_not_unique: Lista o takiej nazwie już istnieje
+      template_name_not_unique: Szablon o takiej nazwie już istnieje
+      required: Pole jest wymagane
+  decidim:
+    bulletin:
+      admin_log:
+        campaign:
+          create: "Kampania newslettera %{resource_name} została utworzona przez %{user_name}."
+          delete: "Kampania newslettera %{resource_name} została usunięta przez %{user_name}."
+          update: "Kampania newslettera %{resource_name} została zaktualizowana przez %{user_name}."
+        email_server:
+          create: "Konfiguracja serwera e-mail %{resource_name} została utworzona przez %{user_name}."
+          delete: "Konfiguracja serwera e-mail %{resource_name} została usunięta przez %{user_name}."
+          update: "Konfiguracja serwera e-mail %{resource_name} została zaktualizowana przez %{user_name}."
+        email_template:
+          create: "Szablon e-mail %{resource_name} został utworzony przez %{user_name}."
+          delete: "Szablon e-mail %{resource_name} został usunięty przez %{user_name}."
+          update: "Szablon e-mail %{resource_name} został zaktualizowany przez %{user_name}."
+        list:
+          create: "Lista subskrypcji %{resource_name} została utworzona przez %{user_name}."
+          delete: "Lista subskrypcji %{resource_name} została usunięta przez %{user_name}."
+          update: "Lista subskrypcji %{resource_name} została zaktualizowana przez %{user_name}."
+      content_blocks:
+        bulletin_subscription:
+          name: "Subskrypcja newslettera"
+          email_placeholder: "adres@domena.com"
+          email_label: "Adres e-mail"
+
+          subscribe: "Zapisz się"
+          submitting: "Zapisywanie"
+          gdpr_accepted: "Wyrażam zgodę na przetwarzanie mojego adresu e-mail w celu wysyłki newslettera zgodnie z %{privacy_policy_link}"
+          privacy_policy: "polityką prywatności"
+          missing_bulletin_list: "Brak konfiguracji listy subskrypcyjnej"
+          settings:
+            bulletin_list: "Lista biuletynu"
+            title: "Tytuł"
+            subtitle: "Podtytuł"
+            button_text: "Tekst przycisku"
+          errors:
+            email_invalid: "Niepoprawny format adresu email. Wprowadź adres w formacie \"nazwa@domena.pl\"."
+            email_disposable: "Podany adres E-Mail jest tymczasowy lub jednorazowy. Proszę użyć innego adresu E-Mail."
+            gdpr_accepted: "Musisz zaakceptować zgodę na przetwarzanie danych, aby się zapisać"
+      subscription:
+        success: "Dziękujemy za subskrypcję! Sprawdź swoją skrzynkę e-mail w celu potwierdzenia subskrypcji."
+        already_subscribed: "Już subskrybujesz ten newsletter."
+        error: "Wystąpił problem podczas zapisywania subskrypcji. Spróbuj ponownie."
+        invalid: "Formularz zawiera błędy:"
+        spam_detected: "Wykryto spam. Proszę spróbować ponownie później."
+        confirm:
+          success: "Subskrypcja została potwierdzona. Dziękujemy!"
+          already_confirmed: "Subskrypcja została już potwierdzona."
+          not_found: "Link do potwierdzenia subskrypcji jest nieprawidłowy lub wygasł. Spróbuj zasubskrybować ponownie."
+      my_subscriptions:
+        title: "Moje newslettery"
+        explanation: "W każdym momencie możesz zmienić swoją decyzję co do otrzymywania newslettera, zaznaczając lub odznaczając pole wyboru, a następnie zapisując zmiany."
+        newsletter_consent_label: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych w zakresie adresu e-mail w celu otrzymywania informacji o wydarzeniach, przedsięwzięciach i projektach dotyczących działań wolontariackich, rozwoju wolontariatu i aktywności społecznej. Zgody udzielam na podstawie art. 6 ust. 1 lit a RODO, który dotyczy przetwarzania danych osobowych na podstawie dobrowolnej zgody."
+        save_label: "Zapisz zmiany"
+        update:
+          success: "Preferencje subskrypcji newslettera zostały pomyślnie zaktualizowane."
+          error: "Wystąpił błąd podczas aktualizacji preferencji subskrypcji."
+      unsubscribe:
+        title: "Wypisz się"
+        success_title: "Pomyślnie wypisano"
+        success_message: "Pomyślnie wypisano Cię z tego newslettera."
+        error_title: "Nieprawidłowy link"
+        error_message: "Link do wypisania się jest nieprawidłowy lub wygasł."
+        back_to_home: "Powrót do strony głównej"
+      email:
+        unsubscribe_text: "Nie chcesz już otrzymywać tych e-maili?"
+        unsubscribe_link: "Wypisz się"
+      mailer:
+        subscription_confirmation:
+          subject: "Potwierdź zapis do newslettera"
+          greeting: "Hej, tu Twój Portal!"
+          intro: "Kliknij w poniższy link, aby potwierdzić subskrypcję newslettera Miejskiego Portalu Wolontariatu:"
+          body: "Od czasu do czasu wyślę Ci świeże oferty, inspiracje i wolontariackie historie z życia wzięte."
+          link_text: "Potwierdź swoją subskrypcję"
+    account:
+      menu:
+        my_subscriptions: Moje newslettery
+        newsletter_lists: Moje newslettery
+    admin:
+      errors:
+        title: Błąd
+        close: Zamknij
+      bulletin:
+        back: "Powrót"
+        menu:
+          title: "Biuletyn"
+          lists: "Listy"
+          email_templates: "Szablony E-Mail"
+          email_servers: "Serwery E-Mail"
+          campaigns: "Kampanie E-Mail"
+        campaigns:
+          send_test_email:
+            success: "Zapisano szkic kampanii i wysłano testową wiadomość E-Mail na adres: %{email}"
+            error: "Wystąpił błąd podczas wysyłania wiadomości testowej, spróbuj jeszcze raz"
+            invalid: "Formularz wysyłania wiadomości testowej zawiera błędy"
+          index:
+            page_title: "Kampanie E-Mail"
+            no_results: "Brak kampanii E-Mail"
+            add_campaign: "Wyślij kampanię E-Mail"
+            name: "Nazwa"
+            subject: "Temat wiadomości"
+            created_at: "Data utworzenia"
+            actions: "Akcje"
+            add_new_campaign: "Utwórz kampanię E-Mail"
+            add_new_campaign_without_template: "Utwórz kampanię bez szablonu"
+            add_new_campaign_with_template: "Utwórz kampanię z szablonu: %{template_name}"
+            show_statistics_action: "Zobacz statystyki"
+            status: "Status"
+            status_options:
+              draft: "Szkic"
+              queued: "Oczekująca na wysyłkę"
+              pending: "W trakcie wysyłki"
+              delivered: "Wysłana"
+              failed: "Błąd wysyłki"
+          show:
+            campaign_statistics: "Statystyki kampanii: %{campaign_name}"
+            back_to_campaigns: "Powrót do kampanii"
+            overview: "Przegląd"
+            sent_count: "Wysłane wiadomości"
+            opens: "Otwarcia"
+            clicks: "Kliknięcia"
+            click_to_open_rate: "Współczynnik kliknięć do otwarć"
+            link_clicks: "Kliknięcia w linki"
+            link_url: "Adres URL"
+            unique_clicks: "Unikalne kliknięcia"
+            total_clicks: "Wszystkie kliknięcia"
+            no_link_clicks: "Brak zarejestrowanych kliknięć dla tej kampanii."
+
+          form:
+            name: "Nazwa kampanii"
+            select_bulletin_list: "Wybierz listę subskrybentów"
+            bulletin_list: "Lista subskrybentów"
+            subject: "Temat wiadomości"
+            body: "Treść wiadomości"
+            list: "Lista subskrybentów"
+            send_now: "Wyślij teraz"
+            send_test_email: "Wyślij testowy e-mail"
+            test_email: "Adres e-mail dla wiadomości testowej"
+            test_email_help: "Jeśli pole pozostanie puste, wiadomość testowa zostanie wysłana na Twój adres e-mail"
+            test_email_placeholder: "np. test@example.org"
+            variables_description: "Tworząc kampanię mailową możesz użyć poniższych zmiennych które zostaną zamienione na prawdziwe dane podczas wysyłki:"
+            variables_options:
+              unsubscribe_url: "Link do wypisania się z listy subskrypcyjnej, umieść zmienną zamiast adresu odnośnika"
+            errors:
+              bulletin_list_is_required: "Lista subskrybentów jest wymagana"
+              bulletin_list_not_exist: "Wybrana lista subskrybentów nie istnieje"
+          create:
+            save_as_draft: "Zapisz jako szkic"
+            send_test_message: "Wyślij wiadomość testową"
+            send_campaign: "Wyślij"
+            draft_saved: "Szkic kampanii został zapisany"
+            success: "Kampania E-Mail została utworzona"
+            error: "Wystąpił błąd podczas tworzenia kampanii, spróbuj jeszcze raz"
+            invalid: "Formularz dodawania kampanii zawiera błędy"
+          edit:
+            edit_campaign: "Edycja kampanii E-Mail"
+            edit_draft: "Zapisz szkic"
+            update_and_send: "Wyślij teraz"
+            send_test_message: "Wyślij wiadomość testową"
+            invalid: "Formularz edycji kampanii zawiera błędy"
+            not_found: "Kampania o podanym id: %{id} nie istnieje"
+            success: "Kampania E-Mail została zaktualizowana oraz wysłana"
+          delete:
+            success: "Kampania E-Mail została usunięta"
+            error: "Wystąpił błąd podczas usuwania kampanii, spróbuj jeszcze raz"
+            cannot_remove_campaign_in_pending_status: "Kampania w trakcie wysyłki nie może zostać usunięta"
+            not_found: "Kampania o podanym id: %{id} nie istnieje"
+        email_servers:
+          create:
+            submit: Utwórz
+            success: Nowy serwer E-Mail został dodany
+            error: Wystąpił błąd podczas zapisu nowego serwera mailowego spróbuj jeszcze raz
+            invalid: Błąd walidacji formularza, sprawdź poprawność pól
+          edit:
+            edit_email_serwer: Edytuj konfigurację serwera
+            submit: Zapisz
+            not_found: "Serwer z id: %{id} nie istnieje"
+            success: Serwer E-Mail został zaktualizowany
+            error: Wystąpił błąd podczas zapisu serwera mailowego spróbuj jeszcze raz
+            invalid: Błąd walidacji formularza, sprawdź poprawność pól
+          delete:
+            success: Serwer E-Mail został usunięty
+            error: Wystąpił błąd podczas usuwania serwera
+            email_server_in_use: "Nie można usunąć serwera E-Mail, ponieważ jest on używany przez %{count} listę/listy subskrypcyjne. Zmień konfigurację listy subskrypcyjnej przed usunięciem serwera E-Mail"
+          form:
+            name: Nazwa
+            server: Adres Serwera
+            port: Port
+            domain: Domena SMTP
+            authentication: Typ autoryzacji
+            authentication_types:
+              none: Brak
+              login: Login
+              plain: Plain
+              cram_md5: CRAM-MD5
+            username: Nazwa Użytkownika
+            password: Hasło
+            password_help: "Hasło zostanie zaszyfrowane i bezpiecznie przechowane. Pozostaw puste, aby zachować istniejące hasło."
+            secure: Włącz SSL
+            use_start_tls: Włącz startTLS
+            from_name: "Nazwa Nadawcy"
+            from_email: "E-Mail Nadawcy"
+            reply_to_email: "E-Mail Reply-To (opcjonalny)"
+            errors:
+              connection_error: "Wystąpił błąd podczas łączenia z serwerem E-Mail, sprawdź konfigurację i spróbuj ponownie %{error}"
+          index:
+            page_title: "Serwery E-Mail"
+            add_email_serwer: "Dodaj serwer E-Mail"
+            no_results: "Brak skonfigurowanych serwerów E-Mail do wysyłki wiadomości"
+            title: "Nazwa"
+            address: "Adres"
+            actions: "Akcje"
+        lists:
+          roles:
+            anonymous_user: Użytkownik anonimowy
+            vplat_volunteer: Wolontariusz
+            vplat_partner: Partner
+            vplat_organizer: Koordynator
+            admin: Administrator
+          create:
+            submit: Utwórz
+            success: Nowa Lista subskrypcji został dodana
+            error: Wystąpił błąd podczas zapisu nowej listy subskrypcji, spróbuj jeszcze raz
+            invalid: Błąd walidacji formularza, sprawdź poprawność pól
+          edit:
+            title: "Edycja Listy: %{name}"
+            submit: Zapisz
+            success: Lista subskrypcji został zaktualizowana
+            error: Wystąpił błąd podczas zapisu listy subskrypcji, spróbuj jeszcze raz
+            invalid: Błąd walidacji formularza, sprawdź poprawność pól
+            not_found: "Nie znaleziono listy o podanym id: %{id}"
+          delete:
+            not_found: "Nie znaleziono listy o podanym id: %{id}"
+            success: "List została usunięta"
+            cannot_remove_default_list: Nie można usunąć systemowej listy
+            cannot_remove_list_with_references: "Nie można usunąć listy subskrypcyjnej, która jest używana przez %{count} kampanię/kampanie E-Mail. Usuń kampanie przed usunięciem listy subskrypcyjnej"
+          form:
+            name: Nazwa Listy
+            description: Opis wyświetlany w profilu użytkownika / formularzu subskrypcji
+            default: Systemowa lista
+            select_email_server: Wybierz serwer E-Mail
+            visible_to_roles: "Widoczne dla użytkowników z rolami"
+            visible_to_roles_help_message: Aby utworzyć listę mailingową zawierającą adresy e-mail niezależne od ról użytkowników w systemie, pozostaw pole wyboru roli puste, zapisz listę, a następnie dodaj adresy e-mail ręcznie w trybie edycji listy w widoku listy subskrypcji.
+            email_server: Serwer E-Mail
+          index:
+            page_title: "Listy subskrypcji"
+            add_list: "Dodaj Listę"
+            no_results: "Brak skonfigurowanych list subskrypcji do wysyłki wiadomości"
+            name: "Nazwa"
+            default: "Lista Systemowa"
+            email_server: "Serwer Pocztowy"
+            active_subscriptions_count: "Liczba aktywnych subskrypcji"
+            actions: "Akcje"
+            show_subscriptions_action: "Przejdź do listy osób zasubskrybowanych"
+            delete_list_confirmation:
+                message: Czy na pewno chcesz usunąć listę subskrypcyjną? Po jej usunięciu wszystkie aktywne subskrypcje zostaną usunięte.
+                title: Potwierdzenie usunięcia listy
+          subscriptions:
+            subscription: "subskrypcję"
+            page_title: "Subskrybenci Listy: %{list_name}"
+            first_name: "Imię"
+            last_name: "Nazwisko"
+            email: "E-Mail"
+            gdpr: "Zgoda Rodo"
+            gdpr_accepted_at: "Data akceptacji Rodo"
+            confirmed: "Subskrypcja potwierdzona"
+            subscribed_at: "Data Subskrypcji"
+            subscription_date: "Data Subskrypcji"
+            no_results: "Brak subskrybentów w liście"
+            anonymous: "Użytkownik anonimowy bez konta"
+            actions_title: "Akcje"
+            export:
+              no_data: "Brak danych do eksportu"
+              error: "Wystąpił błąd podczas eksportu danych"
+              invalid: "Nieprawidłowe parametry eksportu"
+            actions:
+              add_subscription: "Dodaj subskrybenta"
+              export_csv: "Eksport do CSV"
+              export_xlsx: "Eksport do Excel"
+              download_export: "Pobierz listę"
+              status:
+                not_found: "Wystąpił błąd spróbuj jeszcze raz"
+                queued: Oczekiwanie na export
+                working: W trakcie
+                complete: "Zakończono"
+                failed: "Wystąpił błąd spróbuj jeszcze raz"
+            export_csv: "Trwa Export Listy subskrybentów do pliku CSV"
+            export_xlsx: "Trwa Export Listy subskrybentów do pliku Excel"
+            form:
+              user_type: Typ użytkownika
+              existing_user: Wybierz istniejącego użytkownika
+              select_user: Wybierz użytkownika
+              email: Adres E-Mail
+              gdpr_accepted: Zgoda rodo zaakceptowana ?
+              existing_user_option: Istniejący użytkownik
+              external_user_option: Użytkownik zewnętrzny (anonimowy)
+              bulk_import_option: Import grupowy (wiele adresów email)
+              user_required_when_existing_user_option_selected: Pole jest wymagane w przypadku gdy typ użytkownika to "Istniejący użytkownik"
+              email_required_when_external_user_option_selected: Pole E-Mail jest wymagane w przypadku gdy typ użytkownika to "Użytkownik zewnętrzny"
+              email_invalid_format: "has an invalid format. An email address may contain only Latin letters (a–z), digits (0–9), and the special characters _.%+-. Example: [name@domain.com](mailto:name@domain.com)"
+              bulk_emails_text: Adresy email
+              bulk_emails_text_help: Wprowadź adresy email oddzielone przecinkami lub nowymi liniami
+              bulk_emails_text_placeholder: "email1@example.com, email2@example.com\nemail3@example.com"
+              bulk_emails_file: Prześlij plik
+              bulk_emails_file_help: Prześlij plik CSV zawierający adresy email (każdy wiersz z prawidłowym emailem zostanie zaimportowany)
+              bulk_gdpr_accepted: Zgoda RODO dla wszystkich importowanych emaili
+              bulk_emails_required: Proszę podać adresy email w polu tekstowym lub przesłać plik CSV
+              bulk_gdpr_required: Zgoda RODO jest wymagana dla importu grupowego
+              no_valid_emails_found: Nie znaleziono prawidłowych adresów email w podanych danych
+              all_emails_invalid: "Wszystkie %{count} adresów email mają nieprawidłowy format (np: %{examples}). Adres email może zawierać jedynie litery łacińskie (a–z), cyfry (0–9) oraz znaki specjalne _.%+-. Przykład: nazwa@domena.pl"
+              csv_encoding_error: Plik CSV ma nieprawidłowe kodowanie. Plik musi być zapisany w formacie UTF-8. Jeśli zapisujesz w Excelu, wybierz "Plik → Zapisz jako → Narzędzia → Opcje sieciowe → Kodowanie → UTF-8". W Notatniku wybierz "Zapisz jako → Kodowanie → UTF-8".
+              csv_malformed_error: "Plik CSV jest nieprawidłowy: %{error}. Upewnij się, że plik ma poprawną strukturę CSV."
+              csv_parse_error: "Błąd podczas przetwarzania pliku CSV: %{error}. Spróbuj zapisać plik ponownie w formacie UTF-8 (nie ANSI)."
+            create:
+              submit: Utwórz
+              invalid: Formularz dodawania subskrypcji zawiera błędy
+              success: Dodano nową subskrypcje
+            bulk_create:
+              total_processed: "Przetworzono %{count} adresów email."
+              successful: "%{count} pomyślnie dodano"
+              duplicates: "%{count} już subskrybuje"
+              errors: "Wystąpiło %{count} błędów"
+              invalid_emails: "%{count} adresów email ma nieprawidłowy format i zostało pominiętych (np: %{examples}). Adres email może zawierać jedynie litery łacińskie (a–z), cyfry (0–9) oraz znaki specjalne _.%+-. Przykład: nazwa@domena.pl"
+            delete:
+              success: Usunięto użytkownika z listy subskrypcji
+              not_found: Nie można usunąć użytkownika z listy subskrypcji który nie istnieje
+        templates:
+          index:
+            page_title: "Szablony"
+            name: "Nazwa Szablonu"
+            actions: "Akcje"
+            add_template: "Dodaj szablon"
+          create:
+            submit: "Utwórz"
+            success: "Utworzono szablon"
+            invalid: "Formularz dodawania szablonu jest niepoprawny"
+          edit:
+            submit: "Zapisz"
+            edit_template: "Edycja szablonu"
+            not_found: "Szablon o podanym id: %{id} nie istnieje"
+            invalid: "Formularz aktualizacji szablonu jest niepoprawny"
+            success: "Zaktualizowano szablon"
+            error: "Wystąpił błąd podczas zapisu szablonu, spróbuj jeszcze raz"
+          delete:
+            success: "Szablon został usunięty"
+            error: "Wystąpił błąd podczas usuwania szablonu, spróbuj jeszcze raz"
+          form:
+            name: "Nazwa Szablonu"
+            variables_description: "Tworząc szablon możesz użyć poniższych zmiennych które zostaną zamienione na prawdziwe dane, gdy zostaną użyte w szablonie:"
+            variables_options:
+              unsubscribe_url: "Link do wypisania się z listy subskrypcyjnej, umieść zmienną zamiast adresu odnośnika"
+            template_content: "Definicja szablonu"

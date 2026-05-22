@@ -1,0 +1,319 @@
+---
+en:
+    decidim:
+        volunteering:
+            offers:
+                user_applications:
+                    choose_a_tag: Choose a tag
+                    add_tag: Add tag
+                    page_title: My volunteering offers
+                    individual_title: My volunteering offers - individual applications
+                    groups_title: My volunteering offers - group applications
+                    individual_subtitle: In this panel you can manage your participation in volunteering for offers where applications were accepted through the Municipal Volunteering Portal. You won't see applications sent by email or through external forms.
+                    groups_subtitle: Group applications are managed outside the portal. Expect contact from the organizer.
+                    counter_title: Offers for individuals
+                    groups_counter_title: Offers for groups
+                    no_applications: No applications
+                    application_date: "Application date"
+                    filters_individuals: For individuals
+                    filters_groups: For groups
+                    all_statuses_text: All statuses
+                    status_text: "Status: "
+                    download_pdf: Download
+                    work_card: Word card
+                    statuses:
+                        awaiting: Awaiting
+                        accepted: Accepted
+                        completed: Completed
+                        rejected: Rejected
+                        in_recruitment: In recruitment
+                        resignation: Resignation
+                        submitted: Delivered
+                    processed_outside: Application processed outside portal
+                    check_details: Check details
+                    assign_tag: Assign tag
+                    assign_tag_success: Tag has been assigned
+                    assign_tag_success_with_skipped: "Tag has been assigned to %{assigned} volunteers. %{skipped} volunteers were skipped (tag limit exceeded)"
+                    assign_tag_cannot: Failed to assign tag
+                    assign_position_success: Position has been assigned
+                    assign_position_success_with_skipped: "Position has been assigned to %{assigned} volunteers. %{skipped} volunteers were skipped (position limit exceeded)"
+                    assign_position_cannot: Failed to assign position
+                    application_not_found: Application not found
+                    tag_not_found: Tag not found or the selected tag is not assigned to the application
+                    tag_already_assigned: Tag is already assigned
+                    delete_tag_success: Tag has been deleted
+                    delete_tag_cannot: Failed to delete tag
+                    position_not_found: Position not found or the selected position is not assigned to the application
+                    position_already_assigned: Position is already assigned
+                    delete_position_success: Position has been deleted
+                    delete_position_cannot: Failed to delete position
+                    back_to_tags: Back to tags list
+                    cancel: Cancel
+                    tag: Tag
+                    send_message: Send message
+                    export_data: Export data
+                    application_form: Application form
+                    basic_information: Basic information
+                    first_name: First name
+                    last_name: Last name
+                    birth_date: Birth date
+                    pesel: PESEL
+                    phone_number: Phone number
+                    email: Email
+                    address_information: Address information
+                    street: Street
+                    building_number: Building number
+                    apartment: Apartment number
+                    postal_code: Postal code
+                    city: Locality
+                    contact_details: Contact details
+                    group_details: Group details
+                    institution_name: Organization name
+                    group_size: Group size
+                    group_age_range: Group age range
+                    language_information: Language information
+                    volunteer_list: Go to the list of accepted
+                    actions: More
+                    all: All
+                    tags: Tags
+                    positions: Positions
+                    status_change_confirmation: Are you sure you want to change the application status to
+                    reject_confirmation: Reject the volunteer's application?
+                    reject_confirmation_message: The volunteer will be notified that their application has been rejected.
+                    reject_confirmation_confirm_button: Confirm rejection
+                    send_message_confirmation: Are you sure you want to send the message?
+                    filters: Filters
+                    mass_actions: Manage selected
+                    mass_actions_tooltip: Select at least one person to see available options
+                    close: Close
+                    add_event: Add event
+                    status: Status
+                    position: Positions
+                    task_team: Task team
+                    clear: Clear
+                    no_tags: No tags
+                    no_positions: No positions
+                    application_history: Application history
+                    application_preview: Application preview
+                    contact_first_name: Contact person first name
+                    contact_last_name: Contact person last name
+                    contact_phone_number: Contact person phone number
+                    contact_email: Contact person email
+                    back_to_offers: Back to offers list
+                    close_details_tree: Close menu
+                    available_actions: Available actions
+                    leave_praise: Leave organizer's praise
+                    hours: Hours
+                    organization: Organization
+                    places: Places
+                    offer_resignation: Are you sure you want to resign?
+                    offer_resignation_confirmation_button: Confirm resignation
+                    offer_resignation_description: Your application will be deleted and you will lose access to recruitment information. This decision cannot be undone.
+                    leave_praise_description: "Are you sure you want to leave a praise for the organizer?"
+                    withdraw_organizer_praise: Withdraw organizer's praise
+                    withdraw_organizer_praise_description: "Are you sure you want to withdraw your praise for the organizer?"
+                    withdraw_application: Withdraw application
+                    resign: Resign
+                    application_resigned: Resigned from offer
+                    status_tooltip: "The “In recruitment” status allows you to group volunteers with whom you plan additional contact and allows you to share events with them – e.g. an invitation to a meeting or training. The use of the status is optional."
+                    resignation_confirmation: Are you sure you want to resign from the offer?
+                    confirm_restore: Are you sure you want to restore the article?
+                    confirm_archive: Are you sure you want to archive the article?
+                    confirm_publish: Are you sure you want to publish the article?
+                    confirm_unpublish: Are you sure you want to unpublish the article?
+                    manage_offer: Manage offer
+                    documents: My documents
+                    documents_desc: Here you will find files shared by the volunteer organizer
+                    work_documents: Work documents
+                    generated_documents: Generated documents
+                    search_documents_placeholder: Search documents by name...
+                    search: Search
+                    clear_search: Clear search
+                    no_documents_found: "No documents found for phrase: \"%{search}\""
+                    valid_until: Valid until
+                    expired: expired
+                    file_size: File size
+                    document_expired: Document expired
+                    file_not_available: File not available
+                    download_error: Failed to download document
+                    document_content_error: Document content error - cannot generate PDF
+                    document_expired_cannot_download: Document expired and cannot be downloaded
+                    added_date: Added
+                    download_file: Download
+                    download_work_card_pdf: Download
+                    work_card_not_found: Work card not found
+                    work_card_not_ready: Work card is not ready for download (must be finalized and contain entries)
+                    work_card_pdf_error: Error generating work card PDF
+                    work_card_not_downloadable: Work card is not yet available for download
+                    document_not_available: Document is not yet available (organizer must share it)
+                    no_documents: No documents
+                    details:
+                        details: Application details
+                        available_events: Available events
+                        calendar: My calendar
+                        messages: Messages
+                        documents: Documents
+                        task_teams: Task teams
+                        positions: Positions
+                        surveys: Surveys
+                        institution: Organization details
+                        offer_preview: Offer preview
+                        expired_offer_tooltip_message: This offer is no longer publicly available - the organizer of the collection of applications.
+                    status_change: Change status to
+                    no_status_change: No available actions for the selected candidates
+                    available_events:
+                        title: Available Events
+                        description: Here you can view events available for registration within your accepted volunteer applications.
+                        no_events: No events available for registration at this time.
+                        time_slot: "Time slot:"
+                        available_places: "Available places: %{count}"
+                        register_button: Register
+                        view_details: View details
+                    calendar:
+                        back_to_calendar: Back to calendar events
+                        title: My calendar
+                        description: Here you will find the events you have selected
+                        no_events: You are not registered for any events at this time.
+                        past_events:
+                            back_to_past_events: Back to past events
+                            description: Here you will find completed events of your choice.
+                            no_events:
+                                description: There are no past events for this offer. Once the event you're in has ended, it will appear here.
+                                title: No events found
+                        status:
+                            registered: Registered
+                            confirmed: Confirmed
+                            cancelled: Cancelled
+                        registration_info: "Registration:"
+                        block_info: "Block:"
+                        withdraw_button: Withdraw
+                        view_details: View details
+                        tabs:
+                            past_events: Past events
+                            upcoming_events: Upcoming events
+                    my_task_teams:
+                        back_to_task_teams: Back to teams list
+                        contact_leader: Contact leader
+                        contact_coordinator: Contact coordinator
+                        helper_text: They group volunteers by area of activity.
+                        leader_confirm:
+                            confirm_button: OK
+                            message_row_1: The organizer of the offer %{offer_title}, in which you are a volunteer, has appointed you as the leader of the task team %{team_name}. As a leader, you can view the team members and contact them.
+                            message_row_2: As a leader, you are granted access to the personal data of other volunteers in the task team.
+                            message_row_3: To learn more about your new responsibilities or to resign from the leader role, please contact the offer organizer.
+                            title: Leader status granted
+                        leader_indicator_text: You have leader status in this team.
+                        leader_explanation: Having leader status in a task team allows you to view the list of assigned members and contact them. For more information, please reach out to the volunteer organizer.
+                        members_list: Members list
+                        organizers: Coordinators
+                        show:
+                            assigned_members_list: Assigned members list
+                            fields:
+                                email: Email address
+                                first_name: First name
+                                last_name: Last name
+                                phone_number: Phone number
+                            leader_disclaimer_text_row_1: As the leader of the task team, you are granted access to the personal data of other volunteers in the team.
+                            leader_disclaimer_text_row_2: For more information about the leader's role, please contact the offer organizer.
+                            send_message: Send message
+                            send_message_to_leader: Send message to leader
+                            send_message_to_all: Send message to all
+                        task_team_x: Task team %{name}
+                        title: My task teams
+
+                    event_details:
+                        event_details: Event details
+                        event_not_found: "Event not found"
+                        event_not_found_description: "The event you are looking for does not exist or you do not have access to it."
+                        back_to_calendar: "Back to calendar"
+                        back_to_events: Back to list of available events
+                        view_calendar: "View calendar"
+                        description: "Description"
+                        registration_blocks: "Registration blocks"
+                        single_event_registration: "Event registration"
+                        block_description: "Block description"
+                        time_block: "Time block"
+                        capacity: "Capacity"
+                        status: "Status"
+                        actions: "Actions"
+                        available: "Available"
+                        full: "Full"
+                        registered_participants: "Registered participants"
+                        register: "Register"
+                        withdraw: "Withdraw"
+                        registering: "Registering..."
+                        withdrawing: "Withdrawing..."
+                        processing: "Processing..."
+                        registration_successful: "Registration successful"
+                        withdrawal_successful: "Withdrawal successful"
+                        registration_error: "Registration error"
+                        withdrawal_error: "Withdrawal error"
+                        registration_success: "Successfully registered for the event block"
+                        registration_success_event: "Successfully registered for the event"
+                        unregistration_success: "Successfully unregistered from the event block"
+                        withdrawal_success: "Successfully withdrawn from the event block"
+                        withdrawal_success_event: "Successfully withdrawn from the event"
+                        capacity_full: "This time slot is full"
+                        unknown_error: "An unknown error occurred"
+                        access_denied: "You do not have access to this event"
+                        block_not_found: "Event block not found"
+                        already_registered: "You are already registered for this block"
+                        already_withdrawn: "You have already withdrawn from this block"
+                        not_registered: "You are not registered for this block"
+                        event_block_already_started: "Event block has already started - withdrawal is not possible"
+                        network_error: "Network error occurred. Please try again."
+                        block_id_required: "To view block event details, please select a specific block from the calendar"
+                        not_registered_for_block: "You are not registered for the selected time block"
+                        use_calendar_for_blocks: "This event has time blocks. To register, go to available events list and select a specific block"
+                        in_recruitment: "IN RECRUITMENT"
+                        place: Place
+                        event_date: "Event date"
+                        multiple_day_event_dates: From %{start_date} to %{end_date}
+                        one_day_event_dates: "%{date} from %{start_time} to %{end_time}"
+                        signup_deadline: "Registration deadline"
+                        signup_deadline_until: "Until"
+                        total_capacity: "Total capacity"
+                        total_registered: "Total registered"
+                        available_time_blocks: "Available time blocks"
+                        registered_time_blocks: Registered time blocks
+                        date: Date
+                        time: "Time"
+                        registered_count: "Registered count"
+                        registered_status: "Registered"
+                        withdraw_action: "Withdraw"
+                        register_action: "Register"
+                        no_places: "No places"
+                        already_registered_other_block: "You are already registered for another block"
+                        no_available_places: "No available places"
+                        confirm_registration_title: "Confirm registration"
+                        confirm_registration_message: "Are you sure you want to register for this event block?"
+                        confirm_withdrawal_title: "Confirm withdrawal"
+                        confirm_withdrawal_message: "Are you sure you want to withdraw from this event block?"
+                        block_already_started: "Block has already started"
+                        event_already_started: "Event has already started"
+                        registration_closed: "Registration closed"
+                        registration_period_ended: "Registration period has ended"
+                        registration_not_available: "Registration not available"
+                        cannot_register: "Cannot register"
+                    surveys:
+                        actions:
+                            fill_up: Fill in
+                            submit: Submit
+                        back_to_surveys: Back to surveys list
+                        index:
+                            no_surveys: There are no surveys
+                            title: Surveys
+                        show:
+                            already_answered_survey:
+                                title: The %{name} survey has been completed
+                                subtitle: The response has been sent to the organizer
+                            fields:
+                                title: Title
+                                type: Type
+                            survey_types:
+                                anonymous: Anonymous survey
+                                personal: Named survey – the organizer will see your first and last name
+                            title: Fill in the survey
+                        update:
+                            error: An error occurred while saving the survey responses
+                            success: The survey responses have been saved and sent to the organizer

@@ -1,0 +1,21 @@
+<% add_decidim_page_title(t("title", scope: "decidim.volunteering.offers.admin.offer_surveys.edit")) %>
+
+<div class="reset-item-show-wrapper">
+  <div class="ow-layout">
+    <div class="ow-layout__content mx-auto">
+      <h1 class="h3 mb-8">
+        <%= t("title", scope: "decidim.volunteering.offers.admin.offer_surveys.edit") %>
+      </h1>
+      <%= decidim_form_for(@form, url: decidim_admin_volunteering_offers.offer_survey_path, html: { id: "survey-form", class: "form form-defaults ow-form survey-form questionnaire-form-creator" }) do |f| %>
+        <div class="form__wrapper">
+          <%= render partial: "form", object: f %>
+          <% if questionnaire.answers.blank? && !survey.finished? %>
+            <div class="form-actions flex justify-end">
+              <%= f.submit t("update", scope: "decidim.volunteering.offers.admin.offer_surveys.edit"), class: "ow-button ow-button-primary" %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

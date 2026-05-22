@@ -1,0 +1,161 @@
+en:
+  activemodel:
+    attributes:
+      organizer_migration:
+        first_name: First name
+        last_name: Last name
+        description: Description
+        website: Website
+        organizer_phone_number: Coordinator phone
+        tos_agreement: Terms of service agreement
+        newsletter: Newsletter
+        email: E-mail
+        logo: Organization logo
+        video: Video material
+        contact_email: Organization contact email
+        contact_phone: Organization contact phone
+        contact_additional_info: Organization additional contact information
+        faq_about_us: About us
+        faq_mission_values: Our mission and values
+        faq_volunteers_role: Role of volunteers
+        faq_what_makes_us_unique: What makes us unique
+        faq_volunteers_support: How we care for volunteers
+        is_branch: Organization type
+        name: Organization name
+        short_name: Short name
+        phone_number: Organization phone
+        street_name: Street name
+        building_no: Building number
+        apartment_no: Apartment number
+        postal_code: Postal code
+        city: Locality
+        nip: NIP
+        krs: KRS
+        regon: REGON
+        legal_form: Legal form
+        social_media: Social media
+  decidim:
+    volunteering:
+      migration:
+        # General migration messages
+        alert: Your account needs to be migrated. Please complete the migration process to continue.
+        error: There was an error completing the migration. Please check the form and try again.
+        success: Account migration completed successfully.
+        complete_migration: Complete Migration
+        minor_pending_consent: Your account has been created successfully. Since you are under 18, your guardian must confirm your account before you can log in. Please check the email sent to your guardian.
+        
+        # TOS section
+        tos_section: Terms and Conditions
+        
+        # Volunteer migration specific
+        volunteer_migration:
+          show:
+            title: Volunteer Account Migration
+        
+        volunteers:
+          title: Volunteer Account Migration
+          description: To continue using the platform, you need to complete some information about your account. This process will only take a few minutes.
+          submit: Complete Migration
+          
+        # Organizer migration specific  
+        organizer_migration:
+          show:
+            title: Organizer Account Migration
+            
+        organizers:
+          title: Organizer Account Migration
+          description: To continue using the platform, you need to complete information about your organization. This process will only take a few minutes.
+          institution_details: Organization Details
+          institution_address: Organization Address
+          institution_identifiers: Organization Identifiers
+          institution_identifiers_help: Provide at least one identifier (REGON, KRS or NIP)
+          submit: Complete Migration
+          
+        # Migration form labels and placeholders
+        labels:
+          organization_type: "Organization type"
+          main_office: "Main office / headquarters"
+          branch_office: "Branch / subsidiary office"
+          organization_description: "Organization description"
+          institution_name: "Organization name"
+          institution_short_name: "Short name"
+          institution_short_name_branch: "Branch name"
+          institution_legal_form: "Legal form"
+          institution_address_street_name: "Street name"
+          institution_address_building_no: "Building number"
+          institution_address_apartment_no: "Apartment number"
+          institution_address_postal_code: "Postal code"
+          institution_address_city: "Locality"
+          institution_district: "District"
+          institution_website: "Website"
+          institution_scope_of_operations: "Description of activities"
+          regon: "REGON"
+          nip: "NIP"
+          krs: "KRS"
+          get_gus_data: "Verify data with GUS"
+          full_name: "Full name"
+          address: "Address"
+          street_name: "Street name"
+          building_number: "Building number"
+          building_no: "Building number"
+          apartment_number: "Apartment number"
+          apartment_no: "Apartment number"
+          postal_code: "Postal code"
+          city: "Locality"
+          website: "Website"
+          institution_details: "Organization Details"
+          address_branch: "Branch Address"
+          legal_form: "Legal form"
+          short_name_branch: "Branch name"
+          contact_details: "Contact Details"
+          organization_card_data: "Organization Profile Data"
+          email: "Email"
+          phone: "Phone"
+          video_url: "Video URL"
+          logo: "Organization logo"
+          contact_email: "Contact email"
+          contact_phone: "Contact phone"
+          contact_additional_info: "Additional contact information"
+          social_media: "Social media"
+          social_media_label: "Platform name"
+          social_media_url: "Profile link"
+          add_social_media: "＋ Add"
+          remove_social_media: "Remove"
+          
+        placeholders:
+          organization_description: "Describe the scope of organization activities"
+          institution_name: "Enter full organization name"
+          institution_short_name: "Enter short name"
+          institution_short_name_branch: "Enter branch name"
+          institution_legal_form: "Enter legal form"
+          institution_address_street_name: "Enter street name"
+          institution_address_building_no: "Enter building number"
+          institution_address_apartment_no: "Enter apartment number"
+          institution_address_postal_code: "Enter postal code"
+          institution_address_city: "Enter city"
+          institution_website: "Enter organization website address"
+          institution_scope_of_operations: "Describe the scope of organization activities"
+          regon: "Enter REGON number"
+          nip: "Enter 11-digit NIP number"
+          krs: "Enter KRS number"
+          name: "Enter full organization name"
+          description: "Describe the scope of organization activities"
+          street_name: "Enter street name"
+          postal_code: "Enter postal code"
+          number: "Number"
+          city: "Enter city"
+          website: "Enter organization website address"
+          short_name_branch: "Enter branch name"
+          email: "Enter organization email address"
+          phone: "Enter organization phone number"
+          video_url: "Enter video URL showcasing the organization"
+          logo: "Select organization logo"
+          contact_email: "Enter contact email address"
+          contact_phone: "Enter contact phone number"
+          contact_additional_info: "Enter additional contact information"
+          social_media_label: "Enter platform name"
+          social_media_url: "Enter profile URL"
+          legal_form: "Enter legal form"
+          
+        # Error messages
+        institution_identifier_required: "At least one organization identifier is required (REGON, KRS, or NIP)"

@@ -1,0 +1,43 @@
+<% provide(:title, t("decidim.admin.institutions.coordinator_invitation.title")) %>
+
+<div class="item_show__header flex-col md:flex-row gap-4">
+  <h1 class="item_show__header-title">
+    <%= t("decidim.admin.institutions.coordinator_invitation.title") %>
+  </h1>
+</div>
+
+<div class="card">
+  <%= decidim_form_for(@form, url: send_coordinator_invitation_institution_path(@institution), method: :post, html: { class: "form-defaults ow-form" }) do |f| %>
+  <div class="card-section">
+    <div class="row">
+      <div class="columns">
+        <div class="callout secondary">
+          <p><%= t("decidim.admin.institutions.coordinator_invitation.info_text") %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-section">
+    <div class="row">
+      <div class="columns">
+        <%= f.email_field :email, autofocus: true, help_text: t("decidim.admin.institutions.coordinator_invitation.email_help") %>
+      </div>
+    </div>
+  </div>
+  <div class="card-section">
+    <div class="row">
+      <div class="columns">
+        <%= f.check_box :email_consent, label: t("decidim.admin.institutions.coordinator_invitation.email_consent_label") %>
+      </div>
+    </div>
+  </div>
+  <div class="card-section">
+    <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-4">
+      <%= link_to coordinators_institution_path(@institution), class: "ow-button ow-button-outline ow-button-outline-primary" do %>
+        <%= t("decidim.admin.institutions.coordinator_invitation.back_to_coordinators") %>
+      <% end %>
+      <%= f.submit t("decidim.admin.institutions.coordinator_invitation.send_invitation"), class: "ow-button ow-button-primary" %>
+    </div>
+  </div>
+  <% end %>
+</div>

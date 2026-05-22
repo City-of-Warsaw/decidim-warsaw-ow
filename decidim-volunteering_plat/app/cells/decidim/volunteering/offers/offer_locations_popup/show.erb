@@ -1,0 +1,18 @@
+<%= decidim_modal id: "offer-map-dialog", class: "modal map-modal" do %>
+  <div data-dialog-container >
+    <div class="max-w-40">
+      <h3 id="dialog-title-map" class="h5 bolded-text-color mb-6 text-black">
+        <%= t("location", scope: "decidim.volunteering.offers") %>
+      </h3>
+      <div class="grid text-neutral-600">
+        <% if address[:place_name] %>
+          <p><%= address[:place_name] %></p>
+        <% end %>
+        <p><%= address[:full_street_name] %>
+        <p><%= address[:district] %></p>
+        <p><%= address[:zip_code] %> <%= address[:city] %></p>
+      </div>
+    </div>
+    <%= cell "decidim/volunteering/offers/offer_map", address %>
+  </div>
+<% end %>

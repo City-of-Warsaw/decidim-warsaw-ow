@@ -1,0 +1,29 @@
+<div id="panel-tasks" class="card-section" data-invalid-group="<%= form.object.errors.include?(:tasks) %>">
+  <div class="offer-tasks w-full restricted-controls-width">
+    <%= form.label :offer_type, "#{t("decidim.volunteering.offers.tasks_label")} <span class='inline text-alert'>*</span>".html_safe %>
+    <%= field_errors_block(form, :tasks) %>
+    <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+    <p class="text-neutral-600 my-4"><%= t("decidim.volunteering.offers.tasks_subtitle") %></p>
+    <script type="text/template" class="decidim-template">
+      <%= fields_for "offer[tasks][#{blank_task.to_param}]", blank_task do |task_form| %>
+        <%= render "task", form: task_form, id: tabs_id_for_task(blank_task) %>
+      <% end %>
+    </script>
+
+    <div class="offer-tasks-list form-group">
+      <% form.object.tasks.each do |task| %>
+        <%= fields_for "offer[tasks][]", task do |task_form| %>
+          <%= render "task", form: task_form, id: tabs_id_for_task(task) %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <button class="ow-button ow-button-link add-task !px-0 !flex items-center gap-2" type="button" data-focus-on-invalid-form>
+      <div class="inline-block bg-neutral-50 p-1 rounded-full">
+        <%= ow_icon "plus", class: "w-3.5 h-3.5" %>
+      </div>
+      <%= with_tooltip t("decidim.volunteering.offers.tasks_add_task_disabled_tooltip_message"), disabled: !form.object.max_tasks_reached? do %>
+        <%= t(".add_task") %></button>
+      <% end %>
+      </div>
+</div>

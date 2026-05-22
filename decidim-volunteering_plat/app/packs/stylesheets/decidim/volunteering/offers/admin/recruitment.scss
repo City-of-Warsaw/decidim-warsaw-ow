@@ -1,0 +1,49 @@
+.dropdown__section {
+  @apply flex gap-x-6 items-center;
+
+  .ow-button {
+    @apply text-neutral-800 font-normal p-0;
+  }
+
+  svg {
+    @apply w-auto;
+  }
+
+  .dropdown {
+    @apply relative p-0 border-0;
+
+    .is-dropdown-submenu {
+      a {
+        @apply w-full inline-block;
+      }
+
+      li {
+        @apply w-full relative;
+      }
+    }
+
+    .is-submenu-item {
+      @apply md:whitespace-nowrap hover:bg-neutral-25;
+    }
+  }
+
+  .menu {
+    @apply hidden absolute border border-neutral-25 bg-white left-0 md:left-auto md:right-0 mt-3;
+
+    &.js-dropdown-active {
+      @apply block;
+    }
+
+    a {
+      @apply no-underline py-3 px-6 text-left;
+    }
+  }
+
+  .dropdown.menu {
+    z-index: 5;
+
+    li {
+      @apply p-0;
+    }
+  }
+}

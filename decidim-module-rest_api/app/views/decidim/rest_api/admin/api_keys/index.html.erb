@@ -1,0 +1,49 @@
+<% add_decidim_page_title(t("index.title", scope: "decidim.rest_api.admin.api_keys")) %>
+
+<% content_for :breadcrumb_context_menu do %>
+  <div class="process-title-content-breadcrumb-container-right">
+    <%= link_to new_api_key_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "add-line", class: "w-4 h-4" %>
+      <%= t("actions.add_api_key", scope: "decidim.admin") %>
+    <% end %>
+  </div>
+<% end %>
+
+<div class="card" id="api-keys">
+  <div class="table-scroll">
+    <table class="table-list">
+      <thead>
+      <tr>
+        <th><%= t("issued_to", scope: "decidim.rest_api.admin.api_keys.index.fields") %></th>
+        <th><%= t("created_at", scope: "decidim.rest_api.admin.api_keys.index.fields") %></th>
+        <th><%= t("active", scope: "decidim.rest_api.admin.api_keys.index.fields") %></th>
+        <th><%= t("last_used_at", scope: "decidim.rest_api.admin.api_keys.index.fields") %></th>
+        <th><%= t("actions", scope: "decidim.rest_api.admin.api_keys.index.fields") %></th>
+      </tr>
+      </thead>
+      <tbody>
+        <% api_keys.each do |key| %>
+        <tr>
+          <td><%= key.issued_to %></td>
+          <td><%= l(key.created_at) %></td>
+          <td><%= key.active? ? t("common.yes") : t("common.no") %></td>
+          <td><%= key.last_used_at.present? ? l(key.last_used_at) : "-" %></td>
+          <td class="table-list__actions">
+            <%= icon_link_to "pencil-line", edit_api_key_path(key),
+                             t("actions.edit", scope: "decidim.admin"),
+                             class: "action-icon--remove"
+            %>
+            <%= icon_link_to "delete-bin-line", api_key_path(key),
+                             t("actions.destroy", scope: "decidim.admin"),
+                             method: :delete,
+                             data: { confirm: t("actions.delete.confirm_message", scope: "decidim.rest_api.admin.api_keys.index", name: content_tag(:strong, key.issued_to)) },
+                             class: "action-icon--remove"
+            %>
+          </td>
+        </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= decidim_paginate api_keys %>
+</div>

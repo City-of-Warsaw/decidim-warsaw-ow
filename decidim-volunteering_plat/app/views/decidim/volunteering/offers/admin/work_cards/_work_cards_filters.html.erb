@@ -1,0 +1,100 @@
+<%= search_form_for(query, url: url_for, html: { class: "filters ow-form" }) do |form| %>
+  <div class="flex flex-wrap justify-between items-center gap-x-6 my-4 gap-y-2">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-4 grow">
+      <%= cell "decidim/volunteering/shared/search", nil,
+               name: "q[search]",
+               value: params.dig(:q, :search),
+               placeholder: t("work_cards.filter_labels.search", scope: "decidim.volunteering.admin")
+      %>
+      <button type="button"
+              id="filters-toggle-button"
+              class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-400 gap-2 bg-white"
+              aria-controls="filters-section"
+              aria-expanded="false"
+              aria-haspopup="true"
+      >
+        <%= ow_icon "filters", class: "w-4 h-4" %>
+        <p><%= t("filters", scope: "decidim.volunteering.admin.offers_list.actions") %></p>
+      </button>
+      <% if applied_filter? %>
+        <%= remove_all_filters_tag %>
+      <% end %>
+    </div>
+    <div class="flex flex-col lg:flex-row gap-4 max-lg:items-start">
+      <button type="button" id="generate-report-button" class="ow-button ow-button-outline !hidden">
+        <%= t("work_cards.generate_report", scope: "decidim.volunteering.admin") %>
+      </button>
+      <%= link_to offer_accepted_volunteers_path(offer_id: @offer.id, redirect: true), class: "ow-button ow-button-primary flex items-center gap-2 justify-center" do %>
+        <%= ow_icon "plus", class: "w-3.5 h-3.5 fill-white" %>
+        <%= t("work_cards.add_work_card", scope: "decidim.volunteering.admin") %>
+      <% end %>
+    </div>
+  </div>
+  <div id="filters-section" class="<%= "hidden" unless applied_filter? %>">
+    <div class="filters__list">
+      <div class="filters__filter row column">
+        <%= form.label :offer_position, t("position", scope: "decidim.volunteering.offers.user_applications") %>
+        <%= form.select :offer_position, positions_options, {
+          include_blank: false,
+          label: false,
+          multiple: true,
+          selected: params.dig(:q, :offer_position)
+        }, { data: { multiple_select: true, placeholder: t("all", scope: "decidim.volunteering.offers.user_applications") } } %>
+      </div>
+      <div class="filters__filter row column">
+        <%= form.label :task_team, t("task_team", scope: "decidim.volunteering.offers.user_applications") %>
+        <%= form.select :task_team, task_teams_options, {
+          include_blank: false,
+          label: false,
+          multiple: true,
+          selected: params.dig(:q, :task_team)
+        }, { data: { multiple_select: true, placeholder: t("all", scope: "decidim.volunteering.offers.user_applications") } } %>
+      </div>
+      <button type="submit" class="button button__sm button__secondary h-9">
+        <%= t("common.filters.filter") %>
+      </button>
+    </div>
+  </div>
+<% end %>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const toggleFiltersButton = document.getElementById("filters-toggle-button")
+        const filtersSection = document.getElementById("filters-section")
+
+        const positionsButton = document.getElementById('positions-filter-button');
+        const positionsDropdown = document.getElementById('positions-filter-dropdown');
+
+        const taskTeamsButton = document.getElementById('task-teams-filter-button');
+        const taskTeamsDropdown = document.getElementById('task-teams-filter-dropdown');
+
+        if (toggleFiltersButton) {
+            toggleFiltersButton.addEventListener('click', function () {
+              const isExpanded = toggleFiltersButton.ariaExpanded === 'true';
+              filtersSection.classList.toggle('hidden');
+              toggleFiltersButton.ariaExpanded = (!isExpanded).toString();
+            });
+        }
+
+        if (positionsButton) {
+            positionsButton.addEventListener('click', function () {
+                positionsDropdown.classList.toggle('hidden');
+            });
+        }
+
+        if (taskTeamsButton) {
+            taskTeamsButton.addEventListener('click', function () {
+                taskTeamsDropdown.classList.toggle('hidden');
+            });
+        }
+
+        document.addEventListener('click', function (event) {
+            if (positionsButton && !positionsButton.contains(event.target) && !positionsDropdown.contains(event.target)) {
+                positionsDropdown.classList.add('hidden');
+            }
+            if (taskTeamsButton && !taskTeamsButton.contains(event.target) && !taskTeamsDropdown.contains(event.target)) {
+                taskTeamsDropdown.classList.add('hidden');
+            }
+        });
+    })
+</script>

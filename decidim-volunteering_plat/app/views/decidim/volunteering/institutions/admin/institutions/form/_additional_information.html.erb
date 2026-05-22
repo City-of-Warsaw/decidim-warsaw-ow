@@ -1,0 +1,125 @@
+<section>
+  <h3 class="h5 text-neutral-800 mb-4"><%= t("decidim.admin.institutions.form.additional_info.title") %></h3>
+  <p><%= t("decidim.admin.institutions.form.additional_info.subtitle") %></p>
+  <div class="card-section mt-8">
+    <div class="row">
+      <div class="columns">
+        <%= f.translated :text_area, :description, rows: 4 %>
+      </div>
+    </div>
+    <div class="row">
+      <div class="columns">
+        <%= f.email_field :email, required: true %>
+      </div>
+      <div class="columns">
+        <%= f.text_field :phone_number, required: true %>
+      </div>
+    </div>
+    <div class="row">
+      <div class="columns">
+        <div>
+          <%= f.label :video %>
+          <p class="disclaimer disclaimer--tertiary mt-2 mb-3"><%= t("decidim.admin.institutions.form.video.helper_text") %></p>
+        </div>
+        <%= f.url_field :video, label: false, placeholder: t("decidim.admin.institutions.form.video.placeholder"), data: { validator: "url" } %>
+      </div>
+    </div>
+    <div class="row">
+      <div class="columns">
+        <%= f.text_field :website, placeholder: t("decidim.admin.institutions.form.website.placeholder"), data: { validator: "url" } %>
+      </div>
+    </div>
+    <div class="card-section">
+      <!-- Social Media Links (dynamic) -->
+      <div class="row">
+        <div class="columns">
+          <label><%= t("decidim.admin.institutions.edit.social_media") %></label>
+          <ol id="social-media-fields">
+            <% (@form.social_media_labels || []).each_with_index do |label, idx| %>
+              <li class="row social-media-row columns flex flex-col md:flex-row items-start gap-4 border border-neutral-100 rounded px-4 my-4">
+                  <label class="block text-sm font-medium mb-2 w-full">
+                    <%= t("social_media_label", scope: "decidim.volunteering.registration.organizations.labels") %>
+                    <input type="text" name="institution[social_media_labels][]" value="<%= label %>" placeholder="<%= t("social_platform_name", scope: "decidim.volunteering.registration.organizations.placeholders") %>" class="social-media-label"/>
+                  </label>
+                  <label class="block text-sm font-medium mb-2 w-full">
+                    <%= t("social_media_url", scope: "decidim.volunteering.registration.organizations.labels") %>
+                    <input type="url" name="institution[social_media_urls][]" value="<%= @form.social_media_urls[idx] %>" placeholder="<%= t("placeholders.url") %>" class="social-media-url" data-validator="url"/>
+                    <span class="form-error" data-form-error-on="url" data-form-error-for><%= t("activemodel.errors.messages.url") %></span>
+                  </label>
+                  <button type="button" class="text-error-800 remove-social-media items-center gap-1" aria-label="<%= t("remove_social_media_profile", scope: "decidim.volunteering.registration.organizations.labels") %>" style="display: none;"><%= ow_icon "trash" %><span class="inline-block md:hidden"><%= t("remove_social_media", scope: "decidim.volunteering.registration.organizations.labels") %></span></button>
+              </li>
+            <% end %>
+            <% if (@form.social_media_labels || []).empty? %>
+              <li class="row social-media-row columns flex flex-col md:flex-row items-start gap-4 border border-neutral-100 rounded px-4 my-4">
+                  <label class="block text-sm font-medium mb-2 w-full">
+                    <%= t("social_media_label", scope: "decidim.volunteering.registration.organizations.labels") %>
+                    <input type="text" name="institution[social_media_labels][]" value="" placeholder="<%= t("social_platform_name", scope: "decidim.volunteering.registration.organizations.placeholders") %>" class="social-media-label"/>
+                  </label>
+                  <label class="block text-sm font-medium mb-2 w-full">
+                    <%= t("social_media_url", scope: "decidim.volunteering.registration.organizations.labels") %>
+                    <input type="url" name="institution[social_media_urls][]" value="" placeholder="<%= t("placeholders.url") %>" class="social-media-url" data-validator="url"/>
+                    <span class="form-error" data-form-error-on="url" data-form-error-for><%= t("activemodel.errors.messages.url") %></span>
+                  </label>
+                  <button type="button" class="text-error-800 remove-social-media items-center gap-1" aria-label="<%= t("remove_social_media_profile", scope: "decidim.volunteering.registration.organizations.labels") %>" style="display: none;"><%= ow_icon "trash" %><span class="inline-block md:hidden"><%= t("remove_social_media", scope: "decidim.volunteering.registration.organizations.labels") %></span></button>
+              </li>
+            <% end %>
+          </ol>
+          <button type="button" class="ow-button ow-button-outline ow-button-outline-primary" id="add-social-media"><%= t("decidim.admin.institutions.form.add_social_media") %></button>
+        </div>
+      </div>
+      <script>
+          document.addEventListener("DOMContentLoaded", function () {
+              const addButton = document.getElementById("add-social-media");
+              const socialMediaContainer = document.getElementById("social-media-fields");
+              const form = document.querySelector(".edit_institution");
+
+              function updateRemoveButtons() {
+                const fields = socialMediaContainer.querySelectorAll(".social-media-row");
+                fields.forEach((field, index) => {
+                  const removeButton = field.querySelector(".remove-social-media");
+                  if (fields.length > 1) {
+                    removeButton.style.display = "flex";
+                  } else {
+                    removeButton.style.display = "none";
+                  }
+                });
+              }
+
+              addButton.addEventListener("click", function () {
+                  const newField = document.createElement("li");
+                  newField.className = "row social-media-row columns flex flex-col md:flex-row items-center gap-4 border border-neutral-100 rounded px-4 my-4";
+                  newField.innerHTML = `
+                    <label class="block text-sm font-medium mb-2 w-full">
+                      <%= t("social_media_label", scope: "decidim.volunteering.registration.organizations.labels") %>
+                      <input type="text" name="institution[social_media_labels][]" value="" placeholder="<%= t("social_platform_name", scope: "decidim.volunteering.registration.organizations.placeholders") %>" class="social-media-label"/>
+                    </label>
+                    <label class="block text-sm font-medium mb-2 w-full">
+                      <%= t("social_media_url", scope: "decidim.volunteering.registration.organizations.labels") %>
+                      <input type="url" name="institution[social_media_urls][]" value="" placeholder="<%= t("placeholders.url") %>" class="social-media-url" data-validator="url"/>
+                    </label>
+                    <button type="button" class="text-error-800 remove-social-media items-center gap-1" aria-label="<%= t("remove_social_media_profile", scope: "decidim.volunteering.registration.organizations.labels") %>" style="display: none;"><%= ow_icon "trash" %><span class="inline-block md:hidden"><%= t("remove_social_media", scope: "decidim.volunteering.registration.organizations.labels") %></span></button>
+                  `;
+
+                  socialMediaContainer.appendChild(newField);
+                  updateRemoveButtons();
+                  $(form).foundation('_reflow', 'abide')
+
+                  newField
+                    .querySelector(".remove-social-media")
+                    .addEventListener("click", function () {
+                      newField.remove();
+                      updateRemoveButtons();
+                    });
+              });
+
+              socialMediaContainer.addEventListener("click", function (e) {
+                  if (e.target.parentElement.classList.contains("remove-social-media")) {
+                      e.target.closest(".social-media-row").remove();
+                      updateRemoveButtons();
+                  }
+              });
+          });
+      </script>
+    </div>
+  </div>
+</section>

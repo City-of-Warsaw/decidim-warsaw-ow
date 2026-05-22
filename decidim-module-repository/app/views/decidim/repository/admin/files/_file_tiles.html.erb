@@ -1,0 +1,13 @@
+<% if files.any? %>
+  <ul class="files-list grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-4">
+    <% files.each do |file| %>
+      <li class="flex flex-col">
+        <%= render partial: "decidim/repository/admin/files/file_tile", locals: { file: } %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <span class="text-center h3"><%= t("decidim.admin.repository.files.index.no_files") %></span>
+<% end %>
+
+<%= paginate files, theme: "decidim", remote: true %>

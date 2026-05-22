@@ -1,0 +1,47 @@
+<li class="main-nav__item">
+  <% if menu_item[:item].url.present? %>
+    <%= link_to menu_item[:item].url, class: "main-nav__link #{is_active?(menu_item[:item].url) ? "active" : ""}", target: ("_blank" if menu_item[:item].external_link) do %>
+      <span class="main-nav__item-label"><%= translated_attribute(menu_item[:item].title) %></span>
+    <% end %>
+    <% if menu_item[:children].any? %>
+      <button class="main-nav__button" data-toggle-menu
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="nav-item-<%= menu_item[:item].id %>-menu"
+              aria-label="<%= t("layouts.decidim.header.expand_submenu", name: translated_attribute(menu_item[:item].title)) %>"
+              data-collapse-menu-text="<%= t("layouts.decidim.header.collapse_submenu", name: translated_attribute(menu_item[:item].title)) %>"
+              data-expand-menu-text="<%= t("layouts.decidim.header.expand_submenu", name: translated_attribute(menu_item[:item].title)) %>"
+      ><%= ow_icon "arrow-down-2", class: "toggle-item-icon" %></button>
+    <% end %>
+  <% else %>
+    <button class="main-nav__button" data-toggle-menu
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="nav-item-<%= menu_item[:item].id %>-menu"
+            aria-label="<%= t("layouts.decidim.header.expand_submenu", name: translated_attribute(menu_item[:item].title)) %>"
+            data-collapse-menu-text="<%= t("layouts.decidim.header.collapse_submenu", name: translated_attribute(menu_item[:item].title)) %>"
+            data-expand-menu-text="<%= t("layouts.decidim.header.expand_submenu", name: translated_attribute(menu_item[:item].title)) %>"
+    >
+      <span class="main-nav__item-label">
+        <%= translated_attribute(menu_item[:item].title) %>
+      </span>
+      <% if menu_item[:children].any? %>
+        <%= ow_icon "arrow-down-2", class: "toggle-item-icon" %>
+      <% end %>
+    </button>
+  <% end %>
+  <div id="<%= "nav-item-#{menu_item[:item].id}-menu" %>" class="main-nav__item-wrapper">
+    <div class="main-nav__item-parent">
+      <button class="main-nav__item-parent-back-btn"
+              aria-label="<%= t("layouts.decidim.header.collapse_submenu", name: translated_attribute(menu_item[:item].title)) %>"
+              aria-controls="nav-item-<%= menu_item[:item].id %>-menu"
+      >
+        <%= ow_icon "arrow-left-2", class: "main-nav__item-parent-back-icon" %>
+      </button>
+      <span class="main-nav__item-parent-label"><%= translated_attribute(menu_item[:item].title) %></span>
+    </div>
+    <% if menu_item[:children].present? %>
+      <%= render partial: "layouts/decidim/header/menu_list", locals: { items: menu_item[:children], level: menu_item[:level] } %>
+    <% end %>
+  </div>
+</li>

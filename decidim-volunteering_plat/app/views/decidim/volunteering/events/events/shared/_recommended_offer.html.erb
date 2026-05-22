@@ -1,0 +1,20 @@
+<li class="grid">
+  <article class="grid grid-rows-[auto_1fr_auto] gap-4 border border-neutral-50 bg-neutral-5 rounded p-4">
+    <h3 class="h5">
+      <%= link_to translated_attribute(offer.title), decidim_volunteering_offers.offer_path(offer), class: "ow-link ow-link-unstyled" %>
+    </h3>
+    <div class="flex gap-3 text-sm text-neutral-400 mb-auto">
+      <% if offer.institution.attached_uploader(:logo).present? %>
+        <div class="w-20 h-20 rounded border border-neutral-50 flex items-center justify-center flex-shrink-0">
+          <%= image_tag offer.institution.attached_uploader(:logo).variant_url(:profile).presence || "", alt: "", class: "ow-logo-img" %>
+        </div>
+      <% end %>
+      <%= offer.institution.display_name %>
+    </div>
+    <ul class="mt-auto flex flex-wrap gap-2">
+      <% offer.categories[0..2].each do |category| %>
+        <li class="badge badge--tertiary"><%= link_to translated_attribute(category.title), offer_category_path(translated_attribute(category.title), offer) %></li>
+      <% end %>
+    </ul>
+  </article>
+</li>

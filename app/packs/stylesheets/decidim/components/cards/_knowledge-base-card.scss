@@ -1,0 +1,12 @@
+.resource-card-knowledge-base {
+    .resource-card {
+
+        &__content {
+            @apply @xs:grid-cols-[auto_1fr] @2xl:grid-cols-[auto_1fr_auto];
+        }
+
+        &__type-image {
+            @apply bg-warning-100 border-none;
+        }
+    }
+}

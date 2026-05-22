@@ -1,0 +1,74 @@
+<% add_decidim_page_title(t("repository.files", scope: "decidim.admin.titles")) %>
+
+<% content_for :breadcrumb_context_menu do %>
+  <div class="process-title-content-breadcrumb-container-right">
+    <%= link_to decidim_admin_repository.new_folder_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "add-line", class: "w-4 h-4" %>
+      <span>
+        <%= t("actions.add_folder", scope: "decidim.admin") %>
+      </span>
+    <% end %>
+    <%= link_to decidim_admin_repository.new_file_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "add-line", class: "w-4 h-4" %>
+      <span>
+        <%= t("actions.add_file", scope: "decidim.admin") %>
+      </span>
+    <% end %>
+    <%= link_to decidim_admin_repository.new_multiple_upload_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "add-line", class: "w-4 h-4" %>
+      <%= t("actions.add_multiple_files", scope: "decidim.admin") %>
+    <% end %>
+  </div>
+<% end %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title min-h-8">
+    <%= t("repository.files", scope: "decidim.admin.titles") %>
+  </h1>
+</div>
+
+<% if @folders.any? %>
+  <div class="table-scroll">
+    <table class="table-list">
+      <thead>
+      <tr>
+        <th><%= sort_link(query, :title, t("title", scope: "decidim.admin.models.repository.folder.fields")) %></th>
+        <th><%= sort_link(query, :files_count, t("files_count", scope: "decidim.admin.models.repository.folder.fields")) %></th>
+        <th><%= t("creator", scope: "decidim.admin.models.repository.folder.fields") %></th>
+        <th><%= sort_link(query, :created_at, t("created_at", scope: "decidim.admin.models.repository.folder.fields")) %></th>
+        <th class="table-list__actions"><%= t("actions", scope: "decidim.admin.models.repository.folder.fields") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @folders.each do |folder| %>
+        <tr>
+          <td>
+            <div class="flex gap-4 items-center">
+              <%= icon "folder-line", class: "flex-shrink-0" %>
+              <%= link_to folder.title, decidim_admin_repository.folder_path(folder) %>
+            </div>
+          </td>
+          <td>
+            <%= folder.files.count %>
+          </td>
+          <td>
+            <%= folder.user.nickname %>
+          </td>
+          <td>
+            <%= l(folder.created_at) %>
+          </td>
+          <td class="table-list__actions">
+            <%= icon_link_to "pencil-line", decidim_admin_repository.edit_folder_path(folder), t("edit"), class: "ow-link" %>
+            <%= icon_link_to "delete-bin-line", decidim_admin_repository.folder_path(folder), t("remove"), method: :delete, data: { confirm: t("decidim.admin.repository.folders.actions.remove.confirm_message") }, class: "ow-link" %>
+          </td>
+
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <p class="text-xl font-medium text-center mt-12">
+    <%= t("decidim.admin.repository.folders.index.no_files") %>
+  </p>
+<% end %>

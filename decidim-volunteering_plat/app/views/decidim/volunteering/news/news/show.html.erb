@@ -1,0 +1,50 @@
+<% add_decidim_meta_tags(
+     title: translated_attribute(@news.meta_title).presence || translated_attribute(@news.title).presence,
+     description: translated_attribute(@news.meta_description),
+     url: news_url(@news.slug)
+   )
+%>
+
+<%
+  edit_link(
+    decidim_admin_volunteering_news.edit_news_path,
+    :edit,
+    :news,
+    scope: :admin
+  )
+%>
+<script type="application/ld+json">
+  <%= raw schema_json %>
+</script>
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: translated_attribute(@news.title) } %>
+  <article class="py-6 news article">
+    <div class="container">
+      <div class="news__metadata flex flex-wrap justify-between mb-10">
+        <% if @news.published_at.present? %>
+          <time datetime="<%= @news.published_at.to_date.iso8601 %>"><%= l(@news.published_at.to_date) %></time>
+        <% end %>
+        <div class="flex gap-x-8 gap-y-4 font-medium flex-grow-0 flex-shrink-0 ml-auto">
+          <button class="ow-link flex items-center" onclick="print()">
+            <%= t("print", scope: "decidim.volunteering.offers") %>
+          </button>
+          <button class="ow-link flex items-center" data-dialog-open="socialShare">
+            <%= t("share", scope: "decidim.volunteering.offers") %>
+          </button>
+        </div>
+      </div>
+      <% if translated_attribute(@news.lead).present? %>
+        <p class="news__lead h3 mb-6 lg:mb-10">
+          <%= translated_attribute(@news.lead).html_safe %>
+        </p>
+      <% end %>
+      <div class="news__content editor-content">
+        <%= translated_attribute(@news.body).html_safe %>
+      </div>
+    </div>
+  </article>
+  <% if @offers.any? %>
+    <%= render partial: "decidim/volunteering/news/news/partials/recommended_offers", locals: { offers: @offers } %>
+  <% end %>
+</main>
+

@@ -1,0 +1,189 @@
+<% user_data = user_data_for_application(@application.decidim_user_id) %>
+<div>
+  <h2 class="text-lg text-black font-medium mb-8"><%= t("application_form", scope: "decidim.volunteering.offers.user_applications") %></h2>
+  <h2 class="text-md text-black font-medium my-8"><%= t("basic_information", scope: "decidim.volunteering.offers.user_applications") %></h2>
+  <div class="table-scroll">
+    <table class="table-list">
+      <tbody>
+      <tr>
+        <td class="w-[20%]">
+          <%= t("first_name", scope: "decidim.volunteering.offers.user_applications") %>
+        </td>
+        <td class="flex justify-start">
+          <%= user_data.first_name %>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <%= t("last_name", scope: "decidim.volunteering.offers.user_applications") %>
+        </td>
+        <td class="flex justify-start">
+          <%= user_data.last_name %>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <%= t("birth_date", scope: "decidim.volunteering.offers.user_applications") %>
+        </td>
+        <td class="flex justify-start">
+          <%= @application.birth_date %>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <%= t("pesel", scope: "decidim.volunteering.offers.user_applications") %>
+        </td>
+        <td class="flex justify-start">
+          <%= @application.pesel %>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <%= t("phone_number", scope: "decidim.volunteering.offers.user_applications") %>
+        </td>
+        <td class="flex justify-start">
+          <%= @application.phone_number %>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <%= t("email", scope: "decidim.volunteering.offers.user_applications") %>
+        </td>
+        <td class="flex justify-start">
+          <%= @application.user.email %>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+  <h2 class="text-md text-black font-medium my-8"><%= t("address_information", scope: "decidim.volunteering.offers.user_applications") %></h2>
+  <div class="table-scroll">
+    <table class="table-list">
+      <tbody>
+      <tr>
+        <td class="w-[20%]">
+          <%= t("street", scope: "decidim.volunteering.offers.user_applications") %>
+        </td>
+        <td class="flex justify-start">
+          <%= @application.street_name %>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <%= t("building_number", scope: "decidim.volunteering.offers.user_applications") %>
+        </td>
+        <td class="flex justify-start">
+          <%= @application.building_no %>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <%= t("apartment", scope: "decidim.volunteering.offers.user_applications") %>
+        </td>
+        <td class="flex justify-start">
+          <% if @application.apartment_no != "" %>
+            <%= @application.apartment_no %>
+          <% else %>
+            -
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <%= t("postal_code", scope: "decidim.volunteering.offers.user_applications") %>
+        </td>
+        <td class="flex justify-start">
+          <%= @application.postal_code %>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <%= t("city", scope: "decidim.volunteering.offers.user_applications") %>
+        </td>
+        <td class="flex justify-start">
+          <%= @application.city %>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+  <% if @application.contact_first_name && @application.contact_last_name %>
+    <h2 class="text-md text-black font-medium my-8"><%= t("contact_details", scope: "decidim.volunteering.offers.user_applications") %></h2>
+    <div class="table-scroll">
+      <table class="table-list">
+        <tbody>
+        <tr>
+          <td class="w-[20%]">
+            <%= t("first_name", scope: "decidim.volunteering.offers.user_applications") %>
+          </td>
+          <td class="flex justify-start">
+            <%= @application.contact_first_name %>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <%= t("last_name", scope: "decidim.volunteering.offers.user_applications") %>
+          </td>
+          <td class="flex justify-start">
+            <%= @application.contact_last_name %>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <%= t("phone_number", scope: "decidim.volunteering.offers.user_applications") %>
+          </td>
+          <td class="flex justify-start">
+            <%= @application.contact_phone_no %>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <%= t("email", scope: "decidim.volunteering.offers.user_applications") %>
+          </td>
+          <td class="flex justify-start">
+            <%= @application.contact_email %>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+  <% if language_data_for_application.any? %>
+    <h2 class="text-md text-black font-medium my-8"><%= t("language_information", scope: "decidim.volunteering.offers.user_applications") %></h2>
+    <div class="table-scroll">
+      <table class="table-list">
+        <tbody>
+          <% language_data_for_application.each do |language| %>
+            <tr>
+              <td class="w-[20%]">
+                <%= t("languages.#{language[:language]}") %>
+              </td>
+              <td class="flex justify-start">
+                <%= t("language_levels.#{language[:proficiency_level]}") %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+  <% if @application.offer.questionnaire&.questions&.any? %>
+    <h2 class="text-md text-black font-medium my-8"><%= t("recruitment_form_title", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details") %></h2>
+    <div class="table-scroll">
+      <table class="table-list">        
+        <tbody>
+            <% @application.offer.questionnaire.questions.each_with_index do |question, index| %>
+              <tr>
+                <td class="w-[20%]">
+                  <%= translated_attribute(question.body) %>
+                </td>
+                <td class="flex justify-start !text-start">
+                  <%= answer_for_question(question) %>
+                </td>
+              </tr>   
+            <% end %>
+        </tbody>
+    </table>
+    </div>
+  <% end %>
+</div>

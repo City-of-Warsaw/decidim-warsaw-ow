@@ -1,0 +1,153 @@
+# Files in the config/locales directory are used for internationalization
+# and are automatically loaded by Rails. If you want to use locales other
+# than English, add the necessary files in this directory.
+#
+# To use the locales, use `I18n.t`:
+#
+#     I18n.t "hello"
+#
+# In views, this is aliased to just `t`:
+#
+#     <%= t("hello") %>
+#
+# To use a different locale, set it with `I18n.locale`:
+#
+#     I18n.locale = :es
+#
+# This would use the information in config/locales/es.yml.
+#
+# The following keys must be escaped otherwise they will not be retrieved by
+# the default I18n backend:
+#
+# true, false, on, off, yes, no
+#
+# Instead, surround them with single quotes.
+#
+# en:
+#   "true": "foo"
+#
+# To learn more, please read the Rails Internationalization guide
+# available at https://guides.rubyonrails.org/i18n.html.
+
+en:
+    # To remove
+    activemodel:
+        attributes:
+            user:
+                password: Password
+    date:
+        formats:
+            default: "%d.%m.%Y"
+    decidim:
+        actions:
+            user:
+                new: New user
+        admin:
+            menu:
+                see_site: Back to public site
+            titles:
+                participant_details: Participant details
+            users:
+                new:
+                    title: Create new user
+        admin_log:
+            user:
+                update: "%{user_name} updated the account of %{resource_title} (%{email})"
+                self_update: "%{resource_title} (%{email}) updated their own account"
+                delete: "%{user_name} deleted the account of %{resource_title} (%{email})"
+                self_destroy: "User %{resource_title} (%{email}) deleted their own account"
+                self_destroy_with_reason: "User %{resource_title} (%{email}) deleted their own account. Reason: %{delete_reason}"
+        core:
+            actions:
+                unauthorized: You are not authorized to perform this action
+    devise:
+        confirmations:
+            confirmed_please_sign_in: "Your account has been successfully confirmed. You can now sign in."
+            new:
+                resend_confirmation_help_text: "Please enter the email address you used to register your account"
+                resend_confirmation_instructions: "Resend instructions"
+                title: "Resend confirmation instructions"
+        failure:
+            guardian_consent_pending: "You cannot log in until your guardian confirms your registration. Please check your email for instructions."
+            locked: "Your account is locked due to an excessive number of unsuccessful sign in attempts."
+            locked_with_time: "Your account is locked due to an excessive number of unsuccessful sign in attempts. Please try again in %{time} minutes."
+            last_attempt: "You have one more attempt before your account is locked."
+            migrated_password_change_required: "Your account has been migrated from the previous platform. To log in, you need to reset your password first. Please use the 'Forgot password?' option to set a new password."
+        passwords:
+            edit:
+                expired_token: "The password reset link has expired or is invalid. Please request a new one."
+            updated_please_sign_in: "Your password has been successfully changed. You can now sign in."
+        mailer:
+            unlock_instructions:
+                subject: "Unlock instructions"
+        unlocks:
+            send_instructions: "You will receive an email with instructions for how to unlock your account in a few minutes."
+            send_paranoid_instructions: "If your account exists, you will receive an email with instructions for how to unlock it in a few minutes."
+            unlocked: "Your account has been unlocked successfully. Please sign in to continue."
+    editor:
+        repositoryDialog:
+            title: Select file from repository
+        toolbar:
+            control:
+                float:
+                    clear: Clear floating
+                    left: Align right (right floating)
+                    right: Align left (left floating)
+                history:
+                    redo: Redo
+                    undo: Undo
+                horizontalRule: Horizontal line
+                letterSpacing: Letter spacing
+                lineHeight:
+                    lineHeight: Line height
+                repository: Files repository
+                sourceCode: Source code
+                table:
+                    add_table: Add table
+                    add_column_after: Add column after
+                    add_column_before: Add column before
+                    add_row_after: Add row below
+                    add_row_before: Add row above
+                    delete_column: Delete column
+                    delete_row: Delete row
+                    merge_cells: Merge cells
+                    split_cell: Split cell
+                textAlign:
+                    center: Center
+                    justify: Justify
+                    left: Align left
+                    right: Align right
+            letterSpacing:
+                options:
+                    letterSpacingDefault: Default
+                    letterSpacing1px: 1px
+                    letterSpacing2px: 2px
+                    letterSpacing3px: 3px
+                    letterSpacing4px: 4px
+                    letterSpacing5px: 5px
+                    letterSpacing6px: 6px
+                    letterSpacing7px: 7px
+                    letterSpacing8px: 8px
+                    letterSpacing9px: 9px
+                    letterSpacing10px: 10px
+            lineHeight:
+                options:
+                    line_height_100: 100%
+                    line_height_125: 125%
+                    line_height_150: 150% (default)
+                    line_height_200: 200%
+                    line_height_250: 250%
+                    line_height_300: 300%
+    form:
+        labels:
+            date: Date
+            time: Time
+    time:
+        formats:
+            default: "%d.%m.%Y %H:%M"
+            time: "%d.%m.%Y %H:%M"
+    layout:
+        header:
+            a11y:
+                label: Informations about accessibility
+    sign_up: Sign up

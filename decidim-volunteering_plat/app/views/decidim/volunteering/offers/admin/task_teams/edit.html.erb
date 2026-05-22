@@ -1,0 +1,25 @@
+<% add_decidim_page_title(task_team.name) %>
+<% add_decidim_page_title(t("title", scope: "decidim.admin.volunteering.offers.task_teams.edit")) %>
+
+<div class="reset-item-show-wrapper">
+  <div class="ow-layout">
+    <div class="ow-layout__content mx-auto">
+      <h1 class="h3 mb-8">
+        <%= t("title", scope: "decidim.admin.volunteering.offers.task_teams.edit") %>
+      </h1>
+
+      <div class="card">
+        <%= decidim_form_for(@form, url: decidim_admin_volunteering_offers.offer_task_team_path(offer), method: :put, html: { id: "offer-task-team-form", class: "form form-defaults ow-form" }) do |f| %>
+          <div class="form__wrapper">
+            <%= render partial: "form", object: f %>
+            <div class="form-actions flex justify-end">
+              <%= f.submit t("save_team", scope: "decidim.admin.volunteering.offers.task_teams.edit"), class: "ow-button ow-button-primary" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_admin_offer_task_team_form" %>

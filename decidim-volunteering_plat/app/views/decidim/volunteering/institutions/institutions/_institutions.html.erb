@@ -1,0 +1,14 @@
+<div class="flex justify-between items-center mb-8 gap-4">
+  <span class="h6">
+    <%= t("decidim.volunteering_plat.results.total_results") %>: <%= institutions.total_count %>
+  </span>
+  <button id="show-filters-btn" class="ow-button ow-button-link lg:hidden" type="button">
+    <%= t("filters", scope: "decidim.volunteering_plat.filters") %>
+  </button>
+</div>
+<ul class="grid gap-4">
+  <% institutions.each do |institution| %>
+    <%= cell "decidim/volunteering/institutions/institution_card", institution %>
+  <% end %>
+</ul>
+<%= decidim_paginate institutions %>

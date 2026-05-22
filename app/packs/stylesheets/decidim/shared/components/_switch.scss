@@ -1,0 +1,38 @@
+@mixin switch-option-default {
+    @apply px-3 py-2 rounded-full inline-block cursor-pointer w-full text-center text-sm;
+}
+
+@mixin switch-option-checked {
+    @apply border border-black bg-primary-800 font-bold text-white;
+}
+
+.ow-switch {
+    @apply border border-neutral-50 bg-neutral-25 rounded-full inline-grid grid-flow-col items-center p-[3px] focus-within:outline-primary-600;
+
+    input[type="radio"] {
+
+        + .ow-switch__option {
+            @include switch-option-default;
+        }
+
+        &:checked + .ow-switch__option {
+            @include switch-option-checked;
+        }
+    }
+
+    &__option {
+        @include switch-option-default;
+
+        &[aria-checked="true"] {
+            @include switch-option-checked;
+        }
+    }
+
+    &:hover {
+        @apply border-neutral-200;
+    }
+
+    &:has(:focus-visible) {
+        @apply outline outline-offset-1 outline-primary-800;
+    }
+}

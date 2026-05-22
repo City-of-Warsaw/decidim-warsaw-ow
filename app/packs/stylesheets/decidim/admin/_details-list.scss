@@ -1,0 +1,11 @@
+.ow-details-list {
+    table {
+        td {
+            @apply min-w-[200px];
+
+            &:first-child {
+                @apply font-medium w-[320px]
+            }
+        }
+    }
+}

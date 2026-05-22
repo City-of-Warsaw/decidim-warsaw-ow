@@ -1,0 +1,23 @@
+<p class="email-greeting">
+  <% if @context == :activation %>
+    <%= t("decidim.volunteering.mailers.multi_factor_auth.activation_code.intro") %>
+  <% else %>
+    <%= t("decidim.volunteering.mailers.multi_factor_auth.login_code.intro") %>
+  <% end %>
+</p>
+
+<p>
+  <% if @context == :activation %>
+    <%= t("decidim.volunteering.mailers.multi_factor_auth.activation_code.body") %>
+  <% else %>
+    <%= t("decidim.volunteering.mailers.multi_factor_auth.login_code.body") %>
+  <% end %>
+</p>
+
+<div class="password-box">
+  <%= @code %>
+</div>
+
+<p>
+  <%= t("decidim.volunteering.mailers.multi_factor_auth.code_validity", minutes: @validity_minutes) %>
+</p>

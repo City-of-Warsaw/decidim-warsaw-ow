@@ -1,0 +1,38 @@
+<% add_decidim_page_title(t("repository.files", scope: "decidim.admin.titles")) %>
+
+<% content_for :breadcrumb_context_menu do %>
+  <div class="process-title-content-breadcrumb-container-right">
+    <%= link_to decidim_admin_repository.new_file_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "add-line", class: "w-4 h-4" %>
+      <%= t("actions.add_file", scope: "decidim.admin") %>
+    <% end %>
+    <%= link_to decidim_admin_repository.new_multiple_upload_path, class: "button button__sm button__transparent process-title-content-breadcrumb-container-right-link" do %>
+      <%= icon "add-line", class: "w-4 h-4" %>
+      <%= t("actions.add_multiple_files", scope: "decidim.admin") %>
+    <% end %>
+  </div>
+<% end %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title min-h-8">
+    <%= t("repository.files", scope: "decidim.admin.titles") %>
+    <%= render partial: "decidim/repository/admin/files/bulk_actions/delete", locals: { files: @files } %>
+  </h1>
+</div>
+
+<%= admin_filter_selector %>
+
+<div class="disclaimer disclaimer--tertiary mb-4">
+  <%= ow_icon "info", class: "disclaimer__icon" %>
+  <p><%= raw t("public_file_info", scope: "decidim.admin.repository.files.index") %></p>
+</div>
+
+<% if @files.any? %>
+  <%= render partial: "decidim/repository/admin/files/files_list", locals: { files: @files } %>
+<% else %>
+  <p class="text-xl font-medium text-center mt-12">
+    <%= t("decidim.admin.repository.files.index.no_files") %>
+  </p>
+<% end %>
+
+<%= append_javascript_pack_tag "decidim_repository_admin" %>

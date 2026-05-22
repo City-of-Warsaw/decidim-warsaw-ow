@@ -1,0 +1,47 @@
+<main>
+  <article class="py-12">
+    <div class="container ow-form">
+      <article class="offer-registration max-w-[946px]">
+        <%= link_to offer_path(offer), class: "ow-link mb-10 inline-flex items-center" do %>
+          <%= ow_icon "arrow-left", class: "mr-4" %>
+          <%= t("back_to_offer", scope: "decidim.volunteering.offers") %>
+        <% end %>
+        <%= decidim_form_for(@form, url: offer_registration_path, html_options: { class: "ow-form form-defaults" }) do |form| %>
+          <div class="grid gap-4">
+            <%= render partial: "decidim/volunteering/offers/registrations/group/title", locals: { form: } %>
+            <div class="card bg-white rounded px-8 lg:px-14 py-8">
+              <%= render partial: "decidim/volunteering/offers/registrations/group/volunteering_type", locals: { form: } %>
+              <hr class="border-top border-neutral-100 my-10" />
+              <%= render partial: "decidim/volunteering/offers/registrations/group/institution", locals: { form: } %>
+              <%= render partial: "decidim/volunteering/offers/registrations/group/contact_data", locals: { form: } %>
+              <hr class="border-top border-neutral-100 my-10" />
+              <%= render partial: "decidim/volunteering/offers/registrations/group/organizational_information", locals: { form: } %>
+            </div>
+            <% if offer.questionnaire&.questions&.any? %>
+              <%= render partial: "decidim/volunteering/offers/registrations/individual/questionnaire", locals: { form: } %>
+            <% end %>
+            <div class="card bg-white rounded px-8 lg:px-14 py-8">
+              <div class="space-y-4">
+                <div id="card__consent_group_1">
+                  <%= form.checkbox :consent_group_1, label: (t("consent_group_1", scope: "decidim.volunteering.offers.registration_form") + required_indicator).html_safe, required: true %>
+                  <span class="form-error"><%= t("errors.required") %></span>
+                </div>
+                <div id="card__consent_group_2">
+                  <%= form.checkbox :consent_group_2, label: (t("consent_group_2", scope: "decidim.volunteering.offers.registration_form") + required_indicator).html_safe, required: true %>
+                  <span class="form-error"><%= t("errors.required") %></span>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions justify-center grid gap-4 mt-8 justify-items-center">
+              <% if allowed_to?(:register, :offer, offer:) %>
+                <%= form.submit t("send_form", scope:), class: "ow-button ow-button-primary" %>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </article>
+    </div>
+  </article>
+</main>
+
+<%= append_javascript_pack_tag "decidim_volunteering_offer_group_registration" %>

@@ -1,0 +1,57 @@
+<% add_decidim_page_title(t("title", scope: "decidim.admin.tutorial")) %>
+
+<div class="card">
+    <div class="item_show__header">
+        <h1 class="item_show__header-title">
+        <%= t("title", scope: "decidim.admin.tutorial") %>
+        </h1>
+    </div>
+    <div class="disclaimer disclaimer--tertiary mb-4">
+        <%= ow_icon "info", class: "disclaimer__icon" %>
+        <%= t("helper_text", scope: "decidim.admin.tutorial") %>
+    </div>
+    <div class="table-scroll">
+        <table class="table-ow w-full">
+            <thead>
+                <tr>
+                    <th>
+                        <%= t("title_column", scope: "decidim.admin.tutorial") %>
+                    </th>
+                    <th>
+                        <%= t("category_column", scope: "decidim.admin.tutorial") %>
+                    </th>
+                    <th>
+                        <%= t("actions", scope: "decidim.admin.tutorial") %>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <% @tutorials.each do |tutorial| %>
+                    <% if tutorial.faq.present? %>
+                        <tr>
+                            <td class="font-medium"><%= translated_attribute(tutorial.title) %></td>
+                            <td>FAQ</td>
+                            <td>
+                                <%= link_to t("open", scope: "decidim.admin.tutorial"), decidim_volunteering_knowledge_base.send("knowledge_base_#{tutorial.viewers.reject(&:blank?).first}_item_path", "faq", "najczęściej_zadawane_pytania"), target: "_blank", class: "ow-button ow-button-link", data: { "external-link": false } %>
+                            </td>
+                        </tr>
+                    <% else %>
+                        <tr>
+                            <td class="font-medium"><%= translated_attribute(tutorial.title) %></td>
+                            <td><%= translated_attribute(tutorial&.knowledge_base_category&.title) %></td>
+                            <td>
+                                <% if current_user.admin || (!tutorial.private? && tutorial.viewers.reject(&:blank?).first == "organizers") %>
+                                    <%= link_to t("open", scope: "decidim.admin.tutorial"), decidim_volunteering_knowledge_base.send("knowledge_base_#{tutorial.viewers.reject(&:blank?).first}_item_path", tutorial.knowledge_base_category.general_category.to_s, tutorial.slug || ""), target: "_blank", class: "ow-button ow-button-link", data: { "external-link": false } %>
+                                <% else %>
+                                    <%= with_tooltip t("private", scope: "decidim.admin.tutorial") do %>
+                                        <span class="text-neutral-400 px-1.5 py-3 underline"><%= t("open", scope: "decidim.admin.tutorial") %></span>
+                                    <% end %>                                   
+                                <% end %>
+                            </td>
+                        </tr>
+                    <% end %>
+                <% end %>
+                </tbody>
+        </table>
+    </div>
+</div>

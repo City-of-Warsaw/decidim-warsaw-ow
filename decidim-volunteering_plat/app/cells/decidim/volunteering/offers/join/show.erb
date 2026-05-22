@@ -1,0 +1,33 @@
+<div class="grid md:grid-cols-2 xl:grid-cols-[200px_1fr] gap-6 offer-join xl:top-6 mt-6 items-center">
+  <%= cell "decidim/volunteering/offers/join_button", model %>
+  <div class="flex flex-wrap justify-between gap-2 font-medium text-neutral-800 flex-grow flex-shrink-0 bolded-text-color">
+    <button id="contact-btn" type="button" class="flex items-center p-2 hover:bg-neutral-50/50 rounded">
+      <%= ow_icon "chat", class: "mr-3" %>
+      <%= t("contact", scope: "decidim.volunteering.offers") %>
+    </button>
+    <button type="button" class="flex items-center p-2 hover:bg-neutral-50/50 rounded" onclick="print()">
+      <%= ow_icon "printer", class: "mr-3" %>
+      <%= t("print", scope: "decidim.volunteering.offers") %>
+    </button>
+    <button type="button" class="flex items-center p-2 hover:bg-neutral-50/50 rounded" data-dialog-open="socialShare">
+      <%= ow_icon "share-2", class: "mr-3" %>
+      <%= t("share", scope: "decidim.volunteering.offers") %>
+    </button>
+  </div>
+</div>
+<% if external_registration? %>
+  <%= decidim_modal id: "offer-registration-dialog", class: "modal registration-modal external-registration-modal" do %>
+    <div>
+      <h3 id="dialog-title-registration" class="dialog-title-join-offer h5 mb-6">
+        <%= t("title", scope: "decidim.volunteering.offers.registration_modal.#{model.registration_method}") %>
+      </h3>
+      <div>
+        <% if email_registration? %>
+          <%= render :email_content %>
+        <% else %>
+          <%= render :external_system_content %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+<% end %>

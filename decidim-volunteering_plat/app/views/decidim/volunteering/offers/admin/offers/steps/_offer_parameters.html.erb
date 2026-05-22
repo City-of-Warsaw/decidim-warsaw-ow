@@ -1,0 +1,113 @@
+<section class="offer-parameters">
+  <h2 class="sr-only"><%= t("decidim.volunteering.offers.time_place_label") %></h2>
+  <div class="card-section divide-y-2 divide-neutral-100">
+    <div id="location-group" class="row column form-group" data-invalid-group="<%= form.object.errors.include?(:location_type) %>">
+      <fieldset>
+        <%= form.label :location_type, "#{t(".volunteering_location")} <span class='inline text-alert'>*</span>".html_safe %>
+        <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+        <%= form.collection_radio_buttons :location_type,
+                                          @form.type_of_location_select,
+                                          :last,
+                                          ->(method) { t("decidim.volunteering.offers.type_of_location.#{method.last}") }, radio_group: { class: "ow-radio-group--two-cols location_type overflow-x-auto" } do |builder|
+          builder.label(for: nil, class: "form__wrapper-radio-label has-[:checked]:border-2 has-[:checked]:border-primary-800 relative w-full px-[1rem] pt-[1rem] pb-[1rem] flex flex-col items-start text-neutral-600 rounded-sm border border-neutral-400 mt-3") do
+            content_tag(:div, class: "radio-wrapper flex justify-start text-md") do
+              builder.radio_button(id: nil, disabled: structure_frozen?, required: true) + builder.text
+            end +
+              content_tag(:p, t("decidim.volunteering.offers.type_of_location_description.#{builder.value}"), class: "description-text py-2 pl-6 text-sm text-neutral-400")
+          end
+        end %>
+        <div id="location_form" class="location form-group w-full max-w-[556px] flex-col gap-4 mt-3 <%= %w(exact_address away).include?(form.object.location_type) ? "flex" : "hidden" %>" data-location-type="exact_address">
+          <div class="disclaimer disclaimer--tertiary mb-4">
+            <%= ow_icon "info", class: "disclaimer__icon" %>
+            <%= t("location_help_text", scope: "decidim.admin.shared.location_preview") %>
+          </div>
+          <%= form.text_field :place_name, label: t("address_place_name", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.place_name_placeholder"), maxlength: 100 %>
+          <div class="form-group grid grid-cols-1 sm:grid-cols-2 gap-4 location-address">
+            <%= form.text_field :address_street, label: t("address_street", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_street_placeholder"), maxlength: 150, required:  true %>
+            <%= form.text_field :address_number, label: t("address_number", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_number_placeholder"), maxlength: 15, required:  true %>
+            <%= form.text_field :address_premises, label: t("address_premises", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_premises_placeholder"), maxlength: 15 %>
+            <%= form.text_field :address_postal_code, label: t("address_postal_code", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_postal_code_placeholder"), maxlength: 6, required:  true %>
+            <%= form.text_field :address_city, label: t("address_city", scope: "decidim.volunteering.offers"), disabled: @form.exact_address_selected?, placeholder: t("decidim.volunteering.offers.address_city_placeholder"), maxlength: 100, required:  true %>
+            <%= form.select :address_district, @form.districts_select,
+                            { include_blank: t(".select_district"), label: t("address_district", scope: "decidim.volunteering.offers") + required_indicator, label_options: { class: "#{"hidden" if @form.away_address_selected?}" } }, required:  true %>
+          </div>
+          <p id="location-data-mismatch-message" class="disclaimer disclaimer--tertiary hidden"><%= t("decidim.admin.shared.location_preview.data_mismatch_message") %></p>
+          <%= cell("decidim/volunteering/shared/admin/show_location_button", nil, {
+            labels: {
+              street: t("address_street", scope: "decidim.volunteering.offers"),
+              building_number: t("address_number", scope: "decidim.volunteering.offers"),
+              postal_code: t("address_postal_code", scope: "decidim.volunteering.offers"),
+              city: t("address_city", scope: "decidim.volunteering.offers")
+            }
+          }) %>
+        </div>
+
+        <fieldset id="districts" class="text-neutral-600 mt-3 <%= "hidden" unless form.object.location_type == "districts" %>" data-location-type="districts">
+          <legend class="mb-3"><%= t("decidim.volunteering.offers.districts_subtitle") %></legend>
+          <div>
+            <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+            <div class="all_districts">
+              <label class="form__wrapper-checkbox-label">
+            <span class="ow-checkbox-wrapper">
+              <%= form.check_box(:all_districts, label: false) %>
+              <%= ow_icon "checkbox-checked" %>
+            </span>
+                <%= t("decidim.volunteering.offers.districts.warsaw.all") %>
+              </label>
+            </div>
+
+            <div class="districts_checkboxes grid grid-cols-1 lg:grid-cols-3">
+              <%= form.collection_check_boxes :districts, @form.districts_select, :last, :first do |option| %>
+                <%= option.label class: "form__wrapper-checkbox-label" do %>
+              <span class="ow-checkbox-wrapper">
+                <%= option.check_box(checked: @form.districts_checked?(option.value)) %>
+                <%= ow_icon "checkbox-checked" %>
+              </span>
+                  <%= option.text %>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+        </fieldset>
+      </fieldset>
+    </div>
+
+    <div id="engagement-time" class="row column form-group engagement_time" data-invalid-group="<%= form.object.errors.include?(:engagement_time) %>">
+      <%= form.label :engagement_time, "#{t(".engagement_time")} <span class='inline text-alert'>*</span>".html_safe %>
+      <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.engagement_time_subtitle") %></p>
+      <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+      <fieldset class="radio-button-collection">
+        <%= form.collection_radio_buttons :engagement_time,
+                                          @form.engagement_time_radio_options,
+                                          ->(option) { option[:value] },
+                                          ->(option) { option[:label] },
+                                          radio_group: { class: "ow-radio-group--three-cols" } do |builder|
+          builder.label(for: nil, class: "form__wrapper-radio-label ow-radio has-[:checked]:border-2 has-[:checked]:border-primary-800 relative w-full px-[1rem] pt-[1rem] pb-[1rem] flex flex-col items-start text-neutral-600 rounded-sm border border-neutral-400 mt-3") do
+            content_tag(:span, class: "radio-wrapper flex justify-start text-md") do
+              builder.radio_button(id: nil, required: true) + builder.text
+            end
+          end
+        end %>
+        <div id="engagement_additional_section" class="form-group <%= 'hidden' unless form.object.engagement_time == "provide_guidelines" %>">
+          <div class="my-3 w-full max-w-[556px] bg-tertiary-800 bg-opacity-10 text-sm p-2">
+            <div class="mb-[8px]">
+              <p class="inline"><%= t(".provide_guidelines_1_1") %></p>
+              <p class="inline font-bold"><%= t(".provide_guidelines_1_2") %></p>
+              <p class="inline"><%= t(".provide_guidelines_1_3") %></p>
+            </div>
+            <div>
+              <p class="inline"><%= t(".provide_guidelines_2_1") %></p>
+              <p class="inline font-bold"><%= t(".provide_guidelines_2_2") %></p>
+              <p class="inline"><%= t(".provide_guidelines_2_3") %></p>
+            </div>
+          </div>
+          <div class="text_area_wrapper">
+            <%= form.translated :text_area, :engagement_time_guidelines, placeholder: t("decidim.volunteering.offers.engagement_time_guidelines_placeholder"), maxlength: 200, required: true %>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</section>
+<%= render partial: "decidim/shared/admin/location_preview/location_map_modal" %>
+<%= render partial: "decidim/shared/admin/location_preview/location_not_found_modal" %>

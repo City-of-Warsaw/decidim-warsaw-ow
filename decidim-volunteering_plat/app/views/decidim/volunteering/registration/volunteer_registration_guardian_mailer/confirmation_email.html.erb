@@ -1,0 +1,21 @@
+<p class="email-greeting">
+  <%= t("decidim.volunteering.registration.guardian_mailer.confirmation.greeting") %>
+</p>
+<p>
+  <%= t("decidim.volunteering.registration.guardian_mailer.confirmation.intro", volunteer_name: @volunteer_full_name) %>
+</p>
+<p>
+  <%= t("decidim.volunteering.registration.guardian_mailer.confirmation.instructions") %>
+</p>
+<p>
+  <%= t("decidim.volunteering.registration.guardian_mailer.confirmation.click_link") %>
+</p>
+<ul>
+  <li><%= t("decidim.volunteering.registration.guardian_mailer.confirmation.consent_text") %></li>
+  <li><%= t("decidim.volunteering.registration.guardian_mailer.confirmation.age_confirmation", first_name: @volunteer_first_name) %></li>
+</ul>
+<div class="email-button email-button__cta">
+  <%= link_to t("decidim.volunteering.registration.guardian_mailer.confirmation.confirm_button"),
+              decidim_volunteering_registration.guardian_consent_url(token: @token, host: @organization.host)
+  %>
+</div>

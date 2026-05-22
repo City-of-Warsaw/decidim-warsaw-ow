@@ -1,0 +1,90 @@
+<div class="form__wrapper">
+  <fieldset class="form__wrapper pb-0">
+    <legend class="h3 mb-6"><%= t("residence_address", scope: "decidim.accounts") %></legend>
+    <div>
+      <%= form.text_field :street_name, autocomplete: "street_name", placeholder: t("street_name", scope: "decidim.accounts.placeholders") %>
+      <span class="form-error" data-form-error-for="user_street_name" data-form-error-on="required">
+        <%= t("errors.required") %>
+      </span>
+    </div>
+    <div>
+      <%= form.text_field :building_no, autocomplete: "building_no", placeholder: t("building_no", scope: "decidim.accounts.placeholders"), maxlength: 10 %>
+      <span class="form-error" data-form-error-for="user_building_no" data-form-error-on="required">
+        <%= t("errors.required") %>
+      </span>
+    </div>
+    <%= form.text_field :apartment_no, autocomplete: "apartment_no", placeholder: t("apartment_no", scope: "decidim.accounts.placeholders"), maxlength: 10 %>
+    <div>
+      <%= form.text_field :postal_code, autocomplete: "postal_code", placeholder: t("postal_code", scope: "decidim.accounts.placeholders"), data: { validator: "postalCode" } %>
+      <span class="form-error" data-form-error-for="user_postal_code" data-form-error-on="required">
+        <%= t("errors.required") %>
+      </span>
+    </div>
+    <%= form.text_field :city, autocomplete: "city", placeholder: t("city", scope: "decidim.accounts.placeholders") %>
+  </fieldset>
+  <div>
+    <%= form.text_field :phone_number, autocomplete: "phone_number", placeholder: t("phone_number", scope: "decidim.accounts.placeholders"), data: { validator: "phone" } %>
+    <span class="form-error" data-form-error-for="user_phone_number" data-form-error-on="required">
+      <%= t("errors.required") %>
+    </span>
+  </div>
+  <div>
+    <div>
+      <div>
+        <%= form.date_field :birth_date, autocomplete: "birth_date", placeholder: t("birth_date", scope: "decidim.accounts.placeholders") %>
+      </div>
+      <span class="form-error" data-form-error-for="user_birth_date_date" data-form-error-on="required">
+        <%= t("errors.required") %>
+      </span>
+      <span class="form-error" data-form-error-for="user_birth_date_date" data-form-error-on="date">
+        <%= t("activemodel.errors.messages.date") %>
+      </span>
+    </div>
+  </div>
+  
+  <fieldset class="form__wrapper">
+    <legend class="form-label-primary"><%= t("decidim.volunteering.accounts.form.id_type.label") %><% if form.object.user_additional_data_required? %><span class='inline text-alert'>*</span><% end %></legend>
+    <div class="ow-radio-group radio-button-collection">
+      <%= form.collection_radio_buttons :id_type,
+          [['pesel', t("decidim.volunteering.accounts.form.id_type.options.pesel")],
+           ['passport', t("decidim.volunteering.accounts.form.id_type.options.passport")],
+           ['residence_card', t("decidim.volunteering.accounts.form.id_type.options.residence_card")]],
+          :first, :last, radio_group: { class: "flex flex-col gap-3" } do |builder| %>
+        <div class="flex items-center">
+          <%= builder.radio_button(style: "appearance: auto; -webkit-appearance: radio; -moz-appearance: radio; margin-right: 8px; margin-top: 0;") %>
+          <%= builder.label %>
+        </div>
+      <% end %>
+    </div>
+    
+    <div class="id-input-container mt-4">
+      <div id="pesel-field" class="id-field" data-id-type="pesel" style="display: none;">
+        <%= form.text_field :pesel, autocomplete: "pesel", placeholder: t("pesel", scope: "decidim.accounts.placeholders"), label: "#{t("pesel", scope: "decidim.accounts")} <span class='inline text-alert'>*</span>".html_safe, pattern: "[0-9]{11}" %>
+        <span class="form-error" data-form-error-for="user_pesel" data-form-error-on="required">
+          <%= t("errors.required") %>
+        </span>
+        <span class="form-error" data-form-error-for="user_pesel" data-form-error-on="pattern">
+          <%= t("errors.attributes.pesel.invalid_pesel") %>
+        </span>
+      </div>
+      
+      <div id="passport-field" class="id-field" data-id-type="passport" style="display: none;">
+        <%= form.text_field :passport_number, autocomplete: "passport", placeholder: t("passport", scope: "decidim.accounts.placeholders"), label: "#{t("passport", scope: "decidim.accounts")} <span class='inline text-alert'>*</span>".html_safe %>
+        <span class="form-error" data-form-error-for="user_passport" data-form-error-on="required">
+          <%= t("errors.required") %>
+        </span>
+      </div>
+      
+      <div id="residence-card-field" class="id-field" data-id-type="residence_card" style="display: none;">
+        <%= form.text_field :residence_card_number, autocomplete: "residence_card_number", placeholder: t("residence_card_number", scope: "decidim.accounts.placeholders"), label: "#{t("residence_card", scope: "decidim.accounts")} <span class='inline text-alert'>*</span>".html_safe %>
+        <span class="form-error" data-form-error-for="user_residence_card_number" data-form-error-on="required">
+          <%= t("errors.required") %>
+        </span>
+      </div>
+    </div>
+  </fieldset>
+  <%= form.text_area :certificates, autocomplete: "certificates", placeholder: t("certificates", scope: "decidim.accounts.placeholders") %>
+  <div class="card bg-white rounded px-8 lg:px-14 py-8">
+    <%= render partial: "decidim/account/known_languages", locals: { form: } %>
+  </div>
+</div>

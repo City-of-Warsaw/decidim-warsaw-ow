@@ -1,0 +1,52 @@
+<%# Universal export modal component %>
+<%
+  # Options:
+  # - modal_id: string (required) - unique ID for the modal
+  # - export_url: string (required) - URL where export form will be submitted
+  # - show_filtered_option: boolean (optional, default: false) - whether to show filtered export option
+  # - show_selected_option: boolean (optional, default: true) - whether to show selected export option
+  # - export_trigger_id: string (required) - ID of the button that opens this modal
+%>
+
+<div id="<%= modal_id %>" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+  <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+    <div class="mt-3 text-center">
+      <h3 class="text-lg font-medium text-gray-900 mb-4"><%= t("export_data", scope: "decidim.volunteering.admin.export") %></h3>
+      
+      <div class="space-y-4">
+        <div>
+          <p class="text-sm text-gray-600 mb-2"><%= t("export_selection", scope: "decidim.volunteering.admin.export") %></p>
+          <select id="<%= modal_id %>-selection-type" class="w-full p-2 border border-gray-300 rounded">
+            <option value="all"><%= t("export_all", scope: "decidim.volunteering.admin.export") %></option>
+            <% if local_assigns[:show_filtered_option] %>
+              <option value="filtered"><%= t("export_filtered", scope: "decidim.volunteering.admin.export") %></option>
+            <% end %>
+            <% if local_assigns.fetch(:show_selected_option, true) %>
+              <option value="selected"><%= t("export_selected", scope: "decidim.volunteering.admin.export") %></option>
+            <% end %>
+          </select>
+        </div>
+        
+        <div>
+          <p class="text-sm text-gray-600 mb-2"><%= t("export_format", scope: "decidim.volunteering.admin.export") %></p>
+          <select id="<%= modal_id %>-format" class="w-full p-2 border border-gray-300 rounded">
+            <option value="csv"><%= t("csv_format", scope: "decidim.volunteering.admin.export") %></option>
+            <option value="xls"><%= t("excel_format", scope: "decidim.volunteering.admin.export") %></option>
+            <option value="pdf"><%= t("pdf_format", scope: "decidim.volunteering.admin.export") %></option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="flex justify-center space-x-4 mt-6">
+        <button id="<%= modal_id %>-cancel" class="px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400">
+          <%= t("cancel", scope: "decidim.volunteering.admin.export") %>
+        </button>
+        <button id="<%= modal_id %>-confirm" class="px-4 py-2 bg-primary-600 text-white rounded hover:bg-primary-700" 
+                data-export-url="<%= export_url %>" 
+                data-modal-id="<%= modal_id %>">
+          <%= t("export", scope: "decidim.volunteering.admin.export") %>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

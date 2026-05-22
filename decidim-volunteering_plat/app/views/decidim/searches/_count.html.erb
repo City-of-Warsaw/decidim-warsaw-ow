@@ -1,0 +1,4 @@
+<h1 class="h3 mb-8">
+  <% quotation_term = content_tag(:q, sanitize(term, tags: [])) %>
+  <%= t("decidim.searches.results_found_for_term", count: @results_count, term: quotation_term).html_safe %>
+</h1>

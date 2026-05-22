@@ -1,0 +1,16 @@
+<main class="bg-white">
+  <%= render partial: "decidim/shared/page_title", locals: { title: } %>
+  <div class="article py-6 lg:py-12">
+    <% page_content_blocks.each do |content_block| %>
+      <%= cell content_block.manifest.cell, content_block %>
+    <% end %>
+    <div class="container">
+      <%= cell "decidim/tos_page", :announcement %>
+      <div class="editor-content">
+        <%= decidim_sanitize_editor_admin translated_attribute page.content %>
+      </div>
+
+      <%= cell "decidim/tos_page", :form %>
+    </div>
+  </div>
+</main>

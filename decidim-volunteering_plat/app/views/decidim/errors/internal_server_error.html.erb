@@ -1,0 +1,42 @@
+<main>
+  <article class="py-[72px]">
+    <div class="container">
+      <div class="flex flex-col-reverse md:flex-row gap-10 md:items-center">
+        <div class="w-full md:w-[50%] text-center md:text-left">
+          <h2 class="font-bold mb-6">
+            <%= t("errors.internal_server_error.title") %>
+          </h2>
+          <p class="mb-6">
+            <%= t("errors.internal_server_error.subtitle") %>
+          </p>
+          <p class="mb-6 flex flex-col md:flex-row">
+            <%= ow_icon "flag-gb", class: "w-[16px] h-[16px] md:mr-2 md:mt-[2px] ml-auto mr-auto mb-2" %> 
+            <span><%= t("errors.internal_server_error.english_note") %></span>
+          </p>
+          <table class="w-full border-separate">
+            <% @info_hash.map do |key, val| %>
+              <tr>
+                <th class="text-right w-1/2"><%= t(key, scope: "decidim.errors.internal_server_error") %></th>
+                <td class="text-left w-1/2"><%= val %></td>
+              </tr>
+            <% end %>
+          </table>
+          <p class="mb-6">
+            <small>
+              <%= t("errors.internal_server_error.label") %>
+            </small>
+          </p>
+        </div>
+        <div class="w-full md:w-[50%] flex justify-center md:justify-end">
+          <%= ow_icon "internal-server-error", class: "w-full h-full max-w-[210px] max-h-[190px] md:max-w-[420px] md:max-h-[380px]" %>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<style>
+  th, td {
+    padding: 8px 0px;
+    text-align: left !important;
+  }
+</style>

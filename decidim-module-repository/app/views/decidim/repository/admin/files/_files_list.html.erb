@@ -1,0 +1,49 @@
+<div class="table-scroll">
+  <table class="table-list">
+    <thead>
+    <tr>
+      <th class="fit-column">
+        <input type="checkbox" class="js-check-all" id="js-check-all" aria-label="<%= t("decidim.admin.repository.files.index.check_all") %>">
+      </th>
+      <th><%= sort_link(query, :title, t("title", scope: "decidim.admin.models.repository.file.fields")) %></th>
+      <th><%= t("file_name", scope: "decidim.admin.models.repository.file.fields") %></th>
+      <th><%= t("folder", scope: "decidim.admin.models.repository.file.fields") %></th>
+      <th><%= t("creator", scope: "decidim.admin.models.repository.file.fields") %></th>
+      <th><%= sort_link(query, :created_at, t("created_at", scope: "decidim.admin.models.repository.file.fields")) %></th>
+      <th class="table-list__actions"><%= t("actions", scope: "decidim.admin.models.repository.file.fields") %></th>
+    </tr>
+    </thead>
+    <tbody>
+    <% files.each do |file| %>
+      <tr>
+        <td><%= check_box_tag "file[#{file.id}]", file.id, false, class: "js-check-all-file" %></td>
+        <td id="<%= "file-#{file.id}" %>"><%= translated_attribute(file.title) %></td>
+        <td><%= file.file.filename %></td>
+        <td>
+          <% if file.folder %>
+            <%= link_to file.folder.title, folder_path(file.folder) %>
+          <% else %>
+            -
+          <% end %>
+        </td>
+        <td><%= file.user.nickname %></td>
+        <td><%= l(file.created_at) %></td>
+        <td class="table-list__actions">
+          <%= icon_link_to "clipboard-line",
+                           "#",
+                           t("copy_link", scope: "decidim.admin.repository.files.actions.copy_link"),
+                           class: "action-icon--copy",
+                           data: {
+                             "clipboard-copy" => "#file-#{file.id}",
+                             "clipboard-content" => active_storage_blob_url(file.file),
+                             "clipboard-copy-label" => t("copied", scope: "decidim.admin.repository.files.actions.copy_link"),
+                             "clipboard-copy-message" => t("copy_message", scope: "decidim.admin.repository.files.actions.copy_link") }
+          %>
+          <%= icon_link_to "pencil-line", edit_file_path(file), t("edit"), class: "ow-link" %>
+          <%= icon_link_to "delete-bin-line", file_path(file), t("remove"), method: :delete, data: { confirm: t("decidim.admin.repository.files.actions.remove.confirm_message") }, class: "ow-link" %>
+        </td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

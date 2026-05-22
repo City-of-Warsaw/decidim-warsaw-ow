@@ -1,0 +1,82 @@
+<tr>
+  <td>
+    <%= link_to translated_attribute(offer_event.title), offer_offer_event_path(@offer, offer_event), class: "font-medium" %>
+  </td>
+  <td>
+    <%= cell "decidim/volunteering/offers/offer_event_status", offer_event %>
+  </td>
+  <td>
+    <%= l(offer_event.created_at.to_date) %>
+  </td>
+  <td>
+    <% if offer_event.start_date %>
+      <span class="block">
+        <%= l(offer_event.start_date.to_date) %>
+      </span>
+    <% end %>
+    <% if offer_event.end_date && offer_event.end_date != offer_event.start_date %>
+      <span class="block">
+        <%= l(offer_event.end_date.to_date) %>
+      </span>
+    <% end %>
+  </td>
+  <td>
+    <% if offer_event.sign_up_start_date.to_date == offer_event.sign_up_end_date.to_date %>
+      <%= l(offer_event.sign_up_start_date.to_date) %>
+    <% else %>
+      <div class="flex flex-col lowercase">
+        <span><%= t("offer_events.events_table.registration_from", scope: "decidim.volunteering.offers.admin", date: l(offer_event.sign_up_start_date.to_date)) %></span>
+        <span><%= t("offer_events.events_table.registration_to", scope: "decidim.volunteering.offers.admin", date: l(offer_event.sign_up_end_date.to_date)) %></span>
+      </div>
+    <% end %>
+  </td>
+  <td>
+    <%= offer_event.total_registrations %>
+  </td>
+  <td>
+    <%= offer_event.total_capacity %>
+  </td>
+  <td class="table-list__actions" id="offer-event-<%= offer_event.id %>">
+    <div class="table-list__actions__wrapper">
+      <div class="table-list__dropdown" data-dropdown>
+        <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= offer_event.id %>" aria-haspopup="true" aria-expanded="false">
+          <%= t("offer_events.actions.more", scope: "decidim.volunteering.offers.admin") %>
+        </button>
+        <div class="dropdown-pane" id="actions-dropdown-<%= offer_event.id %>" data-dropdown data-auto-focus="true">
+          <ul class="menu">
+            <li class="!p-0">
+              <%= link_to offer_offer_event_path(@offer, offer_event), class: "action-icon--show w-full block text-left p-2" do %>
+                <%= ow_icon "info", class: "w-[16px] h-[16px] mr-2 text-black" %>
+                <%= t("offer_events.actions.show", scope: "decidim.volunteering.offers.admin") %>
+              <% end %>
+            </li>
+            <li class="!p-0">
+              <%= link_to edit_offer_offer_event_path(@offer, offer_event), class: "action-icon--edit w-full block text-left p-2" do %>
+                <%= ow_icon "pencil", class: "w-[16px] h-[16px] mr-2 text-black" %>
+                <%= t("offer_events.actions.edit", scope: "decidim.volunteering.offers.admin") %>
+              <% end %>
+            </li>
+            <li class="!p-0">
+              <%= link_to offer_offer_event_path(@offer, offer_event), class: "action-icon--show w-full block text-left p-2",
+                          method: :delete,
+                          data: { confirm: t("offer_events.destroy.confirm", scope: "decidim.volunteering.offers.admin") } do %>
+                <%= ow_icon "trash", class: "w-[16px] h-[16px] mr-2 text-black" %>
+                <%= t("offer_events.actions.destroy", scope: "decidim.volunteering.offers.admin") %>
+              <% end %>
+            </li>
+            <% if offer_event.open_for_registration? %>
+              <li class="!p-0">
+                <%= link_to close_registration_offer_offer_event_path(@offer, offer_event), class: "action-icon--show w-full block text-left p-2",
+                            method: :patch,
+                            data: { confirm: t("offer_events.close_registration.confirm", scope: "decidim.volunteering.offers.admin") } do %>
+                  <%= ow_icon "no-edit", class: "w-[16px] h-[16px] mr-2 text-black" %>
+                  <%= t("offer_events.actions.close_registration", scope: "decidim.volunteering.offers.admin") %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </td>
+</tr>

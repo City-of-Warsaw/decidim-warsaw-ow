@@ -1,0 +1,1 @@
+import "src/decidim/volunteering/offers/admin/decidim_volunteering_offers_admin_event_registrations"

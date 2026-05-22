@@ -1,0 +1,93 @@
+<section>
+  <% 
+    # If we have a selected_block_id from the calendar, filter to show only that block
+    blocks_to_display = if selected_block_id.present?
+                          available_blocks.select { |block| block.id == selected_block_id }
+                        else
+                          available_blocks
+                        end
+    
+    # Determine the appropriate title
+    title_key = selected_block_id.present? ? "registered_time_blocks" : "available_time_blocks"
+  %>
+  
+  <h3 class="h5 mb-6"><%= t("event_details.#{title_key}", scope: "decidim.volunteering.offers.user_applications") %></h3>
+  <div class="table-scroll">
+    <table class="table-ow">
+      <thead>
+      <tr>
+        <th class="min-w-[100px]"><%= t("event_details.date", scope: "decidim.volunteering.offers.user_applications") %></th>
+        <th class="min-w-[100px]"><%= t("event_details.time", scope: "decidim.volunteering.offers.user_applications") %></th>
+        <th class="min-w-[100px]"><%= t("event_details.total_capacity", scope: "decidim.volunteering.offers.user_applications") %></th>
+        <th class="min-w-[150px]"><%= t("event_details.registered_count", scope: "decidim.volunteering.offers.user_applications") %></th>
+        <th class="min-w-[100px]"><span class="sr-only"><%= t("sr_empty_heaeder", scope: "decidim.volunteering") %></span></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% blocks_to_display.each do |block| %>
+        <% is_registered = user_registered_block_ids.include?(block.id) %>
+        <% can_register = block.can_register?(current_user) %>
+        <% can_withdraw = is_registered && block.start_at >= Time.zone.now %>
+        <% is_full = block.available_capacity <= 0 %>
+        <% should_disable_registration = !allows_multiple_registrations? && user_has_registration_in_event? && !is_registered %>
+
+        <tr data-block-id="<%= block.id %>">
+          <td class="whitespace-nowrap">
+            <%= l(block.start_at.to_date) %>
+          </td>
+          <td>
+            <span class="whitespace-nowrap">
+              <%= block.start_at.strftime("%H:%M") %> - <%= block.end_at.strftime("%H:%M") %>
+            </span>
+          </td>
+          <td><%= block.capacity %></td>
+          <td><%= block.registered_users_count %></td>
+          <td class="text-right">
+            <% if is_registered %>
+              <div class="flex items-center justify-end gap-x-2">
+                <span class="bg-success-100 text-success-800 rounded px-2 py-1 text-sm font-bold shrink-0 whitespace-nowrap uppercase">
+                  <%= t("event_details.registered_status", scope: "decidim.volunteering.offers.user_applications") %>
+                </span>
+                <% if can_withdraw %>
+                  <%= form_tag withdraw_individual_event_registration_path(application, block), method: :patch, class: "inline" do %>
+                    <% if selected_block_id.present? %>
+                      <%= hidden_field_tag :return_to, 'calendar' %>
+                    <% end %>
+                    <%= submit_tag t("event_details.withdraw_action", scope: "decidim.volunteering.offers.user_applications"),
+                                   class: "ow-button ow-button-link whitespace-nowrap",
+                                   data: { confirm: t("event_details.confirm_withdrawal_message", scope: "decidim.volunteering.offers.user_applications") } %>
+                  <% end %>
+                <% end %>
+              </div>
+            <% elsif should_disable_registration %>
+              <span class="text-neutral-400">
+                <%= t("event_details.already_registered_other_block", scope: "decidim.volunteering.offers.user_applications") %>
+              </span>
+            <% elsif !can_register %>
+              <span class="text-neutral-400">
+                <% if block.started? %>
+                  <%= t("event_details.block_already_started", scope: "decidim.volunteering.offers.user_applications") %>
+                <% elsif is_full %>
+                  <%= t("event_details.no_places", scope: "decidim.volunteering.offers.user_applications") %>
+                <% elsif !offer_event.open_for_registration? %>
+                  <%= t("event_details.registration_closed", scope: "decidim.volunteering.offers.user_applications") %>
+                <% else %>
+                  <%= t("event_details.cannot_register", scope: "decidim.volunteering.offers.user_applications") %>
+                <% end %>
+              </span>
+            <% elsif can_register && !is_full %>
+              <%= form_tag individual_event_registration_path(application, block), method: :post, class: "inline" do %>
+                <%= submit_tag t("event_details.register_action", scope: "decidim.volunteering.offers.user_applications"), 
+                               class: "ow-button ow-button-link whitespace-nowrap",
+                               data: { confirm: t("event_details.confirm_registration_message", scope: "decidim.volunteering.offers.user_applications") } %>
+              <% end %>
+            <% else %>
+              <span class="text-gray-500 text-sm"><%= t("event_details.no_places", scope: "decidim.volunteering.offers.user_applications") %></span>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

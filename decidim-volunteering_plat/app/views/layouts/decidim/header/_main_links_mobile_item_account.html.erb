@@ -1,0 +1,16 @@
+<% if current_user %>
+  <button id="dropdown-trigger-links-mobile" class="main-bar__links-mobile__item" data-component="dropdown" data-target="dropdown-menu-account-mobile">
+    <span class="!flex items-center">
+        <span class="!inline-block mr-4 relative">
+          <%= ow_icon "user-profile" %>
+          <% unread_data = current_user_unread_data %>
+          <% if unread_data[:unread_items] %>
+            <%= content_tag :span, "", class: "main-bar__notification", data: unread_data %>
+          <% end %>
+        </span>
+      <%= ow_icon "arrow-down-2", class: "arrow-icon" %>
+    </span>
+  </button>
+<% else %>
+  <%= link_to t("layouts.decidim.header.log_in"), decidim.new_user_session_path, class: "main-bar__links-mobile__login" %>
+<% end %>

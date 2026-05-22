@@ -1,0 +1,11 @@
+<div id="js-delete-news-action" class="js-bulk-action-form hide">
+  <%= form_tag(delete_path, method: delete_method, id: "js-form-delete-news", class: "form form-defaults flex items-center gap-x-2") do %>
+    <div class="hide">
+      <% knowledge_items.each do |knowledge_item| %>
+        <%= check_box_tag "knowledge_ids[]", knowledge_item.id, false, class: "js-check-all-news js-news-id-#{knowledge_item.id}" %>
+      <% end %>
+    </div>
+
+    <%= submit_tag(t("decidim.admin.knowledge.index.delete_knowledge"), data: { confirm: t("decidim.admin.knowledge.actions.confirm_bulk_delete_knowledges") }, id: "js-submit-delete-news", class: "button button__sm button__secondary small button--simple float-left") %>
+  <% end %>
+</div>

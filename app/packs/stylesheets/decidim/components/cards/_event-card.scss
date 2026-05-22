@@ -1,0 +1,59 @@
+.resource-card-event {
+    .resource-card {
+
+        &__column {
+            &:first-child {
+                //@apply grid grid-cols-[minmax(0,min-content)_1fr] grid-rows-[auto_auto] gap-x-4;
+            }
+        }
+
+        &__content {
+            @apply @xs:grid-cols-1 @2xl:grid-cols-[1fr_auto];
+        }
+
+        &__remaining-join-time {
+            @apply text-sm font-bold;
+        }
+
+        &__remaining-join-time-weekday {
+            @apply font-normal;
+        }
+
+        &__tag {
+            @apply inline-flex min-w-0 max-w-[150px] truncate relative z-[5];
+        }
+
+        &__tags {
+            @apply flex flex-wrap gap-2 mt-auto min-w-0 w-full @xl:w-auto @2xl:col-start-2;
+        }
+
+        &__type-image {
+            @apply border-none @xs:justify-self-center @sm:justify-self-auto @sm:float-left mr-4 mb-4 @xl:mb-0;
+        }
+    }
+}
+
+.recommended-event-card {
+    .event-type-icon {
+        @apply w-12 h-12 flex-shrink-0;
+    }
+
+    .resource-card {
+
+        &__date {
+            @apply text-sm font-normal;
+        }
+
+        &__tags {
+            @apply mt-6;
+        }
+
+        &__title {
+            @apply mb-0;
+        }
+
+        &__title-container {
+            @apply flex items-center mb-4 gap-4;
+        }
+    }
+}

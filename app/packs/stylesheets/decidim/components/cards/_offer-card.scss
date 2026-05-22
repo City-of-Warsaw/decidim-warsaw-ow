@@ -1,0 +1,162 @@
+.resource-card-offer {
+    .resource-card {
+
+        &__content {
+            @apply @xs:grid-cols-[auto_1fr] @2xl:grid-cols-[auto_1fr_auto];
+        }
+
+        &__remaining-join-time {
+            @apply text-sm text-neutral-600;
+        }
+
+        &__remaining-join-time-days {
+            @apply font-bold text-neutral-800;
+        }
+
+        &__tag {
+            @apply max-w-[150px] truncate relative z-[5];
+        }
+    }
+}
+
+.offer-card {
+
+    @apply border bg-neutral-5 border-neutral-50 p-4 rounded items-start flex flex-col gap-6 sm:relative sm:pl-[132px] md:flex-row md:items-center;
+
+    &__bottom {
+        @apply grid gap-y-6;
+    }
+
+    &__institution {
+        @apply flex gap-x-4 mt-auto mb-4 min-w-0 items-center;
+    }
+
+    &__institution-logo {
+        @apply static left-4 top-4 w-[92px] h-[92px] flex-shrink-0 rounded border border-neutral-50 bg-white flex items-center justify-center sm:absolute;
+    }
+
+    &__institution-name {
+        @apply text-neutral-400 line-clamp-4;
+    }
+
+    &__metadata {
+        @apply grid flex-grow grid-rows-[auto_auto_1fr_auto];
+    }
+
+    &__remaining-time-counter {
+        @apply font-bold inline-block text-neutral-800;
+    }
+
+    &__remaining-time {
+        @apply text-sm;
+    }
+
+    &__tags {
+        @apply flex flex-wrap gap-2 mt-auto min-w-0;
+    }
+
+    &__tag {
+        @apply inline-flex min-w-0 shrink-0 [&:not(:first-child)]:shrink;
+    }
+
+    &__title {
+        @apply line-clamp-3 h5 flex-grow font-medium mb-3 text-neutral-800;
+    }
+
+    &__type {
+        @apply flex items-center text-sm uppercase px-3 py-1 rounded justify-self-start mb-2 text-primary-600 leading-5;
+
+        &.individuals {
+            @apply bg-secondary-50;
+        }
+
+        &.groups {
+            @apply bg-primary-50 font-medium;
+
+            svg {
+                @apply w-[19px];
+            }
+        }
+
+        svg {
+            @apply fill-primary-800;
+        }
+    }
+
+    &__type-icon {
+        @apply h-auto w-[13px] -mt-px mr-2 fill-current text-primary-800;
+    }
+
+    .full-card-link {
+        @apply absolute inset-0 p-0;
+    }
+}
+
+.offer-card.recommended-offer-card {
+
+    .badge {
+        @apply font-normal;
+    }
+
+    .offer-card {
+        &__institution {
+            @apply mb-5;
+        }
+
+        &__institution-logo {
+            @apply size-20;
+        }
+    }
+}
+
+.offer-card.vertical {
+
+    @apply grid grid-cols-1 grid-rows-[1fr_auto] border border-neutral-50 p-4 rounded gap-6 h-full;
+
+    &.recommended-offer-card {
+        @apply grid-rows-1;
+
+        .offer-card {
+            &__institution {
+                @apply mb-6;
+            }
+
+            &__institution-logo {
+                @apply size-12;
+            }
+
+            &__institution-name {
+                @apply text-sm font-normal;
+            }
+        }
+
+        &:hover .offer-card {
+            &__title {
+                @apply text-primary-400;
+            }
+        }
+    }
+
+    .offer-card {
+
+        &__metadata {
+            @apply h-full;
+        }
+
+        &__tag:nth-child(n+3) {
+            @apply hidden;
+        }
+
+        &__tags {
+            @apply flex-nowrap;
+        }
+
+        &__institution-logo {
+            @apply static;
+        }
+
+        &__type {
+            @apply -mx-4 -mt-4 mb-3 px-[15px] pt-[7px] pb-[6px] text-[12px] justify-self-auto leading-5 rounded-bl-none rounded-br-none;
+        }
+    }
+}

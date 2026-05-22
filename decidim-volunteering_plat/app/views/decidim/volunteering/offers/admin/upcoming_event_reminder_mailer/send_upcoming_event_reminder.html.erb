@@ -1,0 +1,20 @@
+<p class="email-greeting">
+  <%= t("greeting", scope: "decidim.volunteering.offers.mailer.upcoming_event_reminder") %>
+</p>
+
+<% if @is_virtual_block %>
+  <p>
+    <%= t("intro_event",
+          scope: "decidim.volunteering.offers.mailer.upcoming_event_reminder",
+          event_title: highlight_text(translated_attribute(@offer_event.title)),
+          offer_title: highlight_text(translated_attribute(@offer.title))).html_safe %>
+  </p>
+<% else %>
+  <p>
+    <%= t("intro_block",
+          scope: "decidim.volunteering.offers.mailer.upcoming_event_reminder",
+          block_title: highlight_text(translated_attribute(@offer_event_block.title)),
+          event_title: highlight_text(translated_attribute(@offer_event.title)),
+          offer_title: highlight_text(translated_attribute(@offer.title))).html_safe %>
+  </p>
+<% end %>

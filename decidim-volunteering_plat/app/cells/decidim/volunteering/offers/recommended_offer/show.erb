@@ -1,0 +1,42 @@
+<div class="resource-card resource-card--link offer-card recommended-offer-card bg-white relative vertical hover-shadow">
+  <%= link_to "", decidim_volunteering_offers.offer_path(offer), title: t("see_details", scope: "decidim.volunteering.offers"),
+              class: "ow-button resource-card__link-area",
+              aria: { label: t("see_offer_x_details", scope: "decidim.volunteering.offers", name: translated_attribute(offer.title)) } %>
+  <div class="offer-card__metadata">
+    <div class="offer-card__type <%= offer_type %>">
+      <%= ow_icon offer_type_icon, class: "offer-card__type-icon" %>
+      <% if offer.individual_offer? %>
+        <%= t("decidim.volunteering.offers.for_individuals") %>
+      <% else %>
+        <%= t("decidim.volunteering.offers.group_offer") %>
+      <% end %>
+    </div>
+    <h3 class="offer-card__title"><%= translated_attribute(offer.title) %></h3>
+    <div class="offer-card__institution">
+      <div class="offer-card__institution-logo">
+        <% if offer.institution.attached_uploader(:logo).present? %>
+          <%= image_tag offer.institution.attached_uploader(:logo).variant_url(:profile).presence || "", alt: "", class: "ow-logo-img" %>
+        <% end %>
+      </div>
+      <span class="offer-card__institution-name"><%= offer.institution.display_name %></span>
+    </div>
+    <ul class="offer-card__tags">
+      <% if has_district? %>
+        <li class="offer-card__tag">
+          <%= link_to t(district, scope: "decidim.volunteering.offers.districts.warsaw"),
+                      offer_district_path(district, offer),
+                      class: "badge badge--tertiary truncate relative"
+          %>
+        </li>
+      <% end %>
+      <% categories.each do |category| %>
+        <li class="offer-card__tag">
+          <%= link_to translated_attribute(category.title),
+                      category_path(translated_attribute(category)),
+                      class: "badge badge--tertiary truncate relative"
+          %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>

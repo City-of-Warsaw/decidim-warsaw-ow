@@ -1,10 +1,14 @@
 import { createBulkSelectionToggler } from "src/decidim/bulk_selection_toggler";
 import { initializeExportModal } from "../../utils/export_modal";
+import { initializeMobileActionsDropdown } from "../../utils/mobile_actions_dropdown";
+import { initializeSelectControlsButton } from "../../utils/select_controls_button";
+import { initLinkClickGuard } from "src/decidim/volunteering/shared/link_click_guard";
+
+initLinkClickGuard();
 
 $(() => {
     const applicationListSelector = '.table-ow'
     const applicationListElement = document.querySelector(applicationListSelector);
-    const massActionsButton = document.getElementById('mass-actions-button');
     const massActionsButtonActive = document.getElementById('mass-actions-button-active');
     const massActionsTooltipWrapper = document.getElementById('mass-actions-tooltip-wrapper');
     const massActionsDropdown = document.getElementById('mass-actions-dropdown');
@@ -33,9 +37,12 @@ $(() => {
     const bulkCreateWorkCardsButton = document.getElementById('bulk-create-work-cards-button');
 
     const bulkWorkCardsOverwrite = document.getElementById('bulk-work-cards-overwrite');
+    const bulkWorkCardsOverwriteSubmitButton = bulkWorkCardsOverwrite.querySelector('button[type="submit"]');
 
     const bulkWorkCardsCreate = document.getElementById('bulk-work-cards-create');
+    const bulkWorkCardsCreateSubmitButton = bulkWorkCardsCreate.querySelector('button[type="submit"]');
     const bulkWorkCardsCreateAndEdit = document.getElementById('bulk-work-cards-create-and-edit');
+    const bulkWorkCardsCreateAndEditSubmitButton = bulkWorkCardsCreateAndEdit.querySelector('button[type="submit"]');
 
     const bulkWorkCardsCreateNoModal = document.getElementById('bulk-work-cards-create-no-modal');
 
@@ -44,6 +51,13 @@ $(() => {
         modalId: "export-accepted-volunteers-modal",
         triggerId: "export-accepted-volunteers-trigger",
         checkboxSelector: ".js-check-all-accepted-volunteers",
+        allowFiltered: true,
+        useDirectParams: true // Use direct params for accepted volunteers
+    });
+
+    initializeExportModal({
+        modalId: "export-all-volunteers-modal",
+        triggerId: "export-all-volunteers-trigger",
         allowFiltered: true,
         useDirectParams: true // Use direct params for accepted volunteers
     });
@@ -98,6 +112,7 @@ $(() => {
             event.preventDefault();
             renderCheckboxIdsForBulkWorkCardsOverwrite();
             bulkWorkCardsOverwrite.submit();
+            bulkWorkCardsOverwriteSubmitButton.disabled = true;
         });
     }
 
@@ -106,6 +121,7 @@ $(() => {
             event.preventDefault();
             renderCheckboxIdsForBulkWorkCardsCreate();
             bulkWorkCardsCreate.submit();
+            bulkWorkCardsCreateSubmitButton.disabled = true;
         });
     }
 
@@ -114,6 +130,7 @@ $(() => {
             event.preventDefault();
             renderCheckboxIdsForBulkWorkCardsCreateAndEdit();
             bulkWorkCardsCreateAndEdit.submit();
+            bulkWorkCardsCreateAndEditSubmitButton.disabled = true;
         });
     }
 
@@ -181,9 +198,38 @@ $(() => {
         });
     }
 
+    const bulkAllActionsButton = document.getElementById('bulk-all-actions-button');
+    const bulkAllActionsDropdown = document.getElementById('bulk-all-actions-dropdown');
+
+    if (bulkAllActionsButton) {
+        bulkAllActionsButton.addEventListener('click', function () {
+            bulkAllActionsDropdown.classList.toggle('hidden');
+            const expanded = !bulkAllActionsDropdown.classList.contains('hidden');
+            bulkAllActionsButton.setAttribute('aria-expanded', expanded.toString());
+        });
+    }
+
+    const bulkAllAddWorkCardsButton = document.getElementById('bulk-all-add-work-cards-button');
+    if (bulkAllAddWorkCardsButton) {
+        bulkAllAddWorkCardsButton.addEventListener('click', function () {
+            const anyWorkCardExists = bulkAllAddWorkCardsButton.dataset.anyWorkCardExists === 'true';
+            bulkAllActionsDropdown.classList.add('hidden');
+            if (anyWorkCardExists) {
+                document.getElementById('bulk-all-overwrite-work-cards-trigger').click();
+            } else {
+                document.getElementById('bulk-all-create-work-cards-trigger').click();
+            }
+        });
+    }
+
     document.addEventListener('click', function (event) {
         if (massActionsButtonActive && !massActionsButtonActive.contains(event.target) && !massActionsDropdown.contains(event.target)) {
             massActionsDropdown.classList.add('hidden');
+        }
+        if (bulkAllActionsButton && bulkAllActionsDropdown &&
+            !bulkAllActionsButton.contains(event.target) && !bulkAllActionsDropdown.contains(event.target)) {
+            bulkAllActionsDropdown.classList.add('hidden');
+            bulkAllActionsButton.setAttribute('aria-expanded', 'false');
         }
     });
 
@@ -196,6 +242,14 @@ $(() => {
     }
 
 
+
+    initializeMobileActionsDropdown({
+        checkboxSelector: '.js-check-all-accepted-volunteers',
+        exportTriggerId: 'export-accepted-volunteers-trigger',
+        workCardsButtonId: 'bulk-select-work-cards-button'
+    });
+
+    initializeSelectControlsButton();
 
     const renderCheckboxIdsForBulkDeletePosition = () => {
         const selectedIds = Array.from(checkboxes)
@@ -323,10 +377,15 @@ $(() => {
         });
     }
 
-    createBulkSelectionToggler({
+    const bulkSelectionToggler = createBulkSelectionToggler({
         checkboxSelector: '.js-check-all-accepted-volunteers',
         checkboxAllSelector: '#js-check-all',
         wrapperElementSelector: applicationListSelector,
+        onCheckChange: () => {
+            document.querySelectorAll('[data-dynamic-counter]').forEach(element => {
+                element.innerText = bulkSelectionToggler.selectedCheckboxesCount();
+            });
+        },
         onCheckboxSelect: (event) => {
             const applicationId = $(event.target).val();
             synchronizeHiddenInput(applicationId, true);

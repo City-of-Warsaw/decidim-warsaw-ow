@@ -62,7 +62,8 @@
       </thead>
       <tbody>
       <% @work_cards.each do |work_card| %>
-        <% @application = Decidim::Volunteering::Offers::OfferApplication.find_by(decidim_user_id: work_card.user.id, decidim_volunteering_offer_id: work_card.offer.id) %>
+        <% @application = work_card.application %>
+        <% user = work_card.application.user %>
         <tr>
           <td class="text-center !w-[50px]">
                         <span class="ow-checkbox-wrapper">
@@ -70,8 +71,8 @@
                           <%= ow_icon "checkbox-checked" %>
                         </span>
           </td>
-          <td><%= work_card.user.additional_data.first_name %></td>
-          <td><%= work_card.user.additional_data.last_name %></td>
+          <td><%= user.additional_data.first_name %></td>
+          <td><%= user.additional_data.last_name %></td>
           <td><%= positions_for_work_card(work_card).present? ? positions_for_work_card(work_card).map { |position| translated_attribute(position.title) }.join(", ") : "-" %></td>
           <td><%= task_teams_for_work_card(work_card).present? ? task_teams_for_work_card(work_card).map { |task_team| translated_attribute(task_team.name) }.join(", ") : "-" %></td>
           <td><%= format_work_hours(total_hours(work_card)) %></td>
@@ -124,12 +125,13 @@
                 <button type="button" class="ow-button ow-button-outline" data-dialog-close="delete-work-card-modal-<%= work_card.id %>">
                     <%= t("offer_events.actions.back", scope: "decidim.volunteering.offers.admin") %>
                 </button>
-                <%= link_to t("work_cards.yes_delete", scope: "decidim.volunteering.admin"), offer_work_card_path(offer, work_card), method: :delete, class: "ow-button ow-button-primary" %>
+                <%= link_to t("work_cards.yes_delete", scope: "decidim.volunteering.admin"), offer_work_card_path(offer, work_card), method: :delete, class: "ow-button ow-button-primary", data: { disable_on_click: true } %>
             </div>
         <% end %>
       <% end %>
       </tbody>
     </table>
   </div>
+  <%= decidim_paginate @work_cards %>
 </div>
 <%= append_javascript_pack_tag "decidim_volunteering_offers_work_cards" %>

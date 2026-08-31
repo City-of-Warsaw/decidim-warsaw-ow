@@ -2,7 +2,7 @@
   <% if label.present? %>
     <%= label_tag name, label, class: "sr-only" %>
   <% end %>
-  <%= text_field_tag name, value, type: "search", placeholder:, class: "ow-search__input" %>
+  <%= text_field_tag name, value, type: "search", placeholder:, class: "ow-search__input reset-defaults" %>
   <button type="submit" aria-label="<%= submit_aria_label %>" class="ow-search__button">
     <%= ow_icon "search", class: "ow-search__icon" %>
   </button>

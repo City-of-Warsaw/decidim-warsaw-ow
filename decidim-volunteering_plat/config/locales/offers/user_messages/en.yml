@@ -78,6 +78,11 @@ en:
           empty:
             received: "No received messages"
             sent: "No sent messages"
+
+          search:
+            received_placeholder: Search received messages
+            sent_placeholder: Search sent messages
+            no_results: There are no messages matching your search phrase.
           
           errors:
             reply_not_allowed: "Reply to this message is not allowed"

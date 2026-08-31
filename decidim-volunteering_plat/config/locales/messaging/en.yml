@@ -70,6 +70,10 @@ en:
               unread: "Unread"
             read_status:
               count: "%{read}/%{total} read"
+            search:
+              received_placeholder: "Search received messages"
+              sent_placeholder: "Search sent messages"
+              no_results: "There are no messages matching your search phrase."
             messages:
               no_recipients_selected: "No recipients selected"
             actions:
@@ -97,8 +101,28 @@ en:
               content_hint: "Maximum 5000 characters"
               recipients: "Recipients"
               recipients_section: "Recipients"
+              recipient_group: "Recipient group"
               recipient_groups: "Recipient groups (by application status)"
               individual_recipients: "Individual recipients"
+              selection_mode:
+                all: "Send to all"
+                all_subtitle: "The message will reach all people who are waiting, in recruitment, and accepted. To send a message to rejected and resigned people, use \"Select by criteria\"."
+                criteria: "Select by criteria"
+                criteria_subtitle: "Show recipient filters."
+                people: "Select specific people"
+                people_subtitle: "Search and select specific volunteers from the list."
+              statuses: "Statuses"
+              positions: "Positions"
+              task_teams: "Task teams"
+              tags: "Tags"
+              search_volunteers: "Search volunteers"
+              selected_count: "Selected: %{count}"
+              no_search_results: "No volunteers match your search."
+              loading_volunteers: "Loading volunteers..."
+              fields:
+                first_name: "First name"
+                last_name: "Last name"
+                status: "Status"
               content_section: "Message content"
               options_section: "Message options"
               selected_recipients: "Selected recipients"
@@ -111,16 +135,40 @@ en:
               options_hint: "Configure additional options for this message."
               send_message: "Send message"
               sending: "Sending..."
+              no_recipients_tooltip: "No recipients selected"
               events_section: "Select events"
               select_events: "Select events to send message to"
               participants_count: "%{count} participants"
               no_events_available: "No events available"
+              errors:
+                selection_mode_required: "You must choose how to select message recipients"
+                recipients_required: "You must select at least one message recipient"
+                invalid_recipient: "One of the selected recipients is invalid"
+                criteria_required: "Select at least one status, position, team, or tag."
+            recipients_preview:
+              title:
+                one: "Recipients: %{count} person"
+                other: "Recipients: %{count} people"
+              title_none: "Recipients: none"
+              select_criteria_title: "Recipients: select criteria"
+              select_criteria: "Select at least one status, position, team, or tag. The message will be sent only to people who match the selected criteria."
+              scope_heading: "Scope:"
+              scope_all_applicants: "all offer applicants"
+              scope_status_item: "people with status: %{status}"
+              additional_conditions_heading: "Additional conditions:"
+              send_note: "The message will be sent to this group when you click the send button."
+              empty_note: "No person matches the selected criteria."
+              dimension:
+                positions: position
+                task_teams: task team
+                tags: tag
             create:
               success: "Message has been sent!"
               error: "An error occurred while sending the message."
               success_multiple: "Messages have been sent to %{count} events!"
               partial_success: "Sent %{success_count} messages. Errors in events: %{failed_events}"
               no_events_selected: "You must select at least one event."
+              no_recipients: "Cannot send the message — no recipients match the selected criteria."
               no_recipients_selected: "No recipients selected"
             reply:
               title: "Reply to message"
@@ -137,7 +185,6 @@ en:
             empty:
               received: "No received messages"
               sent: "No sent messages"
-
       messaging:
         admin_log:
           message:
@@ -162,16 +209,21 @@ en:
           from: "From"
           reply_info: "You can reply to this message by logging into the platform."
           footer_text: "This is an automated message. Please do not reply to this email."
-        
+
         messages:
           scopes:
             offer: "Offer"
             event: "Event"
             offer_event: "Offer event"
+            position: "Position"
+            tag: "Tag"
             task_team: "Task team"
             system: "System"
             general: "General"
-
+          search:
+            results_count:
+              one: "Found: %{count} message"
+              other: "Found: %{count} messages"
           statuses:
             sent: "Sent"
             read: "Read"
@@ -205,6 +257,8 @@ en:
           offer: "Offer"
           event: "Event"
           offer_event: "Offer Event"
+          position: "Position"
+          tag: "Tag"
           task_team: "Task Team"
           general: "General Messages"
           system: "System"

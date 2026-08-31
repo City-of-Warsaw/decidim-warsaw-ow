@@ -39,12 +39,20 @@ PATH
       dry-schema (~> 1.12)
 
 PATH
+  remote: decidim-module-samladminauth
+  specs:
+    decidim-samladminauth (0.29.1)
+      decidim-core (= 0.29.1)
+      ruby-saml (~> 1.16)
+
+PATH
   remote: decidim-volunteering_plat
   specs:
     decidim-volunteering_plat (0.0.1)
       decidim-core (~> 0.29)
       rubyzip (~> 2.3)
       wicked_pdf (~> 2.6)
+      wkhtmltopdf-binary (~> 0.12)
 
 GEM
   remote: https://rubygems.org/
@@ -819,6 +827,9 @@ GEM
     rubocop-rubycw (0.1.6)
       rubocop (~> 1.0)
     ruby-progressbar (1.13.0)
+    ruby-saml (1.18.1)
+      nokogiri (>= 1.13.10)
+      rexml
     ruby-vips (2.2.0)
       ffi (~> 1.12)
     rubyXL (3.4.25)
@@ -903,7 +914,7 @@ GEM
     unicode (0.4.4.5)
     unicode-display_width (2.5.0)
     uniform_notifier (1.16.0)
-    uri (1.0.3)
+    uri (1.1.1)
     valid_email2 (4.0.6)
       activemodel (>= 3.2)
       mail (~> 2.5)
@@ -969,6 +980,7 @@ DEPENDENCIES
   decidim-redirects!
   decidim-repository!
   decidim-rest_api!
+  decidim-samladminauth!
   decidim-volunteering_plat!
   deface
   dotenv-rails
@@ -987,6 +999,7 @@ DEPENDENCIES
   puma (>= 6.3.1)
   rectify
   redis-session-store
+  ruby-saml (~> 1.18.1)
   rubyzip (~> 2.3)
   sentry-rails
   sentry-ruby
@@ -995,7 +1008,7 @@ DEPENDENCIES
   sidekiq-status
   sitemap_generator
   stackprof
-  uri (= 1.0.3)
+  uri (~> 1.1)
   web-console (~> 4.2)
   wicked_pdf (~> 2.1)
 

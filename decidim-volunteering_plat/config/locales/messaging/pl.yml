@@ -72,6 +72,10 @@ pl:
               unread: "Nieprzeczytana"
             read_status:
               count: "%{read}/%{total} przeczytanych"
+            search:
+              received_placeholder: "Szukaj w wiadomościach odebranych"
+              sent_placeholder: "Szukaj w wiadomościach wysłanych"
+              no_results: "Brak wiadomości pasujących do wyszukiwanej frazy"
             messages:
               no_recipients_selected: "Nie wybrano żadnych odbiorców"
             actions:
@@ -100,8 +104,28 @@ pl:
               content_hint: "Maksymalnie 5000 znaków"
               recipients: "Odbiorcy"
               recipients_section: "Odbiorcy"
+              recipient_group: "Grupa odbiorców"
               recipient_groups: "Grupy odbiorców (według statusu aplikacji)"
               individual_recipients: "Indywidualni odbiorcy"
+              selection_mode:
+                all: "Wyślij do wszystkich"
+                all_subtitle: "Wiadomość trafi do wszystkich osób oczekujących, w trakcie rekrutacji i przyjętych. Do osób odrzuconych i po rezygnacji wyślesz wiadomość przez „Wybierz według kryteriów”."
+                criteria: "Wybierz według kryteriów"
+                criteria_subtitle: "Pokaż filtry odbiorców."
+                people: "Wybierz konkretne osoby"
+                people_subtitle: "Wyszukaj i wybierz konkretnych wolontariuszy z listy."
+              statuses: "Statusy"
+              positions: "Stanowiska"
+              task_teams: "Zespoły zadaniowe"
+              tags: "Tagi"
+              search_volunteers: "Szukaj wolontariuszy"
+              selected_count: "Wybrano: %{count}"
+              no_search_results: "Brak wolontariuszy pasujących do wyszukiwania."
+              loading_volunteers: "Wczytywanie wolontariuszy..."
+              fields:
+                first_name: "Imię"
+                last_name: "Nazwisko"
+                status: "Status"
               content_section: "Treść wiadomości"
               options_section: "Opcje wiadomości"
               events_section: "Wybierz wydarzenia"
@@ -118,12 +142,38 @@ pl:
               options_hint: "Konfiguruj dodatkowe opcje dla tej wiadomości."
               send_message: "Wyślij wiadomość"
               sending: "Wysyłanie..."
+              no_recipients_tooltip: "Brak wybranych odbiorców"
+              errors:
+                selection_mode_required: "Musisz wybrać sposób wyboru odbiorców wiadomości"
+                recipients_required: "Musisz wybrać co najmniej jednego odbiorcę wiadomości"
+                invalid_recipient: "Jeden z wybranych odbiorców jest nieprawidłowy"
+                criteria_required: "Wybierz co najmniej jeden status, stanowisko, zespół albo tag."
+            recipients_preview:
+              title:
+                one: "Odbiorcy: %{count} osoba"
+                few: "Odbiorcy: %{count} osoby"
+                many: "Odbiorcy: %{count} osób"
+                other: "Odbiorcy: %{count} osób"
+              title_none: "Odbiorcy: brak"
+              select_criteria_title: "Odbiorcy: wybierz kryteria"
+              select_criteria: "Wybierz co najmniej jeden status, stanowisko, zespół albo tag. Wiadomość zostanie wysłana tylko do osób spełniających wybrane kryteria."
+              scope_heading: "Zakres:"
+              scope_all_applicants: "wszyscy kandydaci oferty"
+              scope_status_item: "osoby w statusie: %{status}"
+              additional_conditions_heading: "Dodatkowe warunki:"
+              send_note: "Wiadomość zostanie wysłana do tej grupy w momencie kliknięcia przycisku wysyłania."
+              empty_note: "Żadna osoba nie spełnia wybranych kryteriów."
+              dimension:
+                positions: stanowisko
+                task_teams: zespół zadaniowy
+                tags: tag
             create:
               success: "Wiadomość została wysłana!"
               error: "Wystąpił błąd podczas wysyłania wiadomości."
               success_multiple: "Wiadomości zostały wysłane do %{count} wydarzeń!"
               partial_success: "Wysłano %{success_count} wiadomości. Błędy w wydarzeniach: %{failed_events}"
               no_events_selected: "Musisz wybrać co najmniej jedno wydarzenie."
+              no_recipients: "Nie można wysłać wiadomości — brak odbiorców dla wybranego zakresu."
               no_recipients_selected: "Nie wybrano żadnych odbiorców"
             reply:
               title: "Odpowiedź na wiadomość"
@@ -170,10 +220,17 @@ pl:
             offer: "Oferta"
             offer_event: "Wydarzenie w ramach oferty"
             event: "Wydarzenie"
+            position: "Stanowisko"
+            tag: "Tag"
             task_team: "Zespół zadaniowy"
             system: "System"
             general: "Ogólne"
-
+          search:
+            results_count:
+              one: "Znaleziono: %{count} wiadomość"
+              few: "Znaleziono: %{count} wiadomości"
+              many: "Znaleziono: %{count} wiadomości"
+              other: "Znaleziono: %{count} wiadomości"
           statuses:
             sent: "Wysłane"
             read: "Przeczytane"
@@ -207,6 +264,8 @@ pl:
           offer: "Oferta"
           event: "Wydarzenie"
           offer_event: "Wydarzenie oferty"
+          position: "Stanowisko"
+          tag: "Tag"
           task_team: "Zespół zadaniowy"
           general: "Wiadomości ogólne"
           system: "System"

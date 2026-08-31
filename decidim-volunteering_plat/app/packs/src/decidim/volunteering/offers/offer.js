@@ -47,8 +47,13 @@ $(() => {
             barElement.setAttribute('aria-hidden', 'false');
             barElement.style.setProperty(propertyName, '0');
             offerContainer.classList.add('bar-visible');
-            barElement.querySelectorAll('a,button').forEach(element =>
-                element.setAttribute('tabindex', '0'))
+            barElement.querySelectorAll('a,button').forEach(element => {
+                if (element.getAttribute('aria-disabled') === 'true') {
+                    element.setAttribute('tabindex', '-1');
+                    return;
+                }
+                element.setAttribute('tabindex', '0');
+            })
         } else {
             barElement.setAttribute('aria-hidden', 'true');
             barElement.style.setProperty(propertyName, '1')

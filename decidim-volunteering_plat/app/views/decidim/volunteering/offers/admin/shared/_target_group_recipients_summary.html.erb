@@ -1,0 +1,14 @@
+<% preview_i18n_scope = "decidim.volunteering.offers.admin.target_group_recipients_preview.#{context}" %>
+<% ready = preview[:state] == "ready" %>
+<% visible = local_assigns.fetch(:visible, true) %>
+
+<div class="mt-6 rounded border px-4 py-3 target-group-recipients-preview <%= ready ? "border-success-200 bg-success-50 text-success-800" : "border-error-200 bg-error-50 text-error-800" %> <%= "hidden" unless visible %>"
+     data-state="<%= preview[:state] %>"
+     data-target-group-recipients-preview
+     data-preview-url="<%= target_group_recipients_preview_path(offer, context: context) %>"
+     data-context="<%= context %>"
+     data-none-title="<%= t('title_none', scope: preview_i18n_scope) %>"
+     data-none-description="<%= t('description_none', scope: preview_i18n_scope) %>">
+  <p class="font-semibold target-group-recipients-preview__title"><%= preview[:title] %></p>
+  <%= render partial: "decidim/volunteering/offers/admin/shared/target_group_recipients_preview_details", locals: { preview: preview } %>
+</div>

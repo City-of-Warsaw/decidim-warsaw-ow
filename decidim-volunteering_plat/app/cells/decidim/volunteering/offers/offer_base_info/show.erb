@@ -34,9 +34,15 @@
             <% end %>
           </ul>
         </div>
-        <div class="flex items-start">
+        <div class="flex items-start"
+             data-offer-countdown
+             data-countdown-mode="details"
+             data-ends-at="<%= ends_at.iso8601 %>">
+          <script type="application/json" data-countdown-i18n>
+            <%= countdown_i18n_json.html_safe %>
+          </script>
           <%= ow_icon "time", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
-          <span><%= t(remaining_time_translation_key, scope: "decidim.volunteering.offers.offer_valid", count: remain_time_in_days, date: l(model.visibility_end_date.to_date, format: :long)) %></span>
+          <span data-countdown-label role="timer" aria-live="polite" aria-atomic="true"><%= remaining_time_label %></span>
         </div>
       </div>
       <div class="grid grid-cols-1 gap-y-6 self-start">

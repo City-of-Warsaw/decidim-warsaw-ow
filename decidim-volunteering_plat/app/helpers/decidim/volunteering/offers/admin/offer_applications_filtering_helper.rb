@@ -6,6 +6,8 @@ module Decidim
       module Admin
         module OfferApplicationsFilteringHelper
 
+          include Volunteering::Admin::FilterableHelper
+
           def position_dropdown_options
             @positions.map { |position| [translated_attribute(position.title), position.id] }
           end

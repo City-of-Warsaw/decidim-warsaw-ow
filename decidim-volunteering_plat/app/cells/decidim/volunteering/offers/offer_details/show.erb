@@ -15,7 +15,7 @@
 
     <h3 class="text-md mb-1 bolded-text-color"><%= t("tasks_performing_place", scope: "decidim.volunteering.offers") %></h3>
     <% if model.online? %>
-      <p><%= t("away", scope: "decidim.volunteering.offers.offers.show.location_type") %></p>
+      <p><%= t("online", scope: "decidim.volunteering.offers.offers.show.location_type") %></p>
     <% else %>
       <% if model.location_type_exact_address? || model.location_type_away? %>
         <div>

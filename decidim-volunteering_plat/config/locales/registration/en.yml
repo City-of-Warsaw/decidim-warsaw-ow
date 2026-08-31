@@ -23,6 +23,7 @@ en:
                 instruction: "Before we continue, click this link to confirm your registration:"
                 action: Confirm my account
                 volunteer_info: "Once that's done, you can start browsing offers and find the perfect volunteering opportunity for you. I can't wait to see your first application!"
+                account_deletion_warning: "The account will be deleted if activation is not completed within 24 hours."
                 volunteer_minor:
                     intro: Great to see you want to join the City Volunteer Portal.
                     confirmation_requirements: "To activate your account, two confirmations are required:"
@@ -30,7 +31,7 @@ en:
                     confirmation_requirement_2: "Your guardian’s consent."
                     instruction_message_1: "I have already sent a consent request message to the guardian’s email address provided in the registration form."
                     instruction_message_2: "Click the link below to confirm your email address:"
-                    instruction_message_3: "Your account will be activated after you confirm your email address and your guardian gives consent."
+                    instruction_message_3: "Your account will be activated after you confirm your email address and your guardian gives consent. The account will be deleted if activation is not completed within 24 hours."
                     instruction_message_4: "Once your account is activated, you will be able to apply for volunteer opportunities."
                     outro: "I can’t wait for your first application!"
                 email_change:
@@ -135,7 +136,7 @@ en:
                         link_validity: This confirmation link is valid for 24 hours from the time it was sent.
                     invalid_token: The confirmation link is invalid or has expired.
                     already_confirmed: This registration has already been confirmed.
-                    expired: The confirmation link has expired. Please contact support for assistance.
+                    expired: "The confirmation link has expired. Use the 'Didn't receive confirmation instructions?' option on the sign-in page and provide the volunteer's account email address."
                     confirmed_successfully: The registration of the minor's account has been confirmed.
                     spam_detected: Suspicious activity detected. Please try again.
                 guardian_mailer:
@@ -147,6 +148,7 @@ en:
                         click_link: "By clicking the link below:"
                         consent_text: "you consent to the processing of your child's/ward's personal data for the purpose of creating and maintaining an account in the City Volunteer Portal"
                         age_confirmation: "you confirm that %{first_name} has completed their 13th year of age"
+                        consent_text_suffix: "Your child’s/dependent’s account will be deleted if registration is not confirmed within 24 hours."
                         confirm_button: Confirm Registration
                     consent_confirmed:
                         subject: Guardian confirmed your registration
@@ -171,6 +173,8 @@ en:
                     errors:
                         organization_type_required: Organization type is required
                     get_gus_data_help_message: "Enter the REGON number and click \"Verify data with GUS\" - some fields will be completed automatically."
+                    krs:
+                        help_text: If you do not have a KRS number, leave the field blank
                     logo:
                         help_text: The logo will be displayed as a square.
                         recommended_aspect_ratio: We recommend using a file with a 1:1 aspect ratio.

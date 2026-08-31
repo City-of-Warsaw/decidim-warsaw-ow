@@ -1,0 +1,28 @@
+<div class="table-scroll">
+  <table class="table-ow has-check-all" id="task-team-members-table">
+    <thead>
+    <tr>
+      <th class="fit-column">
+        <span class="ow-checkbox-wrapper">
+          <input type="checkbox" class="js-check-all" id="js-check-all" aria-label="<%= t("check_all", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %>">
+          <%= ow_icon "checkbox-checked" %>
+        </span>
+      </th>
+      <th><%= t("first_name", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+      <th><%= t("last_name", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+      <th><%= t("positions", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+      <th><%= t("tags", scope: "decidim.volunteering.admin.models.offer_task_team_members.fields") %></th>
+    </tr>
+    </thead>
+    <tbody id="task-team-members-tbody">
+    <% (pending_assignments + offer_applicants_collection).each do |user_application| %>
+      <% user = user_application.user %>
+      <%= render partial: "decidim/volunteering/offers/admin/task_teams/assigned_volunteers_row", locals: { user_application:, offer:, user: } %>
+    <% end %>
+    </tbody>
+  </table>
+</div>
+
+<div class="flex justify-center">
+  <%= decidim_paginate offer_applicants_collection, local_assigns.fetch(:paginate_params, {}), remote: true, hide_per_page: true %>
+</div>

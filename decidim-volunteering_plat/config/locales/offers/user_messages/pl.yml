@@ -81,6 +81,11 @@ pl:
           empty:
             received: "Brak odebranych wiadomości"
             sent: "Brak wysłanych wiadomości"
+
+          search:
+            received_placeholder: Szukaj w wiadomościach odebranych
+            sent_placeholder: Szukaj w wiadomościach wysłanych
+            no_results: Brak wiadomości pasujących do wyszukiwanej frazy
           
           errors:
             reply_not_allowed: "Odpowiedź na tę wiadomość nie jest dozwolona"

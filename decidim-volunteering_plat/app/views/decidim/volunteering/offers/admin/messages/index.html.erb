@@ -29,10 +29,24 @@
     </nav>
   </div>
 
+  <%= render partial: "decidim/volunteering/offers/admin/messages/messages_search",
+             locals: {
+               search_url: current_tab == :sent ? sent_offer_messages_path(offer) : received_offer_messages_path(offer),
+               placeholder_key: current_tab == :sent ? "messages.search.sent_placeholder" : "messages.search.received_placeholder"
+             } %>
+
+  <% if applied_filter? && @messages.total_count.positive? %>
+    <%= cell "decidim/volunteering/shared/search_messages_count", @messages %>
+  <% end %>
+
   <!-- No messages info -->
   <% unless @messages.any? %>
     <p class="my-4 p-4 bg-warning-50 border border-warning-800 rounded-md text-warning-800">
-      <%= t("messages.empty.#{current_tab}", scope: "decidim.volunteering.offers.admin") %>
+      <% if applied_filter? %>
+        <%= t("messages.search.no_results", scope: "decidim.volunteering.offers.admin") %>
+      <% else %>
+        <%= t("messages.empty.#{current_tab}", scope: "decidim.volunteering.offers.admin") %>
+      <% end %>
     </p>
   <% end %>
 
@@ -60,7 +74,7 @@
           <tbody>
             <% @messages.each do |message| %>
               <tr class="<%= 'font-bold' unless message.read_by?(current_user) %>">
-                <td class="table-list__title break-all">
+                <td class="table-list__title break-all min-w-96">
                   <%= message.title %>
                 </td>
                 <td>

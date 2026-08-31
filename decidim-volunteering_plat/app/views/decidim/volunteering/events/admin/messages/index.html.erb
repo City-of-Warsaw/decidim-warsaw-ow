@@ -59,10 +59,28 @@
     </nav>
   </div>
 
+  <%= render partial: "decidim/volunteering/events/admin/messages/messages_search",
+             locals: {
+               search_url: if event
+                             current_tab == :sent ? sent_event_event_messages_path(event) : received_event_event_messages_path(event)
+                           else
+                             current_tab == :sent ? sent_messages_path : received_messages_path
+                           end,
+               placeholder_key: current_tab == :sent ? "messages.search.sent_placeholder" : "messages.search.received_placeholder"
+             } %>
+
+  <% if applied_filter? && @messages.total_count.positive? %>
+    <%= cell "decidim/volunteering/shared/search_messages_count", @messages %>
+  <% end %>
+
   <!-- No messages info -->
   <% unless @messages.any? %>
     <p class="my-4 p-4 bg-warning-50 border border-warning-800 rounded-md text-warning-800">
-      <%= t("messages.empty_#{current_tab}", scope: "decidim.volunteering.events.admin") %>
+      <% if applied_filter? %>
+        <%= t("messages.search.no_results", scope: "decidim.volunteering.events.admin") %>
+      <% else %>
+        <%= t("messages.empty_#{current_tab}", scope: "decidim.volunteering.events.admin") %>
+      <% end %>
     </p>
   <% end %>
 

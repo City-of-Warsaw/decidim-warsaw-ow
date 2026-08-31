@@ -118,7 +118,7 @@ def add_bulletin_subscription_content_block_to_homepage(organization)
     settings["subtitle_pl"] = "Zapisz się do newslettera i bądź na bieżąco z wydarzeniami wolontariackimi w Warszawie. Otrzymuj informacje o nowych projektach, szkoleniach i możliwościach pomocy."
     settings["subtitle_en"] = "Subscribe to the newsletter and stay up to date with volunteering events in Warsaw. Receive information about new projects, training and opportunities to help."
     settings["button_text_pl"] = "Zasubskrybuj"
-    settings["button_text_end"] = "Subscribe"
+    settings["button_text_en"] = "Subscribe"
 
     content_block.settings = settings
     content_block.save!

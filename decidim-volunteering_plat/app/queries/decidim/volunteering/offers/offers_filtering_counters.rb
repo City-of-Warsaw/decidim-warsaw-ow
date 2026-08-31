@@ -63,11 +63,14 @@ module Decidim
           query = @query.filter_by_district(query)
           query = @query.filter_by_category(query, false)
           query.select("COUNT(DISTINCT(decidim_volunteering_offers.id)) FILTER (
+                          WHERE location_type IN ('exact_address', 'districts')
+                        ) AS on_site,
+                        COUNT(DISTINCT(decidim_volunteering_offers.id)) FILTER (
                           WHERE location_type IN ('online')
                         ) AS online,
                         COUNT(DISTINCT(decidim_volunteering_offers.id)) FILTER (
-                          WHERE location_type NOT IN ('online')
-                        ) AS in_person")
+                          WHERE location_type IN ('away')
+                        ) AS away")
                        .to_a
                        .first
         end

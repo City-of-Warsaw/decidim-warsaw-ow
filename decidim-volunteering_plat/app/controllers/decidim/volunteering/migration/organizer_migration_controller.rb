@@ -17,9 +17,18 @@ module Decidim
         skip_before_action :ensure_user_tos_accepted, raise: false
         skip_before_action :tos_accepted_by_user
 
+        rescue_from ActionController::InvalidAuthenticityToken do
+          Rails.logger.warn("[OrganizerMigration] CSRF token mismatch for user #{current_user&.email} (ID: #{current_user&.id})")
+          flash[:alert] = t("csrf_error", scope: "decidim.volunteering.migration")
+          redirect_to decidim_volunteering_migration.organizer_path
+        end
+
         def show
           # Ensure user is authenticated
           return redirect_to decidim.new_user_session_path unless current_user
+
+          # Write to session to refresh the Redis TTL — the form can take significant time to fill in
+          session[:migration_form_loaded_at] = Time.current.to_i
 
           additional_data = current_user.volunteering_user_additional_data
 
@@ -77,12 +86,6 @@ module Decidim
               end
 
               flash.now[:alert] = t("error", scope: "decidim.volunteering.migration")
-              render :show
-            end
-
-            on(:institution_exists) do
-              Rails.logger.warn("[OrganizerMigration] Institution with REGON #{@form.institution&.regon} already exists for user #{current_user.email}")
-              flash.now[:alert] = t("institution_exists", scope: "decidim.volunteering.migration")
               render :show
             end
           end

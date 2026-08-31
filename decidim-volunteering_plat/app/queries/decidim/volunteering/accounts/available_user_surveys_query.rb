@@ -3,8 +3,11 @@
 module Decidim
   module Volunteering
     module Accounts
+      # Finds published surveys available for a volunteer application.
+      # Audience matching mirrors admin OfferSurveyRecipientsQuery / messages / repository:
+      # - empty dimension on the survey does not narrow
+      # - OR within a dimension, AND between dimensions
       class AvailableUserSurveysQuery < Decidim::Query
-
         attr_reader :offer, :user_application
 
         def initialize(user_application)
@@ -17,53 +20,57 @@ module Decidim
         end
 
         def query
-          base_query = Decidim::Volunteering::Offers::OfferSurvey
-                         .distinct
-                         .joins(:questionnaire)
-                         .left_outer_joins(:offer_survey_task_teams, :offer_survey_positions)
+          surveys = Decidim::Volunteering::Offers::OfferSurvey
+                      .includes(:positions, :task_teams, :offer_tags, :questionnaire)
+                      .joins(:questionnaire)
+                      .where(offer:)
+                      .where.not(questionnaire: { published_at: nil })
+                      .where.not(questionnaire: { id: answered_questionnaire_ids })
+                      .select { |survey| survey_allows_application?(survey) }
 
-          task_teams_table = Decidim::Volunteering::Offers::OfferSurveyTaskTeam.arel_table
-          positions_table = Decidim::Volunteering::Offers::OfferSurveyPosition.arel_table
-
-          or_queries = [
-            task_teams_table[:decidim_volunteering_offer_task_team_id].eq(nil).and(positions_table[:decidim_volunteering_offer_position_id].eq(nil))
-          ]
-
-          if user_task_teams.any?
-            or_queries << task_teams_table[:decidim_volunteering_offer_task_team_id]
-                            .in(user_task_teams.pluck(:decidim_volunteering_offer_task_team_id))
-                            .and(positions_table[:decidim_volunteering_offer_position_id].eq(nil))
-          end
-
-          if user_positions.any?
-            or_queries << task_teams_table[:decidim_volunteering_offer_task_team_id]
-                            .eq(nil)
-                            .and(positions_table[:decidim_volunteering_offer_position_id].in(user_positions.pluck(:id)))
-          end
-
-          if user_task_teams.any? && user_positions.any?
-            or_queries << task_teams_table[:decidim_volunteering_offer_task_team_id]
-                            .in(user_task_teams.pluck(:decidim_volunteering_offer_task_team_id))
-                            .and(positions_table[:decidim_volunteering_offer_position_id].in(user_positions.pluck(:id)))
-          end
-
-          base_query = base_query.where(or_queries.reduce { |acc, query| acc.or(query) })
-
-          base_query
-            .where(offer:)
-            .where.not(questionnaire: { published_at: nil })
-            .where.not(questionnaire: { id: Decidim::Forms::Answer.user_collection(user_application.user)
-                                                                  .pluck(:decidim_questionnaire_id) })
+          Decidim::Volunteering::Offers::OfferSurvey.where(id: surveys.map(&:id))
         end
 
         private
 
-        def user_positions
-          @user_positions ||= user_application.positions
+        def survey_allows_application?(survey)
+          positions_allowed?(survey) && task_teams_allowed?(survey) && tags_allowed?(survey)
         end
 
-        def user_task_teams
-          @user_task_teams ||= user_application.user.task_teams_for(offer)
+        def positions_allowed?(survey)
+          return true if survey.positions.empty?
+
+          (user_position_ids & survey.positions.map(&:id)).any?
+        end
+
+        def task_teams_allowed?(survey)
+          return true if survey.task_teams.empty?
+
+          (user_task_team_ids & survey.task_teams.map(&:id)).any?
+        end
+
+        def tags_allowed?(survey)
+          return true if survey.offer_tags.empty?
+
+          (user_tag_ids & survey.offer_tags.map(&:id)).any?
+        end
+
+        def answered_questionnaire_ids
+          @answered_questionnaire_ids ||= Decidim::Forms::Answer
+                                            .user_collection(user_application.user)
+                                            .pluck(:decidim_questionnaire_id)
+        end
+
+        def user_position_ids
+          @user_position_ids ||= user_application.positions.pluck(:id)
+        end
+
+        def user_task_team_ids
+          @user_task_team_ids ||= user_application.task_teams_for(offer).pluck(:id)
+        end
+
+        def user_tag_ids
+          @user_tag_ids ||= user_application.offer_application_tags.pluck(:decidim_volunteering_offer_tag_id)
         end
       end
     end

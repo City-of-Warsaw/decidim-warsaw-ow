@@ -206,6 +206,11 @@ en:
                         status:
                             canceled: Canceled
                     event_participants:
+                        export_participants: Export participants
+                        mass_actions: Manage selected
+                        mass_actions_tooltip: Select at least one person to see available options
+                        bulk_all_actions: Bulk actions
+                        bulk_all_execute_on: "Execute on: all %{count} results"
                         index:
                             title: Event participants
                     events:
@@ -238,6 +243,10 @@ en:
                         unread: Unread
                         read_status_format: "%{read_count}/%{total_count} read"
                         sent_to_count: Sent to %{count} recipients
+                        search:
+                            received_placeholder: Search received messages
+                            sent_placeholder: Search sent messages
+                            no_results: There are no messages matching your search phrase.
                         actions:
                             back_to_list: Back
                             back_to_message: Back to message
@@ -424,6 +433,10 @@ en:
                     empty:
                         title: No messages
                         description: You have no messages in this folder
+                    search:
+                        received_placeholder: Search received messages
+                        sent_placeholder: Search sent messages
+                        no_results: There are no messages matching your search phrase.
                     errors:
                         original_message_required: Original message is required
                 age:

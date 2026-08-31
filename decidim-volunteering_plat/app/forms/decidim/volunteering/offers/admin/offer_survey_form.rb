@@ -23,6 +23,7 @@ module Decidim
           attribute :published, Boolean
           attribute :positions, [Integer]
           attribute :task_teams, [Integer]
+          attribute :offer_tag_ids, [Integer]
           attribute :target_group, String
           attribute :questionnaire, OfferSurveyQuestionnaire
 
@@ -39,6 +40,7 @@ module Decidim
             self.positions = model.positions.map(&:id)
             self.survey_type = model.metadata["survey_type"]
             self.task_teams = model.task_teams.map(&:id)
+            self.offer_tag_ids = model.offer_tags.map(&:id)
             self.published = model.questionnaire.published_at.present?
             self.questionnaire = OfferSurveyQuestionnaire.from_model(model.questionnaire)
             set_target_group_from_model(model)
@@ -48,21 +50,25 @@ module Decidim
             positions.include?(position)
           end
 
+          def offer_tag_checked?(offer_tag_id)
+            Array(offer_tag_ids).map(&:to_i).include?(offer_tag_id.to_i)
+          end
+
           def target_group_available?
             return false unless context.offer
 
-            context.offer.positions.any? || context.offer.task_teams.any?
+            context.offer.positions.any? || context.offer.task_teams.any? || context.offer.offer_tags.any?
           end
 
           def target_group
             value = super
-            
+
             # Set default to ALL if not set and target group selection is not available
             if value.blank? && !target_group_available?
-              Rails.logger.debug("[OFFER_SURVEY_FORM] Auto-setting target_group to ALL (no positions/task_teams)")
+              Rails.logger.debug("[OFFER_SURVEY_FORM] Auto-setting target_group to ALL (no positions/task_teams/tags)")
               return TargetGroup::ALL
             end
-            
+
             value
           end
 
@@ -93,12 +99,27 @@ module Decidim
           def validate_target_group_selection
             return unless target_group_narrow_checked?
 
-            errors.add(:target_group, :position_or_task_team_required) if positions.compact_blank.empty? && task_teams.compact_blank.empty?
+            if positions.compact_blank.empty? && task_teams.compact_blank.empty? && offer_tag_ids.compact_blank.empty?
+              errors.add(:target_group, :position_or_task_team_or_tag_required)
+            end
           end
 
           def set_target_group_from_model(model)
-            has_narrowed_selection = model.positions.present? || model.task_teams.present?
+            has_narrowed_selection = model.positions.present? || model.task_teams.present? || model.offer_tags.present?
             self.target_group = has_narrowed_selection ? TargetGroup::NARROW : TargetGroup::ALL
+          end
+
+          def target_group_recipients_preview_params
+            {
+              target_group: target_group.presence || TargetGroup::ALL,
+              position_ids: Array(positions).compact_blank,
+              task_team_ids: Array(task_teams).compact_blank,
+              offer_tag_ids: Array(offer_tag_ids).compact_blank
+            }
+          end
+
+          def recipients_summary_visible?
+            target_group_all_checked? || target_group_narrow_checked?
           end
 
           def target_group_scope = "decidim.volunteering.offers.admin.offer_surveys"

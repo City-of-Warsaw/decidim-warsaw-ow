@@ -33,7 +33,7 @@ en:
           email_placeholder: "address@domain.com"
 
           missing_bulletin_list: "Subscription list configuration is missing"
-          gdpr_accepted: "I consent to the processing of my e-mail address for the purpose of sending the newsletter in accordance with %{privacy_policy_link}"
+          gdpr_accepted: "I consent to the processing of my personal data, in the scope of my e-mail address, by the President of the Capital City of Warsaw for the purpose of receiving information about events, undertakings and projects related to volunteering activities, the development of volunteering and social activity. Consent is given on the basis of Art. 6(1)(a) GDPR, which concerns the processing of personal data based on voluntary consent. See our %{privacy_policy_link}."
           privacy_policy: "privacy policy"
           subscribe: "Subscribe"
           submitting: "Subscribing"

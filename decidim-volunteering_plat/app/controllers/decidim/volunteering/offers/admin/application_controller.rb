@@ -8,6 +8,11 @@ module Decidim
         # this engine inherit.
         class ApplicationController < Decidim::Admin::ApplicationController
           include Decidim::Volunteering::Offers::Admin::OfferBreadcrumbs
+
+          helper Decidim::VolunteeringPlat::BulkSelectionBarHelper
+          helper VolunteeringPlat::DecidimJsMessagesHelper
+          helper Decidim::Volunteering::Offers::Admin::TargetGroupRecipientsPreviewHelper
+
           register_permissions(::Decidim::Volunteering::Offers::Admin::ApplicationController,
                                ::Decidim::Volunteering::Offers::Permissions,
                                ::Decidim::Admin::Permissions)

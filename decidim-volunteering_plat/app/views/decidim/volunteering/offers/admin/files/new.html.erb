@@ -27,15 +27,15 @@
         <%= label_tag nil, nil, class: "form-label-primary" do %>
           <%= t("files.catalog", scope: "decidim.volunteering.admin") %>
         <% end %>
-        <%= f.label :decidim_volunteering_catalog_id, t("files.catalog_placeholder", scope: "decidim.volunteering.admin") %>
         <%= f.select :decidim_volunteering_catalog_id,
-                     options_from_collection_for_select(Decidim::Volunteering::Offers::OfferCatalog.where(decidim_volunteering_offer_id: @offer.id), :id, :name, @form.decidim_volunteering_catalog_id),
+                     inherited_catalog_share_select_options(@offer),
                      { label: false, include_blank: t("files.catalog_placeholder", scope: "decidim.volunteering.admin") },
                      { class: "!max-w-[400px] text-neutral-800", id: "catalog-select", data: { multiple_select: true } } %>
         <div class="disclaimer disclaimer--tertiary">
           <%= ow_icon "info", class: "disclaimer__icon" %>
           <p><%= t("files.share_information", scope: "decidim.volunteering.admin") %></p>
         </div>
+        <%= render partial: "decidim/volunteering/offers/admin/shared/inherited_catalog_share_summary", locals: { offer: @offer } %>
       </div>
       <%= render partial: "decidim/volunteering/offers/admin/shared/repository_resource_share", locals: { f:, hidden: @form.decidim_volunteering_catalog_id.present? } %>
       <div class="flex justify-end">

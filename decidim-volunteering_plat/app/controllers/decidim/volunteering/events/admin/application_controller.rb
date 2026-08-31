@@ -5,6 +5,8 @@ module Decidim
     module Events
       module Admin
         class ApplicationController < Decidim::Admin::ApplicationController
+          helper Decidim::VolunteeringPlat::BulkSelectionBarHelper
+
           register_permissions(::Decidim::Volunteering::Events::Admin::ApplicationController,
                                ::Decidim::Volunteering::Events::Permissions,
                                ::Decidim::Admin::Permissions)

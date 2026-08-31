@@ -32,21 +32,20 @@ module Decidim
           model.districts.compact_blank.size > 1
         end
 
-        def remain_time_in_days
-          dates_diff_in_days_from_now(model.visibility_end_date)
+        def ends_at
+          model.visibility_end_date
         end
 
-        def remaining_time_translation_key
+        def remaining_expired?
+          remaining_time_expired?(ends_at)
+        end
 
-          days_diff = remain_time_in_days
+        def remaining_time_label
+          offer_details_remaining_time_label(ends_at)
+        end
 
-          if days_diff < 0
-            "expired"
-          elsif days_diff == 0
-            "today"
-          else
-            "days"
-          end
+        def countdown_i18n_json
+          ERB::Util.json_escape(remaining_time_countdown_i18n(mode: :details, ends_at: ends_at).to_json)
         end
 
         def offer_recipients

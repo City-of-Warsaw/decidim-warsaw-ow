@@ -16,15 +16,53 @@
       <% end %>
     </fieldset>
   </div>
-  <% if offer.positions.any? || offer.task_teams.any? %>
+  <% if offer.positions.any? || offer.task_teams.any? || offer.offer_tags.any? %>
     <div class="row column">
       <div class="mb-10">
         <div class="text-neutral-600 mb-8">
           <fieldset id="survey-target-group-radios">
             <legend class="form-label-primary mb-4"><%= t("offer_surveys.form.target_group", scope: "decidim.volunteering.offers.admin") %><%= required_indicator %></legend>
-            <%= form.collection_radio_buttons :target_group, @form.target_group_options, :first, :last, radio_group: { class: "grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-4 basis-full mt-2" } do |builder| %>
-              <%= builder.label(class: "ow-radio ow-radio-outline flex-grow mt-0") { builder.radio_button(checked: builder.value == @form.target_group, disabled: questionnaire.answers.any?) + builder.text } %>
-            <% end %>
+            <div class="grid grid-cols-1 gap-3 mt-2">
+              <label class="ow-radio-outline mt-0">
+                <span class="flex items-center gap-3">
+                  <%= form.radio_button :target_group,
+                                        Decidim::Volunteering::Offers::Admin::OfferSurveyForm::TargetGroup::ALL,
+                                        id: "survey-target-group-all",
+                                        class: "!mt-0 !mr-0",
+                                        label: false,
+                                        checked: @form.target_group_all_checked?,
+                                        disabled: questionnaire.answers.any? %>
+                  <div>
+                    <span class="font-semibold text-md text-neutral-600 block">
+                      <%= t("offer_surveys.target_group.all", scope: "decidim.volunteering.offers.admin") %>
+                    </span>
+                    <span class="text-sm text-neutral-600 mt-1 block">
+                      <%= t("offer_surveys.target_group.all_subtitle", scope: "decidim.volunteering.offers.admin") %>
+                    </span>
+                  </div>
+                </span>
+              </label>
+
+              <label class="ow-radio-outline mt-0">
+                <span class="flex items-center gap-3">
+                  <%= form.radio_button :target_group,
+                                        Decidim::Volunteering::Offers::Admin::OfferSurveyForm::TargetGroup::NARROW,
+                                        id: "survey-target-group-narrow",
+                                        class: "!mt-0 !mr-0",
+                                        label: false,
+                                        checked: @form.target_group_narrow_checked?,
+                                        disabled: questionnaire.answers.any? %>
+                  <div>
+                    <span class="font-semibold text-md text-neutral-600 block">
+                      <%= t("offer_surveys.target_group.narrow", scope: "decidim.volunteering.offers.admin") %>
+                    </span>
+                    <span class="text-sm text-neutral-600 mt-1 block">
+                      <%= t("offer_surveys.target_group.narrow_subtitle", scope: "decidim.volunteering.offers.admin") %>
+                    </span>
+                  </div>
+                </span>
+              </label>
+            </div>
           </fieldset>
         </div>
         <div id="survey-target-groups" class="<%= 'hidden' unless @form.target_group_narrow_checked? %>">
@@ -56,6 +94,35 @@
               </fieldset>
             </div>
           <% end %>
+          <% if offer.offer_tags.any? %>
+            <div class="row column">
+              <fieldset class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-2">
+                <legend class="font-medium mb-4"><%= t("offer_surveys.form.tags", scope: "decidim.volunteering.offers.admin") %></legend>
+                <%= form.collection_check_boxes :offer_tag_ids, offer.offer_tags, :id, :name do |builder| %>
+                  <%= builder.label class: "ow-checkbox-wrapper" do %>
+                    <%= builder.check_box(checked: @form.offer_tag_checked?(builder.value), disabled: questionnaire.answers.any?) %>
+                    <%= ow_icon "checkbox-checked" %>
+                    <%= builder.text %>
+                  <% end %>
+                <% end %>
+              </fieldset>
+            </div>
+          <% end %>
+        </div>
+        <% preview_context = Decidim::Volunteering::Offers::Admin::TargetGroupRecipientsPreviewHelper::SURVEY_CONTEXT %>
+        <% preview = target_group_recipients_preview_for(@form, offer: offer, context: preview_context) %>
+        <% ready = preview[:state] == "ready" %>
+        <div id="survey-recipients-summary"
+             class="mt-6 rounded border px-4 py-3 target-group-recipients-preview <%= ready ? "border-success-200 bg-success-50 text-success-800" : "border-error-200 bg-error-50 text-error-800" %> <%= "hidden" unless @form.recipients_summary_visible? %>"
+             data-state="<%= preview[:state] %>"
+             data-target-group-recipients-preview
+             data-preview-url="<%= target_group_recipients_preview_path(offer, context: preview_context) %>"
+             data-context="<%= preview_context %>">
+          <p class="font-semibold target-group-recipients-preview__title">
+            <%= preview[:title] %>
+          </p>
+          <%= render partial: "decidim/volunteering/offers/admin/shared/target_group_recipients_preview_details",
+                     locals: { preview: preview } %>
         </div>
       </div>
     </div>

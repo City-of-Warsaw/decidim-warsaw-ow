@@ -38,6 +38,8 @@ module Decidim
           offer_event: "offer_event",
           system: "system",
           general: "general",
+          position: "position",
+          tag: "tag",
           task_team: "task_team"
         }
 
@@ -229,6 +231,22 @@ module Decidim
             else
               "#{I18n.t('decidim.volunteering.messaging.scopes.task_team')} ##{scope_id}"
             end
+          when "position"
+            position = Decidim::Volunteering::Position.find_by(id: scope_id)
+            if position
+              locale = (current_user&.locale || I18n.locale).to_s
+              title = position.title[locale] || position.title[I18n.default_locale.to_s] || position.title.values.first
+              "#{I18n.t('decidim.volunteering.messaging.scopes.position')}: #{title}"
+            else
+              "#{I18n.t('decidim.volunteering.messaging.scopes.position')} ##{scope_id}"
+            end
+          when "tag"
+            tag = Decidim::Volunteering::Offers::OfferTag.find_by(id: scope_id)
+            if tag
+              "#{I18n.t('decidim.volunteering.messaging.scopes.tag')}: #{tag.name}"
+            else
+              "#{I18n.t('decidim.volunteering.messaging.scopes.tag')} ##{scope_id}"
+            end
           else
             "#{scope.humanize} ##{scope_id}"
           end
@@ -243,8 +261,12 @@ module Decidim
             I18n.t("decidim.volunteering.messaging.scopes.event")
           when "offer_event"
             I18n.t("decidim.volunteering.messaging.scopes.offer_event")
+          when "tag"
+            I18n.t("decidim.volunteering.messaging.scopes.tag")
           when "task_team"
             I18n.t("decidim.volunteering.messaging.scopes.task_team")
+          when "position"
+            I18n.t("decidim.volunteering.messaging.scopes.position")
           when "system"
             I18n.t("decidim.volunteering.messaging.scopes.system")
           when "general"
@@ -318,13 +340,13 @@ module Decidim
           return false unless task_team.present?
 
           # Check if sender is currently a member of the task team
-          sender_is_member = task_team.members.exists?(user: sender)
+          sender_is_member = task_team.members.left_outer_joins(application: :user).exists?(application: { user: sender })
           return false unless sender_is_member
 
           # For task team messages, validate recipient membership
           if recipient_users.any?
             recipient_users.all? do |recipient|
-              task_team.members.exists?(user: recipient)
+              task_team.members.left_outer_joins(application: :user).exists?(application: { user: recipient })
             end
           else
             true
@@ -337,7 +359,7 @@ module Decidim
           return false unless task_team.present?
 
           # Check if replier is currently a member of the task team
-          return false unless task_team.members.exists?(user: replier)
+          return false unless task_team.members.left_outer_joins(application: :user).exists?(application: { user: replier })
           
           # Additional validation for leader role consistency
           validate_leader_role_consistency_for_reply(replier)
@@ -346,7 +368,7 @@ module Decidim
         # Validates leader role consistency when replying to task team messages
         def validate_leader_role_consistency_for_reply(replier)
           # Check if sender is still a leader
-          sender_membership = task_team.members.find_by(user: sender)
+          sender_membership = task_team.members.left_outer_joins(application: :user).find_by(application: { user: sender })
           
           # Block replies to ALL messages from former leaders (both group and private messages)
           # Only allow replies if sender is still a leader
@@ -362,11 +384,11 @@ module Decidim
           return false unless task_team?
           return false unless task_team.present?
           
-          sender_membership = task_team.members.find_by(user: sender)
+          sender_membership = task_team.members.joins(application: :user).find_by(application: { user: sender })
           return false unless sender_membership
           
           # Check if this was a broadcast message to multiple team members
-          team_member_user_ids = task_team.members.pluck(:decidim_user_id)
+          team_member_user_ids = task_team.members.joins(application: :user).pluck(:decidim_user_id)
           team_member_recipients_count = message_recipients
                                        .where(decidim_recipient_id: team_member_user_ids)
                                        .count

@@ -48,6 +48,7 @@ module Decidim
         attribute :contact_email, presence: true
         attribute :contact_phone, presence: true
         validates :regon, presence: true, regon: true
+        validates :krs, krs: true
         validates :nip, format: { with: /\A\d{10,11}\z/, message: :invalid }, allow_blank: true
         validates :contact_email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
         validates :logo, passthru: { to: Decidim::Volunteering::Institutions::Institution }

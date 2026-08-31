@@ -7,6 +7,7 @@ module Decidim
         include Decidim::FilterResource
         include Decidim::FilterableResource
         include Decidim::Paginable
+        include Decidim::Volunteering::Events::UserMessagesFilterable
         include Decidim::Volunteering::Events::UserMessages::MessagesHelper
         include Decidim::Volunteering::Events::UserEventsNavigationHelper
 
@@ -22,14 +23,14 @@ module Decidim
         def received
           enforce_permission_to(:enter_user_events, :event)
           @current_tab = :received
-          @messages = paginate(messages_query.received_messages)
+          @messages = collection
           render :index
         end
 
         def sent
           enforce_permission_to(:enter_user_events, :event)
           @current_tab = :sent
-          @messages = paginate(messages_query.sent_messages)
+          @messages = collection
           render :index
         end
 
@@ -102,11 +103,33 @@ module Decidim
           @current_tab || :received
         end
 
+        def base_query
+          case current_tab
+          when :sent
+            messages_query.sent_messages
+          else
+            messages_query.received_messages
+          end
+        end
+
+        def collection
+          @collection ||= paginate(base_query)
+        end
+
         def messages_query
           @messages_query ||= Decidim::Volunteering::Events::UserMessagesQuery.new(
             current_user: current_user,
-            current_organization: current_organization
+            current_organization: current_organization,
+            filters: filter_params
           )
+        end
+
+        def filter_params
+          if params[:q].present?
+            params[:q].permit(:search)
+          else
+            {}
+          end
         end
 
         def mark_message_as_read

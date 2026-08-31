@@ -72,7 +72,7 @@ module Decidim
 
           def notify_organizer
             main_offer = @offer.parent_offer || @offer
-            Decidim::Volunteering::Offers::Admin::VerificationOfferMailer.send_offer_approval_to_organizer(main_offer).deliver_later
+            Decidim::Volunteering::Offers::Admin::OrganizerNotifier.notify(main_offer, :send_offer_approval_to_organizer)
           end
 
           def notify_subscribers

@@ -22,13 +22,13 @@ module Decidim
 
           def new
             enforce_permission_to(:manage, :offer_catalogs_and_files, offer:)
-            @form = form(Decidim::Volunteering::Offers::Admin::CatalogForm).instance
+            @form = form(Decidim::Volunteering::Offers::Admin::CatalogForm).from_params({}, offer:)
           end
 
           def edit
             enforce_permission_to(:manage, :offer_catalogs_and_files, offer:)
             @catalog = Decidim::Volunteering::Offers::OfferCatalog.find(params[:id])
-            @form = form(Decidim::Volunteering::Offers::Admin::CatalogForm).from_model(@catalog)
+            @form = form(Decidim::Volunteering::Offers::Admin::CatalogForm).from_model(@catalog, offer:)
           end
 
           def show
@@ -41,7 +41,7 @@ module Decidim
 
           def create
             enforce_permission_to(:manage, :offer_catalogs_and_files, offer:)
-            @form = form(Decidim::Volunteering::Offers::Admin::CatalogForm).from_params(params)
+            @form = form(Decidim::Volunteering::Offers::Admin::CatalogForm).from_params(params, offer:)
             Decidim::Volunteering::Offers::Admin::CreateCatalog.call(@form, offer) do
               on(:ok) do
                 flash[:notice] = I18n.t("catalogs.create.success", scope: "decidim.volunteering.admin")
@@ -58,7 +58,7 @@ module Decidim
           def update
             enforce_permission_to(:manage, :offer_catalogs_and_files, offer:)
             @catalog = Decidim::Volunteering::Offers::OfferCatalog.find(params[:id])
-            @form = form(Decidim::Volunteering::Offers::Admin::CatalogForm).from_params(params)
+            @form = form(Decidim::Volunteering::Offers::Admin::CatalogForm).from_params(params, offer:)
             Decidim::Volunteering::Offers::Admin::UpdateCatalog.call(@form, @catalog, offer) do
               on(:ok) do
                 flash[:notice] = I18n.t("catalogs.update.success", scope: "decidim.volunteering.admin")

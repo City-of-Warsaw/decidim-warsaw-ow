@@ -12,7 +12,7 @@ module Decidim
           end
 
           def query
-            query = Decidim::Volunteering::Offers::OfferApplication.where(decidim_volunteering_offer_id: @offer.id)
+            query = Decidim::Volunteering::Offers::OfferApplication.where(decidim_volunteering_offer_id: @offer.id).order(:id)
             query = filter_by_application_status(query)
             query = filter_by_offer_position(query)
             filter_by_tags(query)

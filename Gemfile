@@ -16,6 +16,7 @@ gem "decidim-ldapadminauth", path: "./decidim-module-ldapadminauth"
 gem "decidim-redirects", path: "./decidim-module-redirects"
 gem "decidim-rest_api", path: "./decidim-module-rest_api"
 gem "decidim-repository", path: "./decidim-module-repository"
+gem "decidim-samladminauth", path: "./decidim-module-samladminauth"
 gem "decidim-volunteering_plat", path: "./decidim-volunteering_plat"
 
 gem "bootsnap", "~> 1.3"
@@ -44,11 +45,12 @@ gem "sidekiq-status"
 gem "redis-session-store"
 
 gem "dotenv-rails"
-gem "uri", "1.0.3"
+gem "uri", "~> 1.1"
 
 gem "faker"
 gem "net-ldap", "0.19"
 gem "rectify"
+gem "ruby-saml", "~> 1.18.1"
 gem "sitemap_generator"
 
 group :development, :test do

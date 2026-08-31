@@ -28,13 +28,10 @@ module Decidim
         def can_download?
           return false unless @application.present? && @file.present? && file_attached?
 
-          return @application.accepted_application_status? if file.shared_to_all?
-
-          return @application.positions.pluck(:id).intersect?(file.shared_position_ids) if file.shared_to_positions?
-
-          return @application.user.task_teams_for(offer).pluck(:id).intersect?(file.shared_task_team_ids) if file.shared_to_task_teams?
-
-          false
+          OfferRepositoryAccessQuery.accessible_for?(
+            application: @application,
+            share_config: file.inherited_share
+          )
         end
 
         def file_attached?

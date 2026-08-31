@@ -11,6 +11,12 @@ module Decidim
 
         validate :validate_selection
 
+        def to_param
+          return id.to_s if id.present?
+
+          "language-id"
+        end
+
         private
 
         def validate_selection

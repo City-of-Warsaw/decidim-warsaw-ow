@@ -1,0 +1,5 @@
+$(() => {
+  const assignedVolunteersWrapper = document.getElementById('position-assigned-members');
+  assignedVolunteersWrapper.innerHTML = "<%= j render partial: 'assigned_volunteers', locals: { offer_applicants_collection: offer_applicants_collection } %>";
+  document.dispatchEvent(new CustomEvent('volunteers:pageChange', { detail: { page: <%= offer_applicants_collection.current_page %> } }))
+})

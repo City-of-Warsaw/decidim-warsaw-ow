@@ -1,0 +1,19 @@
+<% if preview[:details].present? %>
+  <div class="target-group-recipients-preview__details text-sm mt-1 space-y-3">
+    <% preview[:details][:sections].each do |section| %>
+      <div>
+        <p class="font-medium"><%= section[:heading] %></p>
+        <ul class="list-disc pl-5 mt-1 space-y-1">
+          <% section[:items].each do |item| %>
+            <li><%= item %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+    <% if preview[:details][:footer].present? %>
+      <p><%= preview[:details][:footer] %></p>
+    <% end %>
+  </div>
+<% elsif preview[:description].present? %>
+  <p class="text-sm mt-1 target-group-recipients-preview__description"><%= preview[:description] %></p>
+<% end %>

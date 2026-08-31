@@ -38,8 +38,24 @@ module Decidim
           offer_category_path(translated_attribute(category.title), offer)
         end
 
-        def dates_diff
-          dates_diff_in_days_from_now(offer.visibility_end_date)
+        def ends_at
+          offer.visibility_end_date
+        end
+
+        def remaining_expired?
+          remaining_time_expired?(ends_at)
+        end
+
+        def remaining_text
+          offer_card_remaining_time_text(ends_at)
+        end
+
+        def remaining_counter
+          offer_card_remaining_time_counter(ends_at)
+        end
+
+        def countdown_i18n_json
+          ERB::Util.json_escape(remaining_time_countdown_i18n(mode: :card).to_json)
         end
 
         def has_district?

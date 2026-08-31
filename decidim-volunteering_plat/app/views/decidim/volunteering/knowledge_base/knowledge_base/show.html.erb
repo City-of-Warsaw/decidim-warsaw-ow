@@ -8,49 +8,41 @@
 <main class="bg-white">
   <%= render partial: "decidim/shared/page_title", locals: { title: @title } %>
   <% if (request.path.include?("faq")) && @item.nil? %>
-      <div class="container py-12">
+    <div class="container py-12">
       <div class="grid grid-cols ali lg:grid-cols-[auto_1fr] gap-8">
-        <%= render partial: "categories" %>
-        <div>
-          <div class="flex justify-end items-center gap-4 lg:hidden max-lg:mb-4">
-            <button id="show-categories-btn" class="ow-link" type="button">
-              <%= t("contents") %>
-            </button>
-          </div>
+        <%= render partial: "categories", locals: { inline_mobile: true } %>
+        <div id="knowledge-base-article">
           <p class="bg-warning-50 py-3 px-4"><%= t("knowledge_base_no_faq") %></p>
         </div>
       </div>
     </div>
   <% elsif request.path.include?("/empty") %>
-      <div class="container py-12">
+    <div class="container py-12">
       <div class="grid grid-cols lg:grid-cols-[auto_1fr] gap-8">
-        <%= render partial: "categories" %>
-        <div>
-          <div class="flex justify-end items-center gap-4 lg:hidden max-lg:mb-4">
-            <button id="show-categories-btn" class="ow-link" type="button">
-              <%= t("contents") %>
-            </button>
-          </div>
+        <%= render partial: "categories", locals: { inline_mobile: true } %>
+        <div class="hidden lg:block">
           <p class="bg-warning-50 py-3 px-4"><%= t("knowledge_base_pick_article") %></p>
         </div>
       </div>
     </div>
   <% elsif @item.present? %>
-  <% add_decidim_meta_tags(
-      title: translated_attribute(@item.meta_title).presence || translated_attribute(@item.title).presence,
-      description: translated_attribute(@item.meta_description)
-    )
-  %>
+    <% add_decidim_meta_tags(
+         title: translated_attribute(@item.meta_title).presence || translated_attribute(@item.title).presence,
+         description: translated_attribute(@item.meta_description)
+       )
+    %>
     <div class="container py-12">
       <div class="grid grid-cols lg:grid-cols-[auto_1fr] gap-8">
-        <%= render partial: "categories" %>
-        <div>
-          <div class="flex justify-end items-center gap-4 lg:hidden max-lg:mb-4">
-            <button id="show-categories-btn" class="ow-link" type="button">
-              <%= t("contents") %>
-            </button>
-          </div>
-          <h2 class="mb-6"><%= translated_attribute(@item.title) %></h2>
+        <%= render partial: "categories", locals: { inline_mobile: @item && faq_page? } %>
+        <div<% if faq_page? %> id="knowledge-base-article"<% end %>>
+          <% if @item && !faq_page? %>
+            <div class="flex justify-end items-center gap-4 lg:hidden max-lg:mb-4">
+              <button id="show-categories-btn" class="ow-link" type="button">
+                <%= t("contents") %>
+              </button>
+            </div>
+          <% end %>
+          <h2 class="mb-6"<% if faq_page? %> tabindex="-1"<% end %>><%= translated_attribute(@item.title) %></h2>
           <div class="html-content editor-content">
             <%= translated_attribute(@item.body).html_safe %>
           </div>

@@ -1,0 +1,8 @@
+<div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="mass-actions-button">
+  <%= form_tag send_message_to_selected_event_participants_path(@event), method: :post, id: "bulk-send-message-form", local: true do %>
+    <button type="submit" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left">
+      <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
+      <p class="!text-primary-800"><%= t("send_message", scope: "decidim.volunteering.events.admin.actions") %></p>
+    </button>
+  <% end %>
+</div>

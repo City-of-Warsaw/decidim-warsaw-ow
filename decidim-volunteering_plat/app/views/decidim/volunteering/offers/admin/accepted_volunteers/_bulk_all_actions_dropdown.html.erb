@@ -1,0 +1,66 @@
+<div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="bulk-all-actions-button">
+  <div class="px-4 py-2 text-sm text-neutral-600 border-b border-neutral-100 bg-neutral-25 font-medium">
+    <%= t("bulk_all_execute_on", scope: "decidim.volunteering.admin.accepted_volunteers", count: @total_count) %>
+  </div>
+
+  <button type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left" data-dialog-open="bulk-all-assign-positions-modal">
+    <%= ow_icon "pencil", class: "w-4 h-4 text-neutral-800" %>
+    <p class="!text-primary-800"><%= t("assign_position", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+  </button>
+
+  <button type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left" data-dialog-open="bulk-all-remove-positions-modal">
+    <%= ow_icon "times", class: "w-4 h-4 text-neutral-800" %>
+    <p class="!text-primary-800"><%= t("remove_position", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+  </button>
+
+  <span class="block w-full h-px bg-neutral-100 my-2"></span>
+
+  <button type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left" data-dialog-open="bulk-all-assign-tags-modal">
+    <%= ow_icon "tag", class: "w-4 h-4 text-neutral-800" %>
+    <p class="!text-primary-800"><%= t("assign_tag", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+  </button>
+
+  <button type="button" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left" data-dialog-open="bulk-all-remove-tags-modal">
+    <%= ow_icon "times", class: "w-4 h-4 text-neutral-800" %>
+    <p class="!text-primary-800"><%= t("remove_tag", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+  </button>
+
+  <span class="block w-full h-px bg-neutral-100 my-2"></span>
+
+  <%= form_with url: send_message_to_all_offer_accepted_volunteers_path, method: :post, id: "bulk-all-send-message-form", local: true do %>
+    <%= hidden_field_tag :apply_to_all, "true" %>
+    <% hidden_filter_inputs %>
+    <button type="submit" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left">
+      <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
+      <p class="!text-primary-800"><%= t("send_message", scope: "decidim.volunteering.offers.user_applications") %></p>
+    </button>
+  <% end %>
+
+  <button type="button" id="export-all-volunteers-trigger" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left">
+    <%= ow_icon "export", class: "w-4 h-4 text-neutral-800" %>
+    <p class="!text-primary-800"><%= t("export_data", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+  </button>
+
+  <span class="block w-full h-px bg-neutral-100 my-2"></span>
+
+  <% if offer.modules.include?("work_card") %>
+    <button type="button"
+            id="bulk-all-add-work-cards-button"
+            data-any-work-card-exists="<%= @any_work_card_exists %>"
+            class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left">
+      <%= ow_icon "plus", class: "w-4 h-4 text-neutral-800" %>
+      <p class="!text-primary-800"><%= t("add_work_card", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
+    </button>
+    <button id="bulk-all-create-work-cards-trigger" type="button" class="hidden" data-dialog-open="bulk-all-create-work-cards-modal"></button>
+    <button id="bulk-all-overwrite-work-cards-trigger" type="button" class="hidden" data-dialog-open="bulk-all-overwrite-work-cards-modal"></button>
+  <% end %>
+</div>
+
+<%= render partial: "bulk_all_assign_position_modal", locals: { modal_id: "bulk-all-assign-positions-modal", total_count: @total_count } %>
+<%= render partial: "bulk_all_remove_position_modal", locals: { modal_id: "bulk-all-remove-positions-modal", total_count: @total_count } %>
+<%= render partial: "bulk_all_assign_tag_modal", locals: { modal_id: "bulk-all-assign-tags-modal", total_count: @total_count } %>
+<%= render partial: "bulk_all_remove_tag_modal", locals: { modal_id: "bulk-all-remove-tags-modal", total_count: @total_count } %>
+<% if offer.modules.include?("work_card") %>
+  <%= render partial: "bulk_all_create_work_cards_modal", locals: { modal_id: "bulk-all-create-work-cards-modal", total_count: @total_count } %>
+  <%= render partial: "bulk_all_overwrite_work_cards_modal", locals: { modal_id: "bulk-all-overwrite-work-cards-modal", total_count: @total_count } %>
+<% end %>

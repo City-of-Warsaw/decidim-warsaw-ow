@@ -40,9 +40,9 @@ pl:
         # General migration messages
         alert: Twoje konto wymaga uzupełnienia danych. Proszę dokończyć proces migracji, aby kontynuować.
         error: Wystąpił błąd podczas uzupełniania migracji. Sprawdź formularz i spróbuj ponownie.
+        csrf_error: Sesja wygasła. Dane formularza zostały zachowane – prosimy o ponowne wysłanie formularza.
         success: Migracja konta została zakończona pomyślnie.
         complete_migration: Zakończ migrację
-        institution_exists: Organizacja o podanym REGON już istnieje. Proszę uzupełnić formularz z innym REGON.
         minor_pending_consent: Twoje konto zostało utworzone pomyślnie. Ponieważ konto należy do osoby niepełnoletniej, Twój opiekun musi potwierdzić Twoje konto przed pierwszym logowaniem. Sprawdź email wysłany do Twojego opiekuna.
         
         # TOS section

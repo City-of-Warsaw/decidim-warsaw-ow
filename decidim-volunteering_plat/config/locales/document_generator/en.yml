@@ -201,18 +201,21 @@ en:
             title: "Generate Documents"
             selected_template: "Selected template"
           form:
-            all_accepted: Wygeneruj dla wszystkich przyjętych wolontariuszy
-            all_rejected: Wygeneruj dla wszystkich odrzuconych wolontariuszy
-            all_within_positions: Wygeneruj dla wszystkich wolontariuszy w ramach stanowisk
-            all_within_task_teams: Wygeneruj dla wszystkich wolontariuszy w ramach zespołów zadaniowych
-            selected_volunteers: Wygeneruj dla wybranych wolontariuszy
-            recipients: Odbiorcy
+            people_label: People for whom to generate documents
+            selection_mode:
+              criteria: Select by criteria
+              criteria_subtitle: Show recipient filters.
+              people: Select specific people
+              people_subtitle: Search and select specific volunteers from the list.
+            statuses: Statuses
+            recipients: Recipients
             recipients_selection: "Recipients Selection"
             task_teams: "Task Teams"
             volunteers: "Volunteers"
             positions: "Positions"
             individuals: "Individual volunteers"
             search_volunteers: "Search volunteers"
+            select_all: "Select all"
             document_settings: "Document Settings"
             expiry_date: "Expiry date"
             expiry_date_placeholder: "Select expiry date"
@@ -224,10 +227,27 @@ en:
             visible_to_volunteers_help: "Volunteers will be provided with documents in PDF format."
             generate: Generate
             generating: "Generating Document"
+            no_people_tooltip: "No people selected"
             cancel: "Cancel"
             errors:
               no_recipients: "Please select at least one recipient group"
+              select_status: "First choose whether to use accepted or rejected people."
               expiry_date_must_be_in_future: "Expiry date cannot be in the past"
+          recipients_preview:
+            title:
+              one: "Recipients: %{count} person"
+              other: "Recipients: %{count} people"
+            title_none: "Recipients: none"
+            select_status_title: "Recipients: select status"
+            select_status_description: "First choose whether to use accepted or rejected people. Further narrowing by positions and task teams appears only for the Accepted status."
+            scope_heading: "Scope:"
+            scope_status_item: "people with status: %{status}"
+            additional_conditions_heading: "Additional conditions:"
+            generation_note: "Documents will be generated for this group when you click the generate button."
+            empty_note: "No person matches the selected criteria."
+            dimension:
+              positions: position
+              task_teams: task team
           create:
             success: "Documents have been successfully generated (%{count})"
             error: "An error occurred while generating documents"

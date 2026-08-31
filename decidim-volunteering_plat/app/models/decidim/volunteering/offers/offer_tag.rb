@@ -13,6 +13,12 @@ module Decidim
         has_many :offer_event_tags, class_name: "Decidim::Volunteering::Offers::OfferEventTag", foreign_key: "decidim_volunteering_offer_tag_id", dependent: :destroy
         has_many :offer_events, through: :offer_event_tags, source: :offer_event
 
+        has_many :offer_survey_tags,
+                 class_name: "Decidim::Volunteering::Offers::OfferSurveyTag",
+                 foreign_key: "decidim_volunteering_offer_tag_id",
+                 dependent: :destroy
+        has_many :offer_surveys, through: :offer_survey_tags, source: :offer_survey
+
         has_many :offer_application_tags,
                  dependent: :destroy,
                  class_name: "Decidim::Volunteering::Offers::OfferApplicationTag",

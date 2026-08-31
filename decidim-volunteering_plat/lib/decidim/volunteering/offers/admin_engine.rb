@@ -41,7 +41,7 @@ module Decidim
             resources :task_teams do
               member do
                 post :send_message_to_selected
-                get :send_message_to_user
+                post :send_message_to_all
                 post :export_members
                 delete "/remove_assignment/:member_id", to: "task_teams#remove_assignment", as: :remove_assignment
               end
@@ -105,16 +105,21 @@ module Decidim
                 post :bulk_create_work_cards
                 post :bulk_delete_create_work_cards
                 post :export_accepted_volunteers
+                post :send_message_to_all
               end
             end
             resources :tags, only: [:index, :show, :new, :create, :edit, :update, :destroy] do
               member do
                 delete "/remove_assignment/:application_id", to: "tags#remove_assignment", as: "remove_assignment"
+                post :send_message_to_selected
+                post :send_message_to_all
               end
             end
             resources :positions, only: [:index, :show, :new, :create, :edit, :update, :destroy] do
               member do
                 delete "/remove_assignment/:application_id", to: "positions#remove_assignment", as: "remove_assignment"
+                post :send_message_to_selected
+                post :send_message_to_all
               end
             end
             resources :functionalities, only: [:index, :show, :new, :create, :edit, :update, :destroy]
@@ -143,6 +148,7 @@ module Decidim
             end
             resources :catalogs
             resources :files
+            resource :target_group_recipients_preview, only: [:show], controller: "target_group_recipients_preview"
             resources :messages, only: [:index, :show, :new, :create] do
               member do
                 get :reply
@@ -151,6 +157,8 @@ module Decidim
               collection do
                 get :sent
                 get :received
+                get :recipients_preview
+                get :available_volunteers
               end
             end
             resources :offer_events, only: [:index, :show, :new, :create, :edit, :update, :destroy] do
@@ -171,6 +179,7 @@ module Decidim
                 end
               end
             end
+            resources :users_search, only: [:index]
             # Mount document generator engine for individual offers
             mount Decidim::Volunteering::DocumentGenerator::AdminEngine, at: "/document_generator", as: "offer_document_generator"
           end

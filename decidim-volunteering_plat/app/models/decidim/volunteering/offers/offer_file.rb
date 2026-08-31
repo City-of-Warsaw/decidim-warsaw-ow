@@ -54,15 +54,11 @@ module Decidim
         end
 
         def shared_to_all?
-          inherited_share["share"] == "all"
+          inherited_share["share"] == Enums::OfferRepositoryShareOption::ALL
         end
 
-        def shared_to_positions?
-          inherited_share["share"] == "position_share"
-        end
-
-        def shared_to_task_teams?
-          inherited_share["share"] == "task_team_share"
+        def shared_to_narrow?
+          inherited_share["share"] == Enums::OfferRepositoryShareOption::NARROW
         end
 
         def shared_position_ids
@@ -73,8 +69,12 @@ module Decidim
           inherited_share["task_team_ids"]&.map(&:to_i) || []
         end
 
+        def shared_offer_tag_ids
+          inherited_share["offer_tag_ids"]&.map(&:to_i) || []
+        end
+
         def private?
-          inherited_share["share"] == "none"
+          inherited_share["share"] == Enums::OfferRepositoryShareOption::NONE
         end
 
         def self.log_presenter_class_for(_log)

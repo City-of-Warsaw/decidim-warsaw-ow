@@ -13,13 +13,20 @@ module Decidim
           include Decidim::Volunteering::Offers::Admin::IndividualApplicationsSortable
           include Decidim::Volunteering::Offers::VolunteerLimits
           include Decidim::Volunteering::Offers::Admin::OfferModifiabilityCheck
+          include PaginateHelper
+
+          helper MobileActionsHelper
+          helper TagFormHelper
+          helper Decidim::Volunteering::Offers::Admin::MessagesHelper
 
           layout "decidim/admin/offers/offer"
 
-          helper_method :offer_applicants, :tags_limit_reached?
+          helper_method :offer_applicants, :assigned_application_ids, :pending_assignments, :pending_assignment_ids, :persisted_assignment_ids, :offer_applicants_collection, :tags_limit_reached?
 
           before_action :set_breadcrumbs
           before_action :check_offer_modifiable, only: [:new, :create, :edit, :update, :destroy, :remove_assignment]
+
+          VISIBLE_VOLUNTEERS_LIMIT = 20
 
           def index
             enforce_permission_to(:manage, :tags, offer:)
@@ -31,20 +38,24 @@ module Decidim
           def show
             enforce_permission_to(:manage, :tags, offer:)
             @tag = tag
-            @applications = tag.offer_applications.includes(user: :additional_data).order("decidim_volunteering_user_additional_data.last_name ASC")
+            @applications = paginate(tag.offer_applications.includes(user: :additional_data)
+                                        .order("decidim_volunteering_user_additional_data.last_name ASC"))
+            @all_filtered_ids = @applications.pluck(:decidim_user_id)
+            @total_count = @applications.total_count
           end
 
           def new
             enforce_permission_to(:manage, :tags, offer:)
-            
+
             if tags_limit_reached?
               flash[:alert] = I18n.t("max_tags_reached", scope: "decidim.admin.volunteering.offers.tags", max: MAX_TAGS_PER_OFFER)
               redirect_to offer_tags_path(offer)
               return
             end
-            
+
             @tag = offer.offer_tags.build
             @form = form(Decidim::Volunteering::Offers::Admin::OfferTagForm).instance
+            @form.offer_tag_ids = params[:tag_ids] if params[:tag_ids].present?
           end
 
           def edit
@@ -61,7 +72,7 @@ module Decidim
                 redirect_to offer_tags_path(offer)
               end
               on(:ok_with_skipped) do |tag, skipped_count, assigned_count|
-                flash[:warning] = I18n.t("success_with_skipped", scope: "decidim.admin.volunteering.offers.tags.create", 
+                flash[:warning] = I18n.t("success_with_skipped", scope: "decidim.admin.volunteering.offers.tags.create",
                                         assigned: assigned_count, skipped: skipped_count)
                 redirect_to offer_tags_path(offer)
               end
@@ -118,6 +129,40 @@ module Decidim
             end
           end
 
+          def send_message_to_selected
+            enforce_permission_to(:manage, :messages, offer:)
+
+            member_ids = params[:member_ids]
+
+            if member_ids.blank?
+              flash[:alert] = I18n.t("no_members_selected", scope: "decidim.admin.volunteering.offers.tags")
+              return redirect_to offer_tag_path(offer, tag)
+            end
+
+            members = OfferApplicationTag.joins(offer_application: :user)
+                                         .where(offer_tag: tag, user: { id: member_ids })
+
+            redirect_to new_offer_message_path(offer,
+                                               recipient_ids: members.pluck(:decidim_user_id).join(","),
+                                               selection_mode: "people",
+                                               scope: "tag",
+                                               scope_id: tag.id,
+                                               tab: :sent,
+                                               return_to: offer_tag_path(offer, tag))
+          end
+
+          def send_message_to_all
+            enforce_permission_to(:manage, :messages, offer:)
+
+            redirect_to new_offer_message_path(offer,
+                                               selection_mode: "criteria",
+                                               tag_ids: [tag.id],
+                                               scope: "tag",
+                                               scope_id: tag.id,
+                                               tab: :sent,
+                                               return_to: offer_tag_path(offer, tag))
+          end
+
           private
 
           def base_query
@@ -136,15 +181,41 @@ module Decidim
             params.require(:offer_tag).permit(:name)
           end
 
+          def offer_applicants_collection
+            @offer_applicants_collection ||= paginate(offer_applicants).per(VISIBLE_VOLUNTEERS_LIMIT)
+          end
+
           def offer_applicants
-            @offer_applicants ||= offer.applicants
-                                       .left_outer_joins(applications: :offer_tags)
-                                       .includes(:additional_data, applications: :offer_tags)
-                                       .references(:additional_data)
-                                       .where(applications: { offer: })
-                                       .where(applications: { application_status: ["accepted", "awaiting", "in_recruitment"] })
-                                       .where.not(id: current_user.id)
-                                       .order("decidim_volunteering_user_additional_data.last_name": :asc)
+            return pending_assignments if tag.blank?
+
+            @offer_applicants ||= OfferApplication
+                                    .joins(:offer_application_tags)
+                                    .includes(:offer_application_tags)
+                                    .distinct(:id)
+                                    .where(id: persisted_assignment_ids)
+                                    .order("last_name ASC")
+          end
+
+          def pending_assignments
+            return OfferApplication.none if pending_assignment_ids.empty?
+
+            OfferApplication
+              .includes(user: [:additional_data, { applications: [:positions, :offer_tags] }])
+              .where(id: pending_assignment_ids)
+          end
+
+          def assigned_application_ids
+            pending_assignment_ids + persisted_assignment_ids
+          end
+
+          def pending_assignment_ids
+            @pending_assignment_ids ||= (params.dig(:offer_tag, :tag_members) || {}).keys.map(&:to_i) - persisted_assignment_ids
+          end
+
+          def persisted_assignment_ids
+            return [] if tag.blank?
+
+            @persisted_assignment_ids ||= tag.offer_applications.select(:id).pluck(:id)
           end
 
           def set_breadcrumbs

@@ -1,20 +1,24 @@
 import {createBulkSelectionToggler} from "src/decidim/bulk_selection_toggler";
 import {initializeExportModal} from "src/decidim/volunteering/utils/export_modal";
+import {initializeMobileActionsDropdown} from "src/decidim/volunteering/utils/mobile_actions_dropdown";
+import {initializeSelectControlsButton} from "src/decidim/volunteering/utils/select_controls_button";
 
 // Declare variables at module level so they're accessible in both DOMContentLoaded and $(() => {})
-let massActionsButton;
 let massActionsButtonActive;
 let massActionsTooltipWrapper;
 let massActionsDropdown;
+let bulkAllActionsButton;
+let bulkAllActionsDropdown;
 
 document.addEventListener('DOMContentLoaded', function () {
     const toggleFiltersButton = document.getElementById("filters-toggle-button")
     const filtersSection = document.getElementById("filters-section")
 
-    massActionsButton = document.getElementById('mass-actions-button');
     massActionsButtonActive = document.getElementById('mass-actions-button-active');
     massActionsTooltipWrapper = document.getElementById('mass-actions-tooltip-wrapper');
     massActionsDropdown = document.getElementById('mass-actions-dropdown');
+    bulkAllActionsButton = document.getElementById('bulk-all-actions-button');
+    bulkAllActionsDropdown = document.getElementById('bulk-all-actions-dropdown');
 
     const statusesButton = document.getElementById('status-filter-button');
     const statusesDropdown = document.getElementById('status-filter-dropdown');
@@ -29,11 +33,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const bulkSendMessageForm = document.getElementById("bulk-send-message-form");
     const checkboxes = document.querySelectorAll(".js-check-all-file");
 
-    const bulkAcceptButton = document.getElementById("bulk-accept-button");
-    const bulkRejectButton = document.getElementById("bulk-reject-button");
-    const bulkInRecruitmentButton = document.getElementById("bulk-in-recruitment-button");
-    const bulkAwaitingButton = document.getElementById("bulk-awaiting-button");
     const bulkResignButton = document.getElementById("bulk-resign-button");
+
+    const bulkChangeStatusForm = document.getElementById("bulk-change-status-form");
+    const bulkChangeStatusConfirmButton = document.getElementById("bulk-change-status-confirm-button");
+    const bulkChangeStatusSelect = document.getElementById("bulk-change-status-select");
 
     //positions and tags
     const bulkAssignPositionForm = document.getElementById('bulk-assign-position-form');
@@ -53,7 +57,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const bulkDeleteTagForm = document.getElementById('bulk-delete-tag-form');
     const bulkDeletePositionForm = document.getElementById('bulk-delete-position-form');
 
-    
     if (addTagSelect) {
         addTagSelect.addEventListener("change", () => {
             const selectedTag = addTagSelect.value;
@@ -128,35 +131,18 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    if (bulkAcceptButton){
-        bulkAcceptButton.addEventListener("click", () => {
-            renderCheckboxIdsForBulk();
-            document.getElementById("application_status").value = 'accepted';
-            bulkStatusForm.submit();
+    if (bulkChangeStatusSelect) {
+        bulkChangeStatusSelect.addEventListener("change", () => {
+            if (bulkChangeStatusConfirmButton) {
+                bulkChangeStatusConfirmButton.disabled = !bulkChangeStatusSelect.value;
+            }
         });
     }
 
-    if (bulkRejectButton){
-        bulkRejectButton.addEventListener("click", () => {
-            renderCheckboxIdsForBulk();
-            document.getElementById("application_status").value = 'rejected';
-            bulkStatusForm.submit();
-        });
-    }
-
-    if (bulkInRecruitmentButton){
-        bulkInRecruitmentButton.addEventListener("click", () => {
-            renderCheckboxIdsForBulk();
-            document.getElementById("application_status").value = 'in_recruitment';
-            bulkStatusForm.submit();
-        });
-    }
-
-    if (bulkAwaitingButton){
-        bulkAwaitingButton.addEventListener("click", () => {
-            renderCheckboxIdsForBulk();
-            document.getElementById("application_status").value = 'awaiting';
-            bulkStatusForm.submit();
+    if (bulkChangeStatusConfirmButton) {
+        bulkChangeStatusConfirmButton.addEventListener("click", () => {
+            renderCheckboxIdsForBulkChangeStatus();
+            bulkChangeStatusForm.submit();
         });
     }
 
@@ -185,6 +171,13 @@ document.addEventListener('DOMContentLoaded', function () {
         allowFiltered: true
     });
 
+    // Export functionality - using universal component
+    initializeExportModal({
+        modalId: 'export-all-modal',
+        triggerId: 'bulk-all-export-trigger',
+        allowFiltered: true
+    });
+
     if (toggleFiltersButton){
         toggleFiltersButton.addEventListener('click', function () {
             filtersSection.classList.toggle('hidden');
@@ -194,6 +187,14 @@ document.addEventListener('DOMContentLoaded', function () {
     if (massActionsButtonActive){
         massActionsButtonActive.addEventListener('click', function () {
             massActionsDropdown.classList.toggle('hidden');
+        });
+    }
+
+    if (bulkAllActionsButton) {
+        bulkAllActionsButton.addEventListener('click', function () {
+            bulkAllActionsDropdown.classList.toggle('hidden');
+            const expanded = !bulkAllActionsDropdown.classList.contains('hidden');
+            bulkAllActionsButton.setAttribute('aria-expanded', expanded.toString());
         });
     }
 
@@ -252,7 +253,19 @@ document.addEventListener('DOMContentLoaded', function () {
         if (massActionsButtonActive && !massActionsButtonActive.contains(event.target)) {
             massActionsDropdown.classList.add('hidden');
         }
+        if (bulkAllActionsButton && bulkAllActionsDropdown &&
+            !bulkAllActionsButton.contains(event.target) && !bulkAllActionsDropdown.contains(event.target)) {
+            bulkAllActionsDropdown.classList.add('hidden');
+            bulkAllActionsButton.setAttribute('aria-expanded', 'false');
+        }
     });
+
+    initializeMobileActionsDropdown({
+        checkboxSelector: '.js-check-all-file',
+        exportTriggerId: 'export-data-trigger'
+    });
+
+    initializeSelectControlsButton();
 
     const renderCheckboxIdsForBulkDeletePosition = () => {
         const selectedIds = Array.from(checkboxes)
@@ -324,6 +337,20 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    const renderCheckboxIdsForBulkChangeStatus = () => {
+        const selectedIds = Array.from(checkboxes)
+            .filter(cb => cb.checked)
+            .map(cb => cb.value);
+
+        selectedIds.forEach(id => {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = "ids[]";
+            input.value = id;
+            bulkChangeStatusForm.appendChild(input);
+        });
+    }
+
     const renderCheckboxIdsForBulkMessage = () => {
         const selectedIds = Array.from(checkboxes)
             .filter(cb => cb.checked)
@@ -346,10 +373,7 @@ $(() => {
 
     const getButtonElements = () => {
         return {
-            bulkAcceptButton: document.getElementById('bulk-accept-button'),
-            bulkRejectButton: document.getElementById('bulk-reject-button'),
-            bulkInRecruitmentButton: document.getElementById('bulk-in-recruitment-button'),
-            bulkAwaitingButton: document.getElementById('bulk-awaiting-button'),
+            bulkChangeStatusButton: document.getElementById('bulk-change-status-button'),
             bulkAddTagsButton: document.getElementById('bulk-add-tags-button'),
             bulkDeleteTagsButton: document.getElementById('bulk-delete-tags-button'),
             bulkAddPositionsButton: document.getElementById('bulk-add-positions-button'),
@@ -435,8 +459,8 @@ $(() => {
                 } else {
                     btn.classList.add('hidden');
                 }
-            } else {
-                if (allowedActions.includes(key)) {
+            } else if (key === 'bulkChangeStatusButton') {
+                if (allowedActions.length > 0) {
                     btn.classList.remove('hidden');
                 } else {
                     btn.classList.add('hidden');
@@ -444,22 +468,26 @@ $(() => {
             }
         });
 
+        // Update visible options in the change-status modal select
+        const changeStatusSelect = document.getElementById('bulk-change-status-select');
+        if (changeStatusSelect) {
+            Array.from(changeStatusSelect.options).forEach(option => {
+                const actionKey = option.dataset.actionKey;
+                if (!actionKey) return;
+                const allowed = allowedActions.includes(actionKey);
+                option.hidden = !allowed;
+                option.disabled = !allowed;
+            });
+            changeStatusSelect.value = '';
+            const confirmBtn = document.getElementById('bulk-change-status-confirm-button');
+            if (confirmBtn) confirmBtn.disabled = true;
+        }
+
         // "no status change" message should show if no status-change actions are available
         const noStatusChangeSpan = document.getElementById('no-status-change');
 
         if (noStatusChangeSpan) {
-            const statusChangeButtonIds = [
-                'bulk-accept-button',
-                'bulk-reject-button',
-                'bulk-in-recruitment-button',
-                'bulk-awaiting-button'
-            ];
-            // Check if at least one is visible
-            const anyVisible = statusChangeButtonIds.some(id => {
-                const btn = document.getElementById(id);
-                return btn && !btn.classList.contains('hidden');
-            });
-            if (anyVisible) {
+            if (allowedActions.length > 0) {
                 noStatusChangeSpan.classList.add('hidden');
             } else {
                 noStatusChangeSpan.classList.remove('hidden');
@@ -467,10 +495,15 @@ $(() => {
         }
     };
 
-    createBulkSelectionToggler({
+    const bulkSelectionToggler = createBulkSelectionToggler({
         checkboxSelector: '.js-check-all-file',
         checkboxAllSelector: '#js-check-all',
         wrapperElementSelector: applicationListSelector,
+        onCheckChange: () => {
+            document.querySelectorAll('[data-dynamic-counter]').forEach(element => {
+                element.innerText = bulkSelectionToggler.selectedCheckboxesCount();
+            });
+        },
         onCheckboxSelect: (event) => {
             const applicationId = $(event.target).val();
             synchronizeHiddenInput(applicationId, true);

@@ -13,7 +13,16 @@ module Decidim
 
         helper Decidim::VolunteeringPlat::TagsHelper
 
+        rescue_from ActionController::InvalidAuthenticityToken do
+          Rails.logger.warn("[VolunteerMigration] CSRF token mismatch for user #{current_user&.email} (ID: #{current_user&.id})")
+          flash[:alert] = t("csrf_error", scope: "decidim.volunteering.migration")
+          redirect_to decidim_volunteering_migration.volunteer_path
+        end
+
         def show
+          # Write to session to refresh the Redis TTL — the form can take significant time to fill in
+          session[:migration_form_loaded_at] = Time.current.to_i
+
           @form = form(VolunteerMigrationForm)
 
           # Always populate form with user data - even if user data is nil/empty

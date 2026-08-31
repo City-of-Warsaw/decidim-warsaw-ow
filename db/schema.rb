@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_03_17_130651) do
+ActiveRecord::Schema[7.0].define(version: 2026_08_03_081251) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "ltree"
   enable_extension "pg_trgm"
@@ -1178,6 +1178,22 @@ ActiveRecord::Schema[7.0].define(version: 2026_03_17_130651) do
     t.jsonb "content_security_policy", default: {}
     t.jsonb "name", default: {}, null: false
     t.index ["host"], name: "index_decidim_organizations_on_host", unique: true
+  end
+
+  create_table "decidim_organizations_extended", force: :cascade do |t|
+    t.bigint "decidim_organization_id", null: false
+    t.jsonb "announcement_content", default: {}
+    t.jsonb "announcement_link_label", default: {}
+    t.string "announcement_link_url"
+    t.string "announcement_hash"
+    t.boolean "announcement_enabled", default: false
+    t.boolean "announcement_closable", default: false
+    t.string "announcement_variant"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["announcement_hash"], name: "index_decidim_organizations_extended_on_announcement_hash", unique: true
+    t.index ["decidim_organization_id"], name: "index_decidim_organizations_extended_on_decidim_organization"
+    t.index ["decidim_organization_id"], name: "index_decidim_organizations_extended_on_decidim_organization_id", unique: true
   end
 
   create_table "decidim_pages_pages", id: :serial, force: :cascade do |t|
@@ -2353,6 +2369,16 @@ ActiveRecord::Schema[7.0].define(version: 2026_03_17_130651) do
     t.index ["decidim_volunteering_offer_survey_id"], name: "idx_offer_survey_positions_on_survey"
   end
 
+  create_table "decidim_volunteering_offer_survey_tags", force: :cascade do |t|
+    t.bigint "decidim_volunteering_offer_survey_id", null: false
+    t.bigint "decidim_volunteering_offer_tag_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["decidim_volunteering_offer_survey_id", "decidim_volunteering_offer_tag_id"], name: "idx_offer_survey_tags_unique", unique: true
+    t.index ["decidim_volunteering_offer_survey_id"], name: "idx_offer_survey_tags_on_survey"
+    t.index ["decidim_volunteering_offer_tag_id"], name: "idx_offer_survey_tags_on_tag"
+  end
+
   create_table "decidim_volunteering_offer_survey_task_teams", force: :cascade do |t|
     t.bigint "decidim_volunteering_offer_survey_id", null: false
     t.bigint "decidim_volunteering_offer_task_team_id", null: false
@@ -2400,6 +2426,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_03_17_130651) do
     t.datetime "updated_at", null: false
     t.datetime "leader_confirmed_at"
     t.integer "decidim_user_id"
+    t.integer "decidim_volunteering_offer_application_id"
     t.index ["decidim_volunteering_offer_task_team_id"], name: "decidim_volunteering_offer_task_teams_members_on_task_team_id"
     t.index ["decidim_volunteering_offer_task_team_id"], name: "index_unique_leader_per_volunteering_task_team", unique: true, where: "(leader = true)"
   end
@@ -2591,6 +2618,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_03_17_130651) do
     t.integer "version", default: 1, null: false
     t.boolean "withdrawn", default: false, null: false
     t.integer "decidim_user_id"
+    t.integer "decidim_volunteering_offer_application_id"
     t.index ["decidim_volunteering_offer_id"], name: "index_decidim_work_cards_on_decidim_offer"
   end
 
@@ -2692,6 +2720,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_03_17_130651) do
   add_foreign_key "decidim_navigations_menus", "decidim_organizations"
   add_foreign_key "decidim_navigations_menus", "decidim_users"
   add_foreign_key "decidim_newsletters", "decidim_users", column: "author_id"
+  add_foreign_key "decidim_organizations_extended", "decidim_organizations"
   add_foreign_key "decidim_participatory_process_steps", "decidim_participatory_processes"
   add_foreign_key "decidim_participatory_process_types", "decidim_organizations"
   add_foreign_key "decidim_participatory_processes", "decidim_organizations"
@@ -2783,6 +2812,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_03_17_130651) do
   add_foreign_key "decidim_volunteering_offer_subscriptions", "decidim_volunteering_offer_subscribers"
   add_foreign_key "decidim_volunteering_offer_survey_positions", "decidim_volunteering_offer_positions"
   add_foreign_key "decidim_volunteering_offer_survey_positions", "decidim_volunteering_offer_surveys"
+  add_foreign_key "decidim_volunteering_offer_survey_tags", "decidim_volunteering_offer_surveys"
+  add_foreign_key "decidim_volunteering_offer_survey_tags", "decidim_volunteering_offer_tags"
   add_foreign_key "decidim_volunteering_offer_survey_task_teams", "decidim_volunteering_offer_surveys"
   add_foreign_key "decidim_volunteering_offer_survey_task_teams", "decidim_volunteering_offer_task_teams"
   add_foreign_key "decidim_volunteering_offer_surveys", "decidim_organizations"
@@ -2791,6 +2822,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_03_17_130651) do
   add_foreign_key "decidim_volunteering_offer_tags", "decidim_volunteering_offers"
   add_foreign_key "decidim_volunteering_offer_task_teams", "decidim_volunteering_offers"
   add_foreign_key "decidim_volunteering_offer_task_teams_members", "decidim_users"
+  add_foreign_key "decidim_volunteering_offer_task_teams_members", "decidim_volunteering_offer_applications"
   add_foreign_key "decidim_volunteering_offer_task_teams_members", "decidim_volunteering_offer_task_teams"
   add_foreign_key "decidim_volunteering_offer_tasks", "decidim_volunteering_offers"
   add_foreign_key "decidim_volunteering_offers", "decidim_users", column: "decidim_verifier_id"
@@ -2811,6 +2843,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_03_17_130651) do
   add_foreign_key "decidim_volunteering_work_card_entries", "decidim_volunteering_offer_events"
   add_foreign_key "decidim_volunteering_work_card_entries", "decidim_volunteering_work_cards", column: "work_card_id"
   add_foreign_key "decidim_volunteering_work_cards", "decidim_users"
+  add_foreign_key "decidim_volunteering_work_cards", "decidim_volunteering_offer_applications"
   add_foreign_key "decidim_volunteering_work_cards", "decidim_volunteering_offers"
   add_foreign_key "oauth_access_grants", "decidim_users", column: "resource_owner_id"
   add_foreign_key "oauth_access_grants", "oauth_applications", column: "application_id"

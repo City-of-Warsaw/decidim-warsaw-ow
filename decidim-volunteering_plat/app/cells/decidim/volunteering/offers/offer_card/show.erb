@@ -44,15 +44,31 @@
     </ul>
   </div>
   <div class="flex flex-col gap-4 flex-shrink-0">
-    <div class="offer-card__bottom">
-      <p class="offer-card__remaining-time">
-        <span class="text-neutral-600"><%= t("decidim.volunteering.offers.remaining_time_to_join.text", count: dates_diff) %></span>
-        <span class="offer-card__remaining-time-counter"><%= t("decidim.volunteering.offers.remaining_time_to_join.time", count: dates_diff) %></span>
+    <div class="offer-card__bottom"
+         data-offer-countdown
+         data-countdown-mode="card"
+         data-ends-at="<%= ends_at.iso8601 %>">
+      <script type="application/json" data-countdown-i18n>
+        <%= countdown_i18n_json.html_safe %>
+      </script>
+      <p class="offer-card__remaining-time"
+         data-countdown-label
+         role="timer"
+         aria-live="polite"
+         aria-atomic="true">
+        <% if remaining_expired? %>
+          <span><%= remaining_text %></span>
+        <% else %>
+          <span class="text-neutral-600" data-countdown-text><%= remaining_text %></span>
+          <span class="offer-card__remaining-time-counter" data-countdown-counter><%= remaining_counter %></span>
+        <% end %>
       </p>
       <%= link_to t("see_details", scope: "decidim.volunteering.offers"),
                   decidim_volunteering_offers.offer_path(offer),
-                  class: "ow-button ow-button-primary details-button",
-                  aria: { describedby: "offer-#{offer.id}-title" }
+                  class: "ow-button ow-button-primary details-button#{' pointer-events-none opacity-50' if remaining_expired?}",
+                  aria: { describedby: "offer-#{offer.id}-title", disabled: remaining_expired? || nil },
+                  tabindex: remaining_expired? ? -1 : nil,
+                  data: { countdown_cta: true }
       %>
     </div>
   </div>

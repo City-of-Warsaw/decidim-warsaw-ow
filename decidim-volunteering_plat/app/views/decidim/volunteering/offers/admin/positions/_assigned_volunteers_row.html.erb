@@ -1,0 +1,40 @@
+<tr data-application-id="<%= user_application.id %>">
+  <td>
+    <span class="ow-checkbox-wrapper">
+      <% if !position_member_checked?(user_application) && user_application.positions.size >= Decidim::Volunteering::Offers::VolunteerLimits::MAX_POSITIONS_PER_VOLUNTEER %>
+        <%= with_tooltip t("max_volunteer_positions_reached", scope: "decidim.admin.volunteering.offers.positions", max_positions: Decidim::Volunteering::Offers::VolunteerLimits::MAX_POSITIONS_PER_VOLUNTEER) do %>
+          <%= check_box_tag nil, user_application.id, position_member_checked?(user_application), class: "js-check-all-members",
+                            disabled: !position_member_checked?(user_application) && user_application.positions.size >= Decidim::Volunteering::Offers::VolunteerLimits::MAX_POSITIONS_PER_VOLUNTEER %>
+          <%= ow_icon "checkbox-checked" %>
+        <% end %>
+      <% else %>
+        <%= check_box_tag nil, user_application.id, position_member_checked?(user_application), class: "js-check-all-members",
+                          disabled: !position_member_checked?(user_application) && user_application.positions.size >= Decidim::Volunteering::Offers::VolunteerLimits::MAX_POSITIONS_PER_VOLUNTEER %>
+        <%= ow_icon "checkbox-checked" %>
+      <% end %>
+    </span>
+  </td>
+  <td><%= user.additional_data.first_name %></td>
+  <td><%= user.additional_data.last_name %></td>
+  <td>
+    <%= cell "decidim/volunteering/offers/offer_application_status", user_application %>
+  </td>
+  <td>
+    <% task_teams = user_application.offer.task_teams %>
+    <% if task_teams.any? %>
+      <% task_teams = task_teams.select do |team| %>
+        <% team.members.exists?(application: user_application) %>
+      <% end %>
+    <% end %>
+    <%= cell "decidim/volunteering/offers/admin/truncated_list_with_link",
+             task_teams,
+             { field: :name, offer:, application: user_application, empty_message: t("no_task_teams", scope: "decidim.volunteering.offers.user_applications") }
+    %>
+  </td>
+  <td>
+    <%= cell "decidim/volunteering/offers/admin/truncated_list_with_link",
+             user_application.offer_tags,
+             { field: :name, offer:, application: user_application, empty_message: t("no_tags", scope: "decidim.volunteering.offers.user_applications") }
+    %>
+  </td>
+</tr>

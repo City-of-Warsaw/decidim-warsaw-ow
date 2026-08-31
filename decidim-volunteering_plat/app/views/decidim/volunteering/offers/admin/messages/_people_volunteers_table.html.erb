@@ -1,0 +1,57 @@
+<%
+  search_query = local_assigns.fetch(:search_query, "")
+  selected_ids = local_assigns.fetch(:selected_ids, []).map(&:to_i)
+%>
+
+<% if paginated_volunteers.any? %>
+  <div class="checkbox-group">
+    <div class="table-scroll">
+      <table class="table-ow" data-current-page="<%= paginated_volunteers.current_page %>">
+        <thead>
+        <tr>
+          <th>
+            <label class="ow-checkbox-wrapper no-wrap">
+              <input type="checkbox"
+                     id="js-volunteer-select-all"
+                     class="js-volunteer-select-all"
+                     autocomplete="off"
+                     aria-label="<%= t("select_all", scope: "decidim.volunteering.offers.admin") %>">
+              <%= ow_icon "checkbox-checked" %>
+              <span class="sr-only"><%= t("select_all", scope: "decidim.volunteering.offers.admin") %></span>
+            </label>
+          </th>
+          <th><%= t("messages.form.fields.first_name", scope: "decidim.volunteering.offers.admin") %></th>
+          <th><%= t("messages.form.fields.last_name", scope: "decidim.volunteering.offers.admin") %></th>
+          <th><%= t("messages.form.fields.status", scope: "decidim.volunteering.offers.admin") %></th>
+        </tr>
+        </thead>
+        <tbody>
+          <%= render partial: "decidim/volunteering/offers/admin/messages/people_volunteers_rows",
+                     locals: { paginated_volunteers: paginated_volunteers, selected_ids: selected_ids } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <% if paginated_volunteers.total_pages > 1 %>
+    <div class="flex justify-center mt-4 js-people-volunteers-pagination"
+         data-turbo="false"
+         data-search-query="<%= search_query %>">
+      <%= decidim_paginate paginated_volunteers,
+                          {
+                            action: :available_volunteers,
+                            offer_id: offer.id,
+                            search: search_query.presence
+                          }.compact,
+                          hide_per_page: true %>
+    </div>
+  <% end %>
+<% else %>
+  <p class="my-4 p-4 bg-warning-50 border border-warning-800 rounded-md text-warning-800 js-people-volunteers-empty">
+    <% if search_query.present? %>
+      <%= t("messages.form.no_search_results", scope: "decidim.volunteering.offers.admin") %>
+    <% else %>
+      <%= t("messages.form.no_recipients_available", scope: "decidim.volunteering.offers.admin") %>
+    <% end %>
+  </p>
+<% end %>

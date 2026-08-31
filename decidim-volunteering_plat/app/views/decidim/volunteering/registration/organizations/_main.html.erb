@@ -56,7 +56,14 @@
         <%= render partial: "gus_readonly_text" %>
       <% end %>
     </div>
-    <%= f.text_field :krs, autocomplete: "krs", placeholder: t("krs", scope: "decidim.volunteering.registration.organizations.placeholders") %>
+    <div>
+      <%= f.label :krs %>
+      <%= f.text_field :krs, autocomplete: "krs", label: false, placeholder: t("krs", scope: "decidim.volunteering.registration.organizations.placeholders"), aria: { describedby: "main-krs-help-text" }, data: { validator: "krs" } %>
+      <span id="main-krs-help-text" class="help-text">
+        <%= ow_icon "info", class: "inline-block -mt-[2px]" %>
+        <%= t("help_text", scope: "decidim.volunteering.registration.organizations.krs") %>
+      </span>
+    </div>
   </div>
   <div class="section__col-1">
     <div>

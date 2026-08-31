@@ -59,6 +59,27 @@ module Decidim
         validate :validate_unique_language_selection
         validate :validate_age
 
+        def self.from_params(params, additional_context = {})
+          form = super(params, additional_context)
+
+          params_hash = params.respond_to?(:to_unsafe_h) ? params.to_unsafe_h : params.dup
+          registration_params = params_hash["offer_individual_registration"] || {}
+          languages_raw = registration_params["languages"]
+
+          if languages_raw.is_a?(Hash) && languages_raw.present?
+            form.languages = languages_raw.filter_map do |_key, language_params|
+              next if language_params["deleted"] == "true"
+
+              LanguageForm.new(
+                language: language_params["language"],
+                language_proficiency_level: language_params["language_proficiency_level"]
+              )
+            end
+          end
+
+          form
+        end
+
         def languages_list
           @languages ||= language_level_select_options
         end
@@ -85,7 +106,7 @@ module Decidim
           self.questionnaire.responses = offer.questionnaire.questions.map do |question|
             Decidim::Volunteering::Offers::AnswerForm.from_model(Decidim::Forms::Answer.new(question:))
           end
-          self.languages = current_user&.additional_data&.user_additional_data_languages&.map { |language| LanguageForm.from_model(language)}
+          self.languages = current_user&.additional_data&.user_additional_data_languages&.map { |language| LanguageForm.from_model(language) }
         end
 
         def validate_age

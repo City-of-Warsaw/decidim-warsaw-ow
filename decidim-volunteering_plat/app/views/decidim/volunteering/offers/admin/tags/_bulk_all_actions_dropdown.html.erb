@@ -1,0 +1,11 @@
+<div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="bulk-all-actions-button">
+  <div class="px-4 py-2 text-sm text-neutral-600 border-b border-neutral-100 bg-neutral-25 font-medium">
+    <%= t("bulk_all_execute_on", scope: "decidim.admin.volunteering.offers.tag_members", count: @total_count) %>
+  </div>
+
+  <%= link_to send_message_to_all_offer_tag_path(offer, @tag), method: :post, class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 !no-underline !font-normal gap-2 text-left" do %>
+    <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
+    <p class="!text-primary-800"><%= t("send_message", scope: "decidim.admin.volunteering.offers.tag_members") %></p>
+  <% end %>
+</div>
+

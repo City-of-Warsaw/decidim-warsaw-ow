@@ -3,26 +3,9 @@
 <div class="card">
   <div class="item_show__header flex flex-row gap-4 items-center justify-between">
     <h1 class="text-2xl font-medium"><%= t("title", scope: "decidim.volunteering.events.admin.event_participants.index") %></h1>
-    <div class="flex justify-end items-center">
-      <div class="flex gap-2 items-center flex-wrap">
-        <button type="button" class="ow-button ow-button-outline flex basis-full md:basis-auto items-center gap-x-2 md:shrink-0" id="export-participants-trigger">
-          <%= ow_icon "download", class: "w-4.5" %>
-          <%= t("export_participants_list", scope: "decidim.volunteering.events.admin.events") %>
-        </button>
-        <span id="mass-actions-tooltip-wrapper">
-          <%= with_tooltip t("decidim.volunteering.events.admin.events.send_message_to_participants_tooltip") do %>
-            <button id="send-message-to-selected" type="button" disabled class="ow-button ow-button-outline flex basis-full md:basis-auto items-center gap-x-2 md:shrink-0">
-              <%= t("send_message_to_participants", scope: "decidim.volunteering.events.admin.events") %>
-              <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
-            </button>
-          <% end %>
-        </span>
-      </div>
-    </div>
   </div>
-  <%= form_tag send_message_to_selected_event_participants_path(@event), method: :post, id: "send_message_form", class: "hidden" do %>
-    <input type="hidden" name="participant_ids" id="selected_participant_ids" value="">
-  <% end %>
+
+  <%= render partial: "decidim/volunteering/events/admin/events/bulk_selection_bar" %>
 
   <div class="table-scroll">
     <table class="table-list">
@@ -70,12 +53,22 @@
       </tbody>
     </table>
   </div>
+
+  <%= decidim_paginate @participants %>
 </div>
 
 <!-- Export Modal -->
 <%= render "decidim/volunteering/admin/shared/export_modal",
            modal_id: "export-participants-modal",
            export_url: export_event_participants_path(@event),
-           export_trigger_id: "export-participants-trigger" %>
+           export_trigger_id: "export-participants-trigger",
+           dynamic_counter: true %>
+
+<!-- Export All Modal -->
+<%= render "decidim/volunteering/admin/shared/export_modal",
+           modal_id: "export-all-participants-modal",
+           export_url: export_event_participants_path(@event),
+           export_trigger_id: "bulk-all-export-trigger",
+           total_count: @total_count %>
 
 <%= append_javascript_pack_tag "decidim_volunteering_events_participants" %>

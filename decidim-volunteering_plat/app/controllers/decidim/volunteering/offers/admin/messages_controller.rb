@@ -9,13 +9,18 @@ module Decidim
           include Decidim::FilterableResource
           include Decidim::Admin::Filterable
           include Decidim::Paginable
+          include Decidim::Volunteering::Offers::Admin::MessagesFilterable
           include Decidim::Volunteering::Offers::Admin::AdminOffer
           include Decidim::Volunteering::Offers::Admin::MessagesHelper
           include Decidim::Volunteering::Offers::Admin::OfferModifiabilityCheck
+          helper Decidim::VolunteeringPlat::TagsHelper
 
           layout "decidim/admin/offers/offer"
 
-          helper_method :current_tab
+          VISIBLE_VOLUNTEERS_LIMIT = 10
+
+          helper_method :current_tab, :offer_has_volunteers?, :paginated_volunteers, :available_positions,
+                        :available_task_teams, :available_offer_tags, :volunteers_search_query
 
           before_action :block_admin_access
           before_action :check_offer_modifiable, only: [:new, :create, :reply, :send_reply]
@@ -51,12 +56,20 @@ module Decidim
           def new
             enforce_permission_to(:manage, :messages, offer:)
             @form = form(Decidim::Volunteering::Offers::Admin::MessageForm).instance
+            recipient_ids = normalize_recipient_ids(params[:recipient_ids])
+            @form.volunteer_ids = recipient_ids
+            @form.recipient_ids = recipient_ids
+            @form.selection_mode = default_selection_mode(recipient_ids)
             @current_tab = params[:tab]&.to_sym || :received
             @return_to = params[:return_to] # Store return URL
 
             # Set scope and scope_id if provided
             @form.scope = params[:scope] if params[:scope].present?
             @form.scope_id = params[:scope_id].to_i if params[:scope_id].present?
+            @form.position_ids = params[:position_ids] if params[:position_ids].present?
+            @form.offer_tag_ids = params[:tag_ids] if params[:tag_ids].present?
+            @form.task_team_ids = params[:task_team_ids] if params[:task_team_ids].present?
+            @form.application_statuses = params[:application_statuses] if params[:application_statuses].present?
 
             # Prepare recipient data
             prepare_recipients_data
@@ -149,7 +162,44 @@ module Decidim
             end
           end
 
+          def recipients_preview
+            enforce_permission_to(:manage, :messages, offer:)
+
+            preview = MessageRecipientsPreviewService.call(
+              offer: offer,
+              selection_mode: preview_params[:selection_mode],
+              application_statuses: preview_params[:application_statuses],
+              position_ids: preview_params[:position_ids],
+              task_team_ids: preview_params[:task_team_ids],
+              offer_tag_ids: preview_params[:offer_tag_ids]
+            )
+
+            render json: preview
+          end
+
+          def available_volunteers
+            enforce_permission_to(:manage, :messages, offer:)
+
+            render partial: "decidim/volunteering/offers/admin/messages/people_volunteers_table",
+                   locals: {
+                     paginated_volunteers: paginated_volunteers,
+                     search_query: volunteers_search_query,
+                     selected_ids: selected_volunteer_ids_for_ordering
+                   }
+          end
+
           private
+
+          def preview_params
+            params.permit(:selection_mode, application_statuses: [], position_ids: [], task_team_ids: [], offer_tag_ids: [])
+          end
+
+          def default_selection_mode(recipient_ids)
+            return params[:selection_mode] if params[:selection_mode].present?
+            return Decidim::Volunteering::Offers::Admin::MessageForm::SELECTION_MODE_PEOPLE if recipient_ids.any?
+
+            Decidim::Volunteering::Offers::Admin::MessageForm::SELECTION_MODE_CRITERIA
+          end
 
           def block_admin_access
             if current_user&.admin?
@@ -179,8 +229,17 @@ module Decidim
             @messages_query ||= Decidim::Volunteering::Offers::Admin::MessagesQuery.new(
               offer: offer,
               current_user: current_user,
-              current_organization: current_organization
+              current_organization: current_organization,
+              filters: filter_params
             )
+          end
+
+          def filter_params
+            if params[:q].present?
+              params[:q].permit(:search)
+            else
+              {}
+            end
           end
 
           def find_message
@@ -194,53 +253,93 @@ module Decidim
           end
 
           def prepare_recipients_data
-            # Get all potential recipients related to this offer
-            @available_recipients = build_available_recipients
+            recipient_ids = Array(@form.recipient_ids).map(&:to_i).reject(&:zero?)
+            recipient_ids = normalize_recipient_ids(params[:recipient_ids]) if recipient_ids.blank?
 
-            # Handle preselected recipients if passed via params
-            if params[:recipient_ids].present?
-              recipient_ids = params[:recipient_ids].split(',').map(&:to_i)
+            if recipient_ids.any?
               @form.recipient_ids = recipient_ids
+              @form.volunteer_ids = recipient_ids if Array(@form.volunteer_ids).map(&:to_i).reject(&:zero?).blank?
               @preselected_recipients = find_recipients_by_ids(recipient_ids)
             else
               @preselected_recipients = []
             end
           end
 
-          def build_available_recipients
-            recipients = []
+          def normalize_recipient_ids(raw)
+            case raw
+            when Array
+              raw.flatten.map(&:to_i).reject(&:zero?)
+            when String
+              raw.split(",").map(&:to_i).reject(&:zero?)
+            else
+              []
+            end
+          end
 
-            # Fix N+1: Single query, group in Ruby instead of multiple queries per status
-            all_applications = offer.applications.includes(:user).to_a
-            grouped_by_status = all_applications.group_by(&:application_status)
+          def offer_has_volunteers?
+            @offer_has_volunteers ||= offer.applications.exists?
+          end
 
-            # Build groups from cached data
-            grouped_by_status.each do |status, applications|
-              next if applications.empty?
+          def paginated_volunteers
+            @paginated_volunteers ||= filtered_offer_applications
+                                        .page(params[:page])
+                                        .per(VISIBLE_VOLUNTEERS_LIMIT)
+          end
 
-              recipients << {
-                id: "status_#{status}",
-                name: "#{I18n.t("statuses.#{status}", scope: "decidim.volunteering.offers.user_applications")} (#{applications.count})",
-                type: :group,
-                user_ids: applications.map(&:decidim_user_id)
-              }
+          def filtered_offer_applications
+            scope = offer.applications.includes(user: :additional_data)
+
+            query = volunteers_search_query
+            if query.present?
+              term = "%#{query.downcase}%"
+              scope = scope.where(
+                "LOWER(decidim_volunteering_offer_applications.first_name) LIKE :term OR " \
+                "LOWER(decidim_volunteering_offer_applications.last_name) LIKE :term OR " \
+                "LOWER(decidim_volunteering_offer_applications.first_name || ' ' || " \
+                "decidim_volunteering_offer_applications.last_name) LIKE :term",
+                term:
+              )
             end
 
-            # Build individual recipients from same cached data
-            all_applications.each do |application|
-              full_name = "#{application.first_name} #{application.last_name}".strip
-              # Fall back to user.name if first_name/last_name are not available
-              full_name = application.user.name if full_name.blank?
+            order_offer_applications(scope)
+          end
 
-              recipients << {
-                id: application.decidim_user_id.to_s,
-                name: "#{full_name} - #{I18n.t("statuses.#{application.application_status}", scope: "decidim.volunteering.offers.user_applications")}",
-                type: :user
-              }
+          def order_offer_applications(scope)
+            selected_ids = selected_volunteer_ids_for_ordering
+            if selected_ids.any?
+              priority_sql = ActiveRecord::Base.sanitize_sql_array(
+                [
+                  "CASE WHEN decidim_volunteering_offer_applications.decidim_user_id IN (?) THEN 0 ELSE 1 END",
+                  selected_ids
+                ]
+              )
+              scope.order(Arel.sql(priority_sql), :first_name, :last_name, :id)
+            else
+              scope.order(:first_name, :last_name, :id)
             end
+          end
 
-            # Remove duplicates and sort
-            recipients.uniq { |r| [r[:id], r[:type]] }.sort_by { |r| [r[:type] == :group ? 0 : 1, r[:name]] }
+          def selected_volunteer_ids_for_ordering
+            ids = Array(params[:selected_ids]).map(&:to_i).reject(&:zero?)
+            return ids.uniq if ids.any?
+
+            Array(@form&.volunteer_ids).map(&:to_i).reject(&:zero?).uniq
+          end
+
+          def volunteers_search_query
+            params[:search].to_s.strip
+          end
+
+          def available_positions
+            @available_positions ||= offer.positions.order(:title)
+          end
+
+          def available_task_teams
+            @available_task_teams ||= offer.task_teams.order(:name)
+          end
+
+          def available_offer_tags
+            @available_offer_tags ||= offer.offer_tags.order(:name)
           end
 
           def find_recipients_by_ids(recipient_ids)

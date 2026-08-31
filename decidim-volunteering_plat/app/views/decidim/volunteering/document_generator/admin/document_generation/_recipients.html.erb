@@ -1,0 +1,190 @@
+<% criteria_selected = form.object.criteria_mode_selected? %>
+<% people_selected = form.object.people_mode_selected? %>
+<% accepted_selected = form.object.accepted_status_selected? %>
+<% rejected_selected = form.object.rejected_status_selected? %>
+
+<fieldset class="mt-6" id="document-generation-recipients">
+  <legend class="form-label-primary">
+    <%= t("document_generation.form.people_label", scope: "decidim.admin.document_generator") %><%= required_indicator %>
+  </legend>
+
+  <% if form.object.errors[:base].any? %>
+    <div class="form-error">
+      <%= form.object.errors[:base].first %>
+    </div>
+  <% end %>
+
+  <div id="selection-mode-radios" class="grid grid-cols-1 gap-3 mt-2">
+    <label class="ow-radio-outline mt-0">
+      <span class="flex items-start gap-3">
+        <%= form.radio_button :selection_mode, "criteria",
+                              id: "selection-mode-criteria",
+                              label: false,
+                              checked: criteria_selected %>
+        <div>
+          <span class="font-semibold text-md text-neutral-600 block">
+            <%= t("document_generation.form.selection_mode.criteria", scope: "decidim.admin.document_generator") %>
+          </span>
+          <span class="text-sm text-neutral-600 mt-1 block">
+            <%= t("document_generation.form.selection_mode.criteria_subtitle", scope: "decidim.admin.document_generator") %>
+          </span>
+        </div>
+      </span>
+    </label>
+
+    <label class="ow-radio-outline mt-0">
+      <div class="flex items-start gap-3">
+        <%= form.radio_button :selection_mode, "people",
+                              id: "selection-mode-people",
+                              label: false,
+                              checked: people_selected %>
+        <div>
+          <span class="font-semibold text-md text-neutral-600 block">
+            <%= t("document_generation.form.selection_mode.people", scope: "decidim.admin.document_generator") %>
+          </span>
+          <span class="text-sm text-neutral-600 mt-1 block">
+            <%= t("document_generation.form.selection_mode.people_subtitle", scope: "decidim.admin.document_generator") %>
+          </span>
+        </div>
+      </div>
+    </label>
+  </div>
+
+  <div id="criteria-section" class="<%= "hidden" unless criteria_selected %>">
+    <div class="border-t border-neutral-200 mt-6 pt-6">
+      <fieldset id="application-status-radios">
+        <legend class="font-medium mb-4"><%= t("document_generation.form.statuses", scope: "decidim.admin.document_generator") %></legend>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <label class="ow-radio ow-radio-outline mt-0">
+            <%= form.radio_button :application_status, "accepted",
+                                  id: "application-status-accepted",
+                                  label: false,
+                                  checked: accepted_selected %>
+            <span class="text-md">
+              <%= t("statuses.accepted", scope: "decidim.volunteering.offers.user_applications") %>
+            </span>
+          </label>
+          <label class="ow-radio ow-radio-outline mt-0">
+            <%= form.radio_button :application_status, "rejected",
+                                  id: "application-status-rejected",
+                                  label: false,
+                                  checked: rejected_selected %>
+            <span class="text-md">
+              <%= t("statuses.rejected", scope: "decidim.volunteering.offers.user_applications") %>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div id="accepted-filters-section" class="<%= "hidden" unless accepted_selected %>">
+        <% if available_positions.any? %>
+          <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8" id="positions-filters">
+            <legend class="font-medium mb-4"><%= t("document_generation.form.positions", scope: "decidim.admin.document_generator") %></legend>
+            <%= form.collection_check_boxes :position_ids, available_positions, :id, ->(item) { translated_attribute(item.title) } do |builder| %>
+              <%= builder.label class: "ow-checkbox-wrapper" do %>
+                <%= builder.check_box(checked: form.object.position_checked?(builder.value)) %>
+                <%= ow_icon "checkbox-checked" %>
+                <%= builder.text %>
+              <% end %>
+            <% end %>
+          </fieldset>
+        <% end %>
+
+        <% if available_task_teams.any? %>
+          <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8" id="task-teams-filters">
+            <legend class="font-medium mb-4"><%= t("document_generation.form.task_teams", scope: "decidim.admin.document_generator") %></legend>
+            <%= form.collection_check_boxes :task_team_ids, available_task_teams, :id, :name do |builder| %>
+              <%= builder.label class: "ow-checkbox-wrapper" do %>
+                <%= builder.check_box(checked: form.object.task_team_checked?(builder.value)) %>
+                <%= ow_icon "checkbox-checked" %>
+                <%= builder.text %>
+              <% end %>
+            <% end %>
+          </fieldset>
+        <% end %>
+      </div>
+
+      <%
+        initial_preview = Decidim::Volunteering::DocumentGenerator::Admin::DocumentGenerationRecipientsPreviewService.call(
+          offer: offer,
+          application_status: form.object.application_status,
+          position_ids: form.object.position_ids,
+          task_team_ids: form.object.task_team_ids
+        )
+        ready = initial_preview[:state] == "ready"
+        @has_recipients = people_selected ? Array(form.object.volunteer_ids).compact_blank.any? : ready
+      %>
+      <div id="recipients-summary"
+           class="mt-6 rounded border px-4 py-3 target-group-recipients-preview <%= ready ? "border-success-200 bg-success-50 text-success-800" : "border-error-200 bg-error-50 text-error-800" %>"
+           data-state="<%= initial_preview[:state] %>"
+           data-target-group-recipients-preview>
+        <p id="recipients-summary-title" class="font-semibold target-group-recipients-preview__title">
+          <%= initial_preview[:title] %>
+        </p>
+        <%= render partial: "decidim/volunteering/offers/admin/shared/target_group_recipients_preview_details",
+                   locals: { preview: initial_preview } %>
+      </div>
+    </div>
+  </div>
+
+  <div id="people-section" class="<%= "hidden" unless people_selected %>">
+    <div class="volunteer-selection mt-6">
+      <div class="search-box mb-4">
+        <label for="volunteer-search" class="sr-only">
+          <%= t("document_generation.form.search_volunteers", scope: "decidim.admin.document_generator") %>
+        </label>
+        <input type="text" id="volunteer-search" placeholder="<%= t("document_generation.form.search_volunteers", scope: "decidim.admin.document_generator") %>">
+      </div>
+      <div class="checkbox-group">
+        <div class="table-scroll">
+          <table class="table-ow">
+            <thead>
+            <tr>
+              <th>
+                <span class="ow-checkbox-wrapper">
+                  <input type="checkbox"
+                         id="js-document-generation-select-all"
+                         class="js-check-all"
+                         autocomplete="off"
+                         aria-label="<%= t("document_generation.form.select_all", scope: "decidim.admin.document_generator") %>">
+                  <%= ow_icon "checkbox-checked" %>
+                  <span class="sr-only"><%= t("document_generation.form.select_all", scope: "decidim.admin.document_generator") %></span>
+                </span>
+              </th>
+              <th><%= t("models.fields.first_name", scope: "decidim.admin.document_generator.document_generation") %></th>
+              <th><%= t("models.fields.last_name", scope: "decidim.admin.document_generator.document_generation") %></th>
+              <th><%= t("models.fields.status", scope: "decidim.admin.document_generator.document_generation") %></th>
+            </tr>
+            </thead>
+            <tbody>
+            <% available_volunteers.each do |volunteer| %>
+              <tr data-name="<%= volunteer.user.additional_data&.first_name %> <%= volunteer.user.additional_data&.last_name %>">
+                <td>
+                  <label class="ow-checkbox-wrapper"
+                         data-name="<%= volunteer.user.additional_data&.first_name %> <%= volunteer.user.additional_data&.last_name %>"
+                         data-status="<%= volunteer.application_status %>">
+                    <%= form.check_box :volunteer_ids,
+                                       { multiple: true, label: false, class: "js-check-all-members", checked: form.object.volunteer_checked?(volunteer.user.id) },
+                                       volunteer.user.id,
+                                       "" %>
+                    <%= ow_icon "checkbox-checked" %>
+                  </label>
+                </td>
+                <td>
+                  <%= volunteer.user.additional_data&.first_name %>
+                </td>
+                <td>
+                  <%= volunteer.user.additional_data&.last_name %>
+                </td>
+                <td>
+                  <%= cell "decidim/volunteering/offers/offer_application_status", volunteer %>
+                </td>
+              </tr>
+            <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</fieldset>

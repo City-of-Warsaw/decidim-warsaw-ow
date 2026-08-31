@@ -15,7 +15,7 @@ module Decidim
           def call
             Decidim.traceability.perform_action!(:delete, @offer_task_team, @user, extra_log_attributes) do
               # Capture data needed for notification before destroying anything
-              affected_users = @offer_task_team.members.map(&:user)
+              affected_users = @offer_task_team.members.includes(application: :user).map { |member| member.application.user }
               notification_data = {
                 task_team_name: @offer_task_team.name,
                 offer_title: translated_attribute(@offer_task_team.offer.title),
@@ -98,7 +98,7 @@ module Decidim
           def files_to_delete
             Decidim::Volunteering::Offers::OfferFile.where(offer: @offer_task_team.offer)
                                                     .where("jsonb_array_length(share->'task_team_ids') = 1")
-                                                    .where("share->>'share' = 'task_team_share'")
+                                                    .where("share->>'share' = 'narrow'")
                                                     .where("share->'task_team_ids' ?| array[:ids]", ids: [@offer_task_team.id.to_s])
           end
 

@@ -20,6 +20,7 @@ Decidim::Webpacker.register_path("#{base_path}/app/packs")
 # `stylesheet_pack_tag`.
 Decidim::Webpacker.register_entrypoints(
   decidim_admin_officializations_account_edit: "#{base_path}/app/packs/entrypoints/admin/officializations/account_edit.js",
+  decidim_admin_organization_announcement: "#{base_path}/app/packs/entrypoints/admin/organization/organization_announcement.js",
   decidim_volunteering_plat: "#{base_path}/app/packs/entrypoints/decidim_volunteering_plat.js",
   decidim_volunteering_mailer: "#{base_path}/app/packs/entrypoints/decidim_volunteering_mailer.js",
   decidim_volunteering_registration_volunteer: "#{base_path}/app/packs/entrypoints/decidim_volunteering_registration_volunteer.js",
@@ -40,9 +41,12 @@ Decidim::Webpacker.register_entrypoints(
   decidim_volunteering_admin_offer_survey: "#{base_path}/app/packs/entrypoints/admin/offers/offer_survey.js",
   decidim_volunteering_admin_offer_surveys: "#{base_path}/app/packs/entrypoints/admin/offers/offer_surveys.js",
   decidim_volunteering_admin_offer_position_form: "#{base_path}/app/packs/entrypoints/admin/offers/offer_position_form.js",
+  decidim_volunteering_admin_offer_position_members: "#{base_path}/app/packs/entrypoints/admin/offers/offer_position_members.js",
   decidim_volunteering_admin_offer_tag_form: "#{base_path}/app/packs/entrypoints/admin/offers/offer_tag_form.js",
+  decidim_volunteering_admin_offer_tag_members: "#{base_path}/app/packs/entrypoints/admin/offers/offer_tag_members.js",
   decidim_volunteering_admin_offer_task_team_form: "#{base_path}/app/packs/entrypoints/admin/offers/offer_task_team_form.js",
   decidim_volunteering_admin_offer_task_team_members: "#{base_path}/app/packs/entrypoints/admin/offers/offer_task_team_members.js",
+  decidim_volunteering_admin_offer_message_form: "#{base_path}/app/packs/entrypoints/admin/offers/offer_message_form.js",
   decidim_volunteering_admin_offer_verifications_list: "#{base_path}/app/packs/entrypoints/admin/offers/offers_verification_list.js",
   decidim_volunteering_document_generator_form_admin: "#{base_path}/app/packs/entrypoints/document_generator_form_admin.js",
   decidim_volunteering_document_generation_form_admin: "#{base_path}/app/packs/entrypoints/document_generation_form_admin.js",

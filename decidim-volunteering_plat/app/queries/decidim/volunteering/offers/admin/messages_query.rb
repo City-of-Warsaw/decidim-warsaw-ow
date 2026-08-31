@@ -7,11 +7,13 @@ module Decidim
         # Query object for retrieving messages in admin panel
         class MessagesQuery
           include Decidim::TranslatableAttributes
+          include Decidim::DiacriticInsensitiveSearch
 
-          def initialize(offer:, current_user:, current_organization:)
+          def initialize(offer:, current_user:, current_organization:, filters: {})
             @offer = offer
             @current_user = current_user
             @current_organization = current_organization
+            @filters = (filters || {}).to_h.with_indifferent_access
           end
 
           # Messages where current user is a recipient (individual or institutional)
@@ -31,23 +33,24 @@ module Decidim
                                         nil
                                       end
 
-            if institutional_condition
-              # Show messages addressed to user individually OR to the offer's institution
-              query.where("(#{individual_condition}) OR (#{institutional_condition})",
-                          @current_user.id, @offer.institution.id)
-            else
-              # Show only messages addressed to user individually
-              query.where(individual_condition, @current_user.id)
-            end
+            query = if institutional_condition
+                      # Show messages addressed to user individually OR to the offer's institution
+                      query.where("(#{individual_condition}) OR (#{institutional_condition})",
+                                  @current_user.id, @offer.institution.id)
+                    else
+                      # Show only messages addressed to user individually
+                      query.where(individual_condition, @current_user.id)
+                    end
+
+            filter_received_by_search(query)
           end
 
           # Messages sent by current user related to this specific offer
           def sent_messages
             query = base_offer_messages
+                      .by_sender(@current_user)
 
-            # Show only messages sent by current user (not institutional messages)
-            # This ensures we only see messages related to this specific offer
-            query.by_sender(@current_user)
+            filter_sent_by_search(query)
           end
 
           # Find single message with permission check
@@ -66,12 +69,74 @@ module Decidim
 
           private
 
-          attr_reader :offer, :current_user, :current_organization
+          attr_reader :offer, :current_user, :current_organization, :filters
+
+          def filter_received_by_search(query)
+            term = self.class.normalize_search_term(@filters[:search])
+            return query if term.blank?
+
+            search_conditions = message_text_search_conditions + sender_name_search_conditions
+
+            query.left_joins(sender: :additional_data)
+                 .where(search_conditions.join(" OR "), term: "%#{term}%")
+                 .distinct
+          end
+
+          def filter_sent_by_search(query)
+            term = self.class.normalize_search_term(@filters[:search])
+            return query if term.blank?
+
+            individual_recipient = "decidim_volunteering_message_recipients.decidim_recipient_id IS NOT NULL"
+            search_conditions = message_text_search_conditions +
+                                recipient_name_search_conditions(individual_recipient)
+
+            query.left_joins(message_recipients: { recipient: :additional_data })
+                 .where(search_conditions.join(" OR "), term: "%#{term}%")
+                 .distinct
+          end
+
+          def message_text_search_conditions
+            [
+              diacritic_insensitive_like("decidim_volunteering_messages.title"),
+              diacritic_insensitive_like("decidim_volunteering_messages.content")
+            ]
+          end
+
+          def sender_name_search_conditions
+            additional_data_table = "decidim_volunteering_user_additional_data"
+            name_conditions = user_name_search_conditions(additional_data_table)
+            name_conditions + [
+              diacritic_insensitive_like("decidim_users.name"),
+              diacritic_insensitive_like("decidim_users.nickname")
+            ]
+          end
+
+          def recipient_name_search_conditions(individual_recipient_condition)
+            additional_data_table = "decidim_volunteering_user_additional_data"
+            user_name_search_conditions(additional_data_table, only_when: individual_recipient_condition)
+          end
+
+          def user_name_search_conditions(additional_data_table, only_when: nil)
+            full_name = "COALESCE(#{additional_data_table}.first_name, '') || ' ' || " \
+                        "COALESCE(#{additional_data_table}.last_name, '')"
+
+            conditions = [
+              diacritic_insensitive_like("COALESCE(#{additional_data_table}.first_name, '')"),
+              diacritic_insensitive_like("COALESCE(#{additional_data_table}.last_name, '')"),
+              diacritic_insensitive_like(full_name)
+            ]
+
+            return conditions unless only_when
+
+            conditions.map { |condition| "(#{only_when} AND #{condition})" }
+          end
 
           def base_offer_messages
             # Get all potential scope IDs related to this offer
             offer_event_ids = @offer.offer_events.pluck(:id)
             task_team_ids = @offer.task_teams.pluck(:id)
+            position_ids = @offer.positions.pluck(:id)
+            tag_ids = @offer.offer_tags.pluck(:id)
 
             # Base query for messages in the context of current offer
             query = Decidim::Volunteering::Messaging::Message
@@ -89,6 +154,18 @@ module Decidim
             unless task_team_ids.empty?
               scope_conditions << "(scope = ? AND scope_id IN (?))"
               scope_params += ["task_team", task_team_ids]
+            end
+
+            # Include task_team scope if there are task teams
+            unless position_ids.empty?
+              scope_conditions << "(scope = ? AND scope_id IN (?))"
+              scope_params += ["position", position_ids]
+            end
+
+            # Include tag scope if there are task teams
+            unless tag_ids.empty?
+              scope_conditions << "(scope = ? AND scope_id IN (?))"
+              scope_params += ["tag", tag_ids]
             end
 
             # Include offer_event scope if there are offer events

@@ -5,12 +5,15 @@ module Decidim
     module Accounts
       # Query class to find messages for user offers context
       class UserMessagesQuery
+        include Decidim::DiacriticInsensitiveSearch
+
         attr_reader :current_user, :current_organization, :offer
 
-        def initialize(current_user:, current_organization:, offer: nil)
+        def initialize(current_user:, current_organization:, offer: nil, filters: {})
           @current_user = current_user
           @current_organization = current_organization
           @offer = offer
+          @filters = (filters || {}).to_h.with_indifferent_access
         end
 
         # Get messages where current user is a recipient from offers they're registered for
@@ -24,7 +27,7 @@ module Decidim
             .joins(:message_recipients)
             .where(
               organization: current_organization,
-              scope: ["offer", "offer_event", "task_team"],
+              scope: ["offer", "offer_event", "task_team", "position", "tag"],
               message_recipients: { 
                 decidim_recipient_id: current_user.id
               }
@@ -48,7 +51,7 @@ module Decidim
           query = Decidim::Volunteering::Messaging::Message
             .where(
               organization: current_organization,
-              scope: ["offer", "offer_event", "task_team"],
+              scope: ["offer", "offer_event", "task_team", "position", "tag"],
               decidim_sender_id: current_user.id
             )
             .order(created_at: :desc)
@@ -70,7 +73,7 @@ module Decidim
             .joins(:message_recipients)
             .where(
               organization: current_organization,
-              scope: ["offer", "offer_event", "task_team"],
+              scope: ["offer", "offer_event", "task_team", "position", "tag"],
               message_recipients: { 
                 decidim_recipient_id: current_user.id,
                 read_at: nil 
@@ -92,7 +95,7 @@ module Decidim
             .joins(:message_recipients)
             .where(
               organization: current_organization,
-              scope: ["offer", "offer_event", "task_team"],
+              scope: ["offer", "offer_event", "task_team", "position", "tag"],
               message_recipients: { 
                 decidim_recipient_id: current_user.id,
                 read_at: nil 
@@ -108,36 +111,14 @@ module Decidim
         def received_messages_for_offer
           return Decidim::Volunteering::Messaging::Message.none unless offer
 
-          query = Decidim::Volunteering::Messaging::Message
-            .joins(:message_recipients)
-            .where(
-              organization: current_organization,
-              scope: ["offer", "offer_event", "task_team"],
-              message_recipients: { 
-                decidim_recipient_id: current_user.id
-              }
-            )
-            .where.not(decidim_sender_id: current_user.id)
-            .order(created_at: :desc)
-
-          conditions, values = build_offer_scope_conditions
-          query.where(conditions.join(" OR "), *values)
+          filter_received_by_search(base_received_messages_for_offer).order(created_at: :desc)
         end
 
         # Get sent messages for specific offer
         def sent_messages_for_offer
           return Decidim::Volunteering::Messaging::Message.none unless offer
 
-          query = Decidim::Volunteering::Messaging::Message
-            .where(
-              organization: current_organization,
-              scope: ["offer", "offer_event", "task_team"],
-              decidim_sender_id: current_user.id
-            )
-            .order(created_at: :desc)
-
-          conditions, values = build_offer_scope_conditions
-          query.where(conditions.join(" OR "), *values)
+          filter_sent_by_search(base_sent_messages_for_offer).order(created_at: :desc)
         end
 
         # Get messages for specific offer (if provided)
@@ -158,6 +139,64 @@ module Decidim
         end
 
         private
+
+        attr_reader :filters
+
+        def base_received_messages_for_offer
+          conditions, values = build_offer_scope_conditions
+          return Decidim::Volunteering::Messaging::Message.none if conditions.empty?
+
+          Decidim::Volunteering::Messaging::Message
+            .joins(:message_recipients)
+            .where(
+              organization: current_organization,
+              scope: ["offer", "offer_event", "task_team", "position", "tag"],
+              message_recipients: {
+                decidim_recipient_id: current_user.id
+              }
+            )
+            .where.not(decidim_sender_id: current_user.id)
+            .where(conditions.join(" OR "), *values)
+        end
+
+        def base_sent_messages_for_offer
+          conditions, values = build_offer_scope_conditions
+          return Decidim::Volunteering::Messaging::Message.none if conditions.empty?
+
+          Decidim::Volunteering::Messaging::Message
+            .where(
+              organization: current_organization,
+              scope: ["offer", "offer_event", "task_team", "position", "tag"],
+              decidim_sender_id: current_user.id
+            )
+            .where(conditions.join(" OR "), *values)
+        end
+
+        def filter_received_by_search(query)
+          term = self.class.normalize_search_term(@filters[:search])
+          return query if term.blank?
+
+          query.left_joins(sender: :additional_data)
+               .where(message_text_search_conditions.join(" OR "), term: "%#{term}%")
+               .distinct
+        end
+
+        def filter_sent_by_search(query)
+          term = self.class.normalize_search_term(@filters[:search])
+          return query if term.blank?
+
+          query.left_joins(message_recipients: { recipient: :additional_data })
+               .where(message_text_search_conditions.join(" OR "), term: "%#{term}%")
+               .where("decidim_volunteering_message_recipients.decidim_recipient_id IS NOT NULL")
+               .distinct
+        end
+
+        def message_text_search_conditions
+          [
+            diacritic_insensitive_like("decidim_volunteering_messages.title"),
+            diacritic_insensitive_like("decidim_volunteering_messages.content")
+          ]
+        end
 
         # Get IDs of offers user has applications for
         def user_offer_ids
@@ -189,6 +228,30 @@ module Decidim
           end
         end
 
+        # Get IDs of task teams related to user's applications
+        def user_position_ids
+          @user_position_ids ||= begin
+            return [] if user_offer_ids.empty?
+
+            Decidim::Volunteering::Offers::OfferApplicationPosition
+              .joins(application: :offer)
+              .where(decidim_volunteering_offer_id: user_offer_ids)
+              .pluck(:id)
+          end
+        end
+
+        # Get IDs of task teams related to user's applications
+        def user_tag_ids
+          @user_tag_ids ||= begin
+            return [] if user_offer_ids.empty?
+
+            Decidim::Volunteering::Offers::OfferApplicationTag
+              .joins(offer_application: :offer)
+              .where(decidim_volunteering_offer_id: user_offer_ids)
+              .pluck(:id)
+          end
+        end
+
         # Get all scope IDs user has access to
         def user_offer_scope_ids
           @user_offer_scope_ids ||= user_offer_ids + user_offer_event_ids + user_task_team_ids
@@ -215,6 +278,18 @@ module Decidim
             values += ["task_team", task_team_ids]
           end
 
+          position_ids = offer.positions.pluck(:id)
+          unless position_ids.empty?
+            conditions << "(scope = ? AND scope_id IN (?))"
+            values += ["position", position_ids]
+          end
+
+          tag_ids = offer.offer_tags.pluck(:id)
+          unless tag_ids.empty?
+            conditions << "(scope = ? AND scope_id IN (?))"
+            values += ["tag", tag_ids]
+          end
+
           [conditions, values]
         end
 
@@ -236,6 +311,16 @@ module Decidim
           unless user_task_team_ids.empty?
             conditions << "(scope = ? AND scope_id IN (?))"
             values += ["task_team", user_task_team_ids]
+          end
+
+          unless user_position_ids.empty?
+            conditions << "(scope = ? AND scope_id IN (?))"
+            values += ["position", user_position_ids]
+          end
+
+          unless user_tag_ids.empty?
+            conditions << "(scope = ? AND scope_id IN (?))"
+            values += ["tag", user_tag_ids]
           end
 
           [conditions, values]

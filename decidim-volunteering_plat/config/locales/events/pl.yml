@@ -179,6 +179,11 @@ pl:
             participants: Uczestnicy
             send_message: Wyślij wiadomość
           event_participants:
+            export_participants: Eksportuj uczestników
+            mass_actions: Zarządzaj zaznaczonymi
+            mass_actions_tooltip: Zaznacz co najmniej jedną osobę, aby sprawdzić dostępne opcje
+            bulk_all_actions: Akcje zbiorcze
+            bulk_all_execute_on: "Wykonaj na: wszystkich %{count} wynikach"
             index:
               title: Uczestnicy wydarzenia
           events:
@@ -212,6 +217,10 @@ pl:
             unread: Nieprzeczytane
             read_status_format: "%{read_count}/%{total_count} przeczytanych"
             sent_to_count: "Wysłano do %{count} odbiorców"
+            search:
+              received_placeholder: "Szukaj w wiadomościach odebranych"
+              sent_placeholder: "Szukaj w wiadomościach wysłanych"
+              no_results: "Brak wiadomości pasujących do wyszukiwanej frazy"
             actions:
               back_to_list: Powrót
               back_to_message: Powrót do wiadomości
@@ -449,6 +458,10 @@ pl:
           empty:
             title: Brak wiadomości
             description: Nie masz żadnych wiadomości w tym folderze
+          search:
+            received_placeholder: Szukaj w wiadomościach odebranych
+            sent_placeholder: Szukaj w wiadomościach wysłanych
+            no_results: Brak wiadomości pasujących do wyszukiwanej frazy
           errors:
             original_message_required: Oryginalna wiadomość jest wymagana
         categories:

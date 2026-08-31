@@ -5,7 +5,11 @@ module Decidim
     module Offers
       module OffersFilteringHelper
 
-        FORMAT_TYPES = { online: "online", in_person: "in_person" }.freeze
+        PARTICIPATION_FORMS = {
+          on_site: "on_site",
+          online: "online",
+          away: "away"
+        }.freeze
 
         def category_filter_values
           @categories ||= Decidim::Volunteering::Offers::Category.where(organization: current_organization)
@@ -55,8 +59,9 @@ module Decidim
         end
 
         def offer_format_type_values
-          FORMAT_TYPES.map { |key, value| [value, t(key, scope: "decidim.volunteering.events.format_type")] }
-                      .sort_by { |row| ActiveSupport::Inflector.transliterate(row.last).downcase }
+          PARTICIPATION_FORMS.map do |key, value|
+            [value, t(key, scope: "decidim.volunteering.offers.filters.participation_form_type")]
+          end
         end
 
         def offer_type_values

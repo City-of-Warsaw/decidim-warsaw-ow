@@ -16,11 +16,24 @@
   <h2 class="text-md font-medium mb-4">
     <%= t("tag", scope: "decidim.admin.volunteering.offers.tags") %>: <%= @tag.name %>
   </h2>
-
+  <%= render partial: "decidim/volunteering/offers/admin/tags/bulk_selection_bar" %>
   <div class="table-scroll">
     <table class="table-ow">
       <thead>
         <tr>
+          <th class="w-[50px] relative">
+            <div class="flex items-center justify-between w-full">
+              <span class="ow-checkbox-wrapper">
+                <input type="checkbox" class="js-check-all" id="js-check-all" aria-label="<%= t("check_all", scope: "decidim.volunteering.admin.models.offer_tag_members.fields") %>">
+                <%= ow_icon "checkbox-checked" %>
+              </span>
+              <div class="absolute right-[-4px]">
+                <%= with_tooltip t("decidim.admin.volunteering.offers.tag_members.checkbox_tooltip") do %>
+                  <%= ow_icon "question-mark", class: "w-4 h-4" %>
+                <% end %>
+              </div>
+            </div>
+          </th>
           <th><%= t("first_name", scope: "decidim.admin.volunteering.offers.tags") %></th>
           <th><%= t("last_name", scope: "decidim.admin.volunteering.offers.tags") %></th>
           <th><%= t("phone", scope: "decidim.admin.volunteering.offers.tags") %></th>
@@ -30,13 +43,21 @@
         </tr>
       </thead>
       <tbody>
-        <% @tag.offer_applications.includes(user: :additional_data).each do |application| %>
+        <% @applications.each do |application| %>
           <tr>
+            <td>
+              <span class="ow-checkbox-wrapper">
+                <%= check_box_tag "member_ids[]", application.user.id, false, class: "js-check-all-members" %>
+                <%= ow_icon "checkbox-checked" %>
+              </span>
+            </td>
             <td><%= application.user.additional_data.first_name %></td>
             <td><%= application.user.additional_data.last_name %></td>
             <td><%= application.user.additional_data.phone_number %></td>
             <td><%= application.user.email %></td>
-            <td><%= t(application.application_status, scope: "decidim.volunteering.offers.user_applications.statuses") %></td>
+            <td>
+              <%= cell "decidim/volunteering/offers/offer_application_status", application %>
+            </td>
             <td>
               <div class="table-list__dropdown" data-dropdown>
                 <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= application.user.id %>" aria-haspopup="true" aria-expanded="false">
@@ -68,6 +89,14 @@
                         <% end %>
                       <% end %>
                     </li>
+                    <li class="!p-0">
+                      <% if can_send_messages_in_offer?(offer) %>
+                        <%= link_to send_message_to_selected_offer_tag_path(offer, @tag, member_ids: [application.user.id]), method: :post, class: "inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left" do %>
+                          <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
+                          <p class="!text-primary-800"><%= t("send_message", scope: "decidim.admin.volunteering.offers.tag_members") %></p>
+                        <% end %>
+                      <% end %>
+                    </li>
                   </ul>
                 </div>
               </div>
@@ -92,4 +121,8 @@
       </div>
     </div>
   <% end %>
+
+  <%= decidim_paginate @applications %>
 </div>
+
+<%= append_javascript_pack_tag "decidim_volunteering_admin_offer_tag_members" %>

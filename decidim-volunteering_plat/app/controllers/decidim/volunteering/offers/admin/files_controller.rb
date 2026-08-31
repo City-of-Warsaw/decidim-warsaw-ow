@@ -27,18 +27,18 @@ module Decidim
 
           def new
             enforce_permission_to(:manage, :offer_catalogs_and_files, offer:)
-            @form = file_form.from_params(default_params)
+            @form = file_form.from_params(default_params, offer:)
           end
 
           def edit
             enforce_permission_to(:manage, :offer_catalogs_and_files, offer:)
             @file = Decidim::Volunteering::Offers::OfferFile.find(params[:id])
-            @form = file_form.from_model(@file)
+            @form = file_form.from_model(@file, offer:)
           end
 
           def create
             enforce_permission_to(:manage, :offer_catalogs_and_files, offer:)
-            @form = file_form.from_params(params)
+            @form = file_form.from_params(params, offer:)
             Decidim::Volunteering::Offers::Admin::CreateFile.call(@form, offer, current_user) do
               on(:ok) do
                 flash[:notice] = I18n.t("files.create.success", scope: "decidim.volunteering.admin")
@@ -55,7 +55,7 @@ module Decidim
           def update
             enforce_permission_to(:manage, :offer_catalogs_and_files, offer:)
             @file = Decidim::Volunteering::Offers::OfferFile.find(params[:id])
-            @form = file_form.from_params(params)
+            @form = file_form.from_params(params, offer:)
             Decidim::Volunteering::Offers::Admin::UpdateFile.call(@form, @file) do
               on(:ok) do
                 flash[:notice] = I18n.t("files.update.success", scope: "decidim.volunteering.admin")

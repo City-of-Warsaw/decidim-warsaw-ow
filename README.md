@@ -1,74 +1,377 @@
-# Decidim OW – Volunteering Platform
+# decidim_warsaw_ow
 
-The project's main objective is to launch a new digital service for the City of Warsaw: an online platform integrated with selected urban digital solutions to support the city's volunteering ecosystem.
+Free Open-Source participatory democracy, citizen participation and open government for cities and organizations
 
-Decidim OW is a platform that facilitates coordination between volunteers and organizations. Citizens can register as volunteers, browse and apply for volunteering offers and events, manage their activity, and engage with institutions through a dedicated digital service.
+This is the open-source repository for decidim_warsaw_ow, based on [Decidim](https://github.com/decidim/decidim).
 
-This is the open-source repository for **decidim-warsaw-ow**, built on [Decidim](https://github.com/decidim/decidim).
+## Application certificates configuration
 
-## Modules
+[Certificates configuration README.md](config/certs/README.md)
 
-The software is based on the **Decidim 0.29.1** solution — a system that includes ready-made modules. During development, additional modules were produced extending the functionality of existing modules or adding entirely new capabilities. All modules are an integral part of the platform, stored in this repository and installed together as one application.
+## Preparing local environment
 
-### Stock modules
+Create vars.sh file in local folder with variables for local development, for example:
 
-| # | Module | Gem name |
-|---|--------|----------|
-| 1 | Participatory processes | decidim-participatory_processes |
-| 2 | Assemblies | decidim-assemblies |
+```
+# Export defined variables
+set -a
 
-### Custom and extended modules
+# Local development variables
+POSTGRES_IMAGE="postgres:17.6"
+REDIS_IMAGE="redis:8.2.1"
+MAILPIT_IMAGE="axllent/mailpit:v1.21.2"
+APP_IMAGE="decidim-warsaw-ow-local:latest"
 
-| # | Module | Gem name | Description |
-|---|--------|----------|-------------|
-| 1 | Bulletin | decidim-bulletin | Newsletter and mailing list management. Allows administrators to manage subscription lists and send targeted bulletins to registered users and anonymous subscribers. |
-| 2 | Forms Extended | decidim-forms-extended | Extends the core Decidim forms engine with additional field types and validation capabilities used across the volunteering registration flow. |
-| 3 | LDAP Admin Auth | decidim-ldapadminauth | Active Directory integration adding the ability to authenticate internal (City of Warsaw) administrators via LDAP, with session and group-based access control. |
-| 4 | Redirects | decidim-redirects | Adds URL redirect management to the admin panel, allowing administrators to define permanent or temporary redirects when content is moved or restructured. |
-| 5 | Repository | decidim-repository | Media and file management module for administrators. Enables centralized storage and sharing of documents, catalogs, and attachments linked to offers or organizations. |
-| 6 | REST API | decidim-rest_api | Adds a REST API layer enabling integration with external city systems and third-party services, with token-based authentication and rate limiting. |
-| 7 | Volunteering Platform | decidim-volunteering_plat | The core volunteering module. Covers volunteer registration and profiles, institution management, volunteering offers and events, task teams, work cards, messaging, document generation, knowledge base, and multi-factor authentication. |
-
-## License
-
-The application is based on the [GNU Affero General Public License v3](LICENSE-AGPLv3.txt).
-
-The City of Warsaw does not guarantee the proper functioning of the shared source code and does not provide any support for it.
-
-## Installation
-
-```bash
-git clone https://github.com/City-of-Warsaw/decidim-warsaw-ow.git
-cd decidim-warsaw-ow
-bundle install
+# AWS ECR connection variables
+AWS_REGION="eu-west-1"
+AWS_ACCOUNT_ID="597088054515" # DEVEL
+# AWS_ACCOUNT_ID="476114138658" # AKCEPT
+# AWS_ACCOUNT_ID="713881831995" # PROD
+# AWS_ACCESS_KEY_ID="XXX"
+# AWS_SECRET_ACCESS_KEY="XXX"
+# AWS_SESSION_TOKEN="XXX"
 ```
 
-## Configuration
+### Build all
 
-All secrets and environment-specific configuration must be provided via environment variables. Copy the required variables from `config/secrets.yml` and set them in your environment (e.g. via `.env` file, Kubernetes secrets, or a secrets manager).
+Builds the Decidim container, starts PostgreSQL, starts Mailpit and starts the container in production mode. Still you
+have to enter the container and create the database and seed it.
 
-Key variables:
+```
+./local/all.sh
+```
 
-| Variable | Description |
-|----------|-------------|
-| `SECRET_KEY_BASE` | Rails secret key base |
-| `DATABASE_URL` | PostgreSQL connection URL |
-| `REDIS_URL` | Redis connection URL |
-| `REDIS_PASSWORD` | Redis authentication password |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USERNAME` / `SMTP_PASSWORD` | Mail server settings |
-| `AD_HOST` / `AD_USER` / `AD_PASSWORD` | Active Directory / LDAP credentials |
-| `GUS_API_CLIENT_KEY` | GUS BIR1 API client key |
+### Build step by step
 
-## Setting up the application
+1. Decidim container
 
-1. Create a system admin user:
+  ```
+  ./local/build-container.sh
+  ```
+
+2. Start PostgreSQL database
+
+  ```
+  ./local/postgres-up.sh
+  ```
+
+3. Start Redis
+
+  ```
+  ./local/redis-up.sh
+  ```
+
+4. Start Mailpit
+
+  ```
+  ./local/mailpit-up.sh
+  ```
+
+5. Run Decidim container
+
+- In development mode
+
+  ```
+  ./local/dev-up.sh
+  ```
+
+- In production mode
+
+  ```
+  ./local/prod-up.sh
+  ```
+
+### Initialize Decidim database (on the first run)
+
+Use the `RUN_DB_CREATE`, `RUN_DB_MIGRATE`, and `RUN_DB_SEED` environment variables in the Docker container, or run the
+following commands.
+
+Enter the Decidim application container
+
+```
+./local/app-connect.sh
+```
+
+Run script to create Decidim databases
+
+```
+bin/rails db:create
+```
+
+Run script to configure Decidim databases
+
+```
+bin/rails db:migrate
+```
+
+(Optionally) Fill Decidim with exemplary organizations - takes a while
+
+```
+bin/rails db:seed
+```
+
+Create admin user - enter the Decidim application container
+
+```
+./local/app-connect.sh
+```
+
+Start Rails Console
+
+```
+rails console
+```
+
+Run script to create admin user
+
+```
+Decidim::System::Admin.create!(
+  email: "system@example.org",
+  password: "decidim123456789",
+  password_confirmation: "decidim123456789"
+)
+```
+
+### Access Decidim application in development mode
+
+Open the address in the browser
+
+```
+http://localhost:3000
+```
+
+### Access Decidim application in production mode
+
+Add entries to the local hosts file `C:\Windows\System32\drivers\etc\hosts`
+
+```
+127.0.0.1 decidim-warsaw-ow.example.com
+```
+
+Open the address in the browser
+
+```
+https://decidim-warsaw-ow.example.com:3000
+```
+
+### Access Mailpit
+
+Open the address in the browser
+
+```
+http://localhost:8025
+```
+
+### Admin Ldap Auth Local
+
+Navigate to http://localhost:3000/adlogin
+
+Use credentials for authentication to LDAP.
+User must be in group CN=<value>,CN=<value>,DC=<value>,DC=<value>,DC=<value>.
+
+login: <value>
+password: <value>
+
+## Static code analysis with SonarQube
+
+### Start SonarQube
+
+```bash
+docker compose -f docker-compose-sonarqube.yml up -d
+```
+
+SonarQube will be available at http://localhost:9001 (first start takes ~2 minutes).
+Default credentials: `admin` / `admin` — you will be prompted to change the password on first login.
+
+### Generate an access token
+
+Go to http://localhost:9001/account/security and create a **User Token**.
+
+### Run analysis
+
+```bash
+SONAR_TOKEN=<your-token> ./local/sonarqube-scan.sh
+```
+
+Results: http://localhost:9001/dashboard?id=decidim-warsaw-ow
+
+Analysis covers all custom Decidim modules (`decidim-module-*`, `decidim-volunteering_plat`, etc.) and the main `app/` directory. Tests, migrations, and vendor code are excluded.
+
+### Stop SonarQube
+
+```bash
+docker compose -f docker-compose-sonarqube.yml down
+```
+
+---
+
+## Publishing image to AWS ECR manually
+
+Build the container
+
+```
+./local/build-container.sh
+```
+
+Authenticate to ECR
+
+```
+./local/auth-to-ecr.sh
+```
+
+Set image tag for ECR
+
+```
+./local/tag-image-for-ecr.sh
+```
+
+Push image to ECR
+
+```
+./local/push-image-to-ecr.sh
+```
+
+## PDF Generation Requirements
+
+The application includes a PDF generation feature for volunteer documents. This requires `wkhtmltopdf` to be installed.
+
+### Local Development Setup
+
+#### Ubuntu/Debian
+
+```bash
+sudo apt-get update
+sudo apt-get install wkhtmltopdf
+```
+
+#### Ubuntu 24.04 LTS (recommended approach)
+
+The system-installed version is preferred over the gem binary:
+
+```bash
+sudo apt-get update
+sudo apt-get install wkhtmltopdf
+```
+
+#### Windows
+
+Download the installer from [wkhtmltopdf.org](https://wkhtmltopdf.org/downloads.html) and add the installation directory
+to your PATH.
+
+#### Alternative: Gem-based Installation
+
+If system installation is not available, the application will fall back to using the `wkhtmltopdf-binary` gem. However,
+this may not work on all platforms (e.g., Ubuntu 24.04).
+
+### Docker/Production Environment
+
+The Dockerfile automatically installs the required dependencies:
+
+- System `wkhtmltopdf` package
+- Required libraries (`libxrender1`, `libfontconfig1`, etc.)
+- Fallback handling for missing `libssl1.1`
+
+### Verification
+
+Test the installation:
+
+```bash
+wkhtmltopdf --version
+```
+
+### Troubleshooting
+
+If you encounter PDF generation errors:
+
+1. **Check wkhtmltopdf installation:**
    ```bash
-   rails decidim_system:create_admin
+   which wkhtmltopdf
+   wkhtmltopdf --version
    ```
-2. Visit `<your app url>/system` and log in with your system admin credentials.
-3. Create a new organization. Select the locales you want to use and set the default locale.
-4. Set the correct default host for the organization.
-5. Fill in the rest of the form and submit.
-6. Use `/letter_opener` (development only) to confirm the admin user account and log in.
 
-See the official [Decidim Getting Started guide](https://docs.decidim.org/en/install/) for full installation instructions.
+2. **Ubuntu specific issues:**
+    - The `wkhtmltopdf-binary` gem doesn't support Ubuntu's latest versions (24.04+).
+    - Use system package: `sudo apt-get install wkhtmltopdf`
+
+3. **Missing libraries in Docker:**
+    - The Dockerfile includes required dependencies
+    - Rebuild the container if issues persist
+
+4. **Permissions issues:**
+    - Ensure the Rails application can execute wkhtmltopdf
+    - Check file permissions and PATH
+
+## Environment variables
+
+### PDF Generation Configuration
+
+The PDF generation can be configured through the Rails initializer (`config/initializers/wicked_pdf.rb`). By default,
+the application:
+
+1. **Prefers system wkhtmltopdf** (`/usr/bin/wkhtmltopdf`)
+2. **Falls back to gem binary** if system version is unavailable
+3. **Uses Xvfb in production** for headless rendering
+4. **Logs configuration** on startup for debugging
+
+### LDAP configuration
+
+| Name                | Description                                 | Example Value                                       |
+|---------------------|---------------------------------------------|-----------------------------------------------------|
+| `AD_USE_TLS`        | Enable TLS connection to AD server          | `false`                                             |
+| `AD_DEBUG`          | Enable debug mode for AD operations         | `true`                                              |
+| `AD_HOSTS`          | Comma-separated list of AD server hostnames/IPs (min. 2 recommended) | `DC01.bzmw.gov.pl,DC02.bzmw.gov.pl` |
+| `AD_HOST`           | Active Directory server hostname/IP (fallback if AD_HOSTS not set)   | `0.0.0.0`                           |
+| `AD_PORT`           | Active Directory server port                | `389`                                               |
+| `AD_USER`           | Distinguished Name (DN) of the AD bind user | `CN=Administrator,CN=Users,DC=bzmw,DC=gov,DC=pl`    |
+| `AD_PASSWORD`       | Password for AD bind user                   | `xxxx`                                              |
+| `AD_BASE_DN`        | Base Distinguished Name for AD searches     | `CN=Users,DC=bzmw,DC=gov,DC=pl`                     |
+| `AD_REQUIRED_GROUP` | Required AD group for user access           | `CN=decidim_ow_admin,CN=Users,DC=bzmw,DC=gov,DC=pl` |
+| `AD_ATTR_LOGIN`     | AD attribute for user login/username        | `sAMAccountName`                                    |
+| `AD_ATTR_FIRSTNAME` | AD attribute for user's first name          | `givenName`                                         |
+| `AD_ATTR_LASTNAME`  | AD attribute for user's last name           | `sn`                                                |
+| `AD_ATTR_MAIL`      | AD attribute for user's email address       | `mail`                                              |
+| `AD_ATTR_GROUP`     | AD attribute for user's group membership    | `memberOf`                                          |
+| `AD_CB_FAILURE_THRESHOLD` | Failures before circuit opens for a host | `3`                                           |
+| `AD_CB_RECOVERY_TIMEOUT`  | Seconds a host stays excluded after circuit opens | `30`                                  |
+
+### Matomo configuration
+
+| Name                  | Description                                                                               | Example Value            |
+|-----------------------|-------------------------------------------------------------------------------------------|--------------------------|
+| MATOMO_SITE_ID        | The unique site identifier in Matomo.                                                     | `1`                      |
+| MATOMO_HOST_URL       | The base URL of Matomo instance. Used to send tracking data to the correct Matomo server. | `http://locahost/matomo` |
+| MATOMO_TAG_MANAGER_ID | The unique site container identifier (e.g., 5xWp6v2L) in Matomo.                          | `http://locahost/matomo` |
+
+### Multi-Factor Authentication (MFA) configuration
+
+| Name                   | Description                                      | Default Value | Example Value |
+|------------------------|--------------------------------------------------|---------------|---------------|
+| `MFA_CODE_VALIDITY`    | MFA code validity period in seconds             | `300` (5 min) | `600`         |
+| `MFA_MAX_ATTEMPTS`     | Maximum failed MFA attempts before lockout      | `3`           | `5`           |
+| `MFA_LOCKOUT_DURATION` | Lockout duration in seconds after max attempts  | `900` (15 min)| `1800`        |
+| `MFA_CODE_LENGTH`      | Length of MFA verification code (digits)        | `6`           | `8`           |
+| `MFA_RESEND_COOLDOWN`  | Cooldown between resend requests in seconds     | `60` (1 min)  | `120`         |
+
+### Redis configuration
+Application uses Redis for session storage, Action Cable and caching (Sidekiq + Rack::Attack).
+
+| Redis Database ID | Description                       | 
+|-------------------|-----------------------------------|
+| `0`               | Sidekiq + Rack::Attack caching    |
+| `1`               | Action Cable                      |
+| `2`               | Session storage                   |
+---
+
+## Documentation
+
+### Admin Authentication
+
+- **[SAML Admin Authentication POC](docs/SAML_ADMIN_AUTH_POC.md)** - Complete guide for migrating admin authentication from LDAP to SAML with MFA
+- **[SAML Deployment Checklist](docs/SAML_DEPLOYMENT_CHECKLIST.md)** - Quick reference checklist for deployment day
+- **[SAML Admin User Guide](docs/SAML_ADMIN_USER_GUIDE.md)** - End-user instructions for admins on how to login with Azure AD + MFA
+
+### Other Documentation
+
+- [Application Certificates Configuration](config/certs/README.md)
+- [Component Initialization](README-component-init.md)
+- [Repository Initialization](README-repo-init.md)

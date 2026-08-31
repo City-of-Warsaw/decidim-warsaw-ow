@@ -11,6 +11,18 @@
   @apply bg-white fixed flex flex-col inset-0 z-[100] pt-0 lg:p-0 lg:static overflow-auto lg:overflow-visible;
 }
 
+.categories--inline-mobile {
+  @apply max-lg:static max-lg:inset-auto max-lg:z-auto max-lg:overflow-visible max-lg:block;
+}
+
+.accordion-item--selected {
+  scroll-margin-top: 6rem;
+}
+
+#knowledge-base-article {
+  scroll-margin-top: 6rem;
+}
+
 .html-content {
   a {
     color: #1e40af; // Tailwind's text-primary-800

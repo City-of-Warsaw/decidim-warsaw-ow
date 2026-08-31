@@ -78,7 +78,7 @@ module Decidim
           end
 
           def notify_organizer
-            Decidim::Volunteering::Offers::Admin::VerificationOfferMailer.send_offer_removal_to_organizer(@offer).deliver_later
+            Decidim::Volunteering::Offers::Admin::OrganizerNotifier.notify(@offer, :send_offer_removal_to_organizer)
           end
 
         end

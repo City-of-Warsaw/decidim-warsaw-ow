@@ -1,27 +1,33 @@
-<aside id="categories" class="categories hidden lg:block lg:w-[416px] overflow-y-auto" tabindex="-1" role="dialog">
-  <div class="categories__heading flex items-center justify-between mb-6 max-lg:bg-neutral-5 p-4 lg:hidden">
-    <p class="text-2xl"><%= t("contents") %></p>
-    <button id="close-categories-btn" class="lg:hidden text-primary underline text-medium" type="button">
-      <%= ow_icon "times", class: "w-6 h-6" %>
-    </button>
-  </div>
-  <div class="flex flex-col gap-2 max-lg:p-4">
+<% inline_mobile = local_assigns.fetch(:inline_mobile, false) %>
+<aside id="categories"
+       class="categories <%= inline_mobile ? "categories--inline-mobile" : "hidden" %> lg:block lg:w-[416px] overflow-y-auto"
+       <% unless inline_mobile %>tabindex="-1" role="dialog"<% end %>>
+  <% unless inline_mobile %>
+    <div class="categories__heading flex items-center justify-between mb-6 max-lg:bg-neutral-5 px-4 py-3 lg:hidden">
+      <p class="text-2xl"><%= t("contents") %></p>
+      <button id="close-categories-btn" class="lg:hidden text-primary underline text-medium p-3 inline-block rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-800" type="button">
+        <%= ow_icon "times", class: "w-5 h-5" %>
+      </button>
+    </div>
+  <% end %>
+  <div class="flex flex-col gap-2 <%= "max-lg:p-4" unless inline_mobile %>">
     <% general_categories = @context == "volunteers" ? general_categories_v : general_categories_o %>
     <% if @context == "volunteers" %>
-      <%= link_to knowledge_base_volunteers_faq_v_item_path(slug: "najczęściej_zadawane_pytania"), class: "" do %>
+      <%= link_to knowledge_base_volunteers_faq_v_item_path(slug: "najczęściej_zadawane_pytania", anchor: "knowledge-base-article"), class: "inline-block rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-800" do %>
         <p class="text-md text-neutral-800 font-medium p-2 rounded-md border border-primary-100 rounded-md p-3 <%= "bg-primary-50" if request.path.include?('faq') %>"><%= t("categories.volunteers.faq_v", scope: "decidim.cms.navigations.admin.knowledge") %></p>
       <% end %>
     <% else %>
-      <%= link_to knowledge_base_organizers_faq_o_item_path(slug: "najczęściej_zadawane_pytania"), class: "" do %>
+      <%= link_to knowledge_base_organizers_faq_o_item_path(slug: "najczęściej_zadawane_pytania", anchor: "knowledge-base-article"), class: "inline-block rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-800" do %>
         <p class="text-md text-neutral-800 font-medium p-2 rounded-md border border-primary-100 rounded-md p-3 <%= "bg-primary-50" if request.path.include?('faq') %>"><%= t("categories.organizers.faq_o", scope: "decidim.cms.navigations.admin.knowledge") %></p>
       <% end %>
     <% end %>
     <span class="block h-[1px] bg-neutral-50 my-2"></span>
     <% general_categories.each_with_index do |(value, key), index| %>
-      <div class="accordion-item border border-primary-100 rounded-md p-3">
-        <% content_id = "accordion-content-#{key.to_s.downcase}-#{index}" %>
-        <% is_expanded = request.path.include?(key.to_s.downcase) %>
-        <button class="accordion-header <%= "active" if is_expanded %> flex w-full items-center justify-between" 
+      <% content_id = "accordion-content-#{key.to_s.downcase}-#{index}" %>
+      <% is_expanded = request.path.include?(key.to_s.downcase) %>
+      <div class="accordion-item border border-primary-100 rounded-md p-3<%= " accordion-item--selected" if is_expanded %>"
+           <% if is_expanded %>id="selected-knowledge-section"<% end %>>
+        <button class="accordion-header <%= "active" if is_expanded %> flex w-full items-center justify-between rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-800"
                 aria-expanded="<%= is_expanded %>" 
                 aria-controls="<%= content_id %>"
                 type="button">
@@ -33,7 +39,7 @@
             <div class="accordion-item">
               <% category_content_id = "accordion-content-category-#{category.id}-#{cat_index}" %>
               <% category_is_expanded = category.id == category_for_item(@slug) %>
-              <button class="accordion-header my-2" 
+              <button class="accordion-header my-2 inline-block rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-800"
                       aria-expanded="<%= category_is_expanded %>" 
                       aria-controls="<%= category_content_id %>"
                       type="button">
@@ -41,8 +47,9 @@
               </button>
               <div id="<%= category_content_id %>" class="accordion-content px-4 <%= "hidden" unless category_is_expanded %>">
                 <% items_for_category(category).each do |item| %>
-                  <%= link_to send("knowledge_base_#{@context}_item_path", key, item&.slug || ""), class: "" do %>
-                    <h4 class="font-normal text-md text-left text-neutral-800 p-2 hover:underline rounded-md <%= "bg-primary-50" if request.path.include?(item&.slug) %>"><%= translated_attribute(item.title) %></h4>
+                  <% item_active = request.path.include?(item&.slug) %>
+                  <%= link_to send("knowledge_base_#{@context}_item_path", key, item&.slug || ""), class: "inline-block rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-800", aria: { current: item_active ? "page" : nil } do %>
+                    <h4 class="font-normal text-md text-left text-neutral-800 p-2 hover:underline rounded-md <%= "bg-primary-400 text-white" if item_active %>"><%= translated_attribute(item.title) %></h4>
                   <% end %>
                 <% end %>
               </div>

@@ -7,6 +7,7 @@ module Decidim
         include Decidim::FilterResource
         include Decidim::FilterableResource
         include Decidim::Paginable
+        include Decidim::Volunteering::Accounts::UserMessagesFilterable
         include Decidim::Volunteering::Accounts::UserMessages::MessagesHelper
         helper Decidim::Volunteering::Accounts::SidebarHelper
 
@@ -23,14 +24,14 @@ module Decidim
         def received
           enforce_permission_to(:view, :user_application, application:)
           @current_tab = :received
-          @messages = paginate(messages_query.received_messages)
+          @messages = collection
           render :index
         end
 
         def sent
           enforce_permission_to(:view, :user_application, application:)
           @current_tab = :sent
-          @messages = paginate(messages_query.sent_messages)
+          @messages = collection
           render :index
         end
 
@@ -150,7 +151,7 @@ module Decidim
 
         # Task team messaging actions
         def new_task_team_message
-          enforce_permission_to(:message_task_team_members, :task_team, task_team:)
+          enforce_permission_to(:message_task_team_members, :task_team, task_team:, application:)
           @task_team = task_team
           @form = form(Decidim::Volunteering::Accounts::UserMessages::TaskTeamMessageForm).instance
           @recipients = prepare_task_team_recipients
@@ -158,7 +159,7 @@ module Decidim
 
           if @recipients.blank?
             # Check if leader is the only member
-            if @task_team.members.count == 1 && current_user&.is_task_team_leader?(@task_team)
+            if @task_team.members.count == 1 && current_user&.is_task_team_leader?(@task_team, application)
               flash[:alert] = I18n.t("task_team_message.leader_only_member", scope: "decidim.volunteering.offers.user_messages")
             else
               flash[:alert] = I18n.t("task_team_message.no_recipients_error", scope: "decidim.volunteering.offers.user_messages")
@@ -173,18 +174,18 @@ module Decidim
 
           # Check if this is a message to the leader/institution or to team members
           is_message_to_leader_or_institution = @form.recipient_ids.any? do |id|
-            id.start_with?("institution_") || (@task_team.leader&.user&.id && id == @task_team.leader.user.id.to_s)
+            id.start_with?("institution_") || (@task_team.leader&.application&.user&.id && id == @task_team.leader.application.user.id.to_s)
           end
 
           if is_message_to_leader_or_institution
             # Team member sends a message to the leader/institution
-            enforce_permission_to(:message_task_team_leader, :task_team, task_team: @task_team)
+            enforce_permission_to(:message_task_team_leader, :task_team, task_team: @task_team, application:)
           else
             # Leader sends a message to team members
-            enforce_permission_to(:message_task_team_members, :task_team, task_team: @task_team)
+            enforce_permission_to(:message_task_team_members, :task_team, task_team: @task_team, application:)
           end
 
-          Decidim::Volunteering::Accounts::UserMessages::SendTaskTeamMessage.call(@form, @task_team, current_user) do
+          Decidim::Volunteering::Accounts::UserMessages::SendTaskTeamMessage.call(@form, @task_team, application, current_user) do
             on(:ok) do
               flash[:notice] = I18n.t("task_team_message.success", scope: "decidim.volunteering.offers.user_messages")
               # redirect to task team details page
@@ -206,12 +207,12 @@ module Decidim
         end
 
         def message_task_team_leader
-          enforce_permission_to(:message_task_team_leader, :task_team, task_team:)
+          enforce_permission_to(:message_task_team_leader, :task_team, task_team:, application:)
           @task_team = task_team
           @form = form(Decidim::Volunteering::Accounts::UserMessages::TaskTeamMessageForm).instance
 
           # Additional check: ensure leader is still in the task team
-          if @task_team.leader.present? && !@task_team.members.exists?(user: @task_team.leader.user)
+          if @task_team.leader.present? && !@task_team.members.exists?(application: @task_team.leader.application)
             flash[:alert] = I18n.t("task_team_message.leader_not_in_team", scope: "decidim.volunteering.offers.user_messages")
             redirect_to individual_task_team_path(application_id: params[:application_id], id: @task_team.id)
             return
@@ -239,12 +240,34 @@ module Decidim
           @current_tab || :received
         end
 
+        def base_query
+          case current_tab
+          when :sent
+            messages_query.sent_messages
+          else
+            messages_query.received_messages
+          end
+        end
+
+        def collection
+          @collection ||= paginate(base_query)
+        end
+
         def messages_query
           @messages_query ||= Decidim::Volunteering::Accounts::UserMessagesQuery.new(
             current_user:,
             current_organization:,
-            offer:
+            offer:,
+            filters: filter_params
           )
+        end
+
+        def filter_params
+          if params[:q].present?
+            params[:q].permit(:search)
+          else
+            {}
+          end
         end
 
         def mark_message_as_read
@@ -299,10 +322,10 @@ module Decidim
           return [] unless @task_team
 
           # Exclude current user from the recipients list
-          all_recipients = @task_team.members.includes(:user).reject { |member| member.user.id == current_user.id }.map do |member|
+          all_recipients = @task_team.members.includes(application: :user).reject { |member| member.application.user.id == current_user.id }.map do |member|
             {
-              id: member.user.id.to_s,
-              name: member.user.name,
+              id: member.application.user.id.to_s,
+              name: member.application.user.name,
               is_leader: member.leader?
             }
           end
@@ -396,11 +419,11 @@ module Decidim
           return false unless task_team
           
           # Check if original sender is still in the team
-          sender_membership = task_team.members.find_by(user: message.sender)
+          sender_membership = task_team.members.left_outer_joins(application: :user).find_by(application: { user: message.sender })
           return false unless sender_membership # Sender not in team anymore, different handling needed
           
           # Check if this was a group message (multiple recipients within the task team)
-          team_member_user_ids = task_team.members.pluck(:decidim_user_id)
+          team_member_user_ids = task_team.members.joins(application: :user).pluck(:decidim_user_id)
           team_member_recipients_count = message.message_recipients
                                               .where(decidim_recipient_id: team_member_user_ids)
                                               .count

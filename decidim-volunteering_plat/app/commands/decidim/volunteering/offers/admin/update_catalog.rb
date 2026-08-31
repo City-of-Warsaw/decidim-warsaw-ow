@@ -26,14 +26,9 @@ module Decidim
           end
 
           def attributes
-            share_data = {
-              share: @form.share,
-              position_ids: @form.position_ids,
-              task_team_ids: @form.task_team_ids
-            }
             {
               name: form.name,
-              share: share_data
+              share: form.share_data_attributes
             }
           end
 

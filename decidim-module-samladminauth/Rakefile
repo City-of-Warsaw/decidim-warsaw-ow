@@ -1,0 +1,10 @@
+# frozen_string_literal: true
+
+require "bundler/setup"
+
+APP_RAKEFILE = File.expand_path("../spec/decidim_dummy_app/Rakefile", __dir__)
+load "rails/tasks/engine.rake"
+
+load "lib/tasks/decidim_tasks.rake"
+
+require "decidim/dev/common_rake"

@@ -30,10 +30,13 @@ redis_config = {
 
 Rails.application.config.session_store :redis_session_store,
                                        redis: redis_config,
-                                       expire_after: 2.hours,
+                                       expire_after: 3.hours,
                                        key: '_decidim_warsaw_session',
                                        threadsafe: true,
                                        secure: Rails.env.production?,
                                        same_site: :lax,
                                        httponly: true,
-                                       serializer: :hybrid # Support both Marshal and JSON for compatibility
+                                       serializer: :hybrid,
+                                       on_redis_down: lambda { |e, _env, _sid|
+                                         Rails.logger.error("Redis session store error: #{e.class}: #{e.message}")
+                                       }

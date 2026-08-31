@@ -34,7 +34,9 @@ module Decidim::Volunteering::Accounts
     def age
       return nil if birth_date.blank?
 
-      return calculate_age(Decidim::VolunteeringPlat::PeselService.new.extract_birth_date_from_pesel(pesel)) if pesel.present?
+      calculated_age = Decidim::VolunteeringPlat::PeselService.new.extract_birth_date_from_pesel(pesel)
+
+      return calculate_age(calculated_age) if pesel.present? && calculated_age
 
       calculate_age(birth_date)
     end

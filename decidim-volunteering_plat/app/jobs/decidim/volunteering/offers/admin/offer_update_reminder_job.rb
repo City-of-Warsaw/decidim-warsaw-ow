@@ -24,9 +24,7 @@ module Decidim
             # Fix: Use find_each for memory-efficient batch processing
             offers.find_each do |offer|
               begin
-                Decidim::Volunteering::Offers::Admin::VerificationOfferMailer
-                  .send_offer_update_reminder(offer)
-                  .deliver_later
+                Decidim::Volunteering::Offers::Admin::OrganizerNotifier.notify(offer, :send_offer_update_reminder)
                 sent_count += 1
               rescue StandardError => e
                 Rails.logger.error "[OfferUpdateReminderJob] Failed to send reminder for offer #{offer.id}: #{e.message}"

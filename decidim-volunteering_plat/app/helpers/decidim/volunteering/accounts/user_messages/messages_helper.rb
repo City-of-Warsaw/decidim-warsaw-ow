@@ -36,11 +36,11 @@ module Decidim
               task_team = message.task_team
               
               # Check if current user is still a member
-              current_user_membership = task_team.members.find_by(user: current_user)
+              current_user_membership = task_team.members.find_by(application:)
               return false unless current_user_membership
               
               # Check if sender is still in the team
-              sender_membership = task_team.members.find_by(user: message.sender)
+              sender_membership = task_team.members.left_outer_joins(application: :user).find_by(application: { user: message.sender })
               return false unless sender_membership || message.sent_by_institution?
               
               # Messages from institution (organizer)
@@ -56,7 +56,7 @@ module Decidim
                 if !current_user_membership.leader?
                   # Case 1: Former leader trying to reply to their own broadcast message
                   if message.sender == current_user
-                    team_member_user_ids = task_team.members.pluck(:decidim_user_id)
+                    team_member_user_ids = task_team.members.joins(application: :user).pluck(:decidim_user_id)
                     team_member_recipients_count = message.message_recipients
                                                          .where(decidim_recipient_id: team_member_user_ids)
                                                          .count
@@ -82,11 +82,11 @@ module Decidim
             
             if message.task_team?
               task_team = message.task_team
-              current_user_membership = task_team.members.find_by(user: current_user)
+              current_user_membership = task_team.members.find_by(application:)
               
               return :not_team_member unless current_user_membership
               
-              sender_membership = task_team.members.find_by(user: message.sender)
+              sender_membership = task_team.members.joins(application: :user).find_by(application: { user: message.sender })
               
               if message.sent_by_institution?
                 return :leader_cannot_reply_to_organizer if current_user_membership.leader?
@@ -99,7 +99,7 @@ module Decidim
                 if !current_user_membership.leader?
                   # Case 1: Current user (not a leader) trying to reply to their own broadcast message
                   if message.sender == current_user
-                    team_member_user_ids = task_team.members.pluck(:decidim_user_id)
+                    team_member_user_ids = task_team.members.joins(application: :user).pluck(:decidim_user_id)
                     team_member_recipients_count = message.message_recipients
                                                          .where(decidim_recipient_id: team_member_user_ids)
                                                          .count
@@ -151,6 +151,16 @@ module Decidim
                 context = "N/A"
               end
               "#{I18n.t("decidim.volunteering.messaging.scopes.offer_event")}: #{context}"
+            when "position"
+              position = Decidim::Volunteering::Position.find_by(id: message.scope_id)
+              if position
+                # Get translated name
+                position_name = position.title.is_a?(Hash) ? position.title[I18n.locale.to_s] || position.title.values.first : position.title
+                context = truncate(position_name.to_s, length: 50)
+              else
+                context = "N/A"
+              end
+              "#{I18n.t("decidim.volunteering.messaging.scopes.position")}: #{context}"
             when "task_team"
               task_team = Decidim::Volunteering::Offers::OfferTaskTeam.find_by(id: message.scope_id)
               if task_team

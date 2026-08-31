@@ -1,153 +1,219 @@
-<!-- Recipients selection partial -->
-<div class="field">
-  <% if local_assigns[:preselected_recipients].present? && preselected_recipients.any? %>
-    <!-- Show preselected recipients -->
-    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
-      <h4 class="text-sm font-medium text-blue-900 mb-2">
-        <%= t("messages.form.preselected_recipients", scope: "decidim.volunteering.offers.admin") %>
-      </h4>
-      <div class="space-y-2">
-        <% preselected_recipients.each do |recipient| %>
-          <div class="flex items-center text-sm text-blue-800">
-            <%= recipient.name %>
-            <%= form.hidden_field :recipient_ids, value: recipient.id, multiple: true %>
+<% all_selected = form.object.all_mode_selected? %>
+<% people_selected = form.object.people_mode_selected? %>
+<% criteria_selected = form.object.criteria_mode_selected? || (!all_selected && !people_selected) %>
+<% selected_volunteer_ids = Array(form.object.volunteer_ids).map(&:to_i).reject(&:zero?).uniq %>
+
+<fieldset class="mt-2" id="message-recipients">
+  <legend class="form-label-primary">
+    <%= t("messages.form.recipient_group", scope: "decidim.volunteering.offers.admin") %><%= required_indicator %>
+  </legend>
+
+  <% if form.object.errors[:recipient_ids].any? || form.object.errors[:selection_mode].any? || form.object.errors[:volunteer_ids].any? %>
+    <div class="form-error is-visible mt-1">
+      <%= form.object.errors[:recipient_ids].first ||
+          form.object.errors[:selection_mode].first ||
+          form.object.errors[:volunteer_ids].first %>
+    </div>
+  <% end %>
+
+  <% if offer_has_volunteers? %>
+    <div id="selection-mode-radios" class="grid grid-cols-1 gap-3 mt-2">
+      <label class="ow-radio-outline mt-0">
+        <span class="flex items-start gap-3">
+          <%= form.radio_button :selection_mode, Decidim::Volunteering::Offers::Admin::MessageForm::SELECTION_MODE_ALL,
+                                id: "selection-mode-all",
+                                label: false,
+                                checked: all_selected %>
+          <div>
+            <span class="font-semibold text-md text-neutral-600 block">
+              <%= t("messages.form.selection_mode.all", scope: "decidim.volunteering.offers.admin") %>
+            </span>
+            <span class="text-sm text-neutral-600 mt-1 block">
+              <%= t("messages.form.selection_mode.all_subtitle", scope: "decidim.volunteering.offers.admin") %>
+            </span>
           </div>
+        </span>
+      </label>
+
+      <label class="ow-radio-outline mt-0">
+        <span class="flex items-start gap-3">
+          <%= form.radio_button :selection_mode, Decidim::Volunteering::Offers::Admin::MessageForm::SELECTION_MODE_CRITERIA,
+                                id: "selection-mode-criteria",
+                                label: false,
+                                checked: criteria_selected %>
+          <div>
+            <span class="font-semibold text-md text-neutral-600 block">
+              <%= t("messages.form.selection_mode.criteria", scope: "decidim.volunteering.offers.admin") %>
+            </span>
+            <span class="text-sm text-neutral-600 mt-1 block">
+              <%= t("messages.form.selection_mode.criteria_subtitle", scope: "decidim.volunteering.offers.admin") %>
+            </span>
+          </div>
+        </span>
+      </label>
+
+      <label class="ow-radio-outline mt-0">
+        <div class="flex items-start gap-3">
+          <%= form.radio_button :selection_mode, Decidim::Volunteering::Offers::Admin::MessageForm::SELECTION_MODE_PEOPLE,
+                                id: "selection-mode-people",
+                                label: false,
+                                checked: people_selected %>
+          <div>
+            <span class="font-semibold text-md text-neutral-600 block">
+              <%= t("messages.form.selection_mode.people", scope: "decidim.volunteering.offers.admin") %>
+              <span class="text-sm text-neutral-600 font-normal shrink-0">
+                (<span id="selected-volunteers-count" data-count="<%= selected_volunteer_ids.size %>"><%= t("messages.form.selected_count", scope: "decidim.volunteering.offers.admin", count: selected_volunteer_ids.size) %></span>)
+              </span>
+            </span>
+            <span class="text-sm text-neutral-600 mt-1 block">
+              <%= t("messages.form.selection_mode.people_subtitle", scope: "decidim.volunteering.offers.admin") %>
+            </span>
+          </div>
+        </div>
+      </label>
+    </div>
+
+    <div id="criteria-section" class="<%= "hidden" unless criteria_selected %>">
+      <div class="border-t border-neutral-200 mt-6 pt-6 space-y-8">
+        <fieldset>
+          <legend class="font-medium mb-4">
+            <%= t("messages.form.statuses", scope: "decidim.volunteering.offers.admin") %>
+          </legend>
+          <div class="grid grid-cols-[repeat(auto-fit,minmax(100px,250px))] gap-3">
+            <% Decidim::Volunteering::Offers::Admin::MessageForm::SELECTABLE_APPLICATION_STATUSES.each do |status| %>
+              <label class="ow-checkbox-wrapper no-wrap">
+                <%= form.check_box :application_statuses,
+                                   { multiple: true, label: false, checked: form.object.application_status_checked?(status) },
+                                   status,
+                                   "" %>
+                <%= ow_icon "checkbox-checked" %>
+                <%= t("statuses.#{status}", scope: "decidim.volunteering.offers.user_applications") %>
+              </label>
+            <% end %>
+          </div>
+        </fieldset>
+
+        <% if available_positions.any? %>
+          <fieldset class="grid grid-cols-[repeat(auto-fit,minmax(100px,250px))] gap-4" id="positions-filters">
+            <legend class="font-medium mb-4">
+              <%= t("messages.form.positions", scope: "decidim.volunteering.offers.admin") %>
+            </legend>
+            <%= form.collection_check_boxes :position_ids, available_positions, :id, ->(item) { translated_attribute(item.title) } do |builder| %>
+              <%= builder.label class: "ow-checkbox-wrapper no-wrap" do %>
+                <%= builder.check_box(checked: form.object.position_checked?(builder.value)) %>
+                <%= ow_icon "checkbox-checked" %>
+                <%= builder.text %>
+              <% end %>
+            <% end %>
+          </fieldset>
+        <% end %>
+
+        <% if available_task_teams.any? %>
+          <fieldset class="grid grid-cols-[repeat(auto-fit,minmax(100px,250px))] gap-4" id="task-teams-filters">
+            <legend class="font-medium mb-4">
+              <%= t("messages.form.task_teams", scope: "decidim.volunteering.offers.admin") %>
+            </legend>
+            <%= form.collection_check_boxes :task_team_ids, available_task_teams, :id, :name do |builder| %>
+              <%= builder.label class: "ow-checkbox-wrapper no-wrap" do %>
+                <%= builder.check_box(checked: form.object.task_team_checked?(builder.value)) %>
+                <%= ow_icon "checkbox-checked" %>
+                <%= builder.text %>
+              <% end %>
+            <% end %>
+          </fieldset>
+        <% end %>
+
+        <% if available_offer_tags.any? %>
+          <fieldset class="grid grid-cols-[repeat(auto-fit,minmax(100px,250px))] gap-4" id="tags-filters">
+            <legend class="font-medium mb-4">
+              <%= t("messages.form.tags", scope: "decidim.volunteering.offers.admin") %>
+            </legend>
+            <%= form.collection_check_boxes :offer_tag_ids, available_offer_tags, :id, :name do |builder| %>
+              <%= builder.label class: "ow-checkbox-wrapper no-wrap" do %>
+                <%= builder.check_box(checked: form.object.offer_tag_checked?(builder.value)) %>
+                <%= ow_icon "checkbox-checked" %>
+                <%= builder.text %>
+              <% end %>
+            <% end %>
+          </fieldset>
         <% end %>
       </div>
-      <div class="text-xs text-blue-600 mt-2">
-        <%= t("messages.form.preselected_hint", scope: "decidim.volunteering.offers.admin") %>
+    </div>
+
+    <%
+      initial_preview = Decidim::Volunteering::Offers::Admin::MessageRecipientsPreviewService.call(
+        offer: offer,
+        selection_mode: form.object.selection_mode.presence || Decidim::Volunteering::Offers::Admin::MessageForm::SELECTION_MODE_CRITERIA,
+        application_statuses: form.object.application_statuses,
+        position_ids: form.object.position_ids,
+        task_team_ids: form.object.task_team_ids,
+        offer_tag_ids: form.object.offer_tag_ids
+      )
+      ready = initial_preview[:state] == "ready"
+      @has_recipients = people_selected ? selected_volunteer_ids.any? : ready
+    %>
+    <div id="recipients-summary"
+         class="mt-6 rounded border px-4 py-3 target-group-recipients-preview <%= ready ? "border-success-200 bg-success-50 text-success-800" : "border-error-200 bg-error-50 text-error-800" %> <%= "hidden" unless all_selected || criteria_selected %>"
+         data-state="<%= initial_preview[:state] %>"
+         data-target-group-recipients-preview>
+      <p id="recipients-summary-title" class="font-semibold target-group-recipients-preview__title">
+        <%= initial_preview[:title] %>
+      </p>
+      <%= render partial: "decidim/volunteering/offers/admin/shared/target_group_recipients_preview_details",
+                 locals: { preview: initial_preview } %>
+    </div>
+
+    <div id="people-section" class="<%= "hidden" unless people_selected %>">
+      <div class="volunteer-selection mt-6"
+           data-selected-count-template="<%= t("messages.form.selected_count", scope: "decidim.volunteering.offers.admin", count: "%{count}") %>">
+        <div id="selected-volunteer-ids">
+          <% selected_volunteer_ids.each do |volunteer_id| %>
+            <input type="hidden" name="message[volunteer_ids][]" value="<%= volunteer_id %>" data-volunteer-id="<%= volunteer_id %>">
+          <% end %>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div class="search-box flex-1">
+            <label for="volunteer-search" class="sr-only">
+              <%= t("messages.form.search_volunteers", scope: "decidim.volunteering.offers.admin") %>
+            </label>
+            <input type="text"
+                   id="volunteer-search"
+                   value="<%= volunteers_search_query %>"
+                   placeholder="<%= t("messages.form.search_volunteers", scope: "decidim.volunteering.offers.admin") %>">
+          </div>
+        </div>
+
+        <div class="relative" id="people-volunteers-list-wrapper">
+          <div id="people-volunteers-loading"
+               class="hidden absolute inset-0 z-10 flex items-center justify-center bg-white/70"
+               aria-hidden="true"
+               role="status">
+            <div class="flex flex-col items-center gap-2 text-neutral-600">
+              <svg class="animate-spin h-8 w-8 text-primary-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+              <span class="text-sm">
+                <%= t("messages.form.loading_volunteers", scope: "decidim.volunteering.offers.admin") %>
+              </span>
+            </div>
+          </div>
+          <div id="people-volunteers-list">
+            <%= render partial: "decidim/volunteering/offers/admin/messages/people_volunteers_table",
+                       locals: {
+                         paginated_volunteers: paginated_volunteers,
+                         search_query: volunteers_search_query,
+                         selected_ids: selected_volunteer_ids
+                       } %>
+          </div>
+        </div>
       </div>
     </div>
-  <% elsif local_assigns[:available_recipients].present? && available_recipients.any? %>
-    <!-- Recipients selection with groups and individuals -->
-    <div class="space-y-4">
-      <!-- Groups section -->
-      <% errors = @form.errors.delete(:recipient_ids) %>
-      <% groups = available_recipients.select { |r| r[:type] == :group } %>
-      <% if groups.any? %>
-        <div class="row column">
-          <fieldset>
-            <legend class="font-medium">
-              <%= t("messages.form.recipient_groups", scope: "decidim.volunteering.offers.admin") %>
-            </legend>
-            <% if errors.present? %>
-              <span class="form-error is-visible mt-1"><%= errors.first %></span>
-            <% end %>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
-              <% groups.each do |group| %>
-                <label class="ow-checkbox-wrapper flex-nowrap">
-                  <%= form.check_box "recipient_ids",
-                                     { multiple: true, checked: false, class: "group-checkbox", label: false, data: { group_id: group[:id], user_ids: group[:user_ids].join(',') } },
-                                     group[:id], "" %>
-                  <%= ow_icon "checkbox-checked" %>
-                  <%= group[:name] %>
-                </label>
-              <% end %>
-            </div>
-          </fieldset>
-        </div>
-      <% end %>
-
-      <!-- Individual recipients section -->
-      <% individuals = available_recipients.select { |r| r[:type] == :user } %>
-      <% if individuals.any? %>
-        <div class="row column">
-          <fieldset>
-            <legend class="font-medium">
-              <%= t("messages.form.individual_recipients", scope: "decidim.volunteering.offers.admin") %>
-            </legend>
-            <% if errors.present? %>
-              <span class="form-error is-visible mt-1"><%= errors.first %></span>
-            <% end %>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
-              <% individuals.each do |recipient| %>
-                <label class="ow-checkbox-wrapper flex-nowrap">
-                  <%= form.check_box :recipient_ids,
-                                     { multiple: true, checked: form.object.recipient_ids&.include?(recipient[:id]), class: "individual-checkbox", label: false, data: { user_id: recipient[:id] } }, recipient[:id], "" %>
-                  <%= ow_icon "checkbox-checked" %>
-                  <%= recipient[:name] %>
-                </label>
-              <% end %>
-            </div>
-          </fieldset>
-        </div>
-      <% end %>
-    </div>
   <% else %>
-    <!-- No recipients available -->
     <p class="my-4 p-4 bg-warning-50 border border-warning-800 rounded-md text-warning-800">
       <%= t("messages.form.no_recipients_available", scope: "decidim.volunteering.offers.admin") %>
     </p>
+    <% @has_recipients = false %>
   <% end %>
-  <% if form.object.errors[:recipient_ids].any? %>
-    <div class="form-error">
-      <%= form.object.errors[:recipient_ids].first %>
-    </div>
-  <% end %>
-</div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  // Handle group checkbox selection
-  const groupCheckboxes = document.querySelectorAll('.group-checkbox');
-  const individualCheckboxes = document.querySelectorAll('.individual-checkbox');
-  console.log('DOMContentLoaded', groupCheckboxes, individualCheckboxes)
-  
-  groupCheckboxes.forEach(groupCheckbox => {
-    console.log('groupCheckbox', groupCheckbox)
-    groupCheckbox.addEventListener('change', function() {
-      console.log('change')
-      if (this.checked) {
-        // When group is selected, add all user IDs from this group
-        const userIds = this.dataset.userIds.split(',');
-        userIds.forEach(userId => {
-          const individualCheckbox = document.querySelector(`.individual-checkbox[data-user-id="${userId}"]`);
-          if (individualCheckbox) {
-            individualCheckbox.checked = true;
-          }
-        });
-      } else {
-        // When group is deselected, remove all user IDs from this group
-        const userIds = this.dataset.userIds.split(',');
-        userIds.forEach(userId => {
-          const individualCheckbox = document.querySelector(`.individual-checkbox[data-user-id="${userId}"]`);
-          if (individualCheckbox) {
-            individualCheckbox.checked = false;
-          }
-        });
-      }
-    });
-  });
-  
-  // Handle individual checkbox changes to update group states
-  individualCheckboxes.forEach(checkbox => {
-    checkbox.addEventListener('change', function() {
-      updateGroupCheckboxStates();
-    });
-  });
-  
-  function updateGroupCheckboxStates() {
-    groupCheckboxes.forEach(groupCheckbox => {
-      const userIds = groupCheckbox.dataset.userIds.split(',');
-      const checkedCount = userIds.filter(userId => {
-        const individualCheckbox = document.querySelector(`.individual-checkbox[data-user-id="${userId}"]`);
-        return individualCheckbox && individualCheckbox.checked;
-      }).length;
-      
-      if (checkedCount === userIds.length) {
-        groupCheckbox.checked = true;
-        groupCheckbox.indeterminate = false;
-      } else if (checkedCount > 0) {
-        groupCheckbox.checked = false;
-        groupCheckbox.indeterminate = true;
-      } else {
-        groupCheckbox.checked = false;
-        groupCheckbox.indeterminate = false;
-      }
-    });
-  }
-  
-  // Initial state update
-  updateGroupCheckboxStates();
-});
-</script>
+</fieldset>

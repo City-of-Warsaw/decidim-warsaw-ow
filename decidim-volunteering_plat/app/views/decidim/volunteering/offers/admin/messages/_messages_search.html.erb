@@ -1,0 +1,12 @@
+<%= search_form_for query, url: search_url, method: :get, html: { class: "filters ow-form" } do %>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-4 my-4">
+    <%= cell "decidim/volunteering/shared/search", nil,
+             name: "q[search]",
+             value: params.dig(:q, :search),
+             placeholder: t(placeholder_key, scope: "decidim.volunteering.offers.admin")
+    %>
+    <% if applied_filter? %>
+      <%= remove_all_filters_tag %>
+    <% end %>
+  </div>
+<% end %>

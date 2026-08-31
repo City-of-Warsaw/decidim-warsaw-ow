@@ -12,9 +12,9 @@ module Decidim
 
             content_block.settings do |settings|
               settings.attribute :bulletin_list_id, type: :integer, default: nil
-              settings.attribute :title, type: :text, translated: true, default: lambda { Hash.new("") }
-              settings.attribute :subtitle, type: :text, translated: true, default: lambda { Hash.new("") }
-              settings.attribute :button_text, type: :text, translated: true, default: lambda { Hash.new("") }
+              settings.attribute :title, type: :text, translated: true
+              settings.attribute :subtitle, type: :text, translated: true
+              settings.attribute :button_text, type: :text, translated: true
             end
           end
         end

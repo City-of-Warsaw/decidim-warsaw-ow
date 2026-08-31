@@ -23,15 +23,11 @@ module Decidim
           def call
             return broadcast(:invalid) unless form.valid?
 
-            # Check if recipient_ids are provided
             recipient_ids = expand_recipient_ids(offer)
-            if recipient_ids.empty?
-              return broadcast(:no_recipients)
-            end
+            return broadcast(:no_recipients) if recipient_ids.empty?
 
-            # Use MessageService to create and send the message with notifications
             @message = create_message_with_service(recipient_ids)
-            
+
             if @message&.persisted?
               broadcast(:ok, @message)
             else
@@ -47,13 +43,9 @@ module Decidim
           attr_reader :form, :current_user, :offer, :message
 
           def create_message_with_service(recipient_ids)
-            # Get recipients objects as array
             recipients = Decidim::User.where(id: recipient_ids).to_a
-            
-            # Determine scope and scope_id based on context
             scope, scope_id = determine_message_scope
 
-            # Use MessageService to create and send the message
             Decidim::Volunteering::Messaging::MessageService.create_and_send(
               sender: current_user,
               recipients: recipients,
@@ -67,31 +59,50 @@ module Decidim
           end
 
           def expand_recipient_ids(offer)
+            if form.preselected_recipients?
+              expand_legacy_recipient_ids(offer)
+            elsif form.people_mode_selected?
+              Array(form.volunteer_ids).compact_blank.map(&:to_i).uniq
+            elsif form.all_mode_selected?
+              MessageRecipientsQuery.user_ids_for(
+                offer: offer,
+                application_statuses: MessageForm::SEND_TO_ALL_APPLICATION_STATUSES
+              )
+            elsif form.criteria_mode_selected?
+              MessageRecipientsQuery.user_ids_for(
+                offer: offer,
+                application_statuses: form.application_statuses,
+                position_ids: form.position_ids,
+                task_team_ids: form.task_team_ids,
+                offer_tag_ids: form.offer_tag_ids
+              )
+            else
+              []
+            end
+          end
+
+          def expand_legacy_recipient_ids(offer)
             expanded_ids = []
-            
+
             form.recipient_ids.each do |recipient_id|
-              if recipient_id.start_with?('status_')
-                # It's a group - extract status name and get all users with that status
-                status = recipient_id.sub('status_', '')
+              if recipient_id.to_s.start_with?("status_")
+                status = recipient_id.to_s.sub("status_", "")
                 user_ids = offer.applications
                                 .where(application_status: status)
                                 .pluck(:decidim_user_id)
                 expanded_ids.concat(user_ids)
               else
-                # It's an individual user ID
                 expanded_ids << recipient_id.to_i
               end
             end
-            
+
             expanded_ids.uniq
           end
 
           def determine_message_scope
             if form.scope.present? && form.scope_id.present?
-              # Use explicit scope provided in form
               [form.scope, form.scope_id]
             else
-              # Default: message scope is the offer
               ["offer", offer.id]
             end
           end

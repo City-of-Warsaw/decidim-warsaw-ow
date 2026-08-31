@@ -30,7 +30,11 @@ module Decidim
               get :bulk_download
             end
           end
-          resources :document_generation, only: [:new, :create]
+          resources :document_generation, only: [:new, :create] do
+            collection do
+              get :recipients_preview
+            end
+          end
           
           root to: "templates#index"
         end

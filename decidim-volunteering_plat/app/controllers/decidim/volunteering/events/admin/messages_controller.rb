@@ -9,6 +9,7 @@ module Decidim
           include Decidim::FilterableResource
           include Decidim::Admin::Filterable
           include Decidim::Paginable
+          include Decidim::Volunteering::Events::Admin::MessagesFilterable
           include Decidim::Volunteering::Events::Admin::MessagesHelper
 
           before_action :set_breadcrumb_item
@@ -293,8 +294,17 @@ module Decidim
             @messages_query ||= Decidim::Volunteering::Events::Admin::MessagesQuery.new(
               event: params[:event_id].present? ? event : nil,
               current_user: current_user,
-              current_organization: current_organization
+              current_organization: current_organization,
+              filters: filter_params
             )
+          end
+
+          def filter_params
+            if params[:q].present?
+              params[:q].permit(:search)
+            else
+              {}
+            end
           end
 
           def find_message

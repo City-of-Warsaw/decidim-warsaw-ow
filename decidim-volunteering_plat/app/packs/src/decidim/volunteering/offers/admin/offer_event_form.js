@@ -6,6 +6,7 @@ import {displayTime} from 'src/decidim/utils/datepicker_util';
 import {displayDate} from 'src/decidim/datepicker/datepicker_functions';
 import {updateRepeatableFieldTabIds} from "src/decidim/utils/form_util";
 import { createFormSubmitGuard } from 'src/decidim/volunteering/shared/form_submit_guard';
+import TargetGroupRecipientsPreview from 'src/decidim/volunteering/offers/admin/target_group_recipients_preview';
 
 $(() => {
 
@@ -23,6 +24,9 @@ $(() => {
     const targetGroupFieldset = document.getElementById('target-group-radios');
     const targetGroups = document.getElementById('target-groups');
     const offerEventForm = document.querySelector('.edit_offer_event');
+    const recipientsPreviewContainer = document.getElementById('offer-event-recipients-summary') ||
+        document.querySelector('[data-target-group-recipients-preview]');
+    let recipientsPreview = null;
 
     const hasBlocksNoRadio = document.getElementById('has_blocks_no');
     const hasBlocksYesRadio = document.getElementById('has_blocks_yes');
@@ -149,12 +153,111 @@ $(() => {
     });
 
     if (targetGroupFieldset) {
-        targetGroupFieldset.addEventListener('click', handleTargetGroupChange);
+        targetGroupFieldset.addEventListener('change', handleTargetGroupChange);
     }
 
+    if (targetGroups) {
+        targetGroups.addEventListener('change', handleTargetGroupFiltersChange);
+    }
+
+    initializeRecipientsPreview();
+    syncRecipientsSummaryVisibility();
+
     function handleTargetGroupChange(event) {
+        if (event.target.type !== 'radio') {
+            return;
+        }
+
         const allOptionSelected = event.target.value === 'all'
-        targetGroups.classList.toggle('hidden', allOptionSelected);
+        targetGroups?.classList.toggle('hidden', allOptionSelected);
+        if (allOptionSelected) {
+            targetGroups?.querySelectorAll('input[type="checkbox"]').forEach(checkbox => checkbox.checked = false);
+        }
+
+        syncRecipientsSummaryVisibility();
+    }
+
+    function handleTargetGroupFiltersChange(event) {
+        if (event.target.type !== 'checkbox') {
+            return;
+        }
+
+        syncRecipientsSummaryVisibility();
+    }
+
+    function initializeRecipientsPreview() {
+        if (!recipientsPreviewContainer) {
+            return;
+        }
+
+        recipientsPreview = new TargetGroupRecipientsPreview(recipientsPreviewContainer, {
+            shouldSkipUpdate: () => !isRecipientsSummaryVisible(),
+            buildQueryParams: () => ({
+                target_group: getSelectedTargetGroupValue(),
+                allowed_application_statuses: collectCheckedValues('allowed_application_statuses'),
+                position_ids: collectCheckedValues('position_ids'),
+                task_team_ids: collectCheckedValues('task_team_ids'),
+                offer_tag_ids: collectCheckedValues('offer_tag_ids')
+            })
+        });
+
+        const originalRenderPreview = recipientsPreview.renderPreview.bind(recipientsPreview);
+        recipientsPreview.renderPreview = (preview) => {
+            applySummaryState(preview.state);
+            originalRenderPreview(preview);
+        };
+    }
+
+    function syncRecipientsSummaryVisibility() {
+        if (!recipientsPreviewContainer) {
+            return;
+        }
+
+        const visible = isRecipientsSummaryVisible();
+        recipientsPreviewContainer.classList.toggle('hidden', !visible);
+
+        if (visible) {
+            recipientsPreview?.update();
+        }
+    }
+
+    function isRecipientsSummaryVisible() {
+        const targetGroup = getSelectedTargetGroupValue();
+
+        return targetGroup === 'all' || targetGroup === 'narrow';
+    }
+
+    function applySummaryState(state) {
+        if (!recipientsPreviewContainer) {
+            return;
+        }
+
+        const ready = state === 'ready';
+        recipientsPreviewContainer.dataset.state = state || '';
+        recipientsPreviewContainer.classList.toggle('border-success-200', ready);
+        recipientsPreviewContainer.classList.toggle('bg-success-50', ready);
+        recipientsPreviewContainer.classList.toggle('text-success-800', ready);
+        recipientsPreviewContainer.classList.toggle('border-error-200', !ready);
+        recipientsPreviewContainer.classList.toggle('bg-error-50', !ready);
+        recipientsPreviewContainer.classList.toggle('text-error-800', !ready);
+    }
+
+    function getSelectedTargetGroupValue() {
+        if (!targetGroupFieldset) {
+            return 'all';
+        }
+
+        const selectedRadio = targetGroupFieldset.querySelector('input[type="radio"]:checked');
+        return selectedRadio?.value || null;
+    }
+
+    function collectCheckedValues(fieldName) {
+        if (!targetGroups) {
+            return [];
+        }
+
+        return [...targetGroups.querySelectorAll(`input[type="checkbox"][name*="${fieldName}"]:checked`)]
+            .map((checkbox) => checkbox.value);
     }
 
     function updateEventBlocksValidationAttributes() {

@@ -156,7 +156,7 @@ module Decidim
           def news
             return Decidim::Volunteering::News::News.new unless params[:id]
 
-            @news ||= collection.where(slug: params[:id]).or(collection.where(id: params[:id])).first
+            @news ||= collection.where(slug: params[:id]).first
           end
 
           def trashable_deleted_resource_type

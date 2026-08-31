@@ -10,8 +10,8 @@ module Decidim
       isolate_namespace Decidim::Ldapadminauth
 
       routes do
-        get "/adlogin", to: "sessions#new",  as: :render_ad_sign_in   # GET /login calls SessionsController#new
-        post "/adlogin", to: "sessions#create", as: :ad_sign_in     # POST /login calls SessionsController#create
+        get "/adlogin-legacy", to: "sessions#new",  as: :render_ad_sign_in
+        post "/adlogin-legacy", to: "sessions#create", as: :ad_sign_in
       end
 
       initializer "ldapadminauth.webpacker.assets_path" do

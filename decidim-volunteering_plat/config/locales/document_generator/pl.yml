@@ -285,17 +285,20 @@ pl:
             title: Wygeneruj dokumenty
             selected_template: Wybrany szablon
           form:
-            all_accepted: Wygeneruj dla wszystkich przyjętych wolontariuszy
-            all_rejected: Wygeneruj dla wszystkich odrzuconych wolontariuszy
-            all_within_positions: Wygeneruj dla wszystkich wolontariuszy w ramach stanowisk
-            all_within_task_teams: Wygeneruj dla wszystkich wolontariuszy w ramach zespołów zadaniowych
-            selected_volunteers: Wygeneruj dla wybranych wolontariuszy
+            people_label: Osoby, dla których zostaną wygenerowane dokumenty
+            selection_mode:
+              criteria: Wybierz według kryteriów
+              criteria_subtitle: Pokaż filtry odbiorców.
+              people: Wybierz konkretne osoby
+              people_subtitle: Wyszukaj i wybierz konkretnych wolontariuszy z listy.
+            statuses: Statusy
             recipients: Odbiorcy
             task_teams: "Zespoły zadaniowe"
             volunteers: "wolontariuszy"
             positions: "Stanowiska"
             individuals: "Indywidualni wolontariusze"
             search_volunteers: "Szukaj wolontariuszy"
+            select_all: "Zaznacz wszystkie"
             document_settings: "Ustawienia dokumentu"
             expiry_date: "Data ważności"
             expiry_date_placeholder: "Wybierz datę ważności"
@@ -307,10 +310,29 @@ pl:
             visible_to_volunteers_help: "Wolontariuszom zostaną udostępnione dokumenty w formacie PDF."
             generate: Wygeneruj
             generating: "Generowanie dokumentu"
+            no_people_tooltip: "Brak wybranych osób"
             cancel: "Anuluj"
             errors:
               no_recipients: "Proszę wybrać co najmniej jedną grupę odbiorców"
+              select_status: "Najpierw wybierz, czy chcesz użyć osób przyjętych czy odrzuconych."
               expiry_date_must_be_in_future: "Data wygaśnięcia nie może być wcześniejsza niż bieżąca."
+          recipients_preview:
+            title:
+              one: "Odbiorcy: %{count} osoba"
+              few: "Odbiorcy: %{count} osoby"
+              many: "Odbiorcy: %{count} osób"
+              other: "Odbiorcy: %{count} osób"
+            title_none: "Odbiorcy: brak"
+            select_status_title: "Odbiorcy: wybierz status"
+            select_status_description: "Najpierw wybierz, czy chcesz użyć osób przyjętych czy odrzuconych. Dalsze zawężenie po stanowiskach i zespołach pojawi się tylko dla statusu Przyjęty."
+            scope_heading: "Zakres:"
+            scope_status_item: "osoby w statusie: %{status}"
+            additional_conditions_heading: "Dodatkowe warunki:"
+            generation_note: "Dokumenty zostaną wygenerowane dla tej grupy w momencie kliknięcia przycisku generowania."
+            empty_note: "Żadna osoba nie spełnia wybranych kryteriów."
+            dimension:
+              positions: stanowisko
+              task_teams: zespół zadaniowy
           create:
             success: "Dokumenty zostały pomyślnie wygenerowane (%{count})"
             error: "Wystąpił błąd podczas generowania dokumentów"

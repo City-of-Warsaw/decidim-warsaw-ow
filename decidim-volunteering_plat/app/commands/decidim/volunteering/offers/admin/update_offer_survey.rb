@@ -23,6 +23,7 @@ module Decidim
               transaction do
                 update_survey_positions_assignment
                 update_survey_task_teams_assignment
+                update_survey_tags_assignment
                 update_survey!
                 update_questionnaire!
                 update_questionnaire_questions
@@ -82,11 +83,21 @@ module Decidim
 
           def update_survey_task_teams_assignment
             if @form.target_group_all_checked?
-              @survey.offer_survey_positions = []
+              @survey.offer_survey_task_teams = []
               return
             end
             @survey.offer_survey_task_teams = @form.task_teams.compact_blank.map do |task_team_id|
               Decidim::Volunteering::Offers::OfferSurveyTaskTeam.new(offer_survey: @survey, decidim_volunteering_offer_task_team_id: task_team_id)
+            end
+          end
+
+          def update_survey_tags_assignment
+            if @form.target_group_all_checked?
+              @survey.offer_survey_tags = []
+              return
+            end
+            @survey.offer_survey_tags = @form.offer_tag_ids.compact_blank.map do |tag_id|
+              Decidim::Volunteering::Offers::OfferSurveyTag.new(offer_survey: @survey, decidim_volunteering_offer_tag_id: tag_id)
             end
           end
 

@@ -89,6 +89,20 @@ module Decidim
             blocks_attributes.reject { |block| block.deleted }.empty? && has_blocks
           end
 
+          def target_group_recipients_preview_params
+            {
+              target_group: target_group.presence || TargetGroup::ALL,
+              allowed_application_statuses: Array(allowed_application_statuses).compact_blank,
+              position_ids: Array(position_ids).compact_blank,
+              task_team_ids: Array(task_team_ids).compact_blank,
+              offer_tag_ids: Array(offer_tag_ids).compact_blank
+            }
+          end
+
+          def recipients_summary_visible?
+            target_group_all_checked? || target_group_narrow_checked?
+          end
+
           private
 
           def sign_up_period_valid

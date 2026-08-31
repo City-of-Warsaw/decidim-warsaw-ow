@@ -1,0 +1,25 @@
+<% if visible? %>
+  <div id="announcement-bar" class="<%= css_classes %> pl-4 py-2 <%= closable? ? "pr-12" : "pr-4" %> text-center relative">
+    <span>
+      <%= translated_attribute(content) %><% if has_link? %><%= link_to translated_attribute(link_label), link_url, class: "ow-link text-current align-baseline ml-1 hover:text-current" %><% end %>
+    </span>
+    <% if closable? %>
+      <button id="announcement-close-btn" class="absolute right-4 top-1/2 p-1 -translate-y-1/2" data-id="<%= unique_id %>" title="<%= t("close", scope: "decidim.organization.announcement") %>">
+        <%= ow_icon "times", class: "w-3.5 h-3.5 fill-current" %>
+        <span class="sr-only"><%= t("close", scope: "decidim.organization.announcement") %></span>
+      </button>
+    <% end %>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const announcementCloseBtn = document.getElementById("announcement-close-btn");
+      const announcementBar = document.getElementById("announcement-bar");
+      if (announcementCloseBtn) {
+        announcementCloseBtn.addEventListener("click", function () {
+          announcementBar.style.display = "none";
+          document.cookie = "<%= cookie_name %>=<%= unique_id %>; path=/; max-age=31536000";
+        });
+      }
+    });
+  </script>
+<% end %>

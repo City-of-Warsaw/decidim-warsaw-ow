@@ -1,4 +1,7 @@
 import {createBulkSelectionToggler} from "src/decidim/bulk_selection_toggler";
+import { initLinkClickGuard } from "src/decidim/volunteering/shared/link_click_guard";
+
+initLinkClickGuard();
 
 $(() => {
     const workCardsListSelector = '.table-ow'

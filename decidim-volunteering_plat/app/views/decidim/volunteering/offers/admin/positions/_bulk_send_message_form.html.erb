@@ -1,0 +1,7 @@
+<%= form_with url: send_message_to_selected_offer_position_path(offer, position), method: :post, id: "bulk-send-message-form", local: true do %>
+  <div class="hide">
+    <%= @all_filtered_ids.each do |id| %>
+      <%= check_box_tag "member_ids[]", id, false, class: "js-check-hidden-member js-member-id-#{id}" %>
+    <% end %>
+  </div>
+<% end %>

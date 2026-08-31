@@ -21,9 +21,7 @@ module Decidim
 
             offers.each do |offer|
               begin
-                Decidim::Volunteering::Offers::Admin::VerificationOfferMailer
-                  .send_recruitment_ending_soon_to_organizer(offer)
-                  .deliver_later
+                Decidim::Volunteering::Offers::Admin::OrganizerNotifier.notify(offer, :send_recruitment_ending_soon_to_organizer)
               rescue StandardError => e
                 Rails.logger.error "[RecruitmentEndingReminderJob] Failed to send reminder for offer #{offer.id}: #{e.message}"
               end

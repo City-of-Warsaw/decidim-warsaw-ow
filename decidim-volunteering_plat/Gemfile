@@ -13,6 +13,7 @@ gem "bootsnap"
 gem "puma", ">= 4.3"
 gem "uglifier", "~> 4.1"
 gem "wicked_pdf"
+gem "gus_bir1"
 # Note: wkhtmltopdf-binary may not support all Ubuntu versions (e.g., 24.04)
 # Alternative: install wkhtmltopdf system-wide with: sudo apt install wkhtmltopdf
 gem "wkhtmltopdf-binary"

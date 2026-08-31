@@ -1,0 +1,15 @@
+<% offer = local_assigns[:offer] || @offer %>
+<% preview_context = Decidim::Volunteering::Offers::Admin::TargetGroupRecipientsPreviewHelper::INHERITED_CATALOG_SHARE_CONTEXT %>
+<% catalog_id = @form.decidim_volunteering_catalog_id %>
+<% preview = inherited_catalog_share_preview_for(offer: offer, catalog_id: catalog_id) %>
+<% ready = preview[:state] == "ready" %>
+<% visible = catalog_id.present? %>
+
+<div class="mt-6 rounded border px-4 py-3 target-group-recipients-preview <%= ready ? "border-success-200 bg-success-50 text-success-800" : "border-error-200 bg-error-50 text-error-800" %> <%= "hidden" unless visible %>"
+     data-state="<%= preview[:state] %>"
+     data-inherited-catalog-share-preview
+     data-preview-url="<%= target_group_recipients_preview_path(offer, context: preview_context) %>"
+     data-context="<%= preview_context %>">
+  <p class="font-semibold target-group-recipients-preview__title"><%= preview[:title] %></p>
+  <%= render partial: "decidim/volunteering/offers/admin/shared/target_group_recipients_preview_details", locals: { preview: preview } %>
+</div>

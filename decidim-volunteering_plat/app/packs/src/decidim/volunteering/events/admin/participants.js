@@ -1,83 +1,115 @@
-import {createBulkSelectionToggler} from "src/decidim/bulk_selection_toggler";
+import { createBulkSelectionToggler } from "src/decidim/bulk_selection_toggler";
 import { initializeExportModal } from "../../utils/export_modal";
 
-const sendMessageButton = document.getElementById('send-message-to-selected');
+$(() => {
+    const participantsListSelector = '.table-list';
+    const participantsListElement = document.querySelector(participantsListSelector);
+    const massActionsButtonActive = document.getElementById('mass-actions-button-active');
+    const massActionsTooltipWrapper = document.getElementById('mass-actions-tooltip-wrapper');
+    const massActionsDropdown = document.getElementById('mass-actions-dropdown');
+    const bulkAllActionsButton = document.getElementById('bulk-all-actions-button');
+    const bulkAllActionsDropdown = document.getElementById('bulk-all-actions-dropdown');
+    const bulkSendMessageForm = document.getElementById('bulk-send-message-form');
+    const checkboxes = document.querySelectorAll('.js-check-all-participants');
 
-const participantsListSelector = '.table-list'
-const participantsListElement = document.querySelector(participantsListSelector);
-
-// Initialize export modal for participants
-initializeExportModal({
-    modalId: "export-participants-modal",
-    triggerId: "export-participants-trigger",
-    checkboxSelector: ".js-check-all-participants",
-    allowFiltered: false
-});
-
-if (sendMessageButton) {
-    sendMessageButton.addEventListener('click', function () {
-        const selectedParticipants = getSelectedParticipants();
-        if (selectedParticipants.length === 0) {
-            alert('Nie wybrano żadnych uczestników.');
-            return;
-        }
-        
-        // Set selected participant IDs in the hidden form
-        document.getElementById('selected_participant_ids').value = selectedParticipants.join(',');
-        
-        // Submit the form
-        document.getElementById('send_message_form').submit();
+    initializeExportModal({
+        modalId: "export-participants-modal",
+        triggerId: "export-participants-trigger",
+        checkboxSelector: ".js-check-all-participants",
+        allowFiltered: false
     });
-}
 
-createBulkSelectionToggler({
-    checkboxSelector: '.js-check-all-participants',
-    checkboxAllSelector: '#js-check-all',
-    wrapperElementSelector: participantsListSelector,
-    onCheckboxSelect: (event) => {
-        const participantId = $(event.target).val();
-        synchronizeHiddenInput(participantId, true);
-        enableSendMessageButton();
-    },
-    onCheckboxDeselect: (event) => {
-        const participantId = $(event.target).val();
-        synchronizeHiddenInput(participantId, false);
-    },
-    onAllCheckboxesSelected: () => {
-        if (participantsCount()) {
-            enableSendMessageButton();
+    initializeExportModal({
+        modalId: "export-all-participants-modal",
+        triggerId: "bulk-all-export-trigger",
+        allowFiltered: false
+    });
+
+    if (massActionsButtonActive) {
+        massActionsButtonActive.addEventListener('click', () => {
+            massActionsDropdown.classList.toggle('hidden');
+        });
+    }
+
+    if (bulkAllActionsButton) {
+        bulkAllActionsButton.addEventListener('click', () => {
+            bulkAllActionsDropdown.classList.toggle('hidden');
+            const expanded = !bulkAllActionsDropdown.classList.contains('hidden');
+            bulkAllActionsButton.setAttribute('aria-expanded', expanded.toString());
+        });
+    }
+
+    document.addEventListener('click', (event) => {
+        if (massActionsButtonActive && massActionsDropdown &&
+            !massActionsButtonActive.contains(event.target) && !massActionsDropdown.contains(event.target)) {
+            massActionsDropdown.classList.add('hidden');
         }
-    },
-    onAllCheckboxesDeselected: () => {
-        disableSendMessageButton();
+        if (bulkAllActionsButton && bulkAllActionsDropdown &&
+            !bulkAllActionsButton.contains(event.target) && !bulkAllActionsDropdown.contains(event.target)) {
+            bulkAllActionsDropdown.classList.add('hidden');
+            bulkAllActionsButton.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    if (bulkSendMessageForm) {
+        bulkSendMessageForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const selectedIds = Array.from(checkboxes)
+                .filter(cb => cb.checked)
+                .map(cb => cb.value);
+
+            if (selectedIds.length === 0) {
+                return;
+            }
+
+            let participantIdsInput = bulkSendMessageForm.querySelector('input[name="participant_ids"]');
+            if (!participantIdsInput) {
+                participantIdsInput = document.createElement('input');
+                participantIdsInput.type = 'hidden';
+                participantIdsInput.name = 'participant_ids';
+                bulkSendMessageForm.appendChild(participantIdsInput);
+            }
+
+            participantIdsInput.value = selectedIds.join(',');
+            bulkSendMessageForm.submit();
+        });
     }
-})
 
-const getSelectedParticipants = () => {
-    const selectedCheckboxes = document.querySelectorAll('.js-check-all-participants:checked');
-    return Array.from(selectedCheckboxes).map(checkbox => checkbox.value);
-}
+    const bulkSelectionToggler = createBulkSelectionToggler({
+        checkboxSelector: '.js-check-all-participants',
+        checkboxAllSelector: '#js-check-all',
+        wrapperElementSelector: participantsListSelector,
+        onCheckChange: () => {
+            document.querySelectorAll('[data-dynamic-counter]').forEach(element => {
+                element.innerText = bulkSelectionToggler.selectedCheckboxesCount();
+            });
+        },
+        onCheckboxSelect: () => {
+            showMassActionButton();
+        },
+        onCheckboxDeselect: () => {},
+        onAllCheckboxesSelected: () => {
+            if (participantsCount()) {
+                showMassActionButton();
+            }
+        },
+        onAllCheckboxesDeselected: () => {
+            hideMassActionButton();
+        }
+    });
 
-const participantsCount = () => {
-    return participantsListElement.querySelectorAll('tbody tr').length
-}
-const enableSendMessageButton = function () {
-    sendMessageButton.disabled = false;
-    toggleSendMessageTooltip(false);
-}
+    const participantsCount = () => {
+        return participantsListElement.querySelectorAll('tbody tr').length;
+    };
 
-const disableSendMessageButton = function () {
-    sendMessageButton.disabled = true;
-    toggleSendMessageTooltip(true);
-}
-const synchronizeHiddenInput = (participantId, checked) => {
-    $(`.js-participant-id-${participantId}`).prop("checked", checked);
-}
+    const showMassActionButton = () => {
+        if (massActionsTooltipWrapper) massActionsTooltipWrapper.classList.add('hidden');
+        if (massActionsButtonActive) massActionsButtonActive.classList.remove('hidden');
+    };
 
-const toggleSendMessageTooltip = (enabled) => {
-    const tooltipId = sendMessageButton.parentElement.getAttribute('aria-describedby');
-    const tooltip = document.getElementById(tooltipId);
-    if (tooltip) {
-        tooltip.classList.toggle('!hidden', !enabled);
-    }
-}
+    const hideMassActionButton = () => {
+        if (massActionsButtonActive) massActionsButtonActive.classList.add('hidden');
+        if (massActionsTooltipWrapper) massActionsTooltipWrapper.classList.remove('hidden');
+    };
+});

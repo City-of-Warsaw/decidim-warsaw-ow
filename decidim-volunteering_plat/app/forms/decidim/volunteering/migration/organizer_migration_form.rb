@@ -35,6 +35,7 @@ module Decidim
         validates :email, presence: true
         validates :organizer_phone_number, presence: true, phone: true
         validates :regon, presence: true
+        validates :krs, krs: true
 
         before_validation :normalize_organizer_phone_number
         validates :contact_email, presence: true

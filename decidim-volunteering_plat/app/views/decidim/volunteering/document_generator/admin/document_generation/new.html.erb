@@ -5,7 +5,13 @@
     <div class="ow-layout__content mx-auto">
       <div class="card">
         <div class="item__edit-form">
-          <%= decidim_form_for(@form, url: document_generation_index_path, method: :post, html: { class: "ow-form form-defaults", id: "document-generation-form" }) do |form| %>
+          <%= decidim_form_for(@form, url: document_generation_index_path, method: :post, html: {
+                class: "ow-form form-defaults",
+                id: "document-generation-form",
+                data: {
+                  recipients_preview_url: recipients_preview_document_generation_index_path
+                }
+              }) do |form| %>
             <%= form.hidden_field :template_id %>
             <div class="">
               <div class="max-w-[784px]">
@@ -17,124 +23,8 @@
                     <p class="form-label-primary"><%= t("document_generation.new.selected_template", scope: "decidim.admin.document_generator") %></p>
                     <p><%= translated_attribute(template.name) %></p>
                   </div>
-                  <fieldset class="mt-6">
-                    <legend class="form-label-primary">
-                      <%= t("document_generation.form.recipients", scope: "decidim.admin.document_generator") %>
-                    </legend>
 
-                    <% if form.object.errors[:base].any? %>
-                      <div class="form-error">
-                        <%= form.object.errors[:base].first %>
-                      </div>
-                    <% end %>
-
-                    <div id="recipients-section" class="recipient-options grid grid-cols-1">
-                      <div class="recipient-option">
-                        <label class="ow-radio">
-                          <%= form.radio_button :recipients, :all_accepted, { id: "all_accepted", label: false } %>
-                          <span class="text-md">
-                            <%= t("document_generation.form.all_accepted", scope: "decidim.admin.document_generator") %>
-                          </span>
-                        </label>
-                      </div>
-
-                      <div class="recipient-option">
-                        <label class="ow-radio">
-                          <%= form.radio_button :recipients, :all_rejected, { id: "all_rejected", label: false } %>
-                          <span class="text-md">
-                            <%= t("document_generation.form.all_rejected", scope: "decidim.admin.document_generator") %>
-                          </span>
-                        </label>
-                      </div>
-
-                      <% if available_task_teams.any? %>
-                        <fieldset class="recipient-option">
-                          <label class="ow-radio">
-                            <%= form.radio_button :recipients, :task_teams, { id: "task-teams-radio", label: false, checked: @form.task_teams_option_selected? } %>
-                            <span class="text-md">
-                              <%= t("form.all_within_task_teams", scope: "decidim.admin.document_generator.document_generation") %>
-                            </span>
-                          </label>
-                        </fieldset>
-                        <div id="task-teams-section" data-section-for="task-teams-radio" class="recipient-option mt-2 <%= 'hidden' unless @form.task_teams_option_selected? %>">
-                          <%= form.label :task_team_ids, t("form.task_teams", scope: "decidim.admin.document_generator.document_generation") %>
-                          <%= form.select :task_team_ids, available_task_teams.collect { |task_team| [task_team.name, task_team.id] }, { label: false }, { multiple: true, data: { multiple_select: true, placeholder: t("form.task_teams_placeholder", scope: "decidim.admin.document_generator.document_generation") } } %>
-                        </div>
-                      <% end %>
-
-                      <!-- Positions selection -->
-                      <% if available_positions.any? %>
-                        <fieldset class="recipient-option">
-                          <label class="ow-radio">
-                            <%= form.radio_button :recipients, :positions, { id: "positions-radio", label: false, checked: @form.positions_option_selected? } %>
-                            <span class="text-md">
-                              <%= t("form.all_within_positions", scope: "decidim.admin.document_generator.document_generation") %>
-                            </span>
-                          </label>
-                        </fieldset>
-                        <div id="positions-section" data-section-for="positions-radio" class="recipient-option mt-2 <%= 'hidden' unless @form.positions_option_selected? %>">
-                          <%= form.label :position_ids, t("form.positions", scope: "decidim.admin.document_generator.document_generation") %>
-                          <%= form.select :position_ids, available_positions.collect { |position| [translated_attribute(position.title), position.id] }, { label: false }, { multiple: true, data: { multiple_select: true, placeholder: t("form.positions_placeholder", scope: "decidim.admin.document_generator.document_generation") } } %>
-                        </div>
-                      <% end %>
-
-                      <fieldset class="recipient-option">
-                        <label class="ow-radio">
-                          <%= form.radio_button :recipients, :volunteers, { id: "volunteers-radio", label: false, checked: @form.volunteers_option_selected? } %>
-                          <span class="text-md">
-                            <%= t("form.selected_volunteers", scope: "decidim.admin.document_generator.document_generation") %>
-                          </span>
-                        </label>
-                      </fieldset>
-                      <div id="volunteers-section" data-section-for="volunteers-radio" class="recipient-option <%= 'hidden' unless @form.volunteers_option_selected? %>">
-                        <div class="volunteer-selection">
-                          <div class="search-box mb-4">
-                            <label for="volunteer-search" class="sr-only">
-                              <%= t("document_generation.form.search_volunteers", scope: "decidim.admin.document_generator") %>
-                            </label>
-                            <input type="text" id="volunteer-search" placeholder="<%= t("document_generation.form.search_volunteers", scope: "decidim.admin.document_generator") %>">
-                          </div>
-                          <div class="checkbox-group">
-                            <div class="table-scroll">
-                              <table class="table-ow">
-                                <thead>
-                                <tr>
-                                  <th><span class="sr-only"><%= t("sr_empty_heaeder", scope: "decidim.volunteering") %></span></th>
-                                  <th><%= t("models.fields.first_name", scope: "decidim.admin.document_generator.document_generation") %></th>
-                                  <th><%= t("models.fields.last_name", scope: "decidim.admin.document_generator.document_generation") %></th>
-                                  <th><%= t("models.fields.status", scope: "decidim.admin.document_generator.document_generation") %></th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <% available_volunteers.each do |volunteer| %>
-                                  <tr data-name="<%= volunteer.user.additional_data&.first_name %> <%= volunteer.user.additional_data&.last_name %>">
-                                    <td>
-                                      <label class="ow-checkbox-wrapper"
-                                             data-name="<%= volunteer.user.additional_data&.first_name %> <%= volunteer.user.additional_data&.last_name %>"
-                                             data-status="<%= volunteer.application_status %>">
-                                        <%= form.check_box :volunteer_ids, { multiple: true, label: false, checked: @form.volunteer_ids.member?(volunteer) }, volunteer.user.id, "" %>
-                                        <%= ow_icon "checkbox-checked" %>
-                                      </label>
-                                    </td>
-                                    <td>
-                                      <%= volunteer.user.additional_data&.first_name %>
-                                    </td>
-                                    <td>
-                                      <%= volunteer.user.additional_data&.last_name %>
-                                    </td>
-                                    <td>
-                                      <%= cell "decidim/volunteering/offers/offer_application_status", volunteer %>
-                                    </td>
-                                  </tr>
-                                <% end %>
-                                </tbody>
-                              </table>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </fieldset>
+                  <%= render partial: "decidim/volunteering/document_generator/admin/document_generation/recipients", locals: { form: } %>
                 </div>
 
                 <div class="card-section mt-6">
@@ -186,9 +76,15 @@
             </div>
 
             <div class="form-actions flex justify-end mt-10">
-              <%= form.submit t("document_generation.form.generate", scope: "decidim.admin.document_generator"),
-                              class: "ow-button ow-button-primary",
-                              data: { disable_with: t("document_generation.form.generating", scope: "decidim.admin.document_generator") } %>
+              <%= with_tooltip t("document_generation.form.no_people_tooltip", scope: "decidim.admin.document_generator"),
+                              class: "top",
+                              disabled: @has_recipients do %>
+                <%= form.submit t("document_generation.form.generate", scope: "decidim.admin.document_generator"),
+                                class: "ow-button ow-button-primary",
+                                id: "generate-documents-button",
+                                disabled: !@has_recipients,
+                                data: { disable_with: t("document_generation.form.generating", scope: "decidim.admin.document_generator") } %>
+              <% end %>
             </div>
           <% end %>
         </div>

@@ -1,15 +1,15 @@
 <div class="table-list__actions__wrapper">
   <div class="table-list__dropdown" data-dropdown>
-    <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= member.id %>" aria-haspopup="true" aria-expanded="false">
+    <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= application.id %>" aria-haspopup="true" aria-expanded="false">
       <%= t("more", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
     </button>
-    <div class="dropdown-pane" id="actions-dropdown-<%= member.id %>" data-dropdown data-auto-focus="true">
+    <div class="dropdown-pane" id="actions-dropdown-<%= application.id %>" data-dropdown data-auto-focus="true">
       <ul class="menu">
         <li class="!p-0">
-          <%= link_to remove_assignment_offer_task_team_path(@offer, task_team, member),
+          <%= link_to remove_assignment_offer_task_team_path(@offer, task_team, application),
                       method: :delete, class: "w-full inline-block text-md p-2",
                       data: {
-                        confirm: t("confirm.message", scope: "decidim.admin.volunteering.offers.task_teams.remove_assignment", task_team: content_tag(:b, task_team.name), user: content_tag(:b, "#{member.user.additional_data.first_name} #{member.user.additional_data.last_name}"))
+                        confirm: t("confirm.message", scope: "decidim.admin.volunteering.offers.task_teams.remove_assignment", task_team: content_tag(:b, task_team.name), user: content_tag(:b, "#{application.user.additional_data.first_name} #{application.user.additional_data.last_name}"))
                       } do %>
             <%= ow_icon "trash", class: "mr-2 size-5 basis-auto shrink-0" %>
             <%= t("remove_assignment", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
@@ -17,25 +17,26 @@
 
         </li>
         <li class="!p-0">
-          <% @application = Decidim::Volunteering::Offers::OfferApplication.find_by(user: member.user, offer: offer) %>
-          <% if @application.application_status == "accepted" %>
-            <%= link_to volunteer_details_offer_accepted_volunteer_path(offer_id: offer.id, id: @application.id), class: "font-normal p-2 w-full block" do %>
+          <% if application.application_status == "accepted" %>
+            <%= link_to volunteer_details_offer_accepted_volunteer_path(offer_id: offer.id, id: application.id), class: "font-normal p-2 w-full block" do %>
               <%= ow_icon "user-info", class: "mr-2 text-black" %>
               <%= t("volunteer_details", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
             <% end %>
           <% else %>
-            <%= link_to volunteer_details_offer_individual_application_path(offer_id: offer.id, id: @application.id), class: "font-normal p-2 w-full block" do %>
+            <%= link_to volunteer_details_offer_individual_application_path(offer_id: offer.id, id: application.id), class: "font-normal p-2 w-full block" do %>
               <%= ow_icon "user-info", class: "mr-2 text-black" %>
               <%= t("volunteer_details", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
             <% end %>
           <% end %>
         </li>
-        <li class="!p-0">
-          <%= link_to decidim_admin_volunteering_offers.send_message_to_user_offer_task_team_path(offer, task_team, member_id: member.id, return_to: request.url), class: "font-normal p-2 w-full block" do %>
-            <%= ow_icon "envelope", class: "mr-2 text-black" %>
-            <%= t("send_message", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
-          <% end %>
-        </li>
+        <% if can_send_messages_in_offer?(offer) %>
+          <li class="!p-0">
+            <%= link_to send_message_to_selected_offer_task_team_path(offer, task_team, member_ids: [member.id]), method: :post, class: "font-normal p-2 w-full block" do %>
+              <%= ow_icon "envelope", class: "mr-2 text-black" %>
+              <%= t("send_message", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
+            <% end %>
+          </li>
+        <% end %>
       </ul>
     </div>
   </div>

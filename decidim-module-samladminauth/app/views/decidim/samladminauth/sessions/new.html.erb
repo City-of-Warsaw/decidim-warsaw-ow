@@ -1,0 +1,28 @@
+<% add_decidim_page_title(t("decidim.samladminauth.sessions.new.title")) %>
+
+<main class="layout-1col cols-10">
+  <div class="user-registration ow-card mt-10 layout-1col cols-6">
+    <div class="flex justify-center text-center">
+      <h1 class="user-registration__title my-8"><%= t("decidim.samladminauth.sessions.new.title") %></h1>
+    </div>
+
+    <p class="text-center mb-6"><%= t("decidim.samladminauth.sessions.new.description") %></p>
+
+    <span class="login__info-separator"></span>
+
+    <div class="form__wrapper">
+      <%= link_to @saml_redirect_url, class: "ow-button ow-button-primary w-full text-center block" do %>
+        <%= t("decidim.samladminauth.sessions.new.login_button") %>
+      <% end %>
+
+      <p class="text-sm text-gray-500 text-center mt-4">
+        <%= t("decidim.samladminauth.sessions.new.help_text") %>
+      </p>
+    </div>
+
+    <div class="mt-6 text-center text-sm">
+      <%= t("decidim.samladminauth.sessions.new.standard_login_text") %>
+      <%= link_to t("decidim.samladminauth.sessions.new.standard_login_link"), decidim.new_user_session_path %>
+    </div>
+  </div>
+</main>

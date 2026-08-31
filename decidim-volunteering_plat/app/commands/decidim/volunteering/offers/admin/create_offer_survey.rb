@@ -19,6 +19,7 @@ module Decidim
               if @form.target_group_narrow_checked?
                 create_survey_positions
                 create_survey_task_teams
+                create_survey_tags
               end
               create_questionnaire!
               if @questionnaire.questions_editable?
@@ -55,6 +56,10 @@ module Decidim
 
           def create_survey_task_teams
             @survey.task_teams = Decidim::Volunteering::Offers::OfferTaskTeam.where(id: @form.task_teams.compact_blank) if @form.task_teams.present?
+          end
+
+          def create_survey_tags
+            @survey.offer_tags = Decidim::Volunteering::Offers::OfferTag.where(id: @form.offer_tag_ids.compact_blank) if @form.offer_tag_ids.present?
           end
 
           def create_questionnaire!

@@ -184,7 +184,7 @@ module Decidim
 
           # Validate scope_id based on scope type
           case scope
-          when "offer", "event", "task_team", "offer_event"
+          when "offer", "event", "task_team", "offer_event", "position", "tag"
             return false if scope_id.blank? || scope_id <= 0
           when "system", "general"
             return false if scope_id.present?

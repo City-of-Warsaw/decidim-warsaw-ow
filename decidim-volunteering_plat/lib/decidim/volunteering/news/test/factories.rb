@@ -8,9 +8,11 @@ FactoryBot.define do
     organization { create(:organization) }
     title { generate_localized_title(:title) }
     body { generate_localized_description(:body) }
+    lead { generate_localized_description(:lead) }
     published_at { nil }
-    visibility_start_date { 1.day.ago }
-    visibility_end_date { 1.year.from_now }
+    visibility_start_date { nil }
+    visibility_end_date { nil }
+    slug { generate(:slug) }
     author { create(:user, :admin, organization:) }
   end
 
@@ -20,5 +22,13 @@ FactoryBot.define do
 
   trait :published do
     published_at { Time.current }
+  end
+
+  trait :with_visibility_start_date do
+    visibility_start_date { 1.day.ago }
+  end
+
+  trait :with_visibility_end_date do
+    visibility_end_date { 1.year.from_now }
   end
 end

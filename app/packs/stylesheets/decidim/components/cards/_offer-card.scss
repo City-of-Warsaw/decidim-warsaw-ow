@@ -44,7 +44,7 @@
     }
 
     &__remaining-time-counter {
-        @apply font-bold inline-block text-neutral-800;
+        @apply font-bold text-neutral-800;
     }
 
     &__remaining-time {
@@ -111,7 +111,7 @@
 
 .offer-card.vertical {
 
-    @apply grid grid-cols-1 grid-rows-[1fr_auto] border border-neutral-50 p-4 rounded gap-6 h-full;
+    @apply grid grid-cols-1 grid-rows-[1fr_auto] border border-neutral-50 py-4 px-[15px] rounded gap-6 h-full;
 
     &.recommended-offer-card {
         @apply grid-rows-1;
@@ -156,7 +156,7 @@
         }
 
         &__type {
-            @apply -mx-4 -mt-4 mb-3 px-[15px] pt-[7px] pb-[6px] text-[12px] justify-self-auto leading-5 rounded-bl-none rounded-br-none;
+            @apply -mx-[15px] -mt-4 mb-3 px-[15px] pt-[7px] pb-[6px] text-[12px] justify-self-auto leading-5 rounded-bl-none rounded-br-none;
         }
     }
 }

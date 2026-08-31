@@ -10,12 +10,10 @@ module Decidim
 
           NONE = "none"
 
-          POSITION = "position_share"
-
-          TASK_TEAM = "task_team_share"
+          NARROW = "narrow"
 
           def self.options
-            [ALL, NONE, POSITION, TASK_TEAM]
+            [NONE, ALL, NARROW]
           end
         end
       end

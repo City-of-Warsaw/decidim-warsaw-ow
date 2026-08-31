@@ -1,0 +1,31 @@
+<tr data-application-id="<%= user_application.id %>">
+  <td>
+    <span class="ow-checkbox-wrapper">
+      <% if !task_team_member_checked?(user_application) && user_application.task_teams.size >= Decidim::Volunteering::Offers::VolunteerLimits::MAX_TASK_TEAMS_PER_VOLUNTEER %>
+        <%= with_tooltip t("max_volunteer_task_teams_reached", scope: "decidim.admin.volunteering.offers.task_teams", max_task_teams: Decidim::Volunteering::Offers::VolunteerLimits::MAX_TASK_TEAMS_PER_VOLUNTEER) do %>
+          <%= check_box_tag nil, user_application.id, task_team_member_checked?(user_application), class: "js-check-all-members",
+                            disabled: !task_team_member_checked?(user_application) && user_application.task_teams.size >= Decidim::Volunteering::Offers::VolunteerLimits::MAX_TASK_TEAMS_PER_VOLUNTEER %>
+          <%= ow_icon "checkbox-checked" %>
+        <% end %>
+      <% else %>
+        <%= check_box_tag nil, user_application.id, task_team_member_checked?(user_application), class: "js-check-all-members",
+                          disabled: !task_team_member_checked?(user_application) && user_application.task_teams.size >= Decidim::Volunteering::Offers::VolunteerLimits::MAX_TASK_TEAMS_PER_VOLUNTEER %>
+        <%= ow_icon "checkbox-checked" %>
+      <% end %>
+    </span>
+  </td>
+  <td data-fieldname="first_name"><%= user.additional_data.first_name %></td>
+  <td data-fieldname="last_name"><%= user.additional_data.last_name %></td>
+  <td>
+    <%= cell "decidim/volunteering/offers/admin/truncated_list_with_link",
+             user_application.positions,
+             { field: :title, offer:, application: user_application, empty_message: t("no_positions", scope: "decidim.volunteering.offers.user_applications") }
+    %>
+  </td>
+  <td>
+    <%= cell "decidim/volunteering/offers/admin/truncated_list_with_link",
+             user_application.offer_tags,
+             { field: :name, offer:, application: user_application, empty_message: t("no_tags", scope: "decidim.volunteering.offers.user_applications") }
+    %>
+  </td>
+</tr>

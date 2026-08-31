@@ -15,6 +15,7 @@
       </div>
     <% end %>
     <%= render partial: "decidim/volunteering/offers/admin/accepted_volunteers/accepted_volunteers_filters" %>
+    <%= render partial: "decidim/volunteering/offers/admin/accepted_volunteers/bulk_selection_bar" %>
     <div class="table-scroll">
         <table class="table-ow">
             <thead>
@@ -66,24 +67,22 @@
                         </td>
                         <td class="font-medium"><%= accepted_volunteer.user.additional_data.first_name %></td>
                         <td class="font-medium"><%= accepted_volunteer.user.additional_data.last_name %></td>
-                        <td><%= positions_for_accepted_volunteer(accepted_volunteer).present? ? positions_for_accepted_volunteer(accepted_volunteer).map { |position| translated_attribute(position.title) }.join(", ") : "-" %></td>
-                        <td><%= task_teams_for_accepted_volunteer(accepted_volunteer).present? ? task_teams_for_accepted_volunteer(accepted_volunteer).map { |task_team| translated_attribute(task_team.name) }.join(", ") : "-" %></td>
                         <td>
-                            <div class="flex flex-wrap justify-start w-full gap-2">
-                                <% if accepted_volunteer.offer_tags.length > 0 %>
-                                    <% accepted_volunteer.offer_tags.each_slice(5) do |tag_group| %>
-                                    <div class="flex flex-wrap gap-2 max-w-96">
-                                        <% tag_group.each do |tag| %>
-                                        <span class="inline-block px-2 py-1 text-neutral-800 border border-neutral-800 max-w-48 text-sm truncate rounded-full"><%= tag.name %></span>
-                                        <% end %>
-                                    </div>
-                                    <% end %>
-                                <% else %>
-                                    <div class="flex justify-start w-full">
-                                    <span class="inline-block text-neutral-800"><%= t("no_tags", scope: "decidim.volunteering.offers.user_applications") %></span>
-                                    </div>
-                                <% end %>
-                            </div>
+                          <%= cell "decidim/volunteering/offers/admin/truncated_list_with_link",
+                                   positions_for_accepted_volunteer(accepted_volunteer),
+                                   { field: :title, offer:, application: accepted_volunteer }
+                          %>
+                        </td>
+                        <td>
+                          <%= cell "decidim/volunteering/offers/admin/truncated_list_with_link",
+                                   task_teams_for_accepted_volunteer(accepted_volunteer),
+                                   { field: :name, offer:, application: accepted_volunteer }
+                          %>
+                        <td>
+                            <%= cell "decidim/volunteering/offers/admin/truncated_list_with_link",
+                                     accepted_volunteer.offer_tags,
+                                     { field: :name, offer:, application: accepted_volunteer, empty_message: t("no_tags", scope: "decidim.volunteering.offers.user_applications") }
+                            %>
                         </td>
                         <td><%= l acceptance_date(accepted_volunteer), format: :short %></td>
                                   <td class="table-list__actions">
@@ -126,7 +125,7 @@
                                                     <button type="button" class="ow-button ow-button-outline" data-dialog-close="delete-add-new-work-card-modal-<%= accepted_volunteer.id %>">
                                                         <%= t("offer_events.actions.back", scope: "decidim.volunteering.offers.admin") %>
                                                     </button>
-                                                    <%= link_to t("delete_make_new", scope: "decidim.volunteering.admin.accepted_volunteers"), destroy_new_offer_work_card_path(offer_id: offer.id, id: work_card(accepted_volunteer).id, user_id: accepted_volunteer.user.id), method: :delete, class: "ow-button ow-button-primary" %>
+                                                    <%= link_to t("delete_make_new", scope: "decidim.volunteering.admin.accepted_volunteers"), destroy_new_offer_work_card_path(offer_id: offer.id, id: work_card(accepted_volunteer).id, user_id: accepted_volunteer.user.id), method: :delete, class: "ow-button ow-button-primary", data: { disable_on_click: true } %>
                                                 </div>
                                             <% end %>
                                         <% else %>
@@ -147,15 +146,25 @@
             </tbody>
         </table>
     </div>
+
+  <%= decidim_paginate @accepted_volunteers %>
 </div>
 
 <!-- Export Modal -->
-<%= render "decidim/volunteering/admin/shared/export_modal", 
+<%= render "decidim/volunteering/admin/shared/export_modal",
            modal_id: "export-accepted-volunteers-modal",
            export_url: export_accepted_volunteers_offer_accepted_volunteers_path(offer),
            export_trigger_id: "export-accepted-volunteers-trigger",
            show_filtered_option: true,
-           show_selected_option: true %>
+           show_selected_option: true,
+           dynamic_counter: true %>
+
+<!-- Export All Modal -->
+<%= render "decidim/volunteering/admin/shared/export_modal",
+           modal_id: "export-all-volunteers-modal",
+           export_url: export_accepted_volunteers_offer_accepted_volunteers_path(offer),
+           export_trigger_id: "export-all-volunteers-trigger",
+           total_count: @total_count %>
 
 <style>
     .button_to {

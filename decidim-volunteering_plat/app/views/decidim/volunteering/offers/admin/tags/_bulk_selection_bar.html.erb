@@ -1,0 +1,33 @@
+<%= bulk_selection_bar(checkbox_selector: ".js-check-all-members", records: @applications) do %>
+  <% if can_send_messages_in_offer?(offer) %>
+    <%= render "bulk_send_message_form" %>
+    <div class="flex flex-wrap gap-x-6 gap-y-4">
+      <div class="bulk-selection-bar__selection-actions">
+        <div id="mass-actions" class="relative inline-block text-left">
+          <span id="mass-actions-tooltip-wrapper">
+            <%= with_tooltip t("mass_actions_tooltip", scope: "decidim.admin.volunteering.offers.tag_members") do %>
+              <button type="button" class="inline-flex items-center justify-center py-3 px-4 rounded-sm bg-tertiary-800 gap-2 disabled:opacity-50 disabled:cursor-not-allowed" id="mass-actions-button" disabled>
+                <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
+                <%= t("send_message", scope: "decidim.admin.volunteering.offers.tag_members") %>
+              </button>
+            <% end %>
+          </span>
+          <button type="submit" form="bulk-send-message-form" class="hidden inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-200 bg-white gap-2" id="mass-actions-button-active">
+            <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
+            <%= t("send_message", scope: "decidim.admin.volunteering.offers.tag_members") %>
+          </button>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-4">
+        <div id="bulk-all-actions" class="relative inline-block text-left">
+          <button type="button" id="bulk-all-actions-button" class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-400 gap-2" aria-expanded="false" aria-haspopup="true">
+            <%= t("bulk_all_actions", scope: "decidim.admin.volunteering.offers.tag_members") %><%= ow_icon "arrow-down", class: "w-2 h-2" %>
+          </button>
+          <div class="origin-top-right z-[1000] absolute right-0 mt-2 w-[350px] rounded-md shadow-lg bg-white hidden" id="bulk-all-actions-dropdown">
+            <%= render "bulk_all_actions_dropdown" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+<% end %>

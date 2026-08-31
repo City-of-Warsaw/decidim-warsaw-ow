@@ -1,30 +1,76 @@
 <% hidden = local_assigns[:hidden] %>
+<% offer = local_assigns[:offer] || @offer %>
 
 <div id="share-options-container" class="share-options-container gap-2 <%= 'hidden' if hidden %>">
   <%= label_tag nil, nil, class: "form-label-primary" do %>
     <%= t("files.share_options_label", scope: "decidim.volunteering.admin") %><%= required_indicator %>
   <% end %>
 
-  <%= f.collection_radio_buttons :share, share_options, :last, :first do |builder| %>
-    <div>
-      <%= builder.label class: "form__wrapper-radio-label flex flex-col items-start text-neutral-600" do %>
+  <fieldset id="repository-share-radios">
+    <%= f.collection_radio_buttons :share, @form.share_options, :last, :first do |builder| %>
+      <%= builder.label(class: "form__wrapper-radio-label flex flex-col items-start text-neutral-600") do %>
         <div class="radio-wrapper flex justify-start text-md gap-2">
-          <%= builder.radio_button(checked: builder.value.to_s == @form.share.to_s) %>
-          <%= builder.text %>
+        <%= builder.radio_button(checked: builder.value.to_s == @form.share.to_s) %>
+        <%= builder.text %>
         </div>
-        <% if builder.value == Decidim::Volunteering::Offers::Enums::OfferRepositoryShareOption::TASK_TEAM %>
-          <div id="task-teams-select" class="hidden text-sm text-neutral-400 mt-3 ml-4 w-[400px]">
-            <%= f.label :task_team_ids, t("files.task_team_placeholder", scope: "decidim.volunteering.admin") %>
-            <%= f.select :task_team_ids, task_teams_options, { label: false }, { multiple: true, placeholder: t("files.task_team_placeholder", scope: "decidim.volunteering.admin"), data: { multiple_select: true } }  %>
-          </div>
-        <% end %>
-        <% if builder.value == Decidim::Volunteering::Offers::Enums::OfferRepositoryShareOption::POSITION %>
-          <div id="positions-select" class="hidden text-sm text-neutral-400 mt-3 ml-4 w-[400px]">
-            <%= f.label :position_ids, t("files.position_placeholder", scope: "decidim.volunteering.admin") %>
-            <%= f.select :position_ids, positions_options, { label: false }, { multiple: true, placeholder: t("files.position_placeholder", scope: "decidim.volunteering.admin"), data: { multiple_select: true } }  %>
-          </div>
-        <% end %>
       <% end %>
+    <% end %>
+  </fieldset>
+
+  <% if @form.narrow_criteria_available? %>
+    <div id="repository-target-groups" class="<%= 'hidden' unless @form.share_narrow_checked? %>">
+      <div class="grid grid-cols-1 gap-6 mt-8">
+        <% if offer.positions.any? %>
+          <fieldset class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-2">
+            <legend class="font-medium mb-4"><%= t("offer_surveys.form.positions", scope: "decidim.volunteering.offers.admin") %></legend>
+            <%= f.collection_check_boxes :position_ids, offer.positions, :id, ->(item) { translated_attribute(item.title) } do |builder| %>
+              <%= builder.label class: "ow-checkbox-wrapper" do %>
+                <%= builder.check_box(checked: @form.position_checked?(builder.value)) %>
+                <%= ow_icon "checkbox-checked" %>
+                <%= builder.text %>
+              <% end %>
+            <% end %>
+          </fieldset>
+        <% end %>
+
+        <% if offer.task_teams.any? %>
+          <fieldset class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-2">
+            <legend class="font-medium mb-4"><%= t("offer_surveys.form.task_teams", scope: "decidim.volunteering.offers.admin") %></legend>
+            <%= f.collection_check_boxes :task_team_ids, offer.task_teams, :id, :name do |builder| %>
+              <%= builder.label class: "ow-checkbox-wrapper" do %>
+                <%= builder.check_box(checked: @form.task_team_checked?(builder.value)) %>
+                <%= ow_icon "checkbox-checked" %>
+                <%= builder.text %>
+              <% end %>
+            <% end %>
+          </fieldset>
+        <% end %>
+
+        <% if offer.offer_tags.any? %>
+          <fieldset class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-2">
+            <legend class="font-medium mb-4"><%= t("offer_events.form.tags", scope: "decidim.volunteering.offers.admin") %></legend>
+            <%= f.collection_check_boxes :offer_tag_ids, offer.offer_tags, :id, :name do |builder| %>
+              <%= builder.label class: "ow-checkbox-wrapper" do %>
+                <%= builder.check_box(checked: @form.offer_tag_checked?(builder.value)) %>
+                <%= ow_icon "checkbox-checked" %>
+                <%= builder.text %>
+              <% end %>
+            <% end %>
+          </fieldset>
+        <% end %>
+      </div>
     </div>
   <% end %>
+
+  <div class="mb-6">
+    <% preview_context = Decidim::Volunteering::Offers::Admin::TargetGroupRecipientsPreviewHelper::REPOSITORY_SHARE_CONTEXT %>
+    <% preview = target_group_recipients_preview_for(@form, offer: offer, context: preview_context) %>
+    <%= render partial: "decidim/volunteering/offers/admin/shared/target_group_recipients_summary",
+               locals: {
+                 preview: preview,
+                 offer: offer,
+                 context: preview_context,
+                 visible: @form.recipients_summary_visible?
+               } %>
+  </div>
 </div>

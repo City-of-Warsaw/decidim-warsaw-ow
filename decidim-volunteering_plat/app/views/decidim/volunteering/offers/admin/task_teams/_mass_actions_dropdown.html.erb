@@ -1,0 +1,20 @@
+<div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="mass-actions-button">
+  <button type="button" id="export-selected-members-trigger" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left">
+    <%= ow_icon "export", class: "w-4 h-4 text-neutral-800" %>
+    <p class="!text-primary-800"><%= t("export_data", scope: "decidim.admin.volunteering.offers.task_team_members") %></p>
+  </button>
+
+  <% if can_send_messages_in_offer?(offer) %>
+    <%= form_with url: send_message_to_selected_offer_task_team_path(offer, task_team), method: :post, id: "bulk-send-message-form", local: true do %>
+      <div class="hide">
+        <%= @all_filtered_ids.each do |id| %>
+          <%= check_box_tag "member_ids[]", id, false, class: "js-check-hidden-member js-member-id-#{id}" %>
+        <% end %>
+      </div>
+      <button type="submit" class="inline-flex w-full items-center justify-start hover:bg-neutral-50 px-4 py-2 !text-md !text-primary-800 hover:bg-gray-100 !no-underline !font-normal gap-2 text-left">
+        <%= ow_icon "envelope", class: "w-4 h-4 text-neutral-800" %>
+        <p class="!text-primary-800"><%= t("send_message", scope: "decidim.admin.volunteering.offers.task_team_members") %></p>
+      </button>
+    <% end %>
+  <% end %>
+</div>

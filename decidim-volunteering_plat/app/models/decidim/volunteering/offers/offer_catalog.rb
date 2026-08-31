@@ -29,11 +29,11 @@ module Decidim
         end
 
         def restricted_sharing?
-          share["share"] != Decidim::Volunteering::Offers::Enums::OfferRepositoryShareOption::ALL
+          share["share"] != Enums::OfferRepositoryShareOption::ALL
         end
 
         def shared_for_all?
-          share["share"] == Decidim::Volunteering::Offers::Enums::OfferRepositoryShareOption::ALL
+          share["share"] == Enums::OfferRepositoryShareOption::ALL
         end
 
         def self.log_presenter_class_for(_log)

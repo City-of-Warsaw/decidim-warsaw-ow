@@ -25,9 +25,14 @@ module Decidim
 
         def district_counters
           active_institutions
-            .select("unnest(array_append(districts, address_district)) AS key, COUNT(*) AS count")
-            .group("key")
-            .map { |row| [row.key, row.count] }.to_h
+            .joins(<<~SQL.squish)
+              CROSS JOIN LATERAL unnest(array_remove(array_append(districts, address_district), NULL)) AS offer_districts(key)
+            SQL
+            .group("offer_districts.key")
+            .pluck(
+              "offer_districts.key",
+              Arel.sql("COUNT(DISTINCT decidim_volunteering_institutions.id)")
+            ).to_h
         end
 
         def active_institutions

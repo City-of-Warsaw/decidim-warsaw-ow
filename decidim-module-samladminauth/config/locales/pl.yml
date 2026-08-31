@@ -1,0 +1,18 @@
+pl:
+  decidim:
+    samladminauth:
+      sessions:
+        new:
+          title: "Logowanie administratora"
+          description: "Zaloguj się przez Azure AD używając swoich danych z Active Directory."
+          login_button: "Zaloguj przez Azure AD"
+          help_text: "Zostaniesz przekierowany do strony logowania Microsoft. Po uwierzytelnieniu (w tym MFA) wrócisz tutaj jako zalogowany administrator."
+          standard_login_text: "Alternatywnie: "
+          standard_login_link: "Standardowe logowanie Decidim"
+        create:
+          success: "Zalogowano pomyślnie."
+          unauthorized: "Brak uprawnień. Twoje konto nie ma dostępu administratora lub nie należy do wymaganej grupy."
+          blocked: "Twoje konto zostało zablokowane. Skontaktuj się z administratorem systemu."
+          invalid_response: "Nieprawidłowa odpowiedź SAML. Spróbuj ponownie lub skontaktuj się z pomocą techniczną."
+          missing_response: "Brak odpowiedzi SAML. Spróbuj ponownie."
+          error: "Wystąpił błąd podczas uwierzytelniania. Spróbuj ponownie lub skontaktuj się z pomocą techniczną."

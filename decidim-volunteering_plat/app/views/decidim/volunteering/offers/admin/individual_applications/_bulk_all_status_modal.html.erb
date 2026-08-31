@@ -1,0 +1,30 @@
+<%= decidim_modal id: "#{modal_id}", class: "modal border-t-8 border-primary-800 rounded-b-md w-[60%] md:w-[632px] p-6" do %>
+  <h2 id="dialog-title-bulk-all-status" class="text-lg text-black font-medium mb-8"><%= t("status_change_all", scope: "decidim.volunteering.offers.user_applications") %></h2>
+  <%= form_with url: bulk_change_status_offer_individual_applications_path, method: :post, local: true, class: "ow-form form form-defaults", id: "bulk-all-change-status-form" do |f| %>
+    <%= hidden_field_tag :apply_to_all, "true" %>
+    <% hidden_filter_inputs %>
+    <p class="mb-4"><%= raw t("decidim.volunteering.admin.bulk_selection_bar.affected_records_count_with_action", count: content_tag(:span, @total_count, class: "font-bold")) %></p>
+    <div class="mb-4">
+      <%= select_tag :application_status,
+            options_for_select([
+              [t("statuses.accepted", scope: "decidim.volunteering.offers.user_applications"), "accepted"],
+              [t("statuses.rejected", scope: "decidim.volunteering.offers.user_applications"), "rejected"],
+              [t("statuses.in_recruitment", scope: "decidim.volunteering.offers.user_applications"), "in_recruitment"],
+              [t("statuses.awaiting", scope: "decidim.volunteering.offers.user_applications"), "awaiting"]
+            ]),
+            prompt: t("choose_a_status", scope: "decidim.volunteering.offers.user_applications"),
+            required: true,
+            class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm",
+            id: "bulk-all-change-status-select",
+            data: { submit_control: "bulk-all-change-status-button" } %>
+    </div>
+    <div class="modal__actions">
+      <button type="submit" class="ow-button ow-button-primary" id="bulk-all-change-status-button" disabled>
+        <%= t("status_change_confirm", scope: "decidim.volunteering.offers.user_applications") %>
+      </button>
+      <button type="button" class="ow-button ow-button-outline ow-button-outline-neutral self-end" data-dialog-close="<%= modal_id %>">
+        <%= t("close", scope: "decidim.volunteering.offers.user_applications") %>
+      </button>
+    </div>
+  <% end %>
+<% end %>

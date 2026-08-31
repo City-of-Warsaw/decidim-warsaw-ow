@@ -37,6 +37,15 @@ module Decidim
                  through: :offer_survey_task_teams,
                  source: :task_team
 
+        has_many :offer_survey_tags,
+                 class_name: "Decidim::Volunteering::Offers::OfferSurveyTag",
+                 foreign_key: "decidim_volunteering_offer_survey_id",
+                 dependent: :destroy
+
+        has_many :offer_tags,
+                 through: :offer_survey_tags,
+                 source: :offer_tag
+
         scope :without_positions, -> { where.missing(:positions) }
         scope :assigned_only_to_task_team, lambda { |task_team|
           joins(:task_teams)
@@ -64,7 +73,7 @@ module Decidim
         end
 
         def for_all_users?
-          positions.empty? && task_teams.empty?
+          positions.empty? && task_teams.empty? && offer_tags.empty?
         end
 
         def self.log_presenter_class_for(_log)

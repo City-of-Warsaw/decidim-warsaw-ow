@@ -1,5 +1,6 @@
 import Cookies from "js-cookie";
 import {createFilterExpander} from 'src/decidim/volunteering/shared/filter_expander'
+import "src/decidim/volunteering/offers/offer_remaining_time";
 
 const DESKTOP_BREAKPOINT = '1024px';
 
@@ -51,6 +52,7 @@ $(() => {
     $offers.on('ow:offers:update', (_, offers) => {
         updateMapOffers(offers)
     })
+
 
     function updateCardLayoutClass(layout) {
         const cards = [...document.querySelectorAll('#offers .offer-card')];

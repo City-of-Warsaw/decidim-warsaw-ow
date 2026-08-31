@@ -1,4 +1,5 @@
 <% add_decidim_page_title(t("messages.new.title", scope: "decidim.volunteering.offers.admin")) %>
+<%= append_javascript_pack_tag "decidim_volunteering_admin_offer_message_form" %>
 
 <div class="card" id="new-message-form">
   <!-- Header -->
@@ -12,74 +13,20 @@
 
   <!-- Form content -->
   <div class="w-full">
-    <%= decidim_form_for(@form, url: offer_messages_path(offer, tab: current_tab), method: :post, html: { class: "ow-form form-defaults space-y-8" }) do |form| %>
+    <%= decidim_form_for(@form, url: offer_messages_path(offer, tab: current_tab), method: :post, html: {
+          class: "ow-form form-defaults space-y-8",
+          id: "offer-message-form",
+          data: {
+            recipients_preview_url: recipients_preview_offer_messages_path(offer),
+            available_volunteers_url: available_volunteers_offer_messages_path(offer)
+          }
+        }) do |form| %>
       <%= form.hidden_field :tab, value: current_tab if current_tab %>
       <%= form.hidden_field :return_to, value: @return_to if @return_to.present? %>
       <%= form.hidden_field :scope, value: @form.scope if @form.scope.present? %>
       <%= form.hidden_field :scope_id, value: @form.scope_id if @form.scope_id.present? %>
-      
-      <!-- Recipients section -->
-      <% if @preselected_recipients.present? && @preselected_recipients.any? %>
-        <!-- Show preselected recipients (read-only) -->
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
-          <h3 class="text-lg font-normal text-primary-800 mb-4">
-            <%= t("messages.form.recipients_section", scope: "decidim.volunteering.offers.admin") %>
-          </h3>
-          
-          <!-- Show validation errors for recipients -->
-          <% if @form.errors[:recipient_ids].any? %>
-            <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
-              <div class="flex">
-                <div class="flex-shrink-0">
-                  <svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
-                  </svg>
-                </div>
-                <div class="ml-3">
-                  <div class="text-sm text-red-700">
-                    <% @form.errors[:recipient_ids].each do |error| %>
-                      <p><%= error %></p>
-                    <% end %>
-                  </div>
-                </div>
-              </div>
-            </div>
-          <% end %>
-          
-          <div class="bg-white border border-blue-200 rounded-lg p-4">
-            <h4 class="text-sm font-normal text-primary-800 mb-2">
-              <%= t("messages.form.selected_recipients", scope: "decidim.volunteering.offers.admin") %>
-              (<%= @preselected_recipients.count %>)
-            </h4>
-            <div class="space-y-2 max-h-32 overflow-y-auto">
-              <% @preselected_recipients.each do |recipient| %>
-                <div class="flex items-center text-sm text-blue-800">
-                  <%= recipient.name %>
-                  <%= form.hidden_field :recipient_ids, value: recipient.id, multiple: true %>
-                </div>
-              <% end %>
-            </div>
-            <div class="text-xs text-blue-600 mt-2">
-              <%= t("messages.form.preselected_hint", scope: "decidim.volunteering.offers.admin") %>
-            </div>
-          </div>
-        </div>
-      <% else %>
-        <!-- Normal recipients selection -->
-        <fieldset>
-          <legend class="form-label-primary mb-4">
-            <%= t("messages.form.recipients_section", scope: "decidim.volunteering.offers.admin") %>
-          </legend>
-          <div class="text-sm text-neutral-600 mb-8">
-            <%= t("messages.form.recipients_hint", scope: "decidim.volunteering.offers.admin") %>
-          </div>
-          
-          <%= render "recipients_form", 
-              form: form, 
-              available_recipients: @available_recipients,
-              preselected_recipients: @preselected_recipients %>
-        </fieldset>
-      <% end %>
+
+      <%= render "recipients_form", form: form %>
 
       <!-- Message content section -->
       <fieldset>
@@ -98,16 +45,13 @@
           <%= t("messages.form.options_hint", scope: "decidim.volunteering.offers.admin") %>
         </div>
         <div class="space-y-4">
-          <!-- Allow reply option -->
           <div class="flex items-center">
             <label class="ow-checkbox-wrapper">
               <%= form.check_box :allow_reply, label: false, class: "h-4 w-4 text-primary-600 mr-2" %>
               <%= ow_icon "checkbox-checked" %>
               <%= t("activemodel.attributes.volunteering_message.allow_reply") %>
             </label>
-
           </div>
-          <!-- Send email notification option -->
           <div class="flex items-center">
             <label class="ow-checkbox-wrapper">
               <%= form.check_box :send_email_notification, label: false, class: "h-4 w-4 text-primary-600 mr-2" %>
@@ -119,49 +63,16 @@
       </fieldset>
 
       <!-- Submit buttons -->
-      <div class="w-full flex items-center justify-end mt-8">
-        <%= form.submit t("messages.form.send_message", scope: "decidim.volunteering.offers.admin"), 
-            class: "ow-button ow-button-primary" %>
+      <div class="w-full flex items-center justify-end mt-8 form-actions">
+        <%= with_tooltip t("messages.form.no_recipients_tooltip", scope: "decidim.volunteering.offers.admin"),
+                        class: "top",
+                        disabled: @has_recipients do %>
+          <%= form.submit t("messages.form.send_message", scope: "decidim.volunteering.offers.admin"),
+              class: "ow-button ow-button-primary",
+              id: "send-message-button",
+              disabled: !@has_recipients %>
+        <% end %>
       </div>
     <% end %>
   </div>
 </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const form = document.getElementById('new-message-form').querySelector('form');
-  const submitButton = form.querySelector('input[type="submit"]');
-  
-  if (form && submitButton) {
-    form.addEventListener('submit', function(event) {
-      // Check if there are any recipients selected
-      const checkboxes = form.querySelectorAll('input[type="checkbox"][name*="recipient_ids"]:checked');
-      const hiddenInputs = form.querySelectorAll('input[type="hidden"][name*="recipient_ids"]');
-      
-      let hasRecipients = false;
-      
-      // Check hidden inputs (preselected recipients)
-      hiddenInputs.forEach(function(input) {
-        if (input.value && input.value.trim() !== '' && input.value !== 'false') {
-          hasRecipients = true;
-        }
-      });
-      
-      // Check checkboxes (manually selected recipients)
-      if (checkboxes.length > 0) {
-        hasRecipients = true;
-      }
-      
-      if (!hasRecipients) {
-        event.preventDefault();
-        alert('<%= I18n.t("errors.messages.recipients_required", default: "Musisz wybrać co najmniej jednego odbiorcę wiadomości") %>');
-        return false;
-      }
-      
-      // Show loading state
-      submitButton.disabled = true;
-      submitButton.value = '<%= I18n.t("messages.form.sending", scope: "decidim.volunteering.offers.admin", default: "Wysyłanie...") %>';
-    });
-  }
-});
-</script>

@@ -13,4 +13,19 @@
       <%= render partial: "decidim/volunteering/offers/admin/offer_events/form/target_group_tags", locals: { form: } if @offer.offer_tags.any? %>
     </div>
   </div>
+  <% preview_context = Decidim::Volunteering::Offers::Admin::TargetGroupRecipientsPreviewHelper::OFFER_EVENT_CONTEXT %>
+  <% preview = target_group_recipients_preview_for(@form, offer: @offer, context: preview_context) %>
+  <% ready = preview[:state] == "ready" %>
+  <div id="offer-event-recipients-summary"
+       class="mt-6 rounded border px-4 py-3 target-group-recipients-preview <%= ready ? "border-success-200 bg-success-50 text-success-800" : "border-error-200 bg-error-50 text-error-800" %> <%= "hidden" unless @form.recipients_summary_visible? %>"
+       data-state="<%= preview[:state] %>"
+       data-target-group-recipients-preview
+       data-preview-url="<%= target_group_recipients_preview_path(@offer, context: preview_context) %>"
+       data-context="<%= preview_context %>">
+    <p class="font-semibold target-group-recipients-preview__title">
+      <%= preview[:title] %>
+    </p>
+    <%= render partial: "decidim/volunteering/offers/admin/shared/target_group_recipients_preview_details",
+               locals: { preview: preview } %>
+  </div>
 </section>

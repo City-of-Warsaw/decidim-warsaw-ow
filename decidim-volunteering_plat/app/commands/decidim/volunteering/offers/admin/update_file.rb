@@ -11,12 +11,7 @@ module Decidim
 
           def attributes
             attrs = super
-            share_data = {
-              share: form.share,
-              task_team_ids: form.task_team_ids.compact_blank,
-              position_ids: form.position_ids.compact_blank
-            }
-            attrs[:share] = share_data
+            attrs[:share] = form.share_data_attributes
             # Only include offer_file if a new file is uploaded
             attrs.delete(:offer_file) if form.offer_file.blank?
             attrs

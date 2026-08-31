@@ -40,6 +40,7 @@ en:
         # General migration messages
         alert: Your account needs to be migrated. Please complete the migration process to continue.
         error: There was an error completing the migration. Please check the form and try again.
+        csrf_error: Your session has expired. Please submit the form again.
         success: Account migration completed successfully.
         complete_migration: Complete Migration
         minor_pending_consent: Your account has been created successfully. Since you are under 18, your guardian must confirm your account before you can log in. Please check the email sent to your guardian.

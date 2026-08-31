@@ -53,22 +53,30 @@ module Decidim
             enforce_permission_to :enter, :volunteering_events
             @event = Decidim::Volunteering::Event.find(params[:id])
             @participants = paginate(@event.applications)
+            @total_count = @participants.total_count
           end
 
           def send_message_to_selected
             enforce_permission_to(:enter, :volunteering_events, event: event)
 
-            participant_ids = params[:participant_ids]
+            participants = if params[:apply_to_all] == "true"
+                               event.applications
+                             else
+                               participant_ids = params[:participant_ids]
 
-            if participant_ids.blank?
+                               if participant_ids.blank?
+                                 flash[:alert] = I18n.t("no_participants_selected", scope: "decidim.admin.volunteering.events")
+                                 redirect_to event_participants_path(event) and return
+                               end
+
+                               participant_ids = participant_ids.split(",") if participant_ids.is_a?(String)
+                               Decidim::Volunteering::Events::EventApplication.where(id: participant_ids)
+                             end
+
+            if participants.empty?
               flash[:alert] = I18n.t("no_participants_selected", scope: "decidim.admin.volunteering.events")
               redirect_to event_participants_path(event) and return
             end
-
-            # Split comma-separated string if needed
-            participant_ids = participant_ids.split(',') if participant_ids.is_a?(String)
-
-            participants = Decidim::Volunteering::Events::EventApplication.where(id: participant_ids)
 
             recipient_ids = participants.pluck(:decidim_user_id).join(',')
             return_url = event_participants_path(event)

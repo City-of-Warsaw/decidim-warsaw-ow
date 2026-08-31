@@ -28,9 +28,11 @@ module Decidim
 
           def index
             enforce_permission_to(:read, :individual_applications, offer:)
-            @applications = filtered_collection
+            @applications = paginate(filtered_collection)
             @positions = positions_options
             @tags = get_tags
+            @total_count = @applications.total_count
+            @has_resignations = @applications.exists?(application_status: "resignation")
           end
 
           def show
@@ -51,20 +53,20 @@ module Decidim
           def bulk_assign_tag
             enforce_permission_to(:manage, :accepted_volunteers, offer:)
 
-            @application_ids = params[:ids]
+            @application_ids = resolve_ids_for_bulk
             @tag_id = params[:tag_id]
             @tag = Decidim::Volunteering::Offers::OfferTag.find(@tag_id)
 
             Decidim::Volunteering::Offers::Tags::Admin::BulkAssignTagToOfferApplications.call(offer, current_user, @tag, @application_ids) do
               on(:ok) do
                 flash[:notice] = I18n.t("decidim.volunteering.offers.user_applications.assign_tag_success")
-                redirect_to offer_individual_applications_path(params[:offer_id])
+                redirect_to offer_individual_applications_path(offer_id: offer.id, q: filter_params)
               end
               
               on(:ok_with_skipped) do |tag, skipped_count, assigned_count|
                 flash[:warning] = I18n.t("decidim.volunteering.offers.user_applications.assign_tag_success_with_skipped",
                                         assigned: assigned_count, skipped: skipped_count)
-                redirect_to offer_individual_applications_path(params[:offer_id])
+                redirect_to offer_individual_applications_path(offer_id: offer.id, q: filter_params)
               end
 
               on(:invalid) do |error_code|
@@ -78,21 +80,21 @@ module Decidim
                                 else
                                   I18n.t("decidim.volunteering.offers.user_applications.assign_tag_cannot")
                                 end
-                redirect_to offer_individual_applications_path(params[:offer_id])
+                redirect_to offer_individual_applications_path(offer_id: offer.id, q: filter_params)
               end
             end
           end
 
           def bulk_delete_tag
             enforce_permission_to(:manage, :accepted_volunteers, offer:)
-            @application_ids = params[:ids]
+            @application_ids = resolve_ids_for_bulk
             @tag_id = params[:tag_id]
             @tag = Decidim::Volunteering::Offers::OfferTag.find(@tag_id)
 
             Decidim::Volunteering::Offers::Tags::Admin::BulkDeleteTagFromOfferApplications.call(offer, current_user, @tag, @application_ids) do
               on(:ok) do
                 flash[:notice] = I18n.t("decidim.volunteering.offers.user_applications.delete_tag_success")
-                redirect_to offer_individual_applications_path(offer_id: offer.id)
+                redirect_to offer_individual_applications_path(offer_id: offer.id, q: filter_params)
               end
 
               on(:invalid) do |error_code|
@@ -104,14 +106,14 @@ module Decidim
                                 else
                                   I18n.t("decidim.volunteering.offers.user_applications.delete_tag_cannot")
                                 end
-                redirect_to offer_individual_applications_path(params[:offer_id])
+                redirect_to offer_individual_applications_path(params[:offer_id], q: filter_params)
               end
             end
           end
 
           def bulk_assign_position
             enforce_permission_to(:manage, :accepted_volunteers, offer:)
-            @application_ids = params[:ids]
+            @application_ids = resolve_ids_for_bulk
             @position_id = params[:position_id]
             @position = Decidim::Volunteering::Position.find(@position_id)
 
@@ -145,7 +147,7 @@ module Decidim
 
           def bulk_delete_position
             enforce_permission_to(:manage, :accepted_volunteers, offer:)
-            @application_ids = params[:ids]
+            @application_ids = resolve_ids_for_bulk
             @position_id = params[:position_id]
             @position = Decidim::Volunteering::Position.find(@position_id)
 
@@ -171,7 +173,7 @@ module Decidim
 
           def bulk_change_status
             enforce_permission_to(:read, :individual_applications, offer:)
-            offer_application_ids = params[:ids]
+            offer_application_ids = resolve_ids_for_bulk
             new_status = params[:application_status]
 
             if new_status != OfferApplication::ApplicationStatusType::ACCEPTED
@@ -209,7 +211,20 @@ module Decidim
 
           def send_message_to_selected
             enforce_permission_to(:read, :individual_applications, offer:)
-            application_ids = params[:ids] || []
+            return_url = offer_individual_applications_path(offer)
+
+            if params[:apply_to_all] == "true" && BulkSendMessageRedirectParams.filters_applied?(filter_params)
+              redirect_to new_offer_message_path(
+                offer,
+                BulkSendMessageRedirectParams.for_recruitment(filters: filter_params).merge(
+                  tab: :sent,
+                  return_to: return_url
+                )
+              )
+              return
+            end
+
+            application_ids = resolve_ids_for_bulk || []
 
             if application_ids.empty?
               flash[:alert] = I18n.t("messages.no_recipients_selected", scope: "decidim.volunteering.offers.admin")
@@ -219,7 +234,6 @@ module Decidim
 
             applications = Decidim::Volunteering::Offers::OfferApplication.where(id: application_ids)
             recipient_ids = applications.pluck(:decidim_user_id).join(",")
-            return_url = offer_individual_applications_path(offer)
 
             redirect_to new_offer_message_path(offer, recipient_ids:, tab: :sent, return_to: return_url)
           end
@@ -347,8 +361,17 @@ module Decidim
             params.fetch(:q, {}).permit(:application_status, :offer_position, offer_tags: [])
           end
 
+          def resolve_ids_for_bulk
+            if params[:apply_to_all] == "true"
+              filter = params.fetch(:q, {}).permit(:application_status, :offer_position, offer_tags: [])
+              Decidim::Volunteering::Offers::Admin::IndividualApplications.new(offer, filter).query.pluck(:id).map(&:to_s)
+            else
+              params[:ids]
+            end
+          end
+
           def filtered_collection
-            query.result
+            paginate(query.result)
           end
 
           def positions_options
@@ -437,13 +460,12 @@ module Decidim
           end
 
           def remove_task_teams_memberships(offer_application_ids)
-            users = Decidim::Volunteering::Offers::OfferApplication.joins(:user).where(offer:, id: offer_application_ids).pluck(:decidim_user_id)
             task_teams = offer.task_teams
                               .joins(:members)
-                              .where(members: { decidim_user_id: users }).distinct
+                              .where(members: { application: offer_application_ids }).distinct
 
             Decidim::Volunteering::Offers::OfferTaskTeamMember
-              .where(offer_task_team: task_teams, user: users)
+              .where(offer_task_team: task_teams, application: offer_application_ids)
               .destroy_all
           end
 

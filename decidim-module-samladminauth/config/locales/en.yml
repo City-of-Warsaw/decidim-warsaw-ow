@@ -1,0 +1,18 @@
+en:
+  decidim:
+    samladminauth:
+      sessions:
+        new:
+          title: "Administrator Login"
+          description: "Sign in through Azure AD using your Active Directory credentials."
+          login_button: "Sign in with Azure AD"
+          help_text: "You will be redirected to Microsoft login page. After authentication (including MFA) you will return here as a logged in administrator."
+          standard_login_text: "Alternatively: "
+          standard_login_link: "Standard Decidim login"
+        create:
+          success: "Successfully signed in."
+          unauthorized: "Unauthorized. Your account does not have administrator access or does not belong to the required group."
+          blocked: "Your account has been blocked. Please contact the system administrator."
+          invalid_response: "Invalid SAML response. Please try again or contact technical support."
+          missing_response: "Missing SAML response. Please try again."
+          error: "An error occurred during authentication. Please try again or contact technical support."

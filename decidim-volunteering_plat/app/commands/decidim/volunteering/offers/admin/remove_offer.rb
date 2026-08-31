@@ -60,10 +60,10 @@ module Decidim
             
             if previous_status == "active" || previous_status == "expired"
               # For active offers use the standard removal email
-              Decidim::Volunteering::Offers::Admin::VerificationOfferMailer.send_offer_removal_to_organizer(main_offer).deliver_later
+              Decidim::Volunteering::Offers::Admin::OrganizerNotifier.notify(main_offer, :send_offer_removal_to_organizer)
             else
               # For unpublished offers (draft, verifying, changes_required) use different email
-              Decidim::Volunteering::Offers::Admin::VerificationOfferMailer.send_unpublished_offer_removal_to_organizer(main_offer).deliver_later
+              Decidim::Volunteering::Offers::Admin::OrganizerNotifier.notify(main_offer, :send_unpublished_offer_removal_to_organizer)
             end
           end
         end

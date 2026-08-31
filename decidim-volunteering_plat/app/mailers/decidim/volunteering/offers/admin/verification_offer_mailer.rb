@@ -22,48 +22,56 @@ module Decidim
           end
 
           ## EMAIL_OFERTA_ZATWIERDZENIE_O
-          def send_offer_approval_to_organizer(offer)
+          def send_offer_approval_to_organizer(organizer, offer)
+            @organizer = organizer
             @offer = offer
             @organization = offer.organization
-            @recipient = offer.institution.email
 
-            subject = I18n.t("subject", scope: "decidim.volunteering.offers.mailer.organizer_offer_approval")
+            with_user(@organizer) do
+              subject = I18n.t("subject", scope: "decidim.volunteering.offers.mailer.organizer_offer_approval")
 
-            mail(to: @recipient, subject:)
+              mail(to: @organizer.email, subject:)
+            end
           end
 
           ## EMAIL_OFERTA_USUNIECIE_O
-          def send_offer_removal_to_organizer(offer)
+          def send_offer_removal_to_organizer(organizer, offer)
+            @organizer = organizer
             @offer = offer
             @organization = offer.organization
-            @recipient = offer.institution.email
 
-            subject = I18n.t("subject", scope: "decidim.volunteering.offers.mailer.organizer_offer_removed")
+            with_user(@organizer) do
+              subject = I18n.t("subject", scope: "decidim.volunteering.offers.mailer.organizer_offer_removed")
 
-            mail(to: @recipient, subject:)
+              mail(to: @organizer.email, subject:)
+            end
           end
 
           ## EMAIL_OFERTA_WSTRZYMANIE_O
-          def send_offer_suspended_to_organizer(offer)
+          def send_offer_suspended_to_organizer(organizer, offer)
+            @organizer = organizer
             @offer = offer
             @organization = offer.organization
-            @recipient = offer.institution.email
 
-            subject = I18n.t("subject", scope: "decidim.volunteering.offers.mailer.organizer_offer_suspended")
+            with_user(@organizer) do
+              subject = I18n.t("subject", scope: "decidim.volunteering.offers.mailer.organizer_offer_suspended")
 
-            mail(to: @recipient, subject:)
+              mail(to: @organizer.email, subject:)
+            end
           end
 
           ## EMAIL_OFERTA_ORZUCENIE_O
-          def send_unpublished_offer_removal_to_organizer(offer)
+          def send_unpublished_offer_removal_to_organizer(organizer, offer)
+            @organizer = organizer
             @offer = offer
             @organization = offer.organization
-            @recipient = offer.institution.email
             @offer_title = translated_attribute(offer.title)
 
-            subject = I18n.t("subject", scope: "decidim.volunteering.offers.mailer.organizer_unpublished_offer_removed")
+            with_user(@organizer) do
+              subject = I18n.t("subject", scope: "decidim.volunteering.offers.mailer.organizer_unpublished_offer_removed")
 
-            mail(to: @recipient, subject:)
+              mail(to: @organizer.email, subject:)
+            end
           end
 
           ## EMAIL_OFERTA_NOWA_A
@@ -126,32 +134,32 @@ module Decidim
             end
           end
 
-          def send_offer_update_reminder(offer)
+          def send_offer_update_reminder(organizer, offer)
+            @organizer = organizer
             @offer = offer
             @organization = offer.organization
-            @recipient = offer.institution.email
 
-            I18n.with_locale(:pl) do
+            with_user(@organizer) do
               @offer_title = translated_attribute(offer.title)
 
               subject = I18n.t("subject", scope: "decidim.volunteering.offers.mailer.organizer_offer_update_reminder")
 
-              mail(to: @recipient, subject:)
+              mail(to: @organizer.email, subject:)
             end
           end
 
           ## EMAIL_OFERTA_BLISKI_KONIEC_O
-          def send_recruitment_ending_soon_to_organizer(offer)
+          def send_recruitment_ending_soon_to_organizer(organizer, offer)
+            @organizer = organizer
             @offer = offer
             @organization = offer.organization
-            @recipient = offer.institution.email
 
-            I18n.with_locale(:pl) do
+            with_user(@organizer) do
               @offer_title = translated_attribute(offer.title)
 
               subject = I18n.t("subject", scope: "decidim.volunteering.offers.mailer.organizer_recruitment_ending_soon")
 
-              mail(to: @recipient, subject:)
+              mail(to: @organizer.email, subject:)
             end
           end
 

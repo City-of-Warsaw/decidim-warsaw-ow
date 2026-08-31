@@ -2,6 +2,7 @@ import Swiper from 'swiper';
 import { Navigation } from "swiper/modules";
 import {screens} from "tailwindcss/defaultTheme";
 import {swipeSlideOnFocus} from "../../utils/swiper_util";
+import "src/decidim/volunteering/offers/offer_remaining_time";
 
 window.createOffersSlider = (element) => {
     const swiperContainerElement = element.closest('.swiper-container');

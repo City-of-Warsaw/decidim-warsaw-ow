@@ -60,7 +60,24 @@ module Decidim
             end
           end
 
+          def recipients_preview
+            enforce_permission_to(:create, :document_generation, context: { offer: offer })
+
+            preview = DocumentGenerationRecipientsPreviewService.call(
+              offer: offer,
+              application_status: preview_params[:application_status],
+              position_ids: preview_params[:position_ids],
+              task_team_ids: preview_params[:task_team_ids]
+            )
+
+            render json: preview
+          end
+
           private
+
+          def preview_params
+            params.permit(:application_status, position_ids: [], task_team_ids: [])
+          end
 
           def template
             @template ||= begin
@@ -112,8 +129,6 @@ module Decidim
               ["#{volunteer.user.additional_data&.first_name} #{volunteer.user.additional_data&.last_name}", volunteer.id]
             end
           end
-
-          private
 
           def volunteer_stats_query
             @volunteer_stats_query ||= VolunteerStatsQuery.new(offer)

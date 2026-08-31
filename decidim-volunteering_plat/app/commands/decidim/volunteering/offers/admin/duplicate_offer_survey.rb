@@ -19,6 +19,7 @@ module Decidim
             if @survey.decidim_volunteering_offer_id == @form.decidim_volunteering_offer_id
               clone_survey_positions
               clone_survey_task_teams
+              clone_survey_tags
             end
 
             broadcast(:ok, @cloned_survey)
@@ -58,6 +59,10 @@ module Decidim
 
           def clone_survey_task_teams
             @cloned_survey.task_teams = @survey.task_teams
+          end
+
+          def clone_survey_tags
+            @cloned_survey.offer_tags = @survey.offer_tags
           end
 
           def survey_attributes

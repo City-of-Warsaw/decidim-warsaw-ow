@@ -70,65 +70,21 @@ module Decidim
           attr_reader :form, :template, :user, :offer
 
           def recipients
-            @recipients ||= begin
-              user_ids = Set.new
-
-              # Add users from "all accepted" if checked
-              if form.all_accepted_option_selected?
-                user_ids.merge(
-                  offer.applications
-                       .where(application_status: 'accepted')
-                       .pluck(:decidim_user_id)
-                )
-              end
-
-              # Add users from "all rejected" if checked
-              if form.all_rejected_option_selected?
-                user_ids.merge(
-                  offer.applications
-                       .where(application_status: 'rejected')
-                       .pluck(:decidim_user_id)
-                )
-              end
-
-              # Add users from selected task teams
-              if form.task_teams_option_selected? && form.task_team_ids.present? && form.task_team_ids.any?(&:present?)
-                task_team_user_ids = Decidim::Volunteering::Offers::OfferTaskTeamMember
-                  .where(decidim_volunteering_offer_task_team_id: form.task_team_ids.reject(&:blank?))
-                  .pluck(:decidim_user_id)
-                
-                # Only include users who have accepted applications
-                accepted_task_team_users = offer.applications
-                  .where(decidim_user_id: task_team_user_ids, application_status: 'accepted')
-                  .pluck(:decidim_user_id)
-                
-                user_ids.merge(accepted_task_team_users)
-              end
-
-              # Add users from selected positions
-              if form.positions_option_selected? && form.positions_option_selected? && form.position_ids.present? && form.position_ids.any?(&:present?)
-                position_application_ids = Decidim::Volunteering::Offers::OfferApplicationPosition
-                  .where(decidim_volunteering_offer_position_id: form.position_ids.reject(&:blank?))
-                  .pluck(:decidim_volunteering_offer_application_id)
-                
-                position_user_ids = offer.applications
-                  .where(id: position_application_ids, application_status: 'accepted')
-                  .pluck(:decidim_user_id)
-                
-                user_ids.merge(position_user_ids)
-              end
-
-              # Add individually selected users
-              if form.volunteers_option_selected? && form.volunteer_ids.present? && form.volunteer_ids.any?(&:present?)
-                user_ids.merge(form.volunteer_ids.reject(&:blank?))
-              end
-
-              # Return applications for the combined user IDs
-              offer.applications
-                   .includes(:user)
-                   .where(decidim_user_id: user_ids.to_a)
-                   .order(:first_name, :last_name)
-            end
+            @recipients ||= if form.criteria_mode_selected?
+                              DocumentGenerationRecipientsQuery.call(
+                                offer: offer,
+                                application_status: form.application_status,
+                                position_ids: form.position_ids,
+                                task_team_ids: form.task_team_ids
+                              )
+                            elsif form.people_mode_selected?
+                              offer.applications
+                                   .includes(:user)
+                                   .where(decidim_user_id: Array(form.volunteer_ids).compact_blank)
+                                   .order(:first_name, :last_name)
+                            else
+                              offer.applications.none
+                            end
           end
 
           def create_generated_document_for(application)
@@ -171,7 +127,7 @@ module Decidim
               # Check if user has approved work cards for this offer
               work_cards = Decidim::Volunteering::WorkCard
                           .where(
-                            decidim_user_id: user.id,
+                            application:,
                             decidim_volunteering_offer_id: offer.id
                           )
                           .final

@@ -1,0 +1,30 @@
+<% selected_ids = Array(local_assigns[:selected_ids]).map(&:to_i) %>
+<% paginated_volunteers.each do |volunteer| %>
+  <% volunteer_user_id = volunteer.user.id %>
+  <tr data-volunteer-id="<%= volunteer_user_id %>"
+      data-name="<%= volunteer.user.additional_data&.first_name %> <%= volunteer.user.additional_data&.last_name %> <%= volunteer.first_name %> <%= volunteer.last_name %>">
+    <td>
+      <label class="ow-checkbox-wrapper no-wrap"
+             data-name="<%= volunteer.first_name %> <%= volunteer.last_name %>"
+             data-status="<%= volunteer.application_status %>">
+        <input type="checkbox"
+               id="message-volunteer-<%= volunteer_user_id %>"
+               class="js-volunteer-checkbox"
+               value="<%= volunteer_user_id %>"
+               data-volunteer-id="<%= volunteer_user_id %>"
+               autocomplete="off"
+               <%= "checked" if selected_ids.include?(volunteer_user_id) %>>
+        <%= ow_icon "checkbox-checked" %>
+      </label>
+    </td>
+    <td>
+      <%= volunteer.first_name.presence || volunteer.user.additional_data&.first_name %>
+    </td>
+    <td>
+      <%= volunteer.last_name.presence || volunteer.user.additional_data&.last_name %>
+    </td>
+    <td>
+      <%= cell "decidim/volunteering/offers/offer_application_status", volunteer %>
+    </td>
+  </tr>
+<% end %>

@@ -1,0 +1,33 @@
+<%= bulk_selection_bar(checkbox_selector: ".js-check-all-participants", records: @participants) do %>
+  <div class="flex flex-wrap gap-x-6 gap-y-4">
+    <div class="bulk-selection-bar__selection-actions">
+      <button type="button" id="export-participants-trigger" class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-200 bg-white gap-2">
+        <%= ow_icon "export", class: "w-4 h-4" %>
+        <p><%= t("export_participants", scope: "decidim.volunteering.events.admin.event_participants") %></p>
+      </button>
+      <div id="mass-actions" class="relative inline-block text-left">
+        <span id="mass-actions-tooltip-wrapper">
+          <%= with_tooltip t("mass_actions_tooltip", scope: "decidim.volunteering.events.admin.event_participants") do %>
+            <button type="button" class="inline-flex items-center justify-center py-3 px-4 rounded-sm bg-tertiary-800 gap-2 disabled:opacity-50 disabled:cursor-not-allowed" id="mass-actions-button" aria-expanded="true" aria-haspopup="true" disabled>
+              <p><%= t("mass_actions", scope: "decidim.volunteering.events.admin.event_participants") %></p><%= ow_icon "arrow-down", class: "w-2 h-2" %>
+            </button>
+          <% end %>
+        </span>
+        <button type="button" class="hidden inline-flex items-center justify-center py-3 px-4 rounded-sm bg-tertiary-800 gap-2" id="mass-actions-button-active" aria-expanded="true" aria-haspopup="true">
+          <p><%= t("mass_actions", scope: "decidim.volunteering.events.admin.event_participants") %></p><%= ow_icon "arrow-down", class: "w-2 h-2" %>
+        </button>
+        <div class="origin-top-right z-[1000] absolute right-0 mt-2 w-[350px] rounded-md shadow-lg bg-white hidden" id="mass-actions-dropdown">
+          <%= render "mass_actions_dropdown" %>
+        </div>
+      </div>
+    </div>
+    <div id="bulk-all-actions" class="relative inline-block text-left">
+      <button type="button" id="bulk-all-actions-button" class="inline-flex items-center justify-center py-3 px-4 rounded-sm border border-neutral-400 gap-2" aria-expanded="false" aria-haspopup="true">
+        <p><%= t("bulk_all_actions", scope: "decidim.volunteering.events.admin.event_participants") %></p><%= ow_icon "arrow-down", class: "w-2 h-2" %>
+      </button>
+      <div class="origin-top-right z-[1000] absolute right-0 mt-2 w-[350px] rounded-md shadow-lg bg-white hidden" id="bulk-all-actions-dropdown">
+        <%= render "bulk_all_actions_dropdown" %>
+      </div>
+    </div>
+  </div>
+<% end %>

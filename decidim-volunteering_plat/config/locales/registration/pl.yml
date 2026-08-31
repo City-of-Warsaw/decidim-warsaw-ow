@@ -23,6 +23,7 @@ pl:
                 instruction: "Zanim ruszymy dalej, kliknij w ten link, żeby potwierdzić swoją rejestrację:"
                 action: Potwierdź moje konto
                 volunteer_info: "Po tym jak to zrobisz, możesz już przeglądać oferty i wybrać wolontariat dla siebie. Nie mogę się doczekać, aż zobaczę Twoje pierwsze zgłoszenie!"
+                account_deletion_warning: "Konto zostanie usunięte, jeśli nie potwierdzisz rejestracji w przeciągu 24h."
                 volunteer_minor:
                     intro: Super, że chcesz dołączyć do Miejskiego Portalu Wolontariatu.
                     confirmation_requirements: "Do aktywacji Twojego konta potrzebne są dwa potwierdzenia:"
@@ -30,7 +31,7 @@ pl:
                     confirmation_requirement_2: "Zgody Twojego opiekuna."
                     instruction_message_1: "Wysłałem już wiadomość z prośbą o zgodę na adres opiekuna podany w formularzu rejestracyjnym."
                     instruction_message_2: "Kliknij poniższy link, żeby potwierdzić swój adres e-mail:"
-                    instruction_message_3: "Konto zostanie aktywowane po potwierdzeniu Twojego adresu e-mail i po udzieleniu zgody przez opiekuna."
+                    instruction_message_3: "Konto zostanie aktywowane po potwierdzeniu Twojego adresu e-mail i po udzieleniu zgody przez opiekuna. Konto zostanie usunięte, jeśli aktywacja nie zostanie dokonana w przeciągu 24h."
                     instruction_message_4: "Po aktywacji konta będziesz mieć możliwość zgłaszania się na oferty wolontariatu."
                     outro: "Nie mogę się doczekać Twojego pierwszego zgłoszenia!"
                 email_change:
@@ -108,7 +109,7 @@ pl:
                         link_validity: Ten link potwierdzający jest ważny przez 24 godziny od momentu wysłania.
                     invalid_token: Link potwierdzający jest nieprawidłowy lub wygasł.
                     already_confirmed: Ta rejestracja została już potwierdzona.
-                    expired: Link potwierdzający wygasł. Proszę skontaktować się z pomocą techniczną.
+                    expired: "Link potwierdzający wygasł. Skorzystaj z opcji 'Nie dotarła instrukcja potwierdzenia?' w panelu logowania i podaj adres e-mail konta wolontariusza."
                     confirmed_successfully: Rejestracja konta osoby niepełnoletniej została potwierdzona.
                     spam_detected: Wykryto podejrzaną aktywność. Proszę spróbować ponownie.
                 guardian_mailer:
@@ -120,6 +121,7 @@ pl:
                         click_link: "Klikając w poniższy link:"
                         consent_text: "wyrażasz zgodę na przetwarzanie danych osobowych Twojego dziecka / podopiecznego w celu utworzenia i prowadzenia konta w Miejskim Portalu Wolontariatu,"
                         age_confirmation: "potwierdzasz, że %{first_name} ukończył(a) 13. rok życia."
+                        consent_text_suffix: "Konto Twojego dziecka/podopiecznego zostanie usunięte, jeśli nie potwierdzisz rejestracji w przeciągu 24h."
                         confirm_button: Potwierdź rejestrację
                     consent_confirmed:
                         subject: Opiekun potwierdził Twoją rejestrację
@@ -144,6 +146,8 @@ pl:
                     errors:
                         organization_type_required: Należy wybrać rodzaj organizacji
                     get_gus_data_help_message: "Wpisz REGON i kliknij \"Zweryfikuj dane z GUS\" – część pól uzupełni się automatycznie."
+                    krs:
+                        help_text: Jeśli nie posiadasz numeru KRS - zostaw to pole puste
                     logo:
                         help_text: Logo zostanie wyświetlone w formie kwadratu.
                         recommended_aspect_ratio: Rekomendujemy użycie pliku o proporcjach 1:1.

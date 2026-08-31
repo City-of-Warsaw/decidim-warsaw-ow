@@ -63,13 +63,21 @@ module Decidim
         end
 
         def filter_by_format_type(query)
-          if @filters[:format_type].presence
-            filter_by = []
-            filter_by << "online" if @filters[:format_type].member?("online")
-            filter_by.concat(Decidim::Volunteering::Offer.location_types.values.reject { |item| item == "online" }) if @filters[:format_type].member?("in_person")
-            query = query.where(location_type: filter_by)
-          end
-          query
+          selected = Array(@filters[:format_type]).compact_blank
+          return query if selected.blank?
+
+          location_types = []
+
+          # New buckets
+          location_types.push("exact_address", "districts") if selected.member?("on_site")
+          location_types << "online" if selected.member?("online")
+          location_types << "away" if selected.member?("away")
+
+          # Backward compatibility for old links/bookmarks.
+          # Historically "in_person" meant "everything except online".
+          location_types.push("exact_address", "districts", "away") if selected.member?("in_person")
+
+          query.where(location_type: location_types.uniq)
         end
 
         def filter_by_full_text_search(query)

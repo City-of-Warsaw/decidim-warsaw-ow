@@ -1,6 +1,8 @@
 <%= decidim_modal id: "#{modal_id}", class: "modal add-tag-modal border-t-8 border-primary-800 rounded-b-md w-[60%] md:w-[632px] p-6" do %>
   <h2 id="dialog-title-add-tag" class="text-lg text-black font-medium mb-8"><%= t("add_tag", scope: "decidim.volunteering.offers.user_applications") %></h2>
   <%= form_with url: bulk_assign_tag_offer_accepted_volunteers_path(offer_id: offer.id), method: :post, local: true, class: "ow-form form form-defaults", id: "bulk-assign-tag-form" do |f| %>
+    <% hidden_filter_inputs %>
+    <p class="mb-4"><%= raw t("decidim.volunteering.admin.bulk_selection_bar.affected_records_count_with_action", count: content_tag(:span, local_assigns.fetch(:total_count, 0), class: "counter font-bold", data: { dynamic_counter: "" })) %></p>
     <div class="mb-4">
       <%= select_tag :tag_id, options_from_collection_for_select(@tags, :id, :name), prompt: t("choose_a_tag", scope: "decidim.volunteering.offers.user_applications"), required: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm", id: "bulk-assign-tag-select" %>
     </div>

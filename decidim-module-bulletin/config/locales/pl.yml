@@ -34,7 +34,7 @@ pl:
 
           subscribe: "Zapisz się"
           submitting: "Zapisywanie"
-          gdpr_accepted: "Wyrażam zgodę na przetwarzanie mojego adresu e-mail w celu wysyłki newslettera zgodnie z %{privacy_policy_link}"
+          gdpr_accepted: "Wyrażam zgodę na przetwarzanie przez Prezydenta m.st. Warszawy moich danych osobowych w zakresie adresu e-mail w celu otrzymywania informacji o wydarzeniach, przedsięwzięciach i projektach dotyczących działań wolontariackich, rozwoju wolontariatu i aktywności społecznej. Zgody udzielam na podstawie art. 6 ust. 1 lit a RODO, który dotyczy przetwarzania danych osobowych na podstawie dobrowolnej zgody. Zapoznaj się z %{privacy_policy_link}."
           privacy_policy: "polityką prywatności"
           missing_bulletin_list: "Brak konfiguracji listy subskrypcyjnej"
           settings:

@@ -6,6 +6,7 @@ module Decidim
       class JoinButtonCell < Decidim::ViewModel
 
         include Decidim::VolunteeringPlat::UserHelper
+        include Decidim::VolunteeringPlat::DateHelper
 
         def can_join?
           return false unless current_user.present?
@@ -16,6 +17,8 @@ module Decidim
 
           # If user is a volunteer, check age requirement
           if current_user.volunteer?
+            return false if current_user.additional_data.age.nil?
+
             return current_user.additional_data.age >= model.volunteer_age
           end
 
@@ -30,6 +33,16 @@ module Decidim
 
         def render_popup?
           @options.fetch(:render_popup) { true }
+        end
+
+        def remaining_expired?
+          remaining_time_expired?(model.visibility_end_date)
+        end
+
+        def join_button_classes
+          classes = ["ow-button", "ow-button-primary"]
+          classes.push("pointer-events-none", "opacity-50") if remaining_expired?
+          classes.join(" ")
         end
 
         private

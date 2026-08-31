@@ -31,9 +31,9 @@ module Decidim
 
           # Helper method to check if current user can send messages in this offer context
           def can_send_messages_in_offer?(offer)
-            current_user&.admin? ||
-              current_user&.organizer? ||
-              offer.participatory_space.can_be_managed_by?(current_user)
+            allowed_to?(:manage, :messages, offer:)
+          rescue Decidim::PermissionAction::PermissionNotSetError
+            false
           end
 
         end

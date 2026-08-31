@@ -34,7 +34,7 @@ module Decidim
           def validate_dates
             return if visibility_start_date.blank? || visibility_end_date.blank?
 
-            if visibility_start_date > visibility_end_date
+            if visibility_start_date >= visibility_end_date
               errors.add(:visibility_start_date, I18n.t("decidim.admin.news.form.news_start_date_greater_than_news_end_date"))
               errors.add(:visibility_end_date, I18n.t("decidim.admin.news.form.news_end_date_lower_than_news_start_date"))
             end

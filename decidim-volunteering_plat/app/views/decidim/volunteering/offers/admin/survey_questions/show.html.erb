@@ -39,6 +39,14 @@
                 <% end %>
               </ul>
             <% end %>
+            <% if survey.offer_tags.any? %>
+              <div><%= t("decidim.volunteering.offers.admin.offer_surveys.form.tags") %></div>
+              <ul class="list-disc list-inside pl-4">
+                <% survey.offer_tags.each do |tag| %>
+                  <li><%= tag.name %></li>
+                <% end %>
+              </ul>
+            <% end %>
           <% end %>
         </td>
       </tr>

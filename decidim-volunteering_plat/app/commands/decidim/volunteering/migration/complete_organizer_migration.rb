@@ -20,11 +20,9 @@ module Decidim
             return broadcast(:invalid) unless user.volunteering_user_additional_data.migrated?
           end
 
-          # Check if institution with same REGON exists
-          if form.institution.regon.present?
-            existing_institution = Decidim::Volunteering::Institutions::Institution.find_by(regon: form.institution.regon)
-            return broadcast(:institution_exists) if existing_institution.present?
-          end
+          # REGON uniqueness is enforced by the Institution model, which allows one main
+          # institution and many branches per REGON. Any conflict surfaces as a validation
+          # error on the regon field.
 
           transaction do
             create_or_update_institution

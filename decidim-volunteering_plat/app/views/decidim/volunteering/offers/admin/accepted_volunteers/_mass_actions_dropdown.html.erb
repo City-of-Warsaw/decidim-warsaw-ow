@@ -29,8 +29,8 @@
       <p class="!text-primary-800"><%= t("add_work_card", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
     </button>
   <% end %>
-  <button id="bulk-create-work-cards-button" type="button" class="hidden" data-dialog-open="bulk-create-work-cards-modal">
-  <button id="bulk-overwrite-work-cards-button" type="button" class="hidden" data-dialog-open="bulk-overwrite-work-cards-modal">
+  <button id="bulk-create-work-cards-button" type="button" class="hidden" data-dialog-open="bulk-create-work-cards-modal"></button>
+  <button id="bulk-overwrite-work-cards-button" type="button" class="hidden" data-dialog-open="bulk-overwrite-work-cards-modal"></button>
 </div>
 <%= render partial: "add_tag_bulk_modal", locals: {modal_id: "add-tags-modal"} %>
 <%= render partial: "add_position_bulk_modal", locals: {modal_id: "add-positions-modal"} %>
@@ -42,6 +42,7 @@
 
 <%= decidim_modal id: "bulk-create-work-cards-modal", class: "modal border-t-8 border-primary-800 rounded-b-md w-[60%] md:w-[632px] p-6" do %>
     <h2 id="dialog-title-bulk-create-work-cards" class="text-lg text-black font-medium mb-4"><%= t("adding_work_cards", scope: "decidim.volunteering.admin.accepted_volunteers") %></h2>
+    <p class="mb-4"><%= raw t("decidim.volunteering.admin.bulk_selection_bar.affected_records_count_with_action", count: content_tag(:span, local_assigns.fetch(:total_count, 0), class: "counter font-bold", data: { dynamic_counter: "" })) %></p>
     <p class="text-sm text-neutral-400 mb-2"><%= t("bulk_create_message", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
     <p class="text-sm text-neutral-400"><%= t("bulk_create_subtext", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
     <div class="flex justify-end mt-10 gap-4">
@@ -58,6 +59,7 @@
 
 <%= decidim_modal id: "bulk-overwrite-work-cards-modal", class: "modal border-t-8 border-primary-800 rounded-b-md w-[60%] md:w-[632px] p-6" do %>
     <h2 id="dialog-title-bulk-overwrite-work-cards" class="text-lg text-black font-medium mb-4"><%= t("adding_work_cards", scope: "decidim.volunteering.admin.accepted_volunteers") %></h2>
+    <p class="mb-4"><%= raw t("decidim.volunteering.admin.bulk_selection_bar.affected_records_count_with_action", count: content_tag(:span, local_assigns.fetch(:total_count, 0), class: "counter font-bold", data: { dynamic_counter: "" })) %></p>
     <p class="text-sm text-neutral-400 mb-2"><%= t("overwriting_work_card", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
     <p class="text-sm text-neutral-400"><%= t("overwriting_work_card_subtext", scope: "decidim.volunteering.admin.accepted_volunteers") %></p>
     <div class="flex justify-end mt-10 gap-4">

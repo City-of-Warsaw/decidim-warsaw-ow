@@ -9,15 +9,22 @@ module Decidim
           include Decidim::Paginable
           helper Decidim::VolunteeringPlat::DataFormattingHelper
           helper Decidim::VolunteeringPlat::TagsHelper
+          helper TaskTeamFormHelper
+          helper MobileActionsHelper
+          helper Decidim::Volunteering::Offers::Admin::MessagesHelper
           include Decidim::Volunteering::Offers::Admin::AdminOffer
           include Decidim::Volunteering::Offers::VolunteerLimits
           include Decidim::Volunteering::Offers::Admin::OfferModifiabilityCheck
 
-          helper_method :all_task_team_members, :offer, :offer_applicants, :task_team, :task_team_members, :task_teams, :get_user_data_for_application, :task_teams_limit_reached?
+          helper_method :all_task_team_members, :offer, :offer_applicants, :task_team, :task_team_members, :task_teams,
+                        :assigned_application_ids, :offer_applicants_collection, :pending_assignments, :pending_assignment_ids, :persisted_assignment_ids,
+                        :get_user_data_for_application, :task_teams_limit_reached?, :assigned_task_team_applications
 
           layout "decidim/admin/offers/offer"
 
-          before_action :check_offer_modifiable, only: [:new, :create, :edit, :update, :destroy, :remove_assignment, :send_message_to_selected, :send_message_to_members, :send_message_to_user]
+          before_action :check_offer_modifiable, only: [:new, :create, :edit, :update, :destroy, :remove_assignment]
+
+          VISIBLE_VOLUNTEERS_LIMIT = 20
 
           def index
             enforce_permission_to(:manage, :offer_task_teams, offer:)
@@ -26,6 +33,8 @@ module Decidim
 
           def show
             enforce_permission_to(:manage, :offer_task_teams, offer:)
+            @all_filtered_ids = task_team_members.map(&:id)
+            @total_count = task_team_members.total_count
           end
 
           def new
@@ -113,7 +122,7 @@ module Decidim
           def remove_assignment
             enforce_permission_to(:manage, :offer_task_teams, offer:)
 
-            member = OfferTaskTeamMember.find(params[:member_id])
+            member = OfferTaskTeamMember.find_by(offer_task_team: params[:id], application: params[:member_id])
 
             TaskTeams::Admin::RemoveTaskTeamAssignment.call(task_team, member, current_user) do
               on(:ok) do
@@ -128,7 +137,7 @@ module Decidim
           end
 
           def send_message_to_selected
-            enforce_permission_to(:manage, :offer_task_teams, offer:)
+            enforce_permission_to(:manage, :messages, offer:)
 
             member_ids = params[:member_ids]
 
@@ -137,45 +146,37 @@ module Decidim
               redirect_to offer_task_team_path(offer, task_team) and return
             end
 
-            members = Decidim::Volunteering::Offers::OfferTaskTeamMember.where(id: member_ids)
+            members = Decidim::Volunteering::Offers::OfferTaskTeamMember.joins(:application)
+                                                                        .where(id: member_ids, offer_task_team: task_team)
 
-            recipient_ids = members.pluck(:decidim_user_id).join(',')
-            return_url = offer_task_team_path(offer, task_team)
+            recipient_ids = members.pluck("decidim_volunteering_offer_applications.decidim_user_id")
+                                   .compact
+                                   .uniq
+
+            if recipient_ids.blank?
+              flash[:alert] = I18n.t("no_members_selected", scope: "decidim.admin.volunteering.offers.task_teams")
+              redirect_to offer_task_team_path(offer, task_team) and return
+            end
 
             redirect_to new_offer_message_path(offer,
-                                               recipient_ids: recipient_ids,
-                                               scope: 'task_team',
+                                               recipient_ids: recipient_ids.join(","),
+                                               selection_mode: "people",
+                                               scope: "task_team",
                                                scope_id: task_team.id,
                                                tab: :sent,
-                                               return_to: return_url)
+                                               return_to: offer_task_team_path(offer, task_team))
           end
 
-          def send_message_to_members
-            enforce_permission_to(:manage, :offer_task_teams, offer:)
-            member_ids = params[:member_ids]
-            members = Decidim::Volunteering::Offers::OfferTaskTeamMember.where(id: member_ids)
-            recipient_ids = members.pluck(:decidim_user_id).join(',')
-            return_url = offer_task_team_path(offer, task_team)
+          def send_message_to_all
+            enforce_permission_to(:manage, :messages, offer:)
 
             redirect_to new_offer_message_path(offer,
-                                               recipient_ids: recipient_ids,
-                                               scope: 'task_team',
+                                               selection_mode: "criteria",
+                                               task_team_ids: [task_team.id],
+                                               scope: "task_team",
                                                scope_id: task_team.id,
                                                tab: :sent,
-                                               return_to: return_url)
-          end
-
-          def send_message_to_user
-            enforce_permission_to(:manage, :offer_task_teams, offer:)
-            member = Decidim::Volunteering::Offers::OfferTaskTeamMember.find(params[:member_id])
-            return_url = offer_task_team_path(offer, task_team)
-
-            redirect_to new_offer_message_path(offer,
-                                               recipient_ids: member.decidim_user_id,
-                                               scope: 'task_team',
-                                               scope_id: task_team.id,
-                                               tab: :sent,
-                                               return_to: return_url)
+                                               return_to: offer_task_team_path(offer, task_team))
           end
 
           def export_members
@@ -215,17 +216,19 @@ module Decidim
           private
 
           def offer_applicants
-            @offer_applicants ||= offer.applicants
-                                       .left_outer_joins(:applications, :task_teams)
-                                       .includes(:additional_data, :task_teams)
+            @offer_applicants ||= offer.applications
+                                       .left_outer_joins(:task_teams)
+                                       .includes({ user: :additional_data }, :positions, :task_teams)
                                        .references(:additional_data)
-                                       .where(applications: { application_status: :accepted, offer: })
-                                       .where.not(id: current_user.id)
+                                       .where(application_status: :accepted)
+                                       .where.not(user: current_user)
                                        .order("additional_data.last_name": :asc)
 
           end
 
           def task_team
+            return Decidim::Volunteering::Offers::OfferTaskTeam.new if params[:id].blank?
+
             @task_team ||= Decidim::Volunteering::Offers::OfferTaskTeam.find(params[:id])
           end
 
@@ -239,8 +242,7 @@ module Decidim
 
           def all_task_team_members
             task_team.members
-                     .includes(user: [{ applications: :offer_application_tags }, :additional_data])
-                     .references(user: :additional_data)
+                     .includes(application: [:offer_application_tags, { user: :additional_data }])
                      .order(
                        leader: :desc,
                        "additional_data.last_name": :asc,
@@ -248,8 +250,44 @@ module Decidim
                      )
           end
 
+          def pending_assignments
+            return OfferApplication.none if pending_assignment_ids.empty?
+
+            OfferApplication
+              .includes(user: [:additional_data, { applications: [:positions, :offer_tags] }])
+              .where(id: pending_assignment_ids)
+          end
+
+          def assigned_application_ids
+            pending_assignment_ids + persisted_assignment_ids
+          end
+
+          def pending_assignment_ids
+            @pending_assignment_ids ||= (params.dig(:offer_task_team, :task_team_members) || {}).keys.map(&:to_i) - persisted_assignment_ids
+          end
+
+          def persisted_assignment_ids
+            return [] if task_team.blank?
+
+            @persisted_assignment_ids ||= task_team.applications.select(:id).pluck(:id)
+          end
+
           def get_user_data_for_application(decidim_user_id)
             Decidim::Volunteering::Accounts::UserAdditionalData.find_by(decidim_user_id:)
+          end
+
+          def offer_applicants_collection
+            @offer_applicants_collection ||= paginate(assigned_task_team_applications).per(VISIBLE_VOLUNTEERS_LIMIT)
+          end
+
+          def assigned_task_team_applications
+            return OfferApplication.none unless @form&.task_team_members.present?
+
+            OfferApplication
+              .includes(user: :additional_data)
+              .includes(:offer_tags, :positions)
+              .where(id: @form.task_team_members)
+              .order("decidim_volunteering_offer_applications.last_name ASC")
           end
 
           def task_teams_limit_reached?

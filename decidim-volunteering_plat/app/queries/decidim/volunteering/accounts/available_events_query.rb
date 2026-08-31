@@ -81,9 +81,12 @@ module Decidim
         end
 
         def task_teams_allowed?(event, application)
-          # This would depend on how task teams are implemented
-          # For now, return true as this feature might not be fully implemented
-          true
+          return true if event.task_teams.empty?
+
+          application_task_team_ids = application.task_teams_for(application.offer).pluck(:id)
+          event_task_team_ids = event.task_teams.pluck(:id)
+
+          (application_task_team_ids & event_task_team_ids).any?
         end
 
         def already_registered_event_ids

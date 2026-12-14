@@ -89,15 +89,15 @@ module Decidim
 
       # Check if user destroyed their own account
       def self_destroyed?
-        # Check if the action was performed by the same user who is the subject
-        action_log.decidim_user_id == action_log.resource_id ||
+        # The actor is stored in user_id. It matches resource_id when the user acts on their own account.
+        action_log.user_id == action_log.resource_id ||
           action_log.extra.dig("extra", "self_destroyed") == true
       end
 
       # Check if user updated their own account
       def self_updated?
-        # Check if the action was performed by the same user who is the subject
-        action_log.decidim_user_id == action_log.resource_id ||
+        # The actor is stored in user_id. It matches resource_id when the user acts on their own account.
+        action_log.user_id == action_log.resource_id ||
           action_log.extra.dig("extra", "self_updated") == true
       end
 

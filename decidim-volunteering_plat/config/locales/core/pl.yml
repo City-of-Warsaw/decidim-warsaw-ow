@@ -7,6 +7,13 @@ pl:
             organization:
                 update: "Ustawienia organizacji zostały zaktualizowane przez %{user_name}."
                 update_external_domain: "Zewnętrzne domeny organizacji zostały zaktualizowane przez %{user_name}."
+                export_offers: "Lista ofert wolontariatu (%{list}) została wyeksportowana przez %{user_name}."
+                export_users: "Lista użytkowników została wyeksportowana przez %{user_name}."
+                export_institutions: "Lista organizacji została wyeksportowana przez %{user_name}."
+                export_offers_lists:
+                    active: "aktywne"
+                    archived: "archiwum"
+                    deleted: "kosz"
             static_page:
                 create: "Strona statyczna %{resource_name} została utworzona przez %{user_name}."
                 delete: "Strona statyczna %{resource_name} została usunięta przez %{user_name}."

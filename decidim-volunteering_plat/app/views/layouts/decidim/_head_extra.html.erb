@@ -1,7 +1,7 @@
 <%
-  matomo_site_id = Rails.application.secrets.matomo[:site_id]
-  matomo_host_url = Rails.application.secrets.matomo[:url]
-  matomo_tag_manager_id = Rails.application.secrets.matomo[:tag_manager_id]
+  matomo_site_id = Decidim::VolunteeringPlat.matomo_site_id
+  matomo_host_url = Decidim::VolunteeringPlat.matomo_url
+  matomo_tag_manager_id = Decidim::VolunteeringPlat.matomo_tag_manager_id
 %>
 <% if matomo_site_id.present? && matomo_host_url.present? %>
   <!-- Matomo -->

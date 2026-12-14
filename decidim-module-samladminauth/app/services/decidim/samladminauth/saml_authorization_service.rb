@@ -106,7 +106,7 @@ module Decidim
         Decidim::User.create!(
           email: email,
           name: full_name,
-          nickname: Decidim::UserBaseEntity.nicknamize(nickname, organization: organization),
+          nickname: Decidim::UserBaseEntity.nicknamize(nickname, organization.id),
           password: password,
           password_confirmation: password,
           organization: organization,

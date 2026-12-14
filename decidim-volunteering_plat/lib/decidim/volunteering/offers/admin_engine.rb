@@ -17,12 +17,15 @@ module Decidim
           get "/answer_options", to: "registration_form#answer_options", as: :answer_options_volunteering_offer
 
           get "/offers/archived", to: "offers_archived#index", as: "archived_offers"
+          get "/offers/archived/export", to: "offers_archived#export", as: "export_archived_offers"
           get "/offers/deleted", to: "offers_deleted#index", as: "deleted_offers"
+          get "/offers/deleted/export", to: "offers_deleted#export", as: "export_deleted_offers"
           delete "/offers/deleted/:id", to: "offers_deleted#destroy", as: "destroy_deleted_offer"
 
           resources :offers, only: [:index, :new, :create, :edit, :update, :destroy] do
             collection do
               resources :categories
+              get :export
               post :save_draft, to: "offers#save_draft"
             end
             resources :surveys do
@@ -219,9 +222,19 @@ module Decidim
           end
         end
 
+        initializer "decidim_offers.export_action_log" do
+          config.to_prepare do
+            Decidim::AdminLog::OrganizationPresenter.prepend(
+              Decidim::Volunteering::Offers::AdminLog::OrganizationPresenterExtended
+            )
+          end
+        end
+
         initializer "decidim_offers.admin_mount_routes" do
           Decidim::Admin::Engine.routes do
-            mount Decidim::Volunteering::Offers::AdminEngine, at: "/volunteering", as: "decidim_admin_volunteering_offers"
+            Decidim::AdminDashboardRoutes.constrain(self) do
+              mount Decidim::Volunteering::Offers::AdminEngine, at: "/volunteering", as: "decidim_admin_volunteering_offers"
+            end
           end
         end
 

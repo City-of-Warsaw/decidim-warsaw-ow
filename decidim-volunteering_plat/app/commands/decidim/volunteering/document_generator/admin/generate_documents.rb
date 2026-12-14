@@ -81,7 +81,11 @@ module Decidim
                               offer.applications
                                    .includes(:user)
                                    .where(decidim_user_id: Array(form.volunteer_ids).compact_blank)
-                                   .order(:first_name, :last_name)
+                                   .then do |applications|
+                                     Decidim::Volunteering::Offers::OfferApplicationNameOrder
+                                       .order_relation(applications, attribute: :first_name, secondary: :last_name)
+                                       .includes(:user)
+                                   end
                             else
                               offer.applications.none
                             end

@@ -8,11 +8,17 @@ module Decidim
       included do
 
         def sort_query(query)
-          if sort_by.present? && allowed_sort_by_options.include?(sort_by)
-            return query.order(sort_by => sort_dir)
-          end
+          column = allowed_sort_by_options.include?(sort_by) ? sort_by : default_sort_by
+          table = query.arel_table
+          # Translated titles are sorted by the requested locale, not by the whole jsonb value
+          order = if column == "title"
+                    Arel::Nodes::InfixOperation.new("->>", table[:title], Arel::Nodes.build_quoted(safe_locale(@options&.dig(:locale))))
+                  else
+                    table[column]
+                  end
 
-          query
+          # Sorting by id as a tie-breaker keeps the order stable across pages
+          query.order(order.public_send(sort_dir), table[:id].public_send(sort_dir))
         end
 
         private
@@ -22,7 +28,7 @@ module Decidim
         end
 
         def default_sort_by
-          "id"
+          "created_at"
         end
 
         def default_sort_dir

@@ -48,59 +48,57 @@
             </td>
             <td class="table-list__actions">
               <div class="table-list__actions__wrapper">
-                <div class="table-list__dropdown" data-dropdown>
-                  <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= template.id %>" aria-haspopup="true" aria-expanded="false">
+                <div class="table-list__dropdown">
+                  <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= template.id %>" aria-controls="actions-dropdown-<%= template.id %>" aria-haspopup="true" aria-expanded="false">
                     <%= t("more", scope: "decidim.admin.document_generator.templates.actions") %>
                   </button>
-                  <div class="dropdown-pane" id="actions-dropdown-<%= template.id %>" data-dropdown data-auto-focus="true">
-                    <ul class="menu">
-                      <li class="!p-0">
-                        <%= link_to preview_template_path(template),
-                                    class: "action-icon flex items-center p-2",
-                                    data: { "external-link": false },
-                                    target: "_blank" do %>
-                          <%= icon "eye-line", class: "mr-2 text-black" %>
-                          <%= t("actions.preview", scope: "decidim.admin.document_generator.templates") %>
-                        <% end %>
-                      </li>
-                      <li class="!p-0">
-                        <%= link_to new_document_generation_path(template_id: template.id),
-                                    class: "action-icon flex items-center p-2" do %>
-                          <%= icon "file-text-line", class: "mr-2 text-black" %>
-                          <%= t("actions.generate_documents", scope: "decidim.admin.document_generator.templates") %>
-                        <% end %>
-                      </li>
-                      <li class="!p-0">
-                        <%= link_to duplicate_template_path(template),
-                                    class: "action-icon flex items-center p-2" do %>
-                          <%= icon "file-copy-line", class: "mr-2 text-black" %>
-                          <%= t("actions.duplicate", scope: "decidim.admin.document_generator.templates") %>
-                        <% end %>
-                      </li>
-                      <% if template_editable?(template) && allowed_to?(:update, :document_generator) %>
-                        <li class="!p-0">
-                          <%= link_to edit_template_path(template),
-                                      class: "action-icon flex items-center p-2" do %>
-                            <%= icon "pencil-line", class: "mr-2 text-black" %>
-                            <%= t("actions.edit", scope: "decidim.admin.document_generator.templates") %>
-                          <% end %>
-                        </li>
+                  <ul class="dropdown dropdown__action" id="actions-dropdown-<%= template.id %>" aria-hidden="true">
+                    <li class="!p-0">
+                      <%= link_to preview_template_path(template),
+                                  class: "action-icon flex items-center p-2",
+                                  data: { "external-link": false },
+                                  target: "_blank" do %>
+                        <%= icon "eye-line", class: "mr-2 text-black" %>
+                        <%= t("actions.preview", scope: "decidim.admin.document_generator.templates") %>
                       <% end %>
-                      <% if template_deletable?(template) && allowed_to?(:delete, :document_generator) %>
-                        <li class="!p-0">
-                          <%= link_to template_path(template),
-                                      method: :delete,
-                                      class: "action-icon action-icon--remove flex items-center p-2",
-                                      data: {
-                                        confirm: t("actions.confirm_delete", scope: "decidim.admin.document_generator.templates")
-                                      } do %>
-                            <%= icon "delete-bin-line", class: "mr-2 text-black" %>
-                            <%= t("actions.delete", scope: "decidim.admin.document_generator.templates") %>
-                          <% end %>
-                        </li>
+                    </li>
+                    <li class="!p-0">
+                      <%= link_to new_document_generation_path(template_id: template.id),
+                                  class: "action-icon flex items-center p-2" do %>
+                        <%= icon "file-text-line", class: "mr-2 text-black" %>
+                        <%= t("actions.generate_documents", scope: "decidim.admin.document_generator.templates") %>
                       <% end %>
-                    </ul>
-                  </div>
+                    </li>
+                    <li class="!p-0">
+                      <%= link_to duplicate_template_path(template),
+                                  class: "action-icon flex items-center p-2" do %>
+                        <%= icon "file-copy-line", class: "mr-2 text-black" %>
+                        <%= t("actions.duplicate", scope: "decidim.admin.document_generator.templates") %>
+                      <% end %>
+                    </li>
+                    <% if template_editable?(template) && allowed_to?(:update, :document_generator) %>
+                      <li class="!p-0">
+                        <%= link_to edit_template_path(template),
+                                    class: "action-icon flex items-center p-2" do %>
+                          <%= icon "pencil-line", class: "mr-2 text-black" %>
+                          <%= t("actions.edit", scope: "decidim.admin.document_generator.templates") %>
+                        <% end %>
+                      </li>
+                    <% end %>
+                    <% if template_deletable?(template) && allowed_to?(:delete, :document_generator) %>
+                      <li class="!p-0">
+                        <%= link_to template_path(template),
+                                    method: :delete,
+                                    class: "action-icon action-icon--remove flex items-center p-2",
+                                    data: {
+                                      confirm: t("actions.confirm_delete", scope: "decidim.admin.document_generator.templates")
+                                    } do %>
+                          <%= icon "delete-bin-line", class: "mr-2 text-black" %>
+                          <%= t("actions.delete", scope: "decidim.admin.document_generator.templates") %>
+                        <% end %>
+                      </li>
+                    <% end %>
+                  </ul>
                 </div>
               </div>
             </td>

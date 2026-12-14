@@ -1,4 +1,5 @@
 import {createBulkSelectionToggler} from "src/decidim/bulk_selection_toggler";
+import {withAdminLocale} from "src/decidim/locale_path";
 import { initLinkClickGuard } from "src/decidim/volunteering/shared/link_click_guard";
 
 initLinkClickGuard();
@@ -17,8 +18,10 @@ $(() => {
                 .map(cb => cb.value)
                 .join(',');
             
-            const offerId = window.location.pathname.split('/')[4];
-            const actionUrl = `/admin/volunteering/offers/${offerId}/work_cards_reports/prepare`;
+            const segments = window.location.pathname.split("/");
+            const offersIndex = segments.indexOf("offers");
+            const offerId = offersIndex >= 0 ? segments[offersIndex + 1] : null;
+            const actionUrl = withAdminLocale(`/admin/volunteering/offers/${offerId}/work_cards_reports/prepare`);
 
             const form = document.createElement('form');
             form.method = 'POST';

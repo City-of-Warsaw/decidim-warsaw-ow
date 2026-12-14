@@ -50,9 +50,8 @@ module Decidim
           end
 
           def participants
-            enforce_permission_to :enter, :volunteering_events
-            @event = Decidim::Volunteering::Event.find(params[:id])
-            @participants = paginate(@event.applications)
+            enforce_permission_to(:enter, :volunteering_events, event: event)
+            @participants = paginate(event.applications)
             @total_count = @participants.total_count
           end
 
@@ -178,7 +177,7 @@ module Decidim
 
           private
 
-          def answer_options_url(params)
+          def response_options_url(params)
             nil
           end
 

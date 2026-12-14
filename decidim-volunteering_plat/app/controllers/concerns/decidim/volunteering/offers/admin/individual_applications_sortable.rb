@@ -20,9 +20,9 @@ module Decidim
             def order(applications)
               case sort_name
               when :first_name
-                applications.sort_by_first_name(sort_dir || :asc)
+                Decidim::Volunteering::Offers::OfferApplicationNameOrder.order_relation(applications, attribute: :first_name, direction: sort_dir || :asc, secondary: :last_name)
               when :last_name
-                applications.sort_by_last_name(sort_dir || :asc)
+                Decidim::Volunteering::Offers::OfferApplicationNameOrder.order_relation(applications, attribute: :last_name, direction: sort_dir || :asc, secondary: :first_name)
               when :offer_positions
                 applications.sort_by_offer_positions(sort_dir || :asc)
               else

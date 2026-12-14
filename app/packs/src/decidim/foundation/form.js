@@ -1,11 +1,28 @@
+/**
+ * Revalidate the other locales of a translated field after the default locale changes.
+ * Filling or clearing the default language has to update the message on the visible locale.
+ * @param {HTMLElement} element
+ */
 export function localizedFormControlValidation(element) {
     const defaultLocale = Decidim.config.config.default_locale;
-    const $currentElement = $(element);
-    const elementId = $currentElement.attr('id') || '';
-    if (!elementId.endsWith(`_${defaultLocale}`) || $currentElement.attr('aria-invalid') === 'true') {
+    if (!element?.id?.endsWith(`_${defaultLocale}`)) {
         return;
     }
-    const $form = $currentElement.closest('form');
-    const $formControls = $currentElement.closest('.tabs-content').find('input,textarea');
-    $formControls.each((_, element) => $form.foundation('validateInput', $(element)));
+
+    const form = element.closest("form");
+    const tabsContentElement = element.closest(".tabs-content");
+    if (!form || !tabsContentElement || typeof Stimulus === "undefined") {
+        return;
+    }
+
+    const formValidator = Stimulus.getControllerForElementAndIdentifier(form, "form-validator")?.formValidator;
+    if (!formValidator?.validateSingleInput) {
+        return;
+    }
+
+    tabsContentElement.querySelectorAll("input, textarea").forEach((control) => {
+        if (control !== element && !control.disabled) {
+            formValidator.validateSingleInput(control);
+        }
+    });
 }

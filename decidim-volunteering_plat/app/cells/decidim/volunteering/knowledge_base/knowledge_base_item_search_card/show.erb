@@ -8,7 +8,7 @@
       </div>
     </div>
     <div class="resource-card__column">
-      <h3 id="resource-<%= knowledge_base_item.id %>-title" class="resource-card__title"><%= translated_attribute(knowledge_base_item.title) %></h3>
+      <h3 id="resource-<%= knowledge_base_item.id %>-title" class="resource-card__title"><%= decidim_html_escape(translated_attribute(knowledge_base_item.title)) %></h3>
       <ul class="resource-card__tags">
         <% if knowledge_base_item.faq? %>
           <li class="resource-card__tag badge badge--tertiary">
@@ -21,7 +21,7 @@
         <% end %>
         <% if knowledge_base_item.knowledge_base_category&.title.present? %>
           <li class="resource-card__tag badge badge--tertiary">
-            <%= translated_attribute(knowledge_base_item.knowledge_base_category.title) %>
+            <%= decidim_html_escape(translated_attribute(knowledge_base_item.knowledge_base_category.title)) %>
           </li>
         <% end %>
       </ul>

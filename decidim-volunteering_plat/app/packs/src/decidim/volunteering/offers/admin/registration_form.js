@@ -10,7 +10,8 @@ import AutoLabelByPositionComponent from "src/decidim/volunteering/shared/admin/
 import createSortList from "src/decidim/admin/sort_list.component"
 import createDynamicFields from "src/decidim/volunteering/shared/registration_dynamic_fields.component"
 import createFieldDependentInputs from "src/decidim/admin/field_dependent_inputs.component"
-import initLanguageChangeSelect from "src/decidim/admin/choose_language"
+import {syncFormValidatorInputs} from "src/decidim/utils/form_util"
+import {registerOfferFormValidators} from "./offer_form_validators"
 
 $(() => {
     const questionnaireFormCreatorModal = window.Decidim.currentDialogs['questionnaire-form-creator-modal']
@@ -179,7 +180,7 @@ $(() => {
         const autoSelectOptions = createAutoMaxChoicesByNumberOfAnswerOptions(fieldId);
 
         return createDynamicFields({
-            placeholderId: "questionnaire-question-answer-option-id",
+            placeholderId: "questionnaire-question-response-option-id",
             wrapperSelector: `#${fieldId} ${answerOptionsWrapperSelector}`,
             containerSelector: ".questionnaire-question-answer-options-list",
             fieldSelector: answerOptionFieldSelector,
@@ -262,8 +263,6 @@ $(() => {
             autoLabelByPosition.run();
             autoButtonsByPosition.run();
 
-            initLanguageChangeSelect($field.find("select.language-change").toArray());
-
             if (!canAddQuestion()) {
                 $questionTypeDialogTrigger.attr('disabled', 'true');
                 $addQuestionBtn.attr('disabled', 'true');
@@ -314,7 +313,10 @@ $(() => {
             .querySelectorAll(`[name*="[body_${Decidim.config.config.default_locale}]"]`)
             .forEach(input => {
                 input.setAttribute('required', 'true');
-                $form.foundation('addA11yAttributes', $(input));
+                const form = $form[0];
+                syncFormValidatorInputs(form);
+                const formValidator = Stimulus.getControllerForElementAndIdentifier(form, 'form-validator')?.formValidator;
+                formValidator?.addAccessibilityAttributes(input);
                 const errorElement = createErrorElement(Decidim.config.config.messages.decidim.forms.errors.error);
                 input.parentElement.appendChild(errorElement);
             })
@@ -365,10 +367,9 @@ $(() => {
 
     const handleSaveAndCloseQuestionnaireForm = (event) => {
         event.preventDefault();
-        updateFormValidation();
         const $formContainer = getQuestionnaireFormContainer();
-        validateForm($formContainer);
-        const validForm = $formContainer[0].checkValidity();
+        const validatorResult = validateForm($formContainer);
+        const validForm = validatorResult && $formContainer[0].checkValidity();
         if (validForm) {
             questionnaireFormCreatorModal.close();
             return;
@@ -385,8 +386,7 @@ $(() => {
     }
 
     const updateFormValidation = () => {
-        const $formContainer = getQuestionnaireFormContainer();
-        $formContainer.foundation('_reflow', 'abide');
+        syncFormValidatorInputs(getQuestionnaireFormContainer()[0]);
     }
 
     const removeQuestionValidations = ($question) => {
@@ -394,7 +394,14 @@ $(() => {
     }
 
     const validateForm = ($form) => {
-        $form.foundation('validateForm');
+        const form = $form[0];
+        syncFormValidatorInputs(form);
+        const formValidator = Stimulus.getControllerForElementAndIdentifier(form, 'form-validator')?.formValidator;
+        if (!formValidator) {
+            return form.checkValidity();
+        }
+        registerOfferFormValidators(formValidator);
+        return formValidator.validateEntireForm();
     }
 
     questionnaireFormCreatorModal.dialog.addEventListener('keydown', handleQuestionnaireFormCreatorModalKeydownEvent)

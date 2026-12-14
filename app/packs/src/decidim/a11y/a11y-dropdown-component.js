@@ -2,7 +2,7 @@
  ========================================================================== */
 
 const Dropdowns = (() => {
-    const DATA_COMPONENT = '[data-component="dropdown"]';
+    const DATA_COMPONENT = '[data-controller="dropdown"], [data-component="dropdown"]';
 
     const KEY_CODES = {
         escape: 27,

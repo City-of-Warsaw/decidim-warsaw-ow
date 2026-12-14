@@ -38,8 +38,13 @@ module Decidim
           def show
             enforce_permission_to(:manage, :tags, offer:)
             @tag = tag
-            @applications = paginate(tag.offer_applications.includes(user: :additional_data)
-                                        .order("decidim_volunteering_user_additional_data.last_name ASC"))
+            @applications = paginate(
+              Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+                tag.offer_applications.includes(user: :additional_data),
+                last_name: ->(application) { application.user&.additional_data&.last_name },
+                first_name: ->(application) { application.user&.additional_data&.first_name }
+              ).includes(user: :additional_data)
+            )
             @all_filtered_ids = @applications.pluck(:decidim_user_id)
             @total_count = @applications.total_count
           end
@@ -188,12 +193,11 @@ module Decidim
           def offer_applicants
             return pending_assignments if tag.blank?
 
-            @offer_applicants ||= OfferApplication
-                                    .joins(:offer_application_tags)
-                                    .includes(:offer_application_tags)
-                                    .distinct(:id)
-                                    .where(id: persisted_assignment_ids)
-                                    .order("last_name ASC")
+            @offer_applicants ||= Decidim::Volunteering::Offers::OfferApplicationNameOrder.order_relation(
+              OfferApplication.joins(:offer_application_tags).includes(:offer_application_tags).where(id: persisted_assignment_ids),
+              attribute: :last_name,
+              secondary: :first_name
+            ).includes(:offer_application_tags)
           end
 
           def pending_assignments

@@ -60,20 +60,20 @@ module Decidim
           attr_reader :form, :event
 
           def determine_participants_to_export
-            case form.export_type
-            when 'selected'
-              if form.selected_ids.any?
-                event.applications.where(id: form.selected_ids)
-                     .includes(:user)
-                     .order(:last_name, :first_name)
-              else
-                Decidim::Volunteering::Events::EventApplication.none
-              end
-            else # 'all'
-              event.applications
-                   .includes(:user)
-                   .order(:last_name, :first_name)
-            end
+            scope = case form.export_type
+                    when "selected"
+                      return Decidim::Volunteering::Events::EventApplication.none if form.selected_ids.blank?
+
+                      event.applications.where(id: form.selected_ids).includes(:user)
+                    else
+                      event.applications.includes(:user)
+                    end
+
+            Decidim::Volunteering::Offers::OfferApplicationNameOrder.order_relation(
+              scope,
+              attribute: :last_name,
+              secondary: :first_name
+            ).includes(:user)
           end
         end
       end

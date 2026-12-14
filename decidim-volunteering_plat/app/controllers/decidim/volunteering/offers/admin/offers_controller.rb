@@ -5,8 +5,8 @@ module Decidim
     module Offers
       module Admin
         class OffersController < Decidim::Volunteering::Offers::Admin::ApplicationController
-
           include Decidim::ResourceHelper
+          include Decidim::Volunteering::Offers::Admin::OffersExportable
           include Paginable
           include Decidim::AttachmentsHelper
           include Decidim::Volunteering::Offers::Admin::Filterable
@@ -408,7 +408,7 @@ module Decidim
 
           private
 
-          def answer_options_url(params)
+          def response_options_url(params)
             nil
           end
 
@@ -539,8 +539,8 @@ module Decidim
                   }
 
                   # Add answer options if present
-                  if question.answer_options.any?
-                    question_params[:answer_options] = question.answer_options.map do |option|
+                  if question.response_options.any?
+                    question_params[:response_options] = question.response_options.map do |option|
                       {
                         body: option.body,
                         free_text: option.free_text
@@ -563,7 +563,7 @@ module Decidim
                     question_params[:display_conditions] = question.display_conditions.map do |condition|
                       {
                         decidim_question_id: condition.decidim_question_id,
-                        decidim_answer_option_id: condition.decidim_answer_option_id,
+                        decidim_response_option_id: condition.decidim_response_option_id,
                         decidim_condition_question_id: condition.decidim_condition_question_id,
                         condition_type: condition.condition_type,
                         mandatory: condition.mandatory
@@ -594,6 +594,12 @@ module Decidim
 
           # Override filtered_collection to support grouped statuses and revision title search
           def filtered_collection
+            paginate(filtered_offers_scope)
+          end
+
+          # Filtered offers for the active list, without pagination, so the export
+          # returns every row that matches the current search and filters.
+          def filtered_offers_scope
             # Get ransack params - but exclude status_eq, title_or_description_cont, and registration_method_eq to handle them manually
             params_for_ransack = ransack_params.except(:status_eq, :title_or_description_cont, :registration_method_eq)
             ransack_query = base_query.ransack(params_for_ransack, auth_object: :admin)
@@ -656,7 +662,7 @@ module Decidim
               )
             end
 
-            paginate(result.order(created_at: :desc))
+            result.preload(:institution, :categories, drafts: :categories).order(created_at: :desc)
           end
 
           def request_changes_form

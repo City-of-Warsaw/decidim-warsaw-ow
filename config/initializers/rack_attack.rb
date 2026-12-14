@@ -107,7 +107,9 @@ class Rack::Attack
   ### Custom Response ###
 
   # Customize the response when rate limit is exceeded
-  self.throttled_responder = lambda do |env|
+  # rack-attack >= 6.7 passes a Rack::Attack::Request here, not the env hash.
+  self.throttled_responder = lambda do |request|
+    env = request.env
     match_data = env["rack.attack.match_data"]
     now = Time.now.to_i
 

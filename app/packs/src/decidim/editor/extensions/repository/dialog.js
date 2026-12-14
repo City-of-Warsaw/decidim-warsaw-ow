@@ -1,6 +1,7 @@
 import Dialog from "a11y-dialog-component";
 
-import {getDictionary} from "src/decidim/i18n";
+import {getDictionary} from "src/decidim/refactor/moved/i18n";
+import {withAdminLocale} from "src/decidim/locale_path";
 
 export default class RepositoryDialog {
     constructor(editor, opts = {}) {
@@ -241,7 +242,7 @@ export default class RepositoryDialog {
     }
 
     async fetchFilesList(folder_id = 0) {
-        const url = new URL(location.origin + '/admin/repository/files/files_list')
+        const url = new URL(location.origin + withAdminLocale("/admin/repository/files/files_list"))
         url.searchParams.append('folder_request_id', folder_id)
         const response = await fetch(url)
         const data = await response.text()

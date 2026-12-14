@@ -4,18 +4,17 @@ import StarterKit from "@tiptap/starter-kit";
 import CodeBlock from "@tiptap/extension-code-block";
 import GapCursor from "@tiptap/extension-gapcursor";
 import HorizontalRule from '@tiptap/extension-horizontal-rule'
-import Table from "@tiptap/extension-table";
+import {Table} from "@tiptap/extension-table";
 import TableCell from "@tiptap/extension-table-cell";
 import TableHeader from "@tiptap/extension-table-header";
 import TableRow from "@tiptap/extension-table-row";
 import TextAlign from "@tiptap/extension-text-align";
 import Underline from "@tiptap/extension-underline";
+import Heading from "@tiptap/extension-heading";
 
 import CharacterCount from "src/decidim/editor/extensions/character_count";
 import Bold from "src/decidim/editor/extensions/bold";
 import Dialog from "src/decidim/editor/extensions/dialog";
-import Hashtag from "src/decidim/editor/extensions/hashtag";
-import Heading from "src/decidim/editor/extensions/heading";
 import Image from "src/decidim/editor/extensions/image";
 import Float from "src/decidim/editor/extensions/float";
 import Indent from "src/decidim/editor/extensions/indent";
@@ -43,8 +42,8 @@ export default Extension.create({
                 uploadImagesPath: null,
                 contentTypes: /^image\/(jpe?g|png|svg|webp)$/i
             },
-            hashtag: false,
             mention: false,
+            mentionResource: false,
             emoji: false
         };
     },
@@ -82,12 +81,12 @@ export default Extension.create({
             Float
         ];
 
-        if (this.options.repository !== false) {
-          extensions.push(Repository.configure());
-        }
-
         if (this.options.heading !== false) {
             extensions.push(Heading.configure(this.options.heading));
+        }
+
+        if (this.options.repository !== false) {
+          extensions.push(Repository.configure());
         }
 
         if (this.options.videoEmbed !== false) {
@@ -96,10 +95,6 @@ export default Extension.create({
 
         if (this.options.image !== false && this.options.image.uploadDialogSelector) {
             extensions.push(Image.configure(this.options.image));
-        }
-
-        if (this.options.hashtag !== false) {
-            extensions.push(Hashtag.configure(this.options.hashtag));
         }
 
         if (this.options.mention !== false) {

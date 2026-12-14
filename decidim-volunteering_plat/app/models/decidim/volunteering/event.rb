@@ -9,6 +9,7 @@ module Decidim
       include Decidim::Forms::HasQuestionnaire
       include Decidim::HasUploadValidations
       include Decidim::FilterableResource
+      include Decidim::Volunteering::Ransackable
       include Decidim::Searchable
       include Decidim::TranslatableResource
       include Decidim::VolunteeringPlat::DataFormattingHelper
@@ -16,6 +17,8 @@ module Decidim
 
       after_validation :geocode, if: -> { address.present? && address_changed? }
       before_validation :set_city, if: -> { in_person? }
+
+      attribute :volunteer_age, :integer
 
       EVENT_CITY = "Warszawa"
 
@@ -68,10 +71,11 @@ module Decidim
 
       scope :sort_by_publish_date, ->(dir = :asc) { order(:created_at => dir) }
 
-      enum volunteer_age: { lt_13: 0, bt_13_15: 13, bt_16_17: 16, gt_18: 18 }, _prefix: true
-      enum registration_method: { decidim_form: "decidim_form", email: "email", external: "external" }, _prefix: true
-      enum location_type: { exact_address: "exact_address", districts: "districts" }, _prefix: true
-      enum event_status: { active: EVENT_STATUS_ACTIVE, archived: EVENT_STATUS_ARCHIVED, canceled: EVENT_STATUS_CANCELLED }, _prefix: true
+      attribute :volunteer_age, :integer
+      enum :volunteer_age, { lt_13: 0, bt_13_15: 13, bt_16_17: 16, gt_18: 18 }, prefix: true
+      enum :registration_method, { decidim_form: "decidim_form", email: "email", external: "external" }, prefix: true
+      enum :location_type, { exact_address: "exact_address", districts: "districts" }, prefix: true
+      enum :event_status, { active: EVENT_STATUS_ACTIVE, archived: EVENT_STATUS_ARCHIVED, canceled: EVENT_STATUS_CANCELLED }, prefix: true
 
       delegate :count, to: :applications, prefix: true
 
@@ -149,9 +153,15 @@ module Decidim
         self.city = EVENT_CITY
       end
 
+      # Requirement 4.4.5: the portal search finds events by the organizer name too.
+      def organizer_name
+        user&.additional_data&.partner_organization&.name
+      end
+
       searchable_fields({
                           organization_id: :decidim_organization_id,
                           A: :title,
+                          B: :organizer_name,
                           D: :description,
                           datetime: :created_at,
                           index_on_create: -> { true },

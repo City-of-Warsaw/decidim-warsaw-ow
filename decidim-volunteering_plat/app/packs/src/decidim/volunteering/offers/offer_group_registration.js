@@ -1,10 +1,12 @@
 import { createFormSubmitGuard } from 'src/decidim/volunteering/shared/form_submit_guard';
 
 $(() => {
-    const registrationForm = document.getElementById('new_offer_group_registration_');
     const volunteeringTypeGroup = document.getElementById('volunteering-type-group');
+    // The generated form id differs between Decidim versions, so find the form from a stable element.
+    const registrationForm = volunteeringTypeGroup.closest('form');
     const institutionNameInput = document.getElementById('offer_group_registration_institution_name');
-    const institutionFormGroup = document.getElementById('institution-group')
+    const institutionFormGroup = document.getElementById('institution-group');
+    const formValidator = Stimulus.getControllerForElementAndIdentifier(registrationForm, 'form-validator').formValidator;
 
     createFormSubmitGuard(registrationForm, { formActionsRoot: '.form-actions' });
     volunteeringTypeGroup.addEventListener('change', handleVolunteeringTypeRadioChange);
@@ -23,7 +25,7 @@ $(() => {
             institutionNameInput.setAttribute('required', '');
         } else {
             institutionNameInput.removeAttribute('required');
-            $(registrationForm).foundation('validateInput', $(institutionNameInput));
+            formValidator.validateSingleInput(institutionNameInput);
         }
         institutionFormGroup.classList.toggle('hidden', !required);
         setRequiredLabelVisibility(institutionNameInput, required);

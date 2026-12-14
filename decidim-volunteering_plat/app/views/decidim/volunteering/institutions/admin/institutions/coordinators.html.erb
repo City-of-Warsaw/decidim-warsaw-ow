@@ -128,7 +128,7 @@
                   <%= link_to t("decidim.admin.institutions.invitations.resend"),
                               resend_invitation_institution_path(@institution, invitation_id: invitation.id),
                               method: :post,
-                              class: "button tiny secondary",
+                              class: "button button__sm button__secondary",
                               data: { confirm: "Czy na pewno chcesz ponownie wysłać zaproszenie?" } %>
                 <% else %>
                   <span class="muted"><%= t("decidim.admin.institutions.remove_coordinator.no_actions") %></span>

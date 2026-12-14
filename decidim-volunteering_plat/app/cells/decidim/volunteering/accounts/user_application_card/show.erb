@@ -27,8 +27,8 @@
           <% end %>
         <% end %>
       <% end %>
-      <p class="text-lg font-medium text-neutral-800"><%= translated_attribute(user_application.offer.title) %></p>
-      <p class="text-md text-neutral-400"><%= user_application.offer.institution.display_name %></p>
+      <p class="text-lg font-medium text-neutral-800"><%= decidim_html_escape(translated_attribute(user_application.offer.title)) %></p>
+      <p class="text-md text-neutral-400"><%= decidim_html_escape(user_application.offer.institution.display_name) %></p>
       <% if user_application.application_type != 'individual' %>
         <p class="inline text-[#71717A] text-xs"><%= t("processed_outside", scope: "decidim.volunteering.offers.user_applications") %></p>
       <% end %>

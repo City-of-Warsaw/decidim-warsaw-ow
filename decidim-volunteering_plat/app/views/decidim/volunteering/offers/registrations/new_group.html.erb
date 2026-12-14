@@ -6,7 +6,7 @@
           <%= ow_icon "arrow-left", class: "mr-4" %>
           <%= t("back_to_offer", scope: "decidim.volunteering.offers") %>
         <% end %>
-        <%= decidim_form_for(@form, url: offer_registration_path, html_options: { class: "ow-form form-defaults" }) do |form| %>
+        <%= decidim_form_for(@form, url: offer_registration_path, html_options: { class: "ow-form form-defaults" }, html: { "data-custom-validators": true }) do |form| %>
           <div class="grid gap-4">
             <%= render partial: "decidim/volunteering/offers/registrations/group/title", locals: { form: } %>
             <div class="card bg-white rounded px-8 lg:px-14 py-8">

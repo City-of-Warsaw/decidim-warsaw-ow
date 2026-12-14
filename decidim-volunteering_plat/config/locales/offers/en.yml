@@ -122,11 +122,13 @@ en:
                             positive_number: Only numbers greater than or equal to 1 are allowed
                         end_at:
                             event_block_date_range: The event block date range is invalid
+                            event_block_date_event_range: The block date must fall within the event dates
                             event_block_overlap: Event blocks cannot overlapThe block end date cannot be earlier than the current date
                             block_end_before_block_start: The block end date cannot be earlier than the block start date
                             block_end_in_past: The block end date cannot be earlier than the current date
                         start_at:
                             event_block_date_range: The event block date range is invalid
+                            event_block_date_event_range: The block date must fall within the event dates
                             event_block_overlap: Event blocks cannot overlap
                             block_end_in_past: The block start date cannot be earlier than the current date
                             block_start_in_past: The block start date cannot be earlier than the current date
@@ -165,7 +167,7 @@ en:
                     question:
                         statement: Header
                         description: Additional description (optional)
-                    answer_option:
+                    response_option:
                         statement: Answer
             upload:
                 labels:
@@ -1940,6 +1942,19 @@ en:
                     family_groups: For families
                     scholar_groups: For schools
                     no_offers: No offers
+                    export:
+                        button: Export
+                        csv: CSV
+                        excel: Excel
+                        columns:
+                            recipients: Recipient type
+                            categories: Offer topics
+                            districts: Districts
+                            engagement_type: Engagement type
+                            participation_form: Participation form
+                            volunteer_age: Required age
+                            group_min_size: Minimum group size
+                            group_max_size: Maximum group size
                     request_changes:
                         title: Request changes
                     tooltips:

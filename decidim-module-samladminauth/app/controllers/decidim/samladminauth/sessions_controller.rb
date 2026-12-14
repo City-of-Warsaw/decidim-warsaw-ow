@@ -9,6 +9,8 @@ module Decidim
       # GET /adlogin - shows "Login with Azure AD" button
       def new
         @saml_redirect_url = build_saml_redirect_url
+      rescue OneLogin::RubySaml::SettingError
+        @saml_redirect_url = nil
       end
 
       # POST/GET /adlogin/callback - handles SAML response from Azure AD

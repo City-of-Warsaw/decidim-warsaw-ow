@@ -1,12 +1,12 @@
-export function integerValidator(
-        $el
-) {
-    if (!$el.val()) {
+import { registerAbideValidator } from "./register_abide_validator";
+
+export function integerValidator(element) {
+    if (!element.value) {
         return true;
     }
-    const value = $el[0].valueAsNumber;
+    const value = element.valueAsNumber;
 
     return !isNaN(value) && value % 1 === 0;
 }
 
-Foundation.Abide.defaults.validators['integer'] = integerValidator;
+registerAbideValidator("integer", integerValidator);

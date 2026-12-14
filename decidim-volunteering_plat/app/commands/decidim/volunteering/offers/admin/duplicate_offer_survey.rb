@@ -46,7 +46,7 @@ module Decidim
           def clone_questionnaire_questions
             @survey.questionnaire.questions.each do |question|
               @cloned_question = Decidim::Forms::Question.new(question.attributes.except("id", "created_at", "updated_at"))
-              @cloned_question.answer_options = question.answer_options.map { |answer_option| Decidim::Forms::AnswerOption.new(body: answer_option.body, free_text: answer_option.free_text, question: @cloned_question) }
+              @cloned_question.response_options = question.response_options.map { |answer_option| Decidim::Forms::ResponseOption.new(body: answer_option.body, free_text: answer_option.free_text, question: @cloned_question) }
               @cloned_question.min_characters = question.min_characters
               @cloned_question.questionnaire = @cloned_questionnaire
               @cloned_question.save!

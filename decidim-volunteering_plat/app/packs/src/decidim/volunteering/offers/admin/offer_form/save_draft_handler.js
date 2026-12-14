@@ -6,6 +6,7 @@ import {createFormChangeHandler} from "./form_change_handler";
  */
 export function saveDraftHandler(form) {
   const saveDraftButton = document.getElementById('save-draft-button');
+  const formValidator = Stimulus.getControllerForElementAndIdentifier(form, 'form-validator').formValidator;
 
   if (!saveDraftButton) {
     return;
@@ -56,7 +57,8 @@ export function saveDraftHandler(form) {
     }
     // For member route (update_draft), keep existing method (PATCH via _method hidden field)
     
-    $(form).foundation('disableValidation');
+    // $(form).foundation('disableValidation');
+    formValidator.disableValidation();
     $(form).submit();
   }
 

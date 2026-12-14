@@ -1,8 +1,11 @@
 export function isCurrentStepValid(rootElement) {
     const form = rootElement.closest('form');
+    const formValidator = Stimulus.getControllerForElementAndIdentifier(form, 'form-validator').formValidator;
     const selectors = ['input', 'textarea', 'select'].map(selector => `${selector}:not([hidden])[aria-invalid="true"]`);
-    const elements = [...rootElement.querySelectorAll('input,textarea,select')];
-    elements.forEach(element => $(form).foundation('validateInput', $(element)));
+    const elements = [...rootElement.querySelectorAll('input,textarea,select')].filter((element) => {
+        return element.type !== "hidden" && !element.disabled && !element.hasAttribute("data-validator-ignore");
+    });
+    elements.forEach(element => formValidator.validateSingleInput(element));
     selectors.push('[data-invalid-group="true"] button[data-focus-on-invalid-form]')
     const focusableElements = [...rootElement.querySelectorAll(selectors.join(','))].filter(element => {
         const translatableField = isTranslatableField(element);

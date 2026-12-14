@@ -11,7 +11,7 @@ module Decidim
 
           included do
             def offer_attributes_from_form
-              parsed_title = Decidim::ContentProcessor.parse_with_processor(:hashtag, form.title, current_organization: form.current_organization).rewrite
+              parsed_title = Decidim::ContentProcessor.parse(form.title, current_organization: form.current_organization).rewrite
               parsed_description = Decidim::ContentProcessor.parse(form.description, current_organization: form.current_organization).rewrite
               parsed_engagement_time_guidelines = Decidim::ContentProcessor.parse(form.engagement_time_guidelines, current_organization: form.current_organization).rewrite
 

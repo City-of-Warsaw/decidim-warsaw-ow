@@ -37,6 +37,14 @@
                         { data: { multiple_select: true } }
         %>
       </div>
+      <div class="filters__filter row column">
+        <%= form.label :highlight_position_null, t("highlighted", scope: "decidim.volunteering.news.admin.news.filters") %>
+        <%= form.select :highlight_position_null,
+                        highlighted_options,
+                        { include_blank: t("all", scope: "decidim.volunteering.admin.offers_list.filter_labels"), label: false },
+                        { data: { multiple_select: true } }
+        %>
+      </div>
       <button type="submit" class="button button__sm button__secondary h-9">
         <%= t("common.filters.filter") %>
       </button>

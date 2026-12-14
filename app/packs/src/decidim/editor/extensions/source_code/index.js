@@ -1,6 +1,6 @@
 import { Node } from '@tiptap/core'
 import SourceCodeDialog from "./source_code_dialog";
-import { html_beautify } from 'js-beautify'
+import beautify from 'js-beautify'
 
 const SourceCode = Node.create({
     name: 'sourceCode',
@@ -10,7 +10,7 @@ const SourceCode = Node.create({
             showSourceCode: () => async ({dispatch}) => {
                 if (dispatch) {
                     const sourceCodeDialog = new SourceCodeDialog(this.editor)
-                    const dialogState = await sourceCodeDialog.toggle({ content: html_beautify(this.editor.getHTML()) })
+                    const dialogState = await sourceCodeDialog.toggle({ content: beautify.html(this.editor.getHTML()) })
 
                     if (dialogState !== "save") {
                         return false;

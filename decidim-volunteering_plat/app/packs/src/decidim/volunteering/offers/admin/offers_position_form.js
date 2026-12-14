@@ -2,7 +2,6 @@ import AutoButtonsByPositionComponent from "src/decidim/admin/auto_buttons_by_po
 import AutoLabelByPositionComponent from "src/decidim/volunteering/shared/admin/auto_label_by_position.component"
 import createSortList from "src/decidim/admin/sort_list.component"
 import createDynamicFields from "src/decidim/admin/dynamic_fields.component"
-import { initializeInputCounter } from "src/decidim/utils/form_util"
 import {togglePositionsRequiredErrorMessage, setLocalizedFieldRequired, updateFormValidation} from 'src/decidim/volunteering/offers/admin/offer_form_helpers'
 
 $(() => {
@@ -63,7 +62,6 @@ $(() => {
       createSortableList();
       togglePositionsRequiredErrorMessage();
       setLocalizedFieldRequired(element[0], true);
-      initializeInputCounter(element);
       autoLabelByPosition.run();
       autoButtonsByPosition.run();
       updateFormValidation();
@@ -104,7 +102,7 @@ $(() => {
     if (!addPositionButton) {
       return;
     }
-    const tooltipElement = addPositionButton.querySelector('[data-tooltip]');
+    const tooltipElement = addPositionButton.querySelector('[data-controller="tooltip"]');
     const positionsCount = positionsContainer.childElementCount;
     addPositionButton.disabled = positionsCount >= maxPositionsCount;
     tooltipElement.setAttribute('data-tooltip-disabled', (!addPositionButton.disabled).toString());

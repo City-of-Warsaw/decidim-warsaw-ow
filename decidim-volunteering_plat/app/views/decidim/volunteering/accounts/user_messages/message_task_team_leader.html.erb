@@ -63,7 +63,8 @@
                                     class: "w-full border border-neutral-300 rounded-md px-3 py-2 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500",
                                     placeholder: t("message_task_team_leader.title_placeholder", scope: "decidim.volunteering.offers.user_messages"),
                                     label: t("message_task_team_leader.message_title", scope: "decidim.volunteering.offers.user_messages"),
-                                    label_options: { class: "!font-medium" }
+                                    label_options: { class: "!font-medium" },
+                                    data: { controller: "character-counter" }
                 %>
                 <% if @form.errors[:title].any? %>
                   <div class="form-error">
@@ -79,7 +80,8 @@
                                    class: "w-full border border-neutral-300 rounded-md px-3 py-2 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500",
                                    placeholder: t("message_task_team_leader.content_placeholder", scope: "decidim.volunteering.offers.user_messages"),
                                    label: t("message_task_team_leader.message_content", scope: "decidim.volunteering.offers.user_messages"),
-                                   label_options: { class: "!font-medium" }
+                                   label_options: { class: "!font-medium" },
+                                   data: { controller: "character-counter" }
                 %>
                 <% if @form.errors[:content].any? %>
                   <div class="form-error">

@@ -47,8 +47,7 @@ module Decidim
         end
 
         def check_registration_enabled
-          disabled_value = Rails.application.secrets.registration[:volunteer_disabled]
-          return unless disabled_value == true
+          return unless ActiveModel::Type::Boolean.new.cast(ENV.fetch("VOLUNTEER_REGISTRATION_DISABLED", "false"))
 
           flash[:alert] = t("decidim.volunteering.registration.volunteers.registration_disabled")
           redirect_to decidim.root_path

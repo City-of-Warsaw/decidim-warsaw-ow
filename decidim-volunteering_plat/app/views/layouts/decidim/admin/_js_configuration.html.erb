@@ -1,15 +1,5 @@
 <%
   extra_messages = try(:extra_messages) || {}
-  character_messages = {
-    "charactersAtLeast": {
-      one: t("forms.length_validator.minimum.one", count: "%count%", default: "forms.length_validator.minimum.other"),
-      other: t("forms.length_validator.minimum.other", count: "%count%")
-    },
-    "charactersLeft": {
-      one: t("decidim.components.add_comment_form.remaining_characters_1", count: "%count%"),
-      other: t("decidim.components.add_comment_form.remaining_characters", count: "%count%")
-    }
-  }
   js_configs = {
     api_path: decidim_api.root_path(locale: nil),
     currentUser: {
@@ -20,7 +10,16 @@
     ow_icons_path: Decidim.cors_enabled ? "" : asset_pack_path("media/images/ow-icon.symbol.svg"),
     messages: {
       "selfxssWarning": t("decidim.security.selfxss_warning"),
-      characterMessages: character_messages,
+      characterCounter: {
+        charactersAtLeast: {
+          one: t("forms.length_validator.minimum.one", count: "%count%", default: "forms.length_validator.minimum.other"),
+          other: t("forms.length_validator.minimum.other", count: "%count%")
+        },
+        charactersLeft: {
+          one: t("decidim.components.add_comment_form.remaining_characters_1", count: "%count%"),
+          other: t("decidim.components.add_comment_form.remaining_characters", count: "%count%")
+        }
+      },
       decidim: {
         dialogs: {
           confirmDialog: {
@@ -74,5 +73,4 @@
 
 <script>
     Decidim.config.set(<%== js_configs.to_json %>);
-    Decidim.InputCharacterCounter.configureMessages(<%== character_messages.to_json %>);
 </script>

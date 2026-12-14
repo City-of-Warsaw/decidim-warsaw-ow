@@ -23,6 +23,7 @@ module Decidim
           end
           let(:visibility_start_date) { nil }
           let(:visibility_end_date) { nil }
+          let(:highlight_position) { nil }
           let(:featured_image) { upload_test_file(Decidim::Dev.test_file("city.jpeg", "image/jpeg")) }
           let(:attributes) do
             {
@@ -34,6 +35,7 @@ module Decidim
                 "visibility_start_date" => visibility_start_date,
                 "visibility_end_date" => visibility_end_date,
                 "featured_image" => featured_image,
+                "highlight_position" => highlight_position
               }
             }
           end
@@ -78,6 +80,74 @@ module Decidim
             let!(:news) { create(:news, slug:) }
 
             it { is_expected.not_to be_valid }
+          end
+
+          context "with highlight position" do
+            let(:highlight_position) { 1 }
+
+            it { is_expected.to be_valid }
+
+            context "when the position is outside the allowed range" do
+              let(:highlight_position) { 4 }
+
+              it { is_expected.not_to be_valid }
+            end
+
+            context "when the position is already taken" do
+              let!(:holder) { create(:news, :highlighted, organization:, title: { en: "Occupied title", pl: "Occupied title" }) }
+
+              it { is_expected.not_to be_valid }
+
+              it "marks the occupied option as disabled" do
+                expect(subject.taken_highlight_positions).to eq([1])
+              end
+
+              it "marks the occupied option without the holder title" do
+                label = subject.highlight_position_options.find { |option| option.last == 1 }.first
+
+                expect(label).not_to include("Occupied title")
+                expect(label).to eq(highlight_position_label("occupied_unpublished"))
+              end
+            end
+
+            context "when the taken position belongs to a published news item" do
+              let!(:holder) { create(:news, :highlighted, :published, organization:, title: { en: "Occupied title", pl: "Occupied title" }) }
+
+              it "marks the option as taken without the unpublished marker" do
+                label = subject.highlight_position_options.find { |option| option.last == 1 }.first
+
+                expect(label).not_to include("Occupied title")
+                expect(label).to eq(highlight_position_label("occupied"))
+              end
+            end
+
+            context "when editing the record that already holds the position" do
+              let!(:holder) { create(:news, :highlighted, organization:, slug: "existing-news") }
+              let(:slug) { holder.slug }
+
+              subject do
+                described_class.from_params(attributes).with_context(
+                  current_organization: organization,
+                  current_user: user,
+                  news_id: holder.id
+                )
+              end
+
+              it { is_expected.to be_valid }
+
+              it "does not disable its own position" do
+                expect(subject.taken_highlight_positions).to be_empty
+              end
+            end
+
+            def highlight_position_label(key)
+              scope = "decidim.volunteering.news.admin.news.form"
+              I18n.t(
+                "highlight_position.#{key}",
+                scope:,
+                label: I18n.t("highlight_position.position_1", scope:)
+              )
+            end
           end
         end
       end

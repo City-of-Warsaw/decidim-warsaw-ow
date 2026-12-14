@@ -1,6 +1,6 @@
 <div class="questionnaire-questions form__wrapper item__edit" data-questions-limit="<%= questions_limit %>">
   <% if questionnaire.questions_editable? %>
-    <% if questionnaire.answers.any? && !questionnaire.published? %>
+    <% if questionnaire.responses.any? && !questionnaire.published? %>
       <%= cell("decidim/announcement", t(".unpublished_warning"), callout_class: "warning" ) %>
     <% end %>
 

@@ -1,5 +1,6 @@
 import {OfferFormHandler} from "./offer_form_handler";
-import {setLocalizedFieldRequired} from "../offer_form_helpers";
+import {refreshControlValidation, setLocalizedFieldRequired} from "../offer_form_helpers";
+import FormValidator from "src/decidim/controllers/form_validator/form_validator"
 
 export const EngagementTimeType = {
   DeterminedIndividually: 'determined_individually',
@@ -32,8 +33,15 @@ export class EngagementTimeFormHandler extends OfferFormHandler {
    */
   engagementTimeProvidedGuidelinesTextInputs = [...this.engagementTimeAdditionalSection.querySelectorAll('textarea')];
 
+  /**
+   * @private
+   * @type {FormValidator}
+   */
+  formValidator
+
   constructor() {
     super();
+    this.formValidator = Stimulus.getControllerForElementAndIdentifier(this.form, 'form-validator').formValidator;
     this.bind();
     this.initializeListeners();
     this.initialize();
@@ -46,12 +54,12 @@ export class EngagementTimeFormHandler extends OfferFormHandler {
   setProvideGuidelinesVisible(visible) {
     this.engagementTimeAdditionalSection.classList.toggle('hidden', !visible);
     setLocalizedFieldRequired(this.engagementTimeAdditionalSection, visible);
-    this.engagementTimeProvidedGuidelinesTextInputs.forEach(input => {
-      if (!visible) {
+    if (!visible) {
+      this.engagementTimeProvidedGuidelinesTextInputs.forEach(input => {
         input.value = '';
-        $(this.form).foundation('validateInput', $(input));
-      }
-    });
+      });
+    }
+    refreshControlValidation(this.formValidator, this.engagementTimeProvidedGuidelinesTextInputs, { ignore: !visible });
   }
 
   isProvidedGuideGuidelinesSelected() {

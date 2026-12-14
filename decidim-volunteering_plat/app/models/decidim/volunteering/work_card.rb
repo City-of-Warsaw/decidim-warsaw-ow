@@ -10,7 +10,7 @@ module Decidim
       has_many :work_card_entries, class_name: "Decidim::Volunteering::WorkCardEntry", dependent: :destroy
       accepts_nested_attributes_for :work_card_entries, allow_destroy: true
 
-      enum status: {
+      enum :status, {
         draft: "draft",
         final: "final"
       }
@@ -27,6 +27,14 @@ module Decidim
           .order(version: :desc)
           .limit(1)
       }
+
+      def self.ransackable_associations(auth_object = nil)
+        super
+      end
+
+      def self.ransackable_attributes(auth_object = nil)
+        super
+      end
 
       # Get the next version number for a user and offer
       def self.next_version_for(user_id, offer_id)

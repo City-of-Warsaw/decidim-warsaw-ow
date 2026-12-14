@@ -82,10 +82,10 @@ module Decidim
         def export_rows
           members.map do |member|
             [
-              member.user.additional_data&.first_name || '',
-              member.user.additional_data&.last_name || '',
-              member.user.email || '',
-              member.user.additional_data&.phone_number || ''
+              member.application.user.additional_data&.first_name || '',
+              member.application.user.additional_data&.last_name || '',
+              member.application.user.email || '',
+              member.application.user.additional_data&.phone_number || ''
             ]
           end
         end

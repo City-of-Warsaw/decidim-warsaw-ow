@@ -66,3 +66,5 @@ en:
                 between_min_and_max: Group size must be between %{min} and %{max}
             offer_positions:
                 required: At least one position must be selected
+            birth_date:
+                minimum_age: "You do not meet the required age. This offer is for people aged %{age} and over."

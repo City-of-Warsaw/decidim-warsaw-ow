@@ -19,7 +19,9 @@ module Decidim
 
         initializer "decidim_volunteering_admin_utils.add_routes" do
           Decidim::Admin::Engine.routes do
-            mount Decidim::Volunteering::Utils::AdminEngine, at: "/volunteering", as: "decidim_admin_volunteering_utils"
+            Decidim::AdminDashboardRoutes.constrain(self) do
+              mount Decidim::Volunteering::Utils::AdminEngine, at: "/volunteering", as: "decidim_admin_volunteering_utils"
+            end
           end
         end
 

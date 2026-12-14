@@ -12,6 +12,7 @@ module Decidim
           include Decidim::Volunteering::Offers::Admin::AdminOffer
           include Decidim::Volunteering::Offers::Admin::IndividualApplicationsSortable
           include Decidim::Volunteering::Offers::Admin::OfferModifiabilityCheck
+          include Decidim::Volunteering::Offers::Admin::OfferApplicationNameSorting
 
           helper Decidim::Volunteering::Offers::Admin::OfferApplicationsFilteringHelper
 
@@ -353,6 +354,10 @@ module Decidim
             Decidim::Volunteering::Offers::OfferApplication.find(params[:id])
           end
 
+          def default_offer_application_name_sort
+            { attribute: :first_name, direction: :asc }
+          end
+
           def applications
             order(collection)
           end
@@ -368,10 +373,6 @@ module Decidim
             else
               params[:ids]
             end
-          end
-
-          def filtered_collection
-            paginate(query.result)
           end
 
           def positions_options
@@ -393,14 +394,14 @@ module Decidim
           end
 
           def answer_for_question(question)
-            answer = Decidim::Forms::Answer.where(decidim_user_id: application.user.id)
+            answer = Decidim::Forms::Response.where(decidim_user_id: application.user.id)
                                            .where(decidim_questionnaire_id: application.offer.questionnaire.id)
                                            .find_by(decidim_question_id: question.id)
 
             return "" unless answer
 
             case question.question_type
-            when "short_answer", "long_answer"
+            when "short_response", "long_response"
               answer.body
             when "files"
               if answer.attachments.any?
@@ -410,7 +411,7 @@ module Decidim
               end
             else
               # Handle choice-based questions (single_option, multiple_option)
-              choices = Decidim::Forms::AnswerChoice.where(decidim_answer_id: answer.id)
+              choices = Decidim::Forms::ResponseChoice.where(decidim_response_id: answer.id)
               choices.map(&:body).join(", ")
             end
           end

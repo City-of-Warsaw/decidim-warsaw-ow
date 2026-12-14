@@ -1,7 +1,7 @@
 <div class="card-section">
   <div class="row column localized-form-label-primary">
     <%= form.translated :text_field, :name,
-                        label: t("templates.form.name", scope: "decidim.admin.document_generator"), maxlength: 100 %>
+                        label: t("templates.form.name", scope: "decidim.admin.document_generator"), maxlength: 100, data: { controller: "character-counter" } %>
   </div>
   <div class="row column localized-form-label-primary">
     <%= form.translated :editor, :content,
@@ -9,7 +9,7 @@
                         label: t("templates.form.content", scope: "decidim.admin.document_generator"),
                         help_text: t("templates.form.content_help", scope: "decidim.admin.document_generator"),
                         maxlength: 10000,
-                        data: { init_editor: false }
+                        data: { init_editor: false, controller: "character-counter" }
     %>
   </div>
   <div class="card-section mt-8 mb-10">

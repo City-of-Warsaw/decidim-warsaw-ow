@@ -20,22 +20,15 @@ module Decidim
           Rails.logger.debug "PlaceholderDataRetriever: Starting to retrieve all data for user #{user&.id}, offer #{offer&.id}"
           Rails.logger.debug "Application found: #{application&.id}" if application
           
-          result = DocumentTemplate.available_placeholders.each_with_object({}) do |placeholder, data|
+          DocumentTemplate.available_placeholders.each_with_object({}) do |placeholder, data|
             key = placeholder[:key]
             Rails.logger.debug "Retrieving data for placeholder: #{key}"
-            value = retrieve_data_for_placeholder(key)
-            Rails.logger.debug "Retrieved value for #{key}: #{value.inspect}"
-            data[key] = value
+            data[key] = retrieve_data_for_placeholder(key)
           end
-          
-          Rails.logger.debug "Final result from PlaceholderDataRetriever: #{result.inspect}"
-          result
         end
 
         def retrieve_data_for_placeholder(placeholder_key)
           return data_cache[placeholder_key] if data_cache.key?(placeholder_key)
-
-          Rails.logger.debug "Retrieving data for placeholder: #{placeholder_key}"
 
           result = case placeholder_key
                    when "[Imię_i_nazwisko]"
@@ -60,7 +53,6 @@ module Decidim
                      I18n.t("placeholders.missing_data.unknown_placeholder", scope: "decidim.volunteering.document_generator.models")
                    end
 
-          Rails.logger.debug "Retrieved result for #{placeholder_key}: #{result}"
           data_cache[placeholder_key] = result
           result
         rescue StandardError => e

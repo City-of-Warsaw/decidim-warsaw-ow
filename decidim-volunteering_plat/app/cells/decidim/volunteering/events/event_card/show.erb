@@ -4,7 +4,7 @@
       <div class="resource-card__type-image">
         <%= cell "decidim/volunteering/events/event_type_icon", model %>
       </div>
-      <h2 id="event-<%= model.id %>-title" class="resource-card__title"><%= translated_attribute(model.title) %></h2>
+      <h2 id="event-<%= model.id %>-title" class="resource-card__title"><%= decidim_html_escape(translated_attribute(model.title)) %></h2>
       <ul class="resource-card__tags">
         <% categories.each do |category| %>
           <li><%= link_to category[:label], category_link(category[:name], event), class: "badge badge--tertiary" %></li>

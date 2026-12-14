@@ -24,7 +24,7 @@ module Decidim
             title = if format == 'pdf'
                       build_survey_answers_title(
                         survey: survey,
-                        count: survey.questionnaire.answers.group_by(&:session_token).size
+                        count: survey.questionnaire.responses.group_by(&:session_token).size
                       )
                     end
             
@@ -92,7 +92,7 @@ module Decidim
 
           def export_rows
             rows = []
-            participants = survey.questionnaire.answers.includes(:question, :user).group_by(&:session_token)
+            participants = survey.questionnaire.responses.includes(:question, :user).group_by(&:session_token)
             
             participants.each_with_index do |(session_token, answers), index|
               row = []
@@ -133,7 +133,7 @@ module Decidim
             return "" unless answer
 
             case question.question_type
-            when "short_answer", "long_answer"
+            when "short_response", "long_response"
               answer.body || ""
             when "single_option"
               if answer.choices.any?

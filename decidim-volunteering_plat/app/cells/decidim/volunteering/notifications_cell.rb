@@ -27,7 +27,14 @@ module Decidim
       end
 
       def notifications
-        @notifications ||= model.notifications.includes(:resource).order(created_at: :desc).page(params[:page]).per(50)
+        @notifications ||= model.notifications.includes(:resource).order(created_at: :desc).page(params[:page]).per(notifications_per_page)
+      end
+
+      # Page size chosen in the "results per page" selector. Without a choice it uses the selector default
+      # (Decidim::Paginable::OPTIONS.first), so the selector and the list show the same number.
+      def notifications_per_page
+        value = params[:per_page].to_i
+        Decidim::Paginable::OPTIONS.include?(value) ? value : Decidim::Paginable::OPTIONS.first
       end
     end
   end

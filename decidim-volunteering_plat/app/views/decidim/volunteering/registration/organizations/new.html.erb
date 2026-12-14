@@ -16,7 +16,7 @@
     <h1 class="user-registration__title my-8"><%= t("decidim.volunteering.registration.organizations.new.sign_up") %></h1>
   </div>
 
-  <%= decidim_form_for(@form, namespace: "registration", as: resource_name, url: new_organization_path, multipart: true, html: { id: "register-form", class: "ow-form" }) do |f| %>
+  <%= decidim_form_for(@form, namespace: "registration", as: resource_name, url: new_organization_path, multipart: true, html: { "data-custom-validators": true, id: "register-form", class: "ow-form" }) do |f| %>
     <%= invisible_captcha %>
 
     <div class="form__wrapper">
@@ -41,7 +41,8 @@
       <h2 class="section__title"><%= t("decidim.volunteering.registration.organizations.labels.organization_details") %><%= required_indicator %></h2>
       <%= fields_for "user[institution]", @form.institution, builder: Decidim::FormBuilder do |f| %>
         <%= field_set_tag f.label(:is_branch, t("is_branch", scope: "decidim.volunteering.registration.organizations.placeholders"), for: nil), class: "form-group" do %>
-          <span class="form-error" data-form-error-on="required">
+          <%# Bound to the first radio: FormValidator shows every [data-form-error-on] in the form when any field fails. %>
+          <span class="form-error" data-form-error-for="is-branch-false">
             <%= t("errors.organization_type_required", scope: "decidim.volunteering.registration.organizations") %>
           </span>
           <%= f.collection_radio_buttons :is_branch,[[false, t("main", scope: "decidim.volunteering.registration.organizations.options.is_branch")], [true, t("branch", scope: "decidim.volunteering.registration.organizations.options.is_branch")]], :first, :last, radio_group: { class: "flex w-full flex-col lg:flex-row gap-2 lg:gap-4 radio-button-collection" } do |builder| %>
@@ -181,7 +182,7 @@
 
   <div class="form__wrapper form__wrapper-block">
     <div id="card__tos">
-      <%= f.check_box :tos_agreement, label: (t("decidim.devise.registrations.new.tos_agreement", link: link_to(t("decidim.devise.registrations.new.terms"), decidim.page_path("terms-of-service"), id: "tos-link", class: "ow-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") }), privacy_policy_link: link_to(t("decidim.devise.registrations.new.privacy_policy"), decidim.page_path("polityka-prywatnosci"), id: "pp-link", class: "ow-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") })) + required_indicator).html_safe, label_options: { class: "form__wrapper-checkbox-label" } %>
+      <%= f.check_box :tos_agreement, label: (t("decidim.devise.registrations.new.tos_agreement", link: link_to(t("decidim.devise.registrations.new.terms"), decidim.page_path("terms-of-service"), id: "tos-link", class: "ow-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") }), privacy_policy_link: link_to(t("decidim.devise.registrations.new.privacy_policy"), decidim.page_path("polityka-prywatnosci"), id: "pp-link", class: "ow-link", data: { adult_path: decidim.page_path("polityka-prywatnosci"), minor_path: decidim.page_path("polityka-prywatnosci") })) + required_indicator).html_safe, label_options: { class: "form__wrapper-checkbox-label" } %>
       <span class="form-error"><%= t("errors.required") %></span>
     </div>
     <div id="card__presidential_agreement">

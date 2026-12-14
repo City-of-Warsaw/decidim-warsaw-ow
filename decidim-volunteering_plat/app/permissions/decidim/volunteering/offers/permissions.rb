@@ -28,7 +28,10 @@ module Decidim
 
           return allow! if user&.admin? || user&.organizer? && offer.institution == user&.institution
 
-          toggle_allow(offer.visibility_start_date <= Time.zone.now && offer.visibility_end_date >= Time.zone.now)
+          # WUM-2855: only an active offer is public, as on the public offer lists. Draft, unverified (also after an edit
+          # of a published offer), held, expired, archived and deleted offers stay hidden.
+          toggle_allow(offer.status_active? &&
+                       offer.visibility_start_date <= Time.zone.now && offer.visibility_end_date >= Time.zone.now)
         end
 
         def can_register_to_individual_offer?

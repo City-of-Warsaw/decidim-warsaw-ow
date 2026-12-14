@@ -10,7 +10,7 @@
     <h1 class="user-registration__title my-8"><%= t("decidim.volunteering.registration.volunteers.new.sign_up") %></h1>
   </div>
 
-  <%= decidim_form_for(@form, namespace: "registration", as: resource_name, url: new_volunteer_path, multipart: true, html: { id: "register-form", class: "ow-form" }) do |f| %>
+  <%= decidim_form_for(@form, namespace: "registration", as: resource_name, url: new_volunteer_path, multipart: true, html: { "data-custom-validators": true, id: "register-form", class: "ow-form" }) do |f| %>
     <%= invisible_captcha %>
 
     <div class="form__wrapper">
@@ -49,7 +49,7 @@
 
     <div class="form__wrapper form__wrapper-block">
       <div id="card__tos">
-        <%= f.check_box :tos_agreement, label: t("decidim.devise.registrations.new.tos_agreement", link: link_to(t("decidim.devise.registrations.new.terms"), decidim.page_path("terms-of-service"), id: "tos-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") }), privacy_policy_link: link_to(t("decidim.devise.registrations.new.privacy_policy"), decidim.page_path("polityka-prywatnosci"), id: "pp-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") })), label_options: { class: "form__wrapper-checkbox-label" } %>
+        <%= f.check_box :tos_agreement, label: t("decidim.devise.registrations.new.tos_agreement", link: link_to(t("decidim.devise.registrations.new.terms"), decidim.page_path("terms-of-service"), id: "tos-link", data: { adult_path: decidim.page_path("terms-of-service"), minor_path: decidim.page_path("terms-of-service-under-18") }), privacy_policy_link: link_to(t("decidim.devise.registrations.new.privacy_policy"), decidim.page_path("polityka-prywatnosci"), id: "pp-link", data: { adult_path: decidim.page_path("polityka-prywatnosci"), minor_path: decidim.page_path("polityka-prywatnosci") })) + required_indicator.html_safe, label_options: { class: "form__wrapper-checkbox-label" } %>
         <span class="form-error"><%= t("errors.required") %></span>
       </div>
       

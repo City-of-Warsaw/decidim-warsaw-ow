@@ -49,6 +49,7 @@ module Decidim
 
           attachments_attribute :documents
           attachments_attribute :photos
+          include Decidim::Volunteering::GalleryFileExtensions
 
           attribute :event_image
 
@@ -72,6 +73,14 @@ module Decidim
           validate :validate_sponsorship
           validate :validate_age
           validate :validate_districts
+
+          def add_attachments
+            Array(add_documents).compact_blank
+          end
+
+          def attachments
+            Array(documents)
+          end
 
           def map_model(model)
             super

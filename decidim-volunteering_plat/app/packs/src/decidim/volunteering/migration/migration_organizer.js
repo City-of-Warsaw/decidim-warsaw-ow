@@ -1,4 +1,4 @@
-import {getDictionary} from "src/decidim/i18n";
+import {getDictionary} from "src/decidim/refactor/moved/i18n";
 
 // GUS Data Fetching Functionality for Migration
 document.addEventListener("DOMContentLoaded", function () {

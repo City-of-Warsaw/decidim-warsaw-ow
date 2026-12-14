@@ -7,12 +7,13 @@ module Decidim
         self.table_name = "decidim_knowledge_base"
 
         include Decidim::HasUploadValidations
-        include Decidim::Traceable
         include Decidim::TranslatableResource
         include Decidim::VolunteeringPlat::Archivable
         include Decidim::VolunteeringPlat::PaperTrailSnapshot
         include Decidim::VolunteeringPlat::SoftDeletable
 
+        # PaperTrail 16 allows has_paper_trail only once. Decidim::Traceable
+        # would install a second call, so versioning is configured here.
         has_paper_trail limit: 1, on: [:update], ignore: [:status], meta: {
           additional_data: ->(record) { record.papertrail_associations_snapshot }
         }
@@ -88,7 +89,7 @@ module Decidim
         scope :archived, -> { status_archived }
         scope :deleted, -> { status_deleted }
 
-        enum status: { active: "active", archived: "archived", deleted: "deleted" }, _prefix: true
+        enum :status, { active: "active", archived: "archived", deleted: "deleted" }, prefix: true
 
         default_scope { order(position: :asc) }
       end

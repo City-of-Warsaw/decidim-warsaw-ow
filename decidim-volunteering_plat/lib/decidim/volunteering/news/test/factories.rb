@@ -14,6 +14,16 @@ FactoryBot.define do
     visibility_end_date { nil }
     slug { generate(:slug) }
     author { create(:user, :admin, organization:) }
+    highlight_position { nil }
+    status { :active }
+
+    trait :highlighted do
+      transient do
+        highlight { 1 }
+      end
+
+      highlight_position { highlight }
+    end
   end
 
   trait :unpublished do

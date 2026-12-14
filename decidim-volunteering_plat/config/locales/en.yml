@@ -205,9 +205,9 @@ en:
             forms:
                 field_type:
                     files: File
-                    long_answer: Long text answer
+                    long_response: Long text answer
                     multiple_option: Multiple choice answer
-                    short_answer: Short text answer
+                    short_response: Short text answer
                     single_option: Single choice answer
                 save_and_exit: Save and close
             models:
@@ -822,8 +822,14 @@ en:
                 invalid_email: "The entered email address is invalid. Please enter the address in the \"name@domain.com\" format."
             postal_code:
                 invalid_postal_code: "The entered postal code is invalid. Please enter the code in the \"12-345\" format."
+            presidential_agreement:
+                accepted: Agreement must be accepted
+            presidential_agreement_non_adult:
+                accepted: Agreement must be accepted
             regon:
                 invalid_length: The REGON number must consist of 9 or 14 digits
+            rodo_non_adult:
+                accepted: Agreement must be accepted
             tos_agreement:
                 accepted: Agreement must be accepted
         messages:

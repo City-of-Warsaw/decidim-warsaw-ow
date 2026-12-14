@@ -74,8 +74,13 @@ pl:
                     title: Edycja konta użytkownika
                     update: Aktualizuj
                 email: Email
+                export:
+                    button: Eksportuj
+                    csv: CSV
+                    excel: Excel
                 first_name: Imię
                 last_name: Nazwisko
+                mfa_status: Status MFA
                 role: Rola
             organization:
                 partner_organizations:

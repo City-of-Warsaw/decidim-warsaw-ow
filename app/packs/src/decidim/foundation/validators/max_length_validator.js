@@ -1,12 +1,14 @@
-export function maxLengthValidator(
-    $el
-) {
-    if (!$el.val()) {
-        return true
+import { registerAbideValidator } from "./register_abide_validator";
+
+export function maxLengthValidator(element) {
+    if (!element.value) {
+        return true;
     }
-    const maxLength = +$el.attr('maxlength') || Infinity;
-    const valueLength = $el.val().length;
-    return valueLength <= maxLength;
+    const maxLength = Number(element.getAttribute("maxlength"));
+    if (!maxLength) {
+        return true;
+    }
+    return element.value.length <= maxLength;
 }
 
-Foundation.Abide.defaults.validators['max_length'] = maxLengthValidator;
+registerAbideValidator("max_length", maxLengthValidator);

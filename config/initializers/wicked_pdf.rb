@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 # WickedPdf Global Configuration
+WickedPdf.silence_deprecations = true
 WickedPdf.config = {
   # Path to the wkhtmltopdf executable
   exe_path: '/usr/bin/wkhtmltopdf', # Use system-installed wkhtmltopdf

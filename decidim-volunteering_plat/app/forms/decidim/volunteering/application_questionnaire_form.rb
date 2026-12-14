@@ -7,7 +7,7 @@ module Decidim
 
       # as questionnaire uses "answers" for the database relationships is
       # important not to use the same word here to avoid querying all the entries, resulting in a high performance penalty
-      attribute :responses, Array[Decidim::Forms::AnswerForm]
+      attribute :responses, Array[Decidim::Forms::ResponseForm]
 
       before_validation :before_validation
 
@@ -18,7 +18,7 @@ module Decidim
       # Returns nothing.
       def map_model(model)
         self.responses = model.questions.map do |question|
-          Decidim::Forms::AnswerForm.from_model(Decidim::Forms::Answer.new(question:))
+          Decidim::Forms::ResponseForm.from_model(Decidim::Forms::Response.new(question:))
         end
       end
 

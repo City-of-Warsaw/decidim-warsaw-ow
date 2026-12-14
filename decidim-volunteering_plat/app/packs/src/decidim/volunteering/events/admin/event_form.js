@@ -168,10 +168,10 @@ $(() => {
             const inputElement = node.querySelector('input');
             if (visible) {
                 node.classList.remove('hidden')
-                inputElement.removeAttribute('data-abide-ignore');
+                inputElement.removeAttribute('data-validator-ignore');
             } else {
                 node.classList.add('hidden')
-                inputElement.setAttribute('data-abide-ignore', '');
+                inputElement.setAttribute('data-validator-ignore', '');
             }
         })
     }
@@ -240,7 +240,7 @@ $(() => {
         const isRequired = locationTypeElement.value === 'exact_address' && inPersonCheckbox.checked;
         const controls = exactAddressGroup.querySelectorAll('input[required],select[required]');
         controls.forEach(control => {
-            isRequired ? control.removeAttribute('data-abide-ignore') : control.setAttribute('data-abide-ignore', '');
+            isRequired ? control.removeAttribute('data-validator-ignore') : control.setAttribute('data-validator-ignore', '');
         });
     }
 })

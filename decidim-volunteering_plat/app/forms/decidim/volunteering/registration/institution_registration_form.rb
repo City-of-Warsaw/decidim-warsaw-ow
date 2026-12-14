@@ -34,7 +34,6 @@ module Decidim
         attribute :presidential_agreement, Boolean
         attribute :rodo, Boolean
 
-        validates :tos_agreement, acceptance: true
         validates :presidential_agreement, acceptance: true
         validates :account_type, presence: true
         validate :validate_institution

@@ -14,7 +14,7 @@ Gem::Specification.new do |s|
     "bug_tracker_uri" => "https://github.com/decidim/decidim/issues",
     "source_code_uri" => "https://github.com/decidim/decidim"
   }
-  s.required_ruby_version = "~> 3.2"
+  s.required_ruby_version = ">= 3.4.7"
 
   s.name = "decidim-samladminauth"
   s.summary = "SAML-based admin authentication with MFA for Decidim"

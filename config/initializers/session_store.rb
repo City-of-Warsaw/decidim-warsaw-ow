@@ -23,9 +23,7 @@ redis_session_url = if redis_url_with_auth.match?(%r{/\d+$})
 
 redis_config = {
   url: redis_session_url,
-  reconnect_attempts: 3,
-  reconnect_delay: 0.5,
-  reconnect_delay_max: 5.0
+  reconnect_attempts: 3
 }
 
 Rails.application.config.session_store :redis_session_store,

@@ -83,12 +83,12 @@ module Decidim
             update_question_extended(form_question, question)
 
             # Update answer options
-            form_question.answer_options.each do |form_answer_option|
+            form_question.response_options.each do |form_answer_option|
               answer_option_attributes = {
                 body: form_answer_option.body,
                 free_text: form_answer_option.free_text
               }
-              update_nested_model(form_answer_option, answer_option_attributes, question.answer_options)
+              update_nested_model(form_answer_option, answer_option_attributes, question.response_options)
             end
 
             # Update display conditions
@@ -100,7 +100,7 @@ module Decidim
                 condition_question: form_display_condition.condition_question,
                 condition_type: form_display_condition.condition_type,
                 condition_value: type == "match" ? form_display_condition.condition_value : nil,
-                answer_option: %w(equal not_equal).include?(type) ? form_display_condition.answer_option : nil,
+                response_option: %w(equal not_equal).include?(type) ? form_display_condition.response_option : nil,
                 mandatory: form_display_condition.mandatory
               }
               update_nested_model(form_display_condition, display_condition_attributes, question.display_conditions)
@@ -119,7 +119,7 @@ module Decidim
 
         # Build question attributes from form
         def build_question_attributes(form_question, position)
-          max_characters = form_question.question_type == "long_answer" ? 2000 : 300
+          max_characters = form_question.question_type == "long_response" ? 2000 : 300
 
           {
             body: form_question.body,
@@ -136,9 +136,9 @@ module Decidim
         # Used in position-based matching
         def update_question_nested_associations(form_question, question)
           # Answer options - match by index to handle revision ID mismatches
-          existing_answer_options = question.answer_options.order(:id).to_a
+          existing_answer_options = question.response_options.order(:id).to_a
 
-          form_question.answer_options.each_with_index do |form_answer_option, index|
+          form_question.response_options.each_with_index do |form_answer_option, index|
             answer_option_attributes = {
               body: form_answer_option.body,
               free_text: form_answer_option.free_text
@@ -147,8 +147,8 @@ module Decidim
           end
 
           # Remove extra answer options if form has fewer than before
-          if form_question.answer_options.size < existing_answer_options.size
-            existing_answer_options[form_question.answer_options.size..-1].each(&:destroy!)
+          if form_question.response_options.size < existing_answer_options.size
+            existing_answer_options[form_question.response_options.size..-1].each(&:destroy!)
           end
 
           # Display conditions
@@ -160,7 +160,7 @@ module Decidim
               condition_question: form_display_condition.condition_question,
               condition_type: form_display_condition.condition_type,
               condition_value: type == "match" ? form_display_condition.condition_value : nil,
-              answer_option: %w(equal not_equal).include?(type) ? form_display_condition.answer_option : nil,
+              response_option: %w(equal not_equal).include?(type) ? form_display_condition.response_option : nil,
               mandatory: form_display_condition.mandatory
             }
             update_nested_model(form_display_condition, display_condition_attributes, question.display_conditions)
@@ -202,7 +202,7 @@ module Decidim
           elsif existing_option
             existing_option.update!(attributes)
           else
-            question.answer_options.create!(attributes)
+            question.response_options.create!(attributes)
           end
         end
 

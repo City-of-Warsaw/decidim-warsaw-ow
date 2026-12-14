@@ -13,12 +13,14 @@ module Decidim
           def query
             return Decidim::Volunteering::Offers::OfferApplication.none unless @offer.present?
 
-            @offer.applications
-                  .joins(:user)
-                  .joins("LEFT JOIN decidim_volunteering_user_additional_data ON decidim_volunteering_user_additional_data.decidim_user_id = decidim_users.id")
-                  .includes(:user, :offer_application_tags, :offer_application_positions)
-                  .where(application_status: ['accepted', 'rejected'])
-                  .order('decidim_volunteering_user_additional_data.first_name, decidim_volunteering_user_additional_data.last_name')
+            Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+              @offer.applications
+                    .joins(:user)
+                    .includes(:offer_application_tags, :offer_application_positions, user: :additional_data)
+                    .where(application_status: ['accepted', 'rejected']),
+              last_name: ->(application) { application.user&.additional_data&.last_name },
+              first_name: ->(application) { application.user&.additional_data&.first_name }
+            ).includes(:offer_application_tags, :offer_application_positions, user: :additional_data)
           end
 
           private

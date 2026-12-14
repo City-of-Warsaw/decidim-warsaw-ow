@@ -10,6 +10,7 @@ module Decidim
         include Decidim::Traceable
         include Decidim::Loggable
         include Decidim::TranslatableResource
+        include Decidim::Volunteering::Ransackable
 
         belongs_to :organization, foreign_key: "decidim_organization_id", class_name: "Decidim::Organization"
         belongs_to :author, foreign_key: "decidim_author_id", class_name: "Decidim::User"
@@ -31,7 +32,7 @@ module Decidim
 
         before_create :generate_template_hash_if_missing
 
-        enum template_type: {
+        enum :template_type, {
           institution: "institution",
           administrator: "administrator"
         }

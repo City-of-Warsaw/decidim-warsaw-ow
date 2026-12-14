@@ -31,7 +31,10 @@ module Decidim
 
         initializer "decidim_offers.mount_routes" do
           Rails.application.routes.append do
-            mount Decidim::Volunteering::Offers::Engine, at: "/", as: "decidim_volunteering_offers"
+            extend Decidim::Routes::LocaleRedirects
+            scope "/:locale", **locale_scope_options do
+              mount Decidim::Volunteering::Offers::Engine, at: "/", as: "decidim_volunteering_offers"
+            end
           end
         end
 

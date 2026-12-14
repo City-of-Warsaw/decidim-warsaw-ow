@@ -8,8 +8,8 @@
       </div>
     </div>
     <div class="resource-card__column">
-      <h3 id="institution-<%= institution.id %>-title" class="resource-card__title"><%= institution.display_name %></h3>
-      <span class="resource-card__subtitle"><%= institution_address %></span>
+      <h3 id="institution-<%= institution.id %>-title" class="resource-card__title"><%= decidim_html_escape(institution.display_name) %></h3>
+      <span class="resource-card__subtitle"><%= decidim_html_escape(institution_address) %></span>
     </div>
     <div class="resource-card__column">
       <% if institution.recommendations.positive? %>

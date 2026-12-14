@@ -40,7 +40,10 @@ module Decidim
 
         initializer "decidim_volunteering_events.initialize_routes" do
           Rails.application.routes.append do
-            mount Decidim::Volunteering::Events::Engine, at: "/"
+            extend Decidim::Routes::LocaleRedirects
+            scope "/:locale", **locale_scope_options do
+              mount Decidim::Volunteering::Events::Engine, at: "/"
+            end
           end
         end
 

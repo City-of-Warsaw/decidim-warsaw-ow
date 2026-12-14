@@ -16,6 +16,10 @@
         @apply flex-nowrap;
     }
 
+    > .field_with_errors {
+        @apply contents;
+    }
+
     &.center-vertically {
         @apply items-center;
 
@@ -24,6 +28,13 @@
 
             ~ svg,
             + svg {
+                @apply top-1/2 -translate-y-1/2;
+            }
+        }
+
+        > .field_with_errors:has(> input[type="checkbox"]) {
+            + svg,
+            ~ svg {
                 @apply top-1/2 -translate-y-1/2;
             }
         }
@@ -69,6 +80,32 @@
                 @apply fill-neutral-200;
             }
         }
+    }
+
+    > .field_with_errors:has(> input[type="checkbox"]) {
+        + svg,
+        ~ svg {
+            @apply absolute left-0 top-0 opacity-0 text-lg z-10 pointer-events-none;
+        }
+
+        &:has(> input[type="checkbox"]:checked) {
+            + svg,
+            ~ svg {
+                @apply opacity-100 fill-neutral-800;
+            }
+        }
+
+        &:has(> input[type="checkbox"]:checked[aria-readonly="true"]),
+        &:has(> input[type="checkbox"]:disabled) {
+            + svg,
+            ~ svg {
+                @apply fill-neutral-200;
+            }
+        }
+    }
+
+    > .field_with_errors > input[type="checkbox"] {
+        @apply border-error-600;
     }
 
     .form-error.is-visible {

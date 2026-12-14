@@ -1,0 +1,15 @@
+pl:
+  layouts:
+    decidim:
+      header:
+        mobile_account_greeting: "Witaj, %{user_name}"
+  devise:
+    passwords:
+      edit:
+        password_help: "Minimum %{minimum_characters} znaków, co najmniej 5 różnych znaków, hasło nie może być zbyt popularne (np. 123456) i musi różnić się od imienia i nazwiska, pseudonimu, adresu e-mail oraz hosta organizacji."
+        password_help_admin: "Minimum %{minimum_characters} znaków, co najmniej 5 różnych znaków, hasło nie może być zbyt popularne (np. 123456), musi różnić się od imienia i nazwiska, pseudonimu, adresu e-mail, hosta organizacji oraz od poprzednich haseł."
+  decidim:
+    devise:
+      shared:
+        omniauth_buttons:
+          or: lub

@@ -20,7 +20,7 @@ module Decidim
           before_action :set_breadcrumbs
           before_action :check_offer_modifiable, only: [:new, :create, :edit, :update, :destroy, :finish, :publish]
 
-          QUESTION_TYPES = %w(short_answer long_answer single_option multiple_option files).freeze
+          QUESTION_TYPES = %w(short_response long_response single_option multiple_option files).freeze
 
           layout "decidim/admin/offers/offer"
           def index
@@ -125,7 +125,7 @@ module Decidim
           def export_answers
             enforce_permission_to(:manage, :offer_surveys, offer:)
 
-            return redirect_back(fallback_location: decidim_admin_volunteering_offers.offer_surveys_path(offer)) if survey.questionnaire.answers.empty?
+            return redirect_back(fallback_location: decidim_admin_volunteering_offers.offer_surveys_path(offer)) if survey.questionnaire.responses.empty?
 
             format = params[:format]&.downcase || 'csv'
 
@@ -157,7 +157,7 @@ module Decidim
             survey
           end
 
-          def answer_options_url(params)
+          def response_options_url(params)
             nil
           end
 

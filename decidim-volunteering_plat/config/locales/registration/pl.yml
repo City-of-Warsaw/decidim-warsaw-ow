@@ -109,7 +109,7 @@ pl:
                         link_validity: Ten link potwierdzający jest ważny przez 24 godziny od momentu wysłania.
                     invalid_token: Link potwierdzający jest nieprawidłowy lub wygasł.
                     already_confirmed: Ta rejestracja została już potwierdzona.
-                    expired: "Link potwierdzający wygasł. Skorzystaj z opcji 'Nie dotarła instrukcja potwierdzenia?' w panelu logowania i podaj adres e-mail konta wolontariusza."
+                    expired: "Link potwierdzający wygasł. Rejestracja nie została potwierdzona w ciągu 24 godzin, dlatego dane wolontariusza zostaną usunięte. Wolontariusz może ponownie zarejestrować się w serwisie."
                     confirmed_successfully: Rejestracja konta osoby niepełnoletniej została potwierdzona.
                     spam_detected: Wykryto podejrzaną aktywność. Proszę spróbować ponownie.
                 guardian_mailer:

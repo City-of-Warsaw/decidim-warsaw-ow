@@ -14,8 +14,8 @@ module Decidim
             @form.name = current_user.name
             @form.nickname = current_user.nickname
             return broadcast(:invalid, @form.password) unless @form.valid?
+            return broadcast(:invalid, @form.password) unless update_user_additional_data
 
-            update_user_additional_data
             update_user_languages
             update_personal_data
             update_avatar
@@ -50,11 +50,6 @@ module Decidim
           end
 
           def update_user_additional_data
-            Rails.logger.debug "UpdateAccount: id_type = #{@form.id_type.inspect}"
-            Rails.logger.debug "UpdateAccount: pesel = #{@form.pesel.inspect}"
-            Rails.logger.debug "UpdateAccount: passport_number = #{@form.passport_number.inspect}"
-            Rails.logger.debug "UpdateAccount: residence_card_number = #{@form.residence_card_number.inspect}"
-            
             # Determine which ID fields should be cleared based on id_type selection
             id_fields = case @form.id_type
                        when 'pesel'
@@ -110,7 +105,16 @@ module Decidim
               current_user.additional_data = additional_data
             end
             current_user.additional_data.assign_attributes(attributes)
-            current_user.additional_data.save! if current_user.additional_data.valid?
+            if current_user.additional_data.valid?
+              current_user.additional_data.save!
+              return true
+            end
+
+            # A failed save used to be ignored and the account update still reported success (WUM-2872).
+            current_user.additional_data.errors.each do |error|
+              @form.errors.add(error.attribute, error.message)
+            end
+            false
           end
           
           def find_or_create_partner_organization(name)

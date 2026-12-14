@@ -36,9 +36,9 @@ module Decidim
 
           @main_form = @form
           @errors = nil
-          Decidim::Forms::Answer.transaction(requires_new: true) do
+          Decidim::Forms::Response.transaction(requires_new: true) do
             form.questionnaire.responses.each do |form_answer|
-              answer = Decidim::Forms::Answer.new(
+              answer = Decidim::Forms::Response.new(
                 user: current_user,
                 questionnaire: @questionnaire,
                 question: form_answer.question,
@@ -66,7 +66,7 @@ module Decidim
               end
 
               create_attachments if process_attachments?
-              document_cleanup!
+              attachment_cleanup!
             end
 
             @form = @main_form
@@ -82,7 +82,7 @@ module Decidim
             answer.choices.build(
               body: choice.body,
               custom_body: choice.custom_body,
-              decidim_answer_option_id: choice.answer_option_id,
+              decidim_response_option_id: choice.response_option_id,
               decidim_question_matrix_row_id: choice.matrix_row_id,
               position: choice_position
             )

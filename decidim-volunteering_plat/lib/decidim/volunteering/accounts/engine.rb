@@ -84,7 +84,10 @@ module Decidim
 
         initializer "decidim_accounts.add_routes" do
           Rails.application.routes.append do
-            mount Decidim::Volunteering::Accounts::Engine, at: "/"
+            extend Decidim::Routes::LocaleRedirects
+            scope "/:locale", **locale_scope_options do
+              mount Decidim::Volunteering::Accounts::Engine, at: "/"
+            end
           end
         end
 

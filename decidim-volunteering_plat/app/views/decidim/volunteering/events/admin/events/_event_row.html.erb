@@ -19,12 +19,11 @@
   </td>
   <td class="table-list__actions">
     <div class="table-list__actions__wrapper">
-      <div class="table-list__dropdown" data-dropdown>
-        <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= event.id %>" aria-haspopup="true" aria-expanded="false">
+      <div class="table-list__dropdown">
+        <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= event.id %>" aria-controls="actions-dropdown-<%= event.id %>" aria-haspopup="true" aria-expanded="false">
           <%= t("more", scope: "decidim.admin.actions") %>
         </button>
-        <div class="dropdown-pane" id="actions-dropdown-<%= event.id %>" data-dropdown data-auto-focus="true">
-          <ul class="menu">
+        <ul class="dropdown dropdown__action" id="actions-dropdown-<%= event.id %>" aria-hidden="true">
             <% if event.incoming_event? %>
               <li>
                 <%= link_to decidim_volunteering_events.event_path(event), class: "action-icon--preview", target: "_blank", data: { "external-link": false } do %>
@@ -37,7 +36,7 @@
               </li>
             <% end %>
             <li>
-              <%= link_to "#", class: "action-icon--copy", data: { "clipboard-copy" => "#event-#{event.id}", "clipboard-content" => event_public_url(event), "clipboard-copy-label" => t("copied", scope: "decidim.volunteering.events.admin.event.copy_link"), "clipboard-copy-message" => t("copy_message", scope: "decidim.volunteering.events.admin.event.copy_link") } do %>
+              <%= link_to "#", class: "action-icon--copy", data: { "controller" => "clipboard-copy", "clipboard-copy" => "#event-#{event.id}", "clipboard-content" => event_public_url(event), "clipboard-copy-label" => t("copied", scope: "decidim.volunteering.events.admin.event.copy_link"), "clipboard-copy-message" => t("copy_message", scope: "decidim.volunteering.events.admin.event.copy_link") } do %>
                 <%= icon "clipboard-line", class: "size-4 mr-2"%>
                 <%= t("actions.copy_link", scope: "decidim.volunteering.events.admin") %>
               <% end %></li>
@@ -71,8 +70,7 @@
                 <%= t("actions.participants", scope: "decidim.volunteering.events.admin") %>
               <% end %>
             </li>
-          </ul>
-        </div>
+      </ul>
       </div>
     </div>
   </td>

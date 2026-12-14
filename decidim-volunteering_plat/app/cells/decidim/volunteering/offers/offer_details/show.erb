@@ -2,14 +2,14 @@
   <div class="offer__card-content">
     <h2 class="h5 mb-4 bolded-text-color"><%= t("offer_details", scope: "decidim.volunteering.offers") %></h2>
     <h3 class="text-md mb-1 bolded-text-color"><%= t("description", scope: "decidim.volunteering.offers") %></h3>
-    <p class="mb-6 whitespace-pre-line"><%= translated_attribute(model.description) %></p>
+    <p class="mb-6 whitespace-pre-line"><%= decidim_html_escape(translated_attribute(model.description)) %></p>
 
     <h3 class="text-md mb-1 bolded-text-color"><%= t("engagement_time", scope: "decidim.volunteering.offers") %></h3>
     <p class="mb-6">
       <% if model.engagement_time == Decidim::Volunteering::Offer::engagement_times[:determined_individually] %>
         <%= t("determined_individually", scope: "decidim.volunteering.offers.engagement_times") %>
       <% else %>
-        <span class="whitespace-pre-line"><%= translated_attribute(model.engagement_time_guidelines) %></span>
+        <span class="whitespace-pre-line"><%= decidim_html_escape(translated_attribute(model.engagement_time_guidelines)) %></span>
       <% end %>
     </p>
 
@@ -21,13 +21,13 @@
         <div>
           <p>
             <% if model.place_name.present? %>
-              <%= model.place_name %><br/>
+              <%= decidim_html_escape(model.place_name) %><br/>
             <% end %>
-            <%= formatted_street %><br/>
+            <%= decidim_html_escape(formatted_street) %><br/>
             <% if model.address_district %>
               <%= I18n.t("districts.warsaw.#{model.address_district}", scope: "decidim.volunteering.offers") %><br/>
             <% end %>
-            <%= model.address_postal_code %> <%= model.address_city %>
+            <%= decidim_html_escape(model.address_postal_code) %> <%= decidim_html_escape(model.address_city) %>
           </p>
           <% if model.location_type_exact_address? && model.geocoded? %>
             <button class="ow-link mt-3"

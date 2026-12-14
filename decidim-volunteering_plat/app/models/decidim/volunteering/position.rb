@@ -6,6 +6,7 @@ module Decidim
       self.table_name = "decidim_volunteering_offer_positions"
 
       include Decidim::Loggable
+      include Decidim::Volunteering::Ransackable
       include Decidim::TranslatableResource
 
       belongs_to :offer, class_name: "Decidim::Volunteering::Offer", foreign_key: "decidim_volunteering_offer_id"

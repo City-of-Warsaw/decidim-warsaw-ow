@@ -1,6 +1,7 @@
 import {OfferFormHandler} from "./offer_form_handler";
 import {RecipientsTypeFormHandler} from "./recipients_type_form_handler";
 import {RegistrationMethodFormHandler} from "./registration_method_form_handler";
+import {refreshControlValidation} from "../offer_form_helpers";
 
 export class PositionsFormHandler extends OfferFormHandler {
 
@@ -69,6 +70,7 @@ export class PositionsFormHandler extends OfferFormHandler {
       input.required = visible;
       input.checked = !visible && input.value === 'false';
     });
+    refreshControlValidation(this.getFormValidator(), this.positionsEnabledInputs, { ignore: !visible });
   }
 
   /**

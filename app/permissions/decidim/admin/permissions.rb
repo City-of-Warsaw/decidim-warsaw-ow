@@ -34,9 +34,12 @@ module Decidim
 
         allow! if user_can_enter_space_area?(require_admin_terms_accepted: true)
 
+        accept_admin_terms_action?
         read_admin_dashboard_action?
 
         apply_global_moderations_permission_for_admin!
+
+        can_use_image_editor?
 
         if user.admin? && admin_terms_accepted?
           allow! if read_admin_log_action?
@@ -57,7 +60,6 @@ module Decidim
           allow! if permission_action.subject == :scope_type
           allow! if permission_action.subject == :area
           allow! if permission_action.subject == :area_type
-          allow! if permission_action.subject == :user_group
           allow! if permission_action.subject == :officialization
           allow! if permission_action.subject == :moderate_users
           allow! if permission_action.subject == :authorization
@@ -66,6 +68,12 @@ module Decidim
           allow! if permission_action.subject == :help_sections
           allow! if permission_action.subject == :share_token
           allow! if permission_action.subject == :reminder
+
+          if permission_action.subject == :taxonomy
+            permission_action.action == :destroy ? allow_destroy_taxonomy? : allow!
+          end
+          allow! if permission_action.subject == :taxonomy_filter
+          allow! if permission_action.subject == :taxonomy_item
         end
 
         permission_action
@@ -87,6 +95,17 @@ module Decidim
 
       def user_organizer?
         user && !user.admin? && user.organizer?
+      end
+
+      # Ported from decidim-admin 0.32 (AdminTermsController#accept checks :accept, :admin_terms).
+      # The gem uses user_has_any_role?, which treats any entry in user.roles as an admin role; here every
+      # user has a platform role (also volunteers), so the panel roles are listed explicitly instead.
+      def accept_admin_terms_action?
+        return unless permission_action.subject == :admin_terms &&
+                      permission_action.action == :accept
+
+        allow! if user.admin? || user_manager? || user_partner? || user_organizer? ||
+                  space_user_role?(user, nil, broad_check: true)
       end
 
       def read_admin_dashboard_action?
@@ -281,6 +300,18 @@ module Decidim
 
       def available_authorization_handlers?
         user.organization.available_authorization_handlers.any?
+      end
+
+      def allow_destroy_taxonomy?
+        return unless permission_action.action == :destroy
+
+        taxonomy = context.fetch(:taxonomy, nil)
+
+        toggle_allow(taxonomy&.removable?)
+      end
+
+      def can_use_image_editor?
+        allow! if permission_action.subject == :editor_image && user_has_any_role?(user, nil, broad_check: true)
       end
     end
   end

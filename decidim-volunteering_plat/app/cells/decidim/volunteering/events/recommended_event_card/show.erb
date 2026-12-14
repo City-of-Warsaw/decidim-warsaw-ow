@@ -2,7 +2,7 @@
   <%= link_to "", event_path(model), title: t("see_details", scope: "decidim.volunteering.events"), class: "ow-button resource-card__link-area" %>
   <div class="resource-card__title-container">
     <%= cell "decidim/volunteering/events/event_type_icon", model %>
-    <h3 class="resource-card__title"><%= translated_attribute(model.title) %></h3>
+    <h3 class="resource-card__title"><%= decidim_html_escape(translated_attribute(model.title)) %></h3>
   </div>
   <time class="resource-card__date" datetime="<%= model.event_start_date.iso8601 %>"><%= l(model.event_start_date.to_date) %></time>
   <% if model.categories.present? %>

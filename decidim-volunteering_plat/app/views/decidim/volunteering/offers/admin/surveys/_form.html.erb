@@ -6,13 +6,13 @@
     </div>
   <% end %>
   <div class="row column">
-    <%= form.translated :text_field, :title, maxlength: 500, required: true, disabled: questionnaire.answers.any? %>
+    <%= form.translated :text_field, :title, maxlength: 500, data: { controller: "character-counter" }, required: true, disabled: questionnaire.responses.any? %>
   </div>
   <div class="row column">
     <fieldset class="mb-10">
       <legend class="form-label-primary mb-4"><%= t("offer_surveys.form.survey_type", scope: "decidim.volunteering.offers.admin") %><%= required_indicator %></legend>
       <%= form.collection_radio_buttons :survey_type, @form.survey_type_options, :first, :last, radio_group: { class: "grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-4 basis-full mt-2" } do |builder| %>
-        <%= builder.label(class: "ow-radio ow-radio-outline flex-grow mt-0") { builder.radio_button(checked: builder.value == @form.survey_type, disabled: questionnaire.answers.any?) + builder.text } %>
+        <%= builder.label(class: "ow-radio ow-radio-outline flex-grow mt-0") { builder.radio_button(checked: builder.value == @form.survey_type, disabled: questionnaire.responses.any?) + builder.text } %>
       <% end %>
     </fieldset>
   </div>
@@ -31,7 +31,7 @@
                                         class: "!mt-0 !mr-0",
                                         label: false,
                                         checked: @form.target_group_all_checked?,
-                                        disabled: questionnaire.answers.any? %>
+                                        disabled: questionnaire.responses.any? %>
                   <div>
                     <span class="font-semibold text-md text-neutral-600 block">
                       <%= t("offer_surveys.target_group.all", scope: "decidim.volunteering.offers.admin") %>
@@ -51,7 +51,7 @@
                                         class: "!mt-0 !mr-0",
                                         label: false,
                                         checked: @form.target_group_narrow_checked?,
-                                        disabled: questionnaire.answers.any? %>
+                                        disabled: questionnaire.responses.any? %>
                   <div>
                     <span class="font-semibold text-md text-neutral-600 block">
                       <%= t("offer_surveys.target_group.narrow", scope: "decidim.volunteering.offers.admin") %>
@@ -72,7 +72,7 @@
                 <legend class="font-medium mb-4"><%= t("offer_surveys.form.positions", scope: "decidim.volunteering.offers.admin") %></legend>
                 <%= form.collection_check_boxes :positions, offer.positions, :id, ->(item) { translated_attribute(item.title) } do |builder| %>
                   <%= builder.label class: "ow-checkbox-wrapper" do %>
-                    <%= builder.check_box(checked: @form.position_checked?(builder.value), disabled: questionnaire.answers.any?) %>
+                    <%= builder.check_box(checked: @form.position_checked?(builder.value), disabled: questionnaire.responses.any?) %>
                     <%= ow_icon "checkbox-checked" %>
                     <%= builder.text %>
                   <% end %>
@@ -86,7 +86,7 @@
                 <legend class="font-medium mb-4"><%= t("offer_surveys.form.task_teams", scope: "decidim.volunteering.offers.admin") %></legend>
                 <%= form.collection_check_boxes :task_teams, offer.task_teams, :id, :name do |builder| %>
                   <%= builder.label class: "ow-checkbox-wrapper" do %>
-                    <%= builder.check_box(checked: @form.task_team_checked?(builder.value), disabled: questionnaire.answers.any?) %>
+                    <%= builder.check_box(checked: @form.task_team_checked?(builder.value), disabled: questionnaire.responses.any?) %>
                     <%= ow_icon "checkbox-checked" %>
                     <%= builder.text %>
                   <% end %>
@@ -100,7 +100,7 @@
                 <legend class="font-medium mb-4"><%= t("offer_surveys.form.tags", scope: "decidim.volunteering.offers.admin") %></legend>
                 <%= form.collection_check_boxes :offer_tag_ids, offer.offer_tags, :id, :name do |builder| %>
                   <%= builder.label class: "ow-checkbox-wrapper" do %>
-                    <%= builder.check_box(checked: @form.offer_tag_checked?(builder.value), disabled: questionnaire.answers.any?) %>
+                    <%= builder.check_box(checked: @form.offer_tag_checked?(builder.value), disabled: questionnaire.responses.any?) %>
                     <%= ow_icon "checkbox-checked" %>
                     <%= builder.text %>
                   <% end %>
@@ -131,7 +131,7 @@
     <fieldset>
       <legend class="form-label-primary mb-4"><%= t("offer_surveys.form.publish_status", scope: "decidim.volunteering.offers.admin") %><%= required_indicator %></legend>
       <%= form.collection_radio_buttons :published, @form.publish_options, :first, :last, radio_group: { class: "grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-4 basis-full mt-2" } do |builder| %>
-        <%= builder.label(class: "ow-radio ow-radio-outline flex-grow mt-0") { builder.radio_button(checked: builder.value == @form.published, disabled: questionnaire.answers.any?) + builder.text } %>
+        <%= builder.label(class: "ow-radio ow-radio-outline flex-grow mt-0") { builder.radio_button(checked: builder.value == @form.published, disabled: questionnaire.responses.any?) + builder.text } %>
       <% end %>
     </fieldset>
   </div>
@@ -146,7 +146,7 @@
     </div>
 
     <% if questionnaire.questions_editable? %>
-      <% if questionnaire.answers.any? && !questionnaire.published? %>
+      <% if questionnaire.responses.any? && !questionnaire.published? %>
         <%= cell("decidim/announcement", t("decidim.forms.admin.questionnaires.form.unpublished_warning"), callout_class: "warning") %>
       <% end %>
 

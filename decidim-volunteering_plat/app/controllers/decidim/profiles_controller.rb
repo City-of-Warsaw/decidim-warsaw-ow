@@ -8,7 +8,6 @@ module Decidim
   # i18n-tasks-use t('decidim.profiles.show.group_admins')
   # i18n-tasks-use t('decidim.profiles.show.group_members')
   class ProfilesController < Decidim::ApplicationController
-    include UserGroups
     include Flaggable
     include HasProfileBreadcrumb
 
@@ -23,8 +22,6 @@ module Decidim
     before_action :ensure_user_not_blocked
 
     def show
-      return redirect_to profile_members_path if profile_holder.is_a?(Decidim::UserGroup)
-
       redirect_to profile_activity_path(nickname: params[:nickname])
     end
 
@@ -47,43 +44,23 @@ module Decidim
     end
 
     def groups
-      enforce_user_groups_enabled
-
-      @content_cell = "decidim/groups"
-      @title_key = "groups"
-      render :show
+      raise ActionController::RoutingError, "User groups are not available"
     end
 
     def members
-      enforce_user_groups_enabled
-
-      @content_cell = "decidim/members"
-      @title_key = "members"
-      render :show
+      raise ActionController::RoutingError, "User groups are not available"
     end
 
     def group_admins
-      enforce_permission_to :manage, :user_group, user_group: profile_holder
-
-      @content_cell = "decidim/group_admins"
-      @title_key = "group_admins"
-      render :show
+      raise ActionController::RoutingError, "User groups are not available"
     end
 
     def group_members
-      enforce_permission_to :manage, :user_group, user_group: profile_holder
-
-      @content_cell = "decidim/group_members"
-      @title_key = "group_members"
-      render :show
+      raise ActionController::RoutingError, "User groups are not available"
     end
 
     def group_invites
-      enforce_permission_to :manage, :user_group, user_group: profile_holder
-
-      @content_cell = "decidim/group_invites"
-      @title_key = "group_invites"
-      render :show
+      raise ActionController::RoutingError, "User groups are not available"
     end
 
     def activity
@@ -99,7 +76,7 @@ module Decidim
     end
 
     def ensure_profile_holder_is_a_group
-      raise ActionController::RoutingError, "No user group with the given nickname" unless profile_holder.is_a?(Decidim::UserGroup)
+      raise ActionController::RoutingError, "User groups are not available"
     end
 
     def ensure_profile_holder_is_a_user

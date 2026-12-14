@@ -8,7 +8,7 @@
       <% end %>
       <% if available_locales.length > 1 %>
         <div class="language-choose relative">
-          <%= button_tag id: "admin-menu-trigger", data: { component: "dropdown", target: "admin-dropdown-menu-language" }, class: "dropdown__trigger" do %>
+          <%= button_tag id: "admin-menu-trigger", data: { controller: "dropdown", target: "admin-dropdown-menu-language" }, class: "dropdown__trigger" do %>
               <%= t("name", scope: "locale") %>
               <%= icon "arrow-down-s-line" %>
           <% end %>
@@ -17,7 +17,7 @@
             <ul class="dropdown dropdown__bottom">
               <% (available_locales - [I18n.locale.to_s]).each do |locale| %>
                 <li class="dropdown__item">
-                  <%= link_to(locale_name(locale), decidim.locale_path(locale:), method: :post, tabindex: "-1") %>
+                  <%= link_to(locale_name(locale), decidim.locale_path(locale:), method: :post, tabindex: "-1", class: "dropdown__button") %>
                 </li>
               <% end %>
             </ul>
@@ -26,7 +26,7 @@
       <% end %>
 
       <div class="user-login relative">
-        <%= button_tag current_user.email, id: "admin-dropdown-menu-login-trigger", data: { component: "dropdown", target: "admin-dropdown-menu-login" } , class: "dropdown__trigger" do %>
+        <%= button_tag current_user.email, id: "admin-dropdown-menu-login-trigger", data: { controller: "dropdown", target: "admin-dropdown-menu-login" } , class: "dropdown__trigger" do %>
           <%= current_user.email %>
           <%= icon "arrow-down-s-line" %>
         <% end %>
@@ -34,7 +34,7 @@
         <div id="admin-dropdown-menu-login" aria-hidden="true">
           <ul class="dropdown dropdown__bottom">
             <li class="dropdown__item">
-              <%= link_to(t("layouts.decidim.user_menu.log_out"), decidim.destroy_user_session_path, method: :delete, tabindex: "-1") %>
+              <%= link_to(t("layouts.decidim.user_menu.log_out"), decidim.destroy_user_session_path, method: :delete, tabindex: "-1", class: "dropdown__button") %>
             </li>
           </ul>
         </div>

@@ -46,8 +46,14 @@
         <%= t("offer_events.form.event_duration", scope: "decidim.volunteering.offers.admin") %>
       </legend>
       <div id="single-event-block" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <%= form.time_field :start_time, label: t("offer_events.form.start_time", scope: "decidim.volunteering.offers.admin"), required: true, include_seconds: false, placeholder: t("offer_events.form.block_time_placeholder", scope: "decidim.volunteering.offers.admin"), data: { validator: "hoursMinutes" } %>
-        <%= form.time_field :end_time, label: t("offer_events.form.end_time", scope: "decidim.volunteering.offers.admin"), required: true, include_seconds: false, placeholder: t("offer_events.form.block_time_placeholder", scope: "decidim.volunteering.offers.admin"), data: { validator: "hoursMinutes" } %>
+        <%= form.label :start_time do %>
+          <%= t("offer_events.form.start_time", scope: "decidim.volunteering.offers.admin") %>
+          <%= form.time_field :start_time, required: true, include_seconds: false, placeholder: t("offer_events.form.block_time_placeholder", scope: "decidim.volunteering.offers.admin"), data: { validator: "hoursMinutes", controller: "timepicker" } %>
+        <% end %>
+        <%= form.label :end_time do %>
+          <%= t("offer_events.form.end_time", scope: "decidim.volunteering.offers.admin") %>
+          <%= form.time_field :end_time, required: true, include_seconds: false, placeholder: t("offer_events.form.block_time_placeholder", scope: "decidim.volunteering.offers.admin"), data: { validator: "hoursMinutes", controller: "timepicker" } %>
+        <% end %>
         <%= form.number_field :total_capacity, min: 1, label: t("offer_events.form.total_capacity", scope: "decidim.volunteering.offers.admin"), required: true, placeholder: t("offer_events.form.block_capacity_placeholder", scope: "decidim.volunteering.offers.admin") %>
       </div>
     </fieldset>

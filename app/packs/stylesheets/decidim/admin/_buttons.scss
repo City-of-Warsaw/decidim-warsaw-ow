@@ -1,0 +1,5 @@
+.button {
+    &:not([disabled]):not([class*=button__text]):not(label):hover {
+        @apply bg-none bg-transparent;
+    }
+}

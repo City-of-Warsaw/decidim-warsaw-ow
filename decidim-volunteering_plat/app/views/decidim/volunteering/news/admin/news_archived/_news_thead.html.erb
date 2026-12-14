@@ -16,6 +16,9 @@
     <%= sort_link(query, :published_at, t("models.news.fields.published_at", scope: "decidim.admin")) %>
   </th>
   <th>
+    <%= sort_link(query, :highlight_position, t("models.news.fields.highlight_position", scope: "decidim.admin")) %>
+  </th>
+  <th>
     <%= t("models.news.fields.actions", scope: "decidim.admin") %>
   </th>
 </tr>

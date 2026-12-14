@@ -12,6 +12,7 @@ module Decidim
         helper_method :offer, :scope, :blank_language, :id_for_language, :applied_to_offer?
 
         before_action :check_user_data_completeness, only: [:create, :new]
+        before_action :check_volunteer_age, only: [:create, :new]
 
         def new
           enforce_permission_to(:enter_registration, :offer, offer:)
@@ -55,11 +56,33 @@ module Decidim
         private
 
         def check_user_data_completeness
-          return if !offer.recipients.member?(:individual)
-          user_data = current_user&.additional_data 
+          return unless offer.individual_offer?
+
+          user_data = current_user&.additional_data
           return if user_data&.user_personal_data_complete?
+
           session[:return_to_after_profile_update] = request.fullpath
           redirect_to decidim.account_path, alert: t("registration.address_data_required", scope:)
+        end
+
+        # The join button checks the age only after the profile is complete. Completing the profile during
+        # registration returns straight to this URL, so the same check has to run here (WUM-2872).
+        def check_volunteer_age
+          return unless offer.individual_offer?
+          return if performed?
+
+          user_data = current_user&.additional_data
+          return unless user_data&.user_personal_data_complete?
+
+          age = user_data.age
+          return if age.present? && age >= offer.volunteer_age.to_i
+
+          redirect_to offer_path(offer), alert: minimum_age_message
+        end
+
+        def minimum_age_message
+          message_scope = "decidim.volunteering.offers.registration_modal.minimum_age"
+          "#{I18n.t("title", scope: message_scope)} #{I18n.t("message_row_1", scope: message_scope, age: offer.volunteer_age)}"
         end
 
         def offer
@@ -93,6 +116,7 @@ module Decidim
             end
 
             on(:invalid) do
+              offer_form.restore_identity_from_profile if offer_form.respond_to?(:restore_identity_from_profile)
               flash.now[:alert] = I18n.t("registration.error", scope:)
               render template
             end

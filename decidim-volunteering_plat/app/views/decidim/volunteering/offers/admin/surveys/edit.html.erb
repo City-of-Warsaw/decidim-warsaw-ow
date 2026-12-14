@@ -9,7 +9,7 @@
       <%= decidim_form_for(@form, url: decidim_admin_volunteering_offers.offer_survey_path, html: { id: "survey-form", class: "form form-defaults ow-form survey-form questionnaire-form-creator" }) do |f| %>
         <div class="form__wrapper">
           <%= render partial: "form", object: f %>
-          <% if questionnaire.answers.blank? && !survey.finished? %>
+          <% if questionnaire.responses.blank? && !survey.finished? %>
             <div class="form-actions flex justify-end">
               <%= f.submit t("update", scope: "decidim.volunteering.offers.admin.offer_surveys.edit"), class: "ow-button ow-button-primary" %>
             </div>

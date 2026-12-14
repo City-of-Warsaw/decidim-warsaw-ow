@@ -14,6 +14,10 @@ module Decidim
         def title_heading_level
           options[:title_heading_level] || "h2"
         end
+
+        def highlighted?
+          options[:highlighted].present?
+        end
       end
     end
   end

@@ -26,7 +26,7 @@
     <div class="row column form-group offer_description w-full restricted-controls-width">
       <%= form.label :description, "#{t("decidim.volunteering.offers.offer_description_label")} <span class='inline text-alert'>*</span>".html_safe %>
       <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.offer_description_subtitle") %></p>
-      <%= form.translated :text_area, :description, required: true, hashtaggable: true, rows: 10, aria: { label: :description }, maxlength: 1000 %>
+      <%= form.translated :text_area, :description, required: true, hashtaggable: true, rows: 10, aria: { label: :description }, maxlength: 1000, data: { controller: "character-counter" } %>
     </div>
     <div class="row column form-group">
       <%= render "tasks", form:, id: tabs_id_for_task(blank_task) %>
@@ -38,7 +38,7 @@
           <p id="age-disclaimer" class="my-3 w-full restricted-controls-width bg-tertiary-800 bg-opacity-10 text-sm p-2 <%= "hidden" unless @form.age_selection_disabled? %>" aria-live="polite">
             <%= t("decidim.volunteering.offers.age_disabled_disclaimer") %>
           </p>
-          <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+          <div class="form-error" data-group-error-on="required"><%= t("errors.required") %></div>
           <div class="ow-radio-group radio-button-collection">
             <%= form.collection_radio_buttons :volunteer_age,
                                               Decidim::Volunteering::Offer::VOLUNTEER_AGE,
@@ -65,12 +65,12 @@
           <%= form.label :group_min_size do %>
             <%= t("from", scope: "decidim.volunteering.offers.admin.offers.group_offer") %>
             <%= form.number_field :group_min_size, label: false, placeholder: t("placeholder_from", scope: "decidim.volunteering.offers.admin.offers.group_offer"), min: @form.allowed_min_group_size, max: @form.allowed_max_group_size %>
-            <span class="form-error" data-form-error-on="required"><%= t("decidim.forms.errors.error") %></span>
+            <span class="form-error" data-group-error-on="required"><%= t("decidim.forms.errors.error") %></span>
           <% end %>
           <%= form.label :group_max_size do %>
             <%= t("to", scope: "decidim.volunteering.offers.admin.offers.group_offer") %>
             <%= form.number_field :group_max_size, label: false, placeholder: t("placeholder_to", scope: "decidim.volunteering.offers.admin.offers.group_offer"), min: @form.allowed_min_group_size, max: @form.allowed_max_group_size %>
-            <span class="form-error" data-form-error-on="required"><%= t("decidim.forms.errors.error") %></span>
+            <span class="form-error" data-group-error-on="required"><%= t("decidim.forms.errors.error") %></span>
         <% end %>
         </div>
       </div>
@@ -87,7 +87,7 @@
         <%= form.label :positions_enabled, "#{t("decidim.volunteering.offers.positions_label")} <span class='inline text-alert'>*</span> #{disabled_field_tooltip}".html_safe %>
         <%= field_errors_block(form, :positions) %>
         <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.positions_subtitle") %></p>
-        <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+        <div class="form-error" data-group-error-on="required"><%= t("errors.required") %></div>
         <%= field_errors_block(form, :positions_enabled) %>
         <%= form.collection_radio_buttons :positions_enabled,
                                           @form.type_of_positions_enabled_radios,
@@ -116,7 +116,7 @@
         <div class="my-3 w-full restricted-text-width bg-tertiary-800 bg-opacity-10 text-sm p-2">
           <p><%= t("decidim.volunteering.offers.volunteers_management_info") %></p>
         </div>
-        <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+        <div class="form-error" data-group-error-on="required"><%= t("errors.required") %></div>
         <div>
           <%= form.collection_radio_buttons :modules_radio,
                                             Decidim::Volunteering::Offer.volunteers_managements,
@@ -131,7 +131,7 @@
             end
           end %>
           <div id="modules_wrapper" class="modules_wrapper form-group <%= "hidden" unless @form.modules.compact_blank.any? %>">
-            <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+            <div class="form-error" data-group-error-on="required"><%= t("errors.required") %></div>
             <%= form.collection_check_boxes :modules, @form.modules_select, :first, :last do |option| %>
               <div class="flex flex-col items-start">
                 <%= option.label class: "form__wrapper-checkbox-label" do %>

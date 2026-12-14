@@ -1,4 +1,4 @@
-.answer-questionnaire {
+.response-questionnaire {
 
     @apply border-none pt-0;
 
@@ -45,7 +45,7 @@
 }
 
 .offer-survey {
-    .answer-questionnaire {
+    .response-questionnaire {
         &__question {
 
             .questionnaire-question {

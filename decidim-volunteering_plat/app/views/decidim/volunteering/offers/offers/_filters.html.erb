@@ -10,7 +10,7 @@
     </div>
   </div>
   <div class="filters__body">
-    <%= filter_form_for filter, url_for, data: { component: "accordion" } do |form| %>
+    <%= filter_form_for filter, url_for, data: { controller: "accordion form-filter" } do |form| %>
       <div>
         <%= render partial: "decidim/volunteering/offers/offers/filters/category", locals: { form: } %>
         <%= render partial: "decidim/volunteering/offers/offers/filters/districts", locals: { form: } %>

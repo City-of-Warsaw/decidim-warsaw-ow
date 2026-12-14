@@ -5,6 +5,7 @@ module Decidim
         self.table_name = "decidim_volunteering_offer_catalogs"
 
         include Decidim::Loggable
+        include Decidim::Volunteering::Ransackable
 
         ALLOWED_SORT_DIRECTIONS = %w[asc desc ASC DESC].freeze
 

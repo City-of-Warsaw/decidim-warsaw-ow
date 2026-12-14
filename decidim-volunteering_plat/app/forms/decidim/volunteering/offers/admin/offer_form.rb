@@ -75,6 +75,7 @@ module Decidim
           validate :visibility_end_date_not_in_past
           validate :valid_group_size
           validate :validate_benefit_selection
+          validate :new_files_within_size_limit
 
           # Requirements
           translatable_attribute :description, String
@@ -98,7 +99,36 @@ module Decidim
           attribute :attachment, ::Decidim::AttachmentForm
           attachments_attribute :documents
           attachments_attribute :photos
+          include Decidim::Volunteering::GalleryFileExtensions
           attribute :publication_method, String
+
+          # Decidim 0.32 MultipleAttachmentsMethods reads add_attachments and attachments.
+          # The offer wizard still submits downloadable files as documents.
+          def add_attachments
+            Array(add_documents).compact_blank
+          end
+
+          def attachments
+            Array(documents)
+          end
+
+          # WUM-2853: the 5 MB limit was checked only in the upload dialog. Files already attached (resent on edit)
+          # are skipped, so offers with larger legacy files can still be edited.
+          def new_files_within_size_limit
+            { add_documents:, add_photos: }.each do |field, files|
+              files = files.values if files.is_a?(Hash)
+              next unless Array(files).any? { |file| new_file_too_big?(file) }
+
+              errors.add(field, I18n.t("decidim.forms.upload.labels.file_size_too_large",
+                                       megabytes: Decidim::Volunteering::Offer::FILE_UPLOAD_SIZE_LIMIT / 1.megabyte))
+            end
+          end
+
+          def new_file_too_big?(file)
+            signed_id = file.is_a?(Hash) ? (file[:file] || file["file"]) : file
+            blob = ActiveStorage::Blob.find_signed(signed_id) if signed_id.is_a?(String)
+            blob.present? && blob.attachments.none? && blob.byte_size > Decidim::Volunteering::Offer::FILE_UPLOAD_SIZE_LIMIT
+          end
           attribute :extra_benefits, [BenefitForm]
           attribute :modules, [String]
           attribute :modules_radio, String
@@ -285,7 +315,7 @@ module Decidim
             return unless positions_to_persist.count < MIN_POSITIONS || positions_to_persist.count > MAX_POSITIONS_PER_OFFER
 
             errors.add(:positions, I18n.t("decidim.volunteering.offers.admin.errors.positions.min")) if positions_to_persist.count < MIN_POSITIONS
-            errors.add(:positions, I18n.t("decidim.volunteering.offers.admin.errors.positions.max", max: MAX_POSITIONS_PER_OFFERmax_positions_reached?)) if positions_to_persist.count > MAX_POSITIONS_PER_OFFER
+            errors.add(:positions, I18n.t("decidim.volunteering.offers.admin.errors.positions.max", max: MAX_POSITIONS_PER_OFFER)) if positions_to_persist.count > MAX_POSITIONS_PER_OFFER
           end
 
           def type_of_recipients_groups

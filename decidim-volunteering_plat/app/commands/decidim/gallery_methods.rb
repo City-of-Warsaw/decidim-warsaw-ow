@@ -1,0 +1,100 @@
+# frozen_string_literal: true
+
+module Decidim
+  # Decidim 0.31 removed this concern from core. Offer and event commands still
+  # create image galleries through the same attachment API.
+  module GalleryMethods
+    private
+
+    def build_gallery(attached_to = nil)
+      @gallery = []
+      Array(@form.add_photos).compact_blank.each do |photo|
+        if photo.is_a?(Hash) && photo.has_key?(:id)
+          update_attachment_title_for(photo)
+          next
+        end
+
+        @gallery << Attachment.new(
+          title: photos_title(photo),
+          attached_to: attached_to || gallery_attached_to,
+          file: photos_signed_id(photo),
+          content_type: photos_content_type(photo)
+        )
+      end
+    end
+
+    def update_attachment_title_for(photo)
+      Decidim::Attachment.find(photo[:id]).update(title: photos_title(photo))
+    end
+
+    def gallery_invalid?
+      @gallery.each do |photo|
+        if photo.invalid? && photo.errors.has_key?(:file)
+          @form.errors.add(:add_photos, photo.errors[:file])
+          return true
+        end
+      end
+      false
+    end
+
+    def create_gallery(first_weight: 0)
+      weight = first_weight
+      @form.photos.each do |photo|
+        photo.update!(weight:)
+        weight += 1
+      end
+      @gallery.map! do |photo|
+        photo.weight = weight
+        photo.attached_to = gallery_attached_to
+        photo.save!
+        weight += 1
+        @form.photos << photo
+      end
+    end
+
+    def photo_cleanup!
+      gallery_attached_to.photos.each do |photo|
+        next unless @form.photos.map(&:id).exclude?(photo.id)
+
+        photo.destroy! if (@form.respond_to?(:documents) && @form.documents.map(&:id).exclude?(photo.id)) || !@form.respond_to?(:documents)
+      end
+      gallery_attached_to.reload
+      gallery_attached_to.instance_variable_set(:@photos, nil)
+    end
+
+    def gallery_allowed?
+      true
+    end
+
+    def process_gallery?
+      gallery_allowed? && Array(@form.add_photos).compact_blank.any?
+    end
+
+    def gallery_attached_to
+      return @attached_to if @attached_to.present?
+      return form.current_organization if form.respond_to?(:current_organization)
+
+      form.current_component.organization if form.respond_to?(:current_component)
+    end
+
+    def photos_signed_id(photo)
+      return photo[:file] if photo.is_a?(Hash)
+
+      photo
+    end
+
+    def photos_title(photo)
+      return { I18n.locale => photo[:title] } if photo.is_a?(Hash) && photo.has_key?(:title)
+
+      { I18n.locale => "" }
+    end
+
+    def photos_content_type(photo)
+      blob(photos_signed_id(photo)).content_type
+    end
+
+    def blob(signed_id)
+      ActiveStorage::Blob.find_signed(signed_id)
+    end
+  end
+end

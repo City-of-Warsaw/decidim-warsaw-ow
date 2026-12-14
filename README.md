@@ -17,16 +17,14 @@ Create vars.sh file in local folder with variables for local development, for ex
 set -a
 
 # Local development variables
-POSTGRES_IMAGE="postgres:17.6"
+POSTGRES_IMAGE="postgres:17.10"
 REDIS_IMAGE="redis:8.2.1"
 MAILPIT_IMAGE="axllent/mailpit:v1.21.2"
 APP_IMAGE="decidim-warsaw-ow-local:latest"
 
 # AWS ECR connection variables
 AWS_REGION="eu-west-1"
-AWS_ACCOUNT_ID="597088054515" # DEVEL
-# AWS_ACCOUNT_ID="476114138658" # AKCEPT
-# AWS_ACCOUNT_ID="713881831995" # PROD
+AWS_ACCOUNT_ID="<aws-account-id>"
 # AWS_ACCESS_KEY_ID="XXX"
 # AWS_SECRET_ACCESS_KEY="XXX"
 # AWS_SESSION_TOKEN="XXX"
@@ -127,8 +125,8 @@ Run script to create admin user
 ```
 Decidim::System::Admin.create!(
   email: "system@example.org",
-  password: "decidim123456789",
-  password_confirmation: "decidim123456789"
+  password: "<strong-password>",
+  password_confirmation: "<strong-password>"
 )
 ```
 
@@ -171,6 +169,10 @@ User must be in group CN=<value>,CN=<value>,DC=<value>,DC=<value>,DC=<value>.
 
 login: <value>
 password: <value>
+
+## End-to-end regression tests
+
+Playwright regression tests that drive the whole application through the browser live in `e2e/`. Setup, running, reports and cleanup are described (in Polish) in [e2e/README.md](e2e/README.md).
 
 ## Static code analysis with SonarQube
 
@@ -258,6 +260,19 @@ sudo apt-get install wkhtmltopdf
 Download the installer from [wkhtmltopdf.org](https://wkhtmltopdf.org/downloads.html) and add the installation directory
 to your PATH.
 
+#### macOS (Apple Silicon)
+
+When `/usr/bin/wkhtmltopdf` is missing, Rails uses the binary from the `wkhtmltopdf-binary` gem
+(`wkhtmltopdf_macos_cocoa`). That file is x86_64. On Apple Silicon, PDF generation fails with `Errno::EBADARCH`
+(`Bad CPU type in executable`) unless Rosetta 2 is installed:
+
+```bash
+softwareupdate --install-rosetta --agree-to-license
+```
+
+Restart the Rails server after installing Rosetta. There is no official arm64 build of wkhtmltopdf for macOS, so a
+Homebrew package does not replace this step.
+
 #### Alternative: Gem-based Installation
 
 If system installation is not available, the application will fall back to using the `wkhtmltopdf-binary` gem. However,
@@ -319,13 +334,13 @@ the application:
 |---------------------|---------------------------------------------|-----------------------------------------------------|
 | `AD_USE_TLS`        | Enable TLS connection to AD server          | `false`                                             |
 | `AD_DEBUG`          | Enable debug mode for AD operations         | `true`                                              |
-| `AD_HOSTS`          | Comma-separated list of AD server hostnames/IPs (min. 2 recommended) | `DC01.bzmw.gov.pl,DC02.bzmw.gov.pl` |
+| `AD_HOSTS`          | Comma-separated list of AD server hostnames/IPs (min. 2 recommended) | `dc01.example.local,dc02.example.local` |
 | `AD_HOST`           | Active Directory server hostname/IP (fallback if AD_HOSTS not set)   | `0.0.0.0`                           |
 | `AD_PORT`           | Active Directory server port                | `389`                                               |
-| `AD_USER`           | Distinguished Name (DN) of the AD bind user | `CN=Administrator,CN=Users,DC=bzmw,DC=gov,DC=pl`    |
+| `AD_USER`           | Distinguished Name (DN) of the AD bind user | `CN=Administrator,CN=Users,DC=example,DC=local`    |
 | `AD_PASSWORD`       | Password for AD bind user                   | `xxxx`                                              |
-| `AD_BASE_DN`        | Base Distinguished Name for AD searches     | `CN=Users,DC=bzmw,DC=gov,DC=pl`                     |
-| `AD_REQUIRED_GROUP` | Required AD group for user access           | `CN=decidim_ow_admin,CN=Users,DC=bzmw,DC=gov,DC=pl` |
+| `AD_BASE_DN`        | Base Distinguished Name for AD searches     | `CN=Users,DC=example,DC=local`                     |
+| `AD_REQUIRED_GROUP` | Required AD group for user access           | `CN=<admin_group>,CN=Users,DC=example,DC=local` |
 | `AD_ATTR_LOGIN`     | AD attribute for user login/username        | `sAMAccountName`                                    |
 | `AD_ATTR_FIRSTNAME` | AD attribute for user's first name          | `givenName`                                         |
 | `AD_ATTR_LASTNAME`  | AD attribute for user's last name           | `sn`                                                |

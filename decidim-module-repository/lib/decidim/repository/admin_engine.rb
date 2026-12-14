@@ -35,7 +35,9 @@ module Decidim
 
       initializer "decidim_repository.admin_mount_routes" do
         Decidim::Admin::Engine.routes do
-          mount Decidim::Repository::AdminEngine, at: "/", as: "decidim_admin_repository"
+          Decidim::AdminDashboardRoutes.constrain(self) do
+            mount Decidim::Repository::AdminEngine, at: "/", as: "decidim_admin_repository"
+          end
         end
       end
 

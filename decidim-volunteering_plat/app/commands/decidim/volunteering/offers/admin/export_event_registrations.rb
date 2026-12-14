@@ -63,38 +63,22 @@ module Decidim
           def determine_registrations_to_export
             case form.export_type
             when 'selected'
-              if form.selected_ids.any?
-                # Fetch registrations and then group in Ruby by offer_application_id
-                registrations = offer_event.registrations.where(id: form.selected_ids)
-                               .includes(
-                                 offer_application: [user: :additional_data]
-                               )
-                               .joins(offer_application: [user: :additional_data])
-                               .order(
-                                 "decidim_volunteering_user_additional_data.last_name": :asc,
-                                 "decidim_volunteering_user_additional_data.first_name": :asc
-                               )
-                
-                # Deduplicate by offer_application_id in Ruby
-                registrations.group_by(&:decidim_volunteering_offer_application_id).values.map(&:first)
-              else
-                []
-              end
-            else # 'all'
-              # Fetch all registrations and then group in Ruby by offer_application_id
-              registrations = offer_event.registrations
-                              .includes(
-                                offer_application: [user: :additional_data]
-                              )
-                              .joins(offer_application: [user: :additional_data])
-                              .order(
-                                "decidim_volunteering_user_additional_data.last_name": :asc,
-                                "decidim_volunteering_user_additional_data.first_name": :asc
-                              )
-              
-              # Deduplicate by offer_application_id in Ruby
-              registrations.group_by(&:decidim_volunteering_offer_application_id).values.map(&:first)
+              return [] if form.selected_ids.empty?
+
+              registrations_sorted(offer_event.registrations.where(id: form.selected_ids))
+            else
+              registrations_sorted(offer_event.registrations)
             end
+          end
+
+          def registrations_sorted(scope)
+            registrations = scope.includes(offer_application: [user: :additional_data]).to_a
+            deduped = registrations.group_by(&:decidim_volunteering_offer_application_id).values.map(&:first)
+            Decidim::Volunteering::Accounts::ProfileNameOrder.sort_records(
+              deduped,
+              last_name: ->(registration) { registration.offer_application&.user&.additional_data&.last_name },
+              first_name: ->(registration) { registration.offer_application&.user&.additional_data&.first_name }
+            )
           end
         end
       end

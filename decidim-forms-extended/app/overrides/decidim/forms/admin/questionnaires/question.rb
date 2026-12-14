@@ -14,5 +14,5 @@ Deface::Override.new(virtual_path: "decidim/forms/admin/questionnaires/_question
         %>
       </div>
 EODIV
-                   :original => 'b3b4edffef7c63fb916ed3bdf8235bee5d54011b' 
+                   :original => "dc37ea2a804a94dfe0e8a60563525d144c0e7a6b" 
 )

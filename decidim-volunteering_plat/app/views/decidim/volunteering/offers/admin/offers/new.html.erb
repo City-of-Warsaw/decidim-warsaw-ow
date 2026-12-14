@@ -3,7 +3,7 @@
   <h1 class="sr-only"><%= t(".title") %></h1>
   <div class="item__edit-form w-full max-w-[1146px]">
     <%= render partial: "decidim/volunteering/offers/admin/offers/partials/steps" %>
-    <%= decidim_form_for(@form, html: { id: "offer-form", class: "form-defaults form offers_form new_offer ow-form" }) do |f| %>
+    <%= decidim_form_for(@form, html: { "data-custom-validators": true, id: "offer-form", class: "form-defaults form offers_form new_offer ow-form" }) do |f| %>
       <%= render partial: "form", object: f, locals: { mode: params[:action] }%>
       <div class="form-actions">
         <div class="form-actions__inner">

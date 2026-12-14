@@ -21,7 +21,13 @@ module Decidim
 
         initializer "decidim_admin.add_routes" do
           Rails.application.routes.append do
-            mount Decidim::Admin::Organization::AdminEngine, at: "/"
+            Decidim::AdminDashboardRoutes.constrain(self) do
+              extend Decidim::Routes::LocaleRedirects
+
+              scope "/:locale", **locale_scope_options do
+                mount Decidim::Admin::Organization::AdminEngine, at: "/"
+              end
+            end
           end
         end
 

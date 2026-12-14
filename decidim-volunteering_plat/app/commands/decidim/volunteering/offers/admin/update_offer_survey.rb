@@ -47,7 +47,7 @@ module Decidim
           end
 
           def delete_answers
-            @questionnaire.answers.destroy_all
+            @questionnaire.responses.destroy_all
           end
 
           def notify_users
@@ -126,7 +126,7 @@ module Decidim
 
           def update_questionnaire_question(form_question)
             @length = 300
-            if form_question.question_type == "long_answer"
+            if form_question.question_type == "long_response"
               @length = 2000
             end
             question_attributes = {
@@ -143,13 +143,13 @@ module Decidim
 
               update_question_extended(question)
 
-              form_question.answer_options.each do |form_answer_option|
+              form_question.response_options.each do |form_answer_option|
                 answer_option_attributes = {
                   body: form_answer_option.body,
                   free_text: form_answer_option.free_text
                 }
 
-                update_nested_model(form_answer_option, answer_option_attributes, question.answer_options)
+                update_nested_model(form_answer_option, answer_option_attributes, question.response_options)
               end
 
               form_question.display_conditions.each do |form_display_condition|
@@ -159,7 +159,7 @@ module Decidim
                   condition_question: form_display_condition.condition_question,
                   condition_type: form_display_condition.condition_type,
                   condition_value: type == "match" ? form_display_condition.condition_value : nil,
-                  answer_option: %w(equal not_equal).include?(type) ? form_display_condition.answer_option : nil,
+                  response_option: %w(equal not_equal).include?(type) ? form_display_condition.response_option : nil,
                   mandatory: form_display_condition.mandatory
                 }
 

@@ -10,7 +10,7 @@ Gem::Specification.new do |s|
   s.email = []
   s.license = "AGPL-3.0"
   s.homepage = "https://github.com/xxxxx/decidim-module-volunteeringplat"
-  s.required_ruby_version = ">= 3.2.2"
+  s.required_ruby_version = ">= 3.4.7"
 
   s.name = "decidim-volunteering_plat"
   s.summary = "A decidim module that contains a volunteering platform"

@@ -39,9 +39,13 @@ module Decidim
           def show
             enforce_permission_to(:manage, :positions, offer:)
             @position = position
-            @applications = paginate(position.applications.includes(user: :additional_data)
-                                    .where(application_status: SHOW_APPLICATION_STATUSES)
-                                    .order("decidim_volunteering_user_additional_data.last_name ASC"))
+            @applications = paginate(
+              Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+                position.applications.includes(user: :additional_data).where(application_status: SHOW_APPLICATION_STATUSES),
+                last_name: ->(application) { application.user&.additional_data&.last_name },
+                first_name: ->(application) { application.user&.additional_data&.first_name }
+              ).includes(user: :additional_data)
+            )
             @all_filtered_ids = @applications.pluck(:decidim_user_id)
             @total_count = @applications.total_count
           end
@@ -181,14 +185,17 @@ module Decidim
           end
 
           def offer_applicants
-            @offer_applicants ||= offer.applicants
-                                       .left_outer_joins(applications: [:positions])
-                                       .includes(:additional_data, applications: [:positions])
-                                       .references(:additional_data, applications: [:positions])
-                                       .where(applications: { offer: })
-                                       .where(applications: { application_status: SHOW_APPLICATION_STATUSES })
-                                       .where.not(id: current_user.id)
-                                       .order("additional_data.last_name": :asc)
+            @offer_applicants ||= Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+              offer.applicants
+                   .left_outer_joins(applications: [:positions])
+                   .includes(:additional_data, applications: [:positions])
+                   .references(:additional_data, applications: [:positions])
+                   .where(applications: { offer: })
+                   .where(applications: { application_status: SHOW_APPLICATION_STATUSES })
+                   .where.not(id: current_user.id),
+              last_name: ->(user) { user.additional_data&.last_name },
+              first_name: ->(user) { user.additional_data&.first_name }
+            ).includes(:additional_data, applications: [:positions])
           end
 
           def set_breadcrumbs
@@ -212,11 +219,11 @@ module Decidim
           def assigned_position_applications
             return OfferApplication.none unless @form&.position_members.present?
 
-            OfferApplication
-              .includes(user: :additional_data)
-              .includes(:offer_tags, :task_teams)
-              .where(id: @form.position_members)
-              .order("decidim_volunteering_offer_applications.last_name ASC")
+            Decidim::Volunteering::Offers::OfferApplicationNameOrder.order_relation(
+              OfferApplication.includes(user: :additional_data, offer_tags: [], task_teams: []).where(id: @form.position_members),
+              attribute: :last_name,
+              secondary: :first_name
+            )
           end
 
           def offer

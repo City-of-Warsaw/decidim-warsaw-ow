@@ -8,6 +8,7 @@ module Decidim
 
         include Decidim::Forms::HasQuestionnaire
         include Decidim::Loggable
+        include Decidim::Volunteering::Ransackable
 
         belongs_to :offer,
                    class_name: "Decidim::Volunteering::Offer",

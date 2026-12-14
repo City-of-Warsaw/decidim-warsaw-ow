@@ -4,6 +4,8 @@ module Decidim
   module Volunteering
     module Offers
       class OfferTag < ApplicationRecord
+        include Decidim::Volunteering::Ransackable
+
         self.table_name = "decidim_volunteering_offer_tags"
 
         belongs_to :offer,

@@ -1,7 +1,7 @@
 <div id="event-recipients" class="card-section">
   <div class="row column ow-radio-group">
     <%= field_set_tag form.label(:recipients, t("recipients", scope: "decidim.admin.events.form") + required_indicator, for: nil) do %>
-      <div class="form-error" data-form-error-on="required" data-form-error-for="event_recipients_vplat_volunteer"><%= t("errors.required") %></div>
+      <div class="form-error" data-form-error-for="event_recipients_vplat_volunteer"><%= t("errors.required") %></div>
       <div class="flex flex-col">
         <%= form.collection_radio_buttons :recipients, @form.recipients_list, :first, :last, {}, { disabled: disable_field(event, params) } do |option| %>
           <%= option.label(class: "form__wrapper-radio-label") { option.radio_button(checked: @form.recipient_checked?(option.value), required: true) + option.text } %>

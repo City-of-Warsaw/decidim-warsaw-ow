@@ -23,7 +23,7 @@ module Decidim
         validates :first_name, presence: true
         validates :last_name, presence: true
         validates :email, presence: true
-        validates :is_adult, inclusion: { in: [true, false], message: I18n.t("decidim.volunteering.migration.is_adult_required") }
+        validates :is_adult, inclusion: { in: [true, false], message: I18n.t("decidim.volunteering.registration.is_adult_required") }
         validates :guardian_consent_email, presence: true, if: ->(record) { record.is_adult == false }
         validates :guardian_consent_email, format: { with: URI::MailTo::EMAIL_REGEXP }, if: ->(record) { record.is_adult == false && record.guardian_consent_email.present? }
         validates :tos_agreement, presence: true

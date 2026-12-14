@@ -39,7 +39,7 @@
 
     .login {
         &__links {
-            gap: 0;
+            @apply gap-0 items-start py-10 border-t-2 border-t-neutral-25;
 
             >* {
                 @apply ow-button ow-button-link mb-0 text-left #{!important};
@@ -47,7 +47,7 @@
         }
 
         &__info {
-            @apply flex justify-center text-neutral-400;
+            @apply flex justify-center text-neutral-400 mt-0 mb-10;
         }
     }
 

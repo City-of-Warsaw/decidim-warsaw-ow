@@ -366,7 +366,8 @@ module Decidim
 
           # Override attachment methods to ensure they work with revision offer
           def build_attachments
-            @documents = []
+            # WUM-2844: Decidim 0.32 attachments_invalid? reads @attachments (0.29 read @documents).
+            @attachments = []
 
             # Get IDs that are already preserved from form.documents to avoid duplicates
             preserved_main_offer_ids = @form.documents.map { |doc|
@@ -385,9 +386,13 @@ module Decidim
               # Additional safety checks
               signed_id = signed_id_for(attachment)
               next if signed_id.blank?
+              # The form resends kept documents as new uploads; the offer already has them (same blob), so only
+              # their title is updated, as Decidim's update_attachment_title_for does.
+              kept = offer.documents.find { |document| document.file.blob&.signed_id == signed_id }
+              next kept.update!(title: title_for(attachment)) if kept
 
               begin
-                @documents << Decidim::Attachment.new(
+                @attachments << Decidim::Attachment.new(
                   title: title_for(attachment),
                   attached_to: offer,
                   file: signed_id,
@@ -406,7 +411,7 @@ module Decidim
           end
 
           def create_attachments
-            @documents.each(&:save!) if @documents.present?
+            @attachments.each(&:save!) if @attachments.present?
           end
 
           # Override document_cleanup! to handle revision offers properly
@@ -508,6 +513,10 @@ module Decidim
 
               return
             end
+
+            # The form resends kept photos as new uploads; the offer already has them (same blob): update the title only.
+            kept = offer.photos.find { |existing| existing.file.blob&.signed_id == signed_id }
+            return kept.update!(title: extract_title_from_photo(photo)) if kept
 
             # This is a new photo with signed_id or file
             if signed_id.present?

@@ -7,7 +7,7 @@
       is_cloning = request.path.include?("clone")
       form_action = request.path.include?("clone") ? "clone" : "update"
     %>
-    <%= decidim_form_for(@form, url: { action: form_action }, data: { draft_version: @offer.status_draft?}, html: { id: "offer-form", class: "form-defaults form offers_form ow-form #{is_cloning ? "clone_offer" : "edit_offer"}" }) do |f| %>
+    <%= decidim_form_for(@form, url: { action: form_action }, data: { draft_version: @offer.status_draft?}, html: { "data-custom-validators": true, id: "offer-form", class: "form-defaults form offers_form ow-form #{is_cloning ? "clone_offer" : "edit_offer"}" }) do |f| %>
       <%= render partial: "form", object: f, locals: { title: t(".title"), mode: params[:action] } %>
       <div class="form-actions">
         <div class="form-actions__inner">

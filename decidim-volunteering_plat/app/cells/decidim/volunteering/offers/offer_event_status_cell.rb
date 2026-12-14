@@ -4,7 +4,6 @@ module Decidim
   module Volunteering
     module Offers
       class OfferEventStatusCell < StatusCell
-
         protected
 
         def content
@@ -12,19 +11,15 @@ module Decidim
         end
 
         def status
-          return :in_progress if success?
-
-          return :upcoming if warning?
-
-          :finished
+          @status ||= model.list_status
         end
 
         def success?
-          model.registration_started? && !model.finished?
+          status == "in_progress"
         end
 
         def warning?
-          !model.registration_started?
+          status == "upcoming"
         end
       end
     end

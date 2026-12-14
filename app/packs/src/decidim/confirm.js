@@ -5,57 +5,76 @@
  * it to gain control over the confirm events BEFORE rails-ujs is loaded.
  */
 
-import Rails from "@rails/ujs"
+/* TODO apply previous version changes if necessary. If not, remove this file */
+
+const { Rails } = window;
 
 class ConfirmDialog {
-    constructor(sourceElement) {
-        this.$modal = $("#confirm-modal");
-        this.$source = sourceElement;
-        this.confirmDialogMessages = window.Decidim.config.config.messages.decidim.dialogs.confirmDialog;
-        this.$content = $("[data-confirm-modal-content]", this.$modal);
-        this.$buttonConfirm = $("[data-confirm-ok]", this.$modal);
-        this.$buttonCancel = $("[data-confirm-cancel]", this.$modal);
-        this.$title = $("[data-dialog-title]", this.$modal);
-        this.buttonConfirmLabel = this.$source.attr('data-confirm-ok-label') || this.confirmDialogMessages.title;
-        this.buttonCancelLabel = this.$source.attr('data-confirm-cancel-label') || this.confirmDialogMessages.cancel;
-        this.dialogTitle = this.$source.attr('data-confirm-dialog-title') || this.confirmDialogMessages.title;
+  constructor(sourceElement) {
+    this.$modal = $("#confirm-modal");
+    this.$content = $("[data-confirm-modal-content]", this.$modal);
+    this.$title = $("[data-dialog-title]", this.$modal);
+    this.$buttonConfirm = $("[data-confirm-ok]", this.$modal);
+    this.$buttonCancel = $("[data-confirm-cancel]", this.$modal);
 
-        // Hide the SVG inside the dialog container
-        $("svg", $("[data-dialog-container]", this.$modal)).css("visibility", "hidden");
-        
-        this.$buttonConfirm.text(this.buttonConfirmLabel);
-        this.$buttonCancel.text(this.buttonCancelLabel);
-        this.$title.text(this.dialogTitle);
+    if (sourceElement) {
+      this.$source = $(sourceElement);
 
-        window.Decidim.currentDialogs["confirm-modal"].open()
+      const confirmTitle = this.$source.data("confirm-title");
+      const confirmButton = this.$source.data("confirm-button");
+
+      this.$title.text(confirmTitle)
+
+      const $buttonSpan = this.$buttonConfirm.find("span");
+      if ($buttonSpan.length > 0) {
+        $buttonSpan.text(confirmButton);
+      }
     }
 
-    confirm(message) {
-        this.$content.html(message);
+    window.Decidim.currentDialogs["confirm-modal"].open()
+  }
 
-        this.$buttonConfirm.off("click");
-        this.$buttonCancel.off("click");
+  confirm(message) {
+    this.$content.html(message);
 
-        return new Promise((resolve) => {
+    this.$buttonConfirm.off("click");
+    this.$buttonCancel.off("click");
 
-            this.$buttonConfirm.on("click", (ev) => {
-                ev.preventDefault();
+    return new Promise((resolve) => {
 
-                window.Decidim.currentDialogs["confirm-modal"].close()
-                resolve(true);
-                this.$source.focus();
-            });
+      this.$buttonConfirm.on("click", (ev) => {
+        ev.preventDefault();
 
-            this.$buttonCancel.on("click", (ev) => {
-                ev.preventDefault();
+        this.close(() => resolve(true));
+      });
 
-                window.Decidim.currentDialogs["confirm-modal"].close()
-                resolve(false);
-                this.$source.focus();
-            });
-        });
+      this.$buttonCancel.on("click", (ev) => {
+        ev.preventDefault();
+
+        this.close(() => resolve(false));
+      });
+    });
+  }
+
+  close(afterClose) {
+    window.Decidim.currentDialogs["confirm-modal"].close()
+    afterClose();
+    if (this.$source) {
+      this.$source.focus();
     }
+  }
 }
+
+const runConfirm = (message, sourceElement = null) => new Promise((resolve) => {
+  const dialog = new ConfirmDialog(sourceElement);
+  dialog.confirm(message).then((answer) => {
+    let completed = true;
+    if (sourceElement) {
+      completed = Rails.fire(sourceElement, "confirm:complete", [answer]);
+    }
+    resolve(answer && completed);
+  });
+});
 
 // Override the default confirm dialog by Rails
 // See:
@@ -67,100 +86,110 @@ class ConfirmDialog {
 // The old approach is broken according to https://github.com/rails/rails/issues/36686#issuecomment-514213323
 // so for the moment this needs to be executed **before** Rails.start()
 const allowAction = (ev, element) => {
-    const message = $(element).data("confirm");
-    if (!message) {
-        return true;
-    }
+  const message = $(element).data("confirm");
+  if (!message) {
+    return true;
+  }
 
-    if (!Rails.fire(element, "confirm")) {
-        return false;
-    }
-
-    const dialog = new ConfirmDialog(
-        $(element)
-    );
-    dialog.confirm(message).then((answer) => {
-        const completed = Rails.fire(element, "confirm:complete", [answer]);
-        if (answer && completed) {
-            // Allow the event to propagate normally and re-dispatch it without
-            // the confirm data attribute which the Rails internal method is
-            // checking.
-            $(element).data("confirm", null);
-            $(element).removeAttr("data-confirm");
-
-            // The submit button click events will not do anything if they are
-            // dispatched as is. In these cases, just submit the underlying form.
-            if (ev.type === "click" &&
-                (
-                    $(element).is('button[type="submit"]') ||
-                    $(element).is('input[type="submit"]')
-                )
-            ) {
-                $(element).parents("form").submit();
-            } else {
-                let origEv = ev.originalEvent || ev;
-                let newEv = origEv;
-                if (typeof Event === "function") {
-                    // Clone the event because otherwise some click events may not
-                    // work properly when re-dispatched.
-                    newEv = new origEv.constructor(origEv.type, origEv);
-                }
-                ev.target.dispatchEvent(newEv);
-            }
-        }
-    });
-
+  if (!Rails.fire(element, "confirm")) {
     return false;
+  }
+
+  runConfirm(message, element).then((answer) => {
+    if (!answer) {
+      return;
+    }
+
+    // Allow the event to propagate normally and re-dispatch it without
+    // the confirm data attribute which the Rails internal method is
+    // checking.
+    $(element).data("confirm", null);
+    $(element).removeAttr("data-confirm");
+
+    // The submit button click events will not do anything if they are
+    // dispatched as is. In these cases, just submit the underlying form.
+    if (ev.type === "click" &&
+      (
+        $(element).is('button[type="submit"]') ||
+        $(element).is('input[type="submit"]')
+      )
+    ) {
+      $(element).parents("form").submit();
+    } else {
+      let origEv = ev.originalEvent || ev;
+      let newEv = origEv;
+      if (typeof Event === "function") {
+        // Clone the event because otherwise some click events may not
+        // work properly when re-dispatched.
+        newEv = new origEv.constructor(origEv.type, origEv);
+      }
+      ev.target.dispatchEvent(newEv);
+    }
+  });
+
+  return false;
 };
 const handleConfirm = (ev, element) => {
-    if (!allowAction(ev, element)) {
-        Rails.stopEverything(ev);
-    }
+  if (!allowAction(ev, element)) {
+    Rails.stopEverything(ev);
+  }
 };
 const getMatchingEventTarget = (ev, selector) => {
-    let target = ev.target;
-    while (!(!(target instanceof Element) || Rails.matches(target, selector))) {
-        target = target.parentNode;
-    }
+  let target = ev.target;
+  while (!(!(target instanceof Element) || Rails.matches(target, selector))) {
+    target = target.parentNode;
+  }
 
-    if (target instanceof Element) {
-        return target;
-    }
+  if (target instanceof Element) {
+    return target;
+  }
 
-    return null;
+  return null;
 };
 const handleDocumentEvent = (ev, matchSelectors) => {
-    return matchSelectors.some((currentSelector) => {
-        let target = getMatchingEventTarget(ev, currentSelector);
-        if (target === null) {
-            return false;
-        }
+  return matchSelectors.some((currentSelector) => {
+    let target = getMatchingEventTarget(ev, currentSelector);
+    if (target === null) {
+      return false;
+    }
 
-        handleConfirm(ev, target);
-        return true;
-    });
+    handleConfirm(ev, target);
+    return true;
+  });
 };
 
-document.addEventListener("click", (ev) => {
+// Note that this needs to be run **before** Rails.start()
+export const initializeConfirm = () => {
+  document.addEventListener("click", (ev) => {
     return handleDocumentEvent(ev, [
-        Rails.linkClickSelector,
-        Rails.buttonClickSelector,
-        Rails.formInputClickSelector
+      Rails.linkClickSelector,
+      Rails.buttonClickSelector,
+      Rails.formInputClickSelector,
+      'button[data-confirm][type="button"]',
+      "form button[data-confirm]"
     ]);
-});
-document.addEventListener("change", (ev) => {
+  });
+  document.addEventListener("change", (ev) => {
     return handleDocumentEvent(ev, [Rails.inputChangeSelector]);
-});
-document.addEventListener("submit", (ev) => {
+  });
+  document.addEventListener("submit", (ev) => {
     return handleDocumentEvent(ev, [Rails.formSubmitSelector]);
-});
+  });
 
-// This is needed for the confirm dialog to work with Foundation Abide.
-// Abide registers its own submit click listeners since Foundation 5.6.x
-// which will be handled before the document listeners above. This would
-// break the custom confirm functionality when used with Foundation Abide.
-document.addEventListener("DOMContentLoaded", function() {
+  // This is needed for the confirm dialog to work with Foundation Abide.
+  // Abide registers its own submit click listeners since Foundation 5.6.x
+  // which will be handled before the document listeners above. This would
+  // break the custom confirm functionality when used with Foundation Abide.
+  document.addEventListener("DOMContentLoaded", function() {
     $(Rails.formInputClickSelector).on("click.confirm", (ev) => {
-        handleConfirm(ev, getMatchingEventTarget(ev, Rails.formInputClickSelector));
+      handleConfirm(ev, getMatchingEventTarget(ev, Rails.formInputClickSelector));
     });
-});
+
+    // Handle button[type="button"] with data-confirm inside forms
+    $('button[data-confirm][type="button"]').on("click.confirm", (ev) => {
+      handleConfirm(ev, ev.currentTarget);
+    });
+  });
+};
+
+export default runConfirm;

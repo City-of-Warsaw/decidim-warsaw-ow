@@ -290,33 +290,30 @@ module Decidim
             scope = offer.applications.includes(user: :additional_data)
 
             query = volunteers_search_query
-            if query.present?
-              term = "%#{query.downcase}%"
-              scope = scope.where(
-                "LOWER(decidim_volunteering_offer_applications.first_name) LIKE :term OR " \
-                "LOWER(decidim_volunteering_offer_applications.last_name) LIKE :term OR " \
-                "LOWER(decidim_volunteering_offer_applications.first_name || ' ' || " \
-                "decidim_volunteering_offer_applications.last_name) LIKE :term",
-                term:
-              )
-            end
+            matched_ids = Decidim::Volunteering::Offers::NameBlindIndex.matching_application_ids(
+              query,
+              application_ids: scope.unscope(:includes).select(:id)
+            )
+            scope = scope.where(id: matched_ids) unless matched_ids.nil?
 
-            order_offer_applications(scope)
+            order_offer_applications(scope).includes(user: :additional_data)
           end
 
           def order_offer_applications(scope)
             selected_ids = selected_volunteer_ids_for_ordering
-            if selected_ids.any?
-              priority_sql = ActiveRecord::Base.sanitize_sql_array(
-                [
-                  "CASE WHEN decidim_volunteering_offer_applications.decidim_user_id IN (?) THEN 0 ELSE 1 END",
-                  selected_ids
-                ]
-              )
-              scope.order(Arel.sql(priority_sql), :first_name, :last_name, :id)
-            else
-              scope.order(:first_name, :last_name, :id)
+            records = scope.unscope(:order).to_a.uniq(&:id)
+            sorted = records.sort do |left, right|
+              comparison = selected_rank(left, selected_ids) <=> selected_rank(right, selected_ids)
+              comparison = Decidim::Volunteering::Offers::NameBlindIndex.normalize(left.first_name) <=> Decidim::Volunteering::Offers::NameBlindIndex.normalize(right.first_name) if comparison.zero?
+              comparison = Decidim::Volunteering::Offers::NameBlindIndex.normalize(left.last_name) <=> Decidim::Volunteering::Offers::NameBlindIndex.normalize(right.last_name) if comparison.zero?
+              comparison = left.id <=> right.id if comparison.zero?
+              comparison
             end
+            Decidim::Volunteering::Offers::OfferApplicationNameOrder.preserve(sorted)
+          end
+
+          def selected_rank(application, selected_ids)
+            selected_ids.include?(application.decidim_user_id) ? 0 : 1
           end
 
           def selected_volunteer_ids_for_ordering

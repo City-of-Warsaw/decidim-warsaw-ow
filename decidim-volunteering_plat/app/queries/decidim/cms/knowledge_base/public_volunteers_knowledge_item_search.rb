@@ -20,6 +20,7 @@ module Decidim
 
         def filter_by_public_volunteers_in_current_organization
           Decidim::Cms::Navigations::KnowledgeItem.where(decidim_organization_id: @organization)
+                                                  .status_active
                                                   .where(private: false)
                                                   .where("viewers @> ARRAY[?]::varchar[]", "volunteers")
         end

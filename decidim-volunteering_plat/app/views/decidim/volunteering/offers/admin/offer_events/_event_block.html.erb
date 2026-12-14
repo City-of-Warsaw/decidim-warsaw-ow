@@ -31,11 +31,23 @@
           <span class="form-error" data-form-error-on="event_block_overlap">
             <%= t("activemodel.errors.models.offer_event_block.attributes.start_at.event_block_overlap") %>
           </span>
+          <span class="form-error" data-form-error-on="event_block_date_range">
+            <%= t("activemodel.errors.models.offer_event_block.attributes.start_at.event_block_date_range") %>
+          </span>
+          <span class="form-error" data-form-error-on="event_block_date_event_range">
+            <%= t("activemodel.errors.models.offer_event_block.attributes.start_at.event_block_date_event_range") %>
+          </span>
         </div>
         <div class="event-block__date event-block__end-date">
           <%= form.datetime_field :end_at, label: t("offer_events.form.blocks_management.block_end_at", scope: "decidim.volunteering.offers.admin"), hide_help: true, placeholder: t("decidim.volunteering.offers.date_input_placeholder"), data: { time_placeholder: t("offer_events.form.block_time_placeholder", scope: "decidim.volunteering.offers.admin") } %>
           <span class="form-error" data-form-error-on="event_block_overlap">
-            <%= t("activemodel.errors.models.offer_event_block.attributes.start_at.event_block_overlap") %>
+            <%= t("activemodel.errors.models.offer_event_block.attributes.end_at.event_block_overlap") %>
+          </span>
+          <span class="form-error" data-form-error-on="event_block_date_range">
+            <%= t("activemodel.errors.models.offer_event_block.attributes.end_at.event_block_date_range") %>
+          </span>
+          <span class="form-error" data-form-error-on="event_block_date_event_range">
+            <%= t("activemodel.errors.models.offer_event_block.attributes.end_at.event_block_date_event_range") %>
           </span>
         </div>
       </div>

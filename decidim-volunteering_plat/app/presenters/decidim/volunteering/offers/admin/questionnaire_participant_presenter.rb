@@ -7,7 +7,7 @@ module Decidim
         class QuestionnaireParticipantPresenter < Decidim::Forms::Admin::QuestionnaireParticipantPresenter
 
           def answers
-            siblings.map { |answer| QuestionnaireAnswerPresenter.new(answer:) }
+            siblings.map { |response| QuestionnaireAnswerPresenter.new(response:) }
           end
         end
       end

@@ -1,10 +1,15 @@
 /* eslint-disable require-jsdoc */
 import generateTimePicker from "src/decidim/datepicker/generate_timepicker";
 import { formatInputTime } from "src/decidim/datepicker/datepicker_functions";
-import { getDictionary } from "src/decidim/i18n";
+import { getDictionary } from "src/decidim/refactor/moved/i18n";
+import { bindDateTimePickerValidation, preserveServerValidationError } from "src/decidim/utils/form_util";
 
 export default function formTimePicker(input) {
     if (!input || input.type !== "time") return;
+
+    if (input.closest(".datepicker__timepicker-row")) {
+        return;
+    }
 
     const i18nTime = getDictionary("time");
     const i18nTimeHelp = getDictionary("time.formats.help");
@@ -16,7 +21,6 @@ export default function formTimePicker(input) {
 
     input.style.display = "none";
     const label = input.closest("label");
-    label.classList.add("datepicker__input-label");
 
     const row = document.createElement("div");
     row.setAttribute("id", `${input.id}_timepicker_row`);
@@ -64,23 +68,13 @@ export default function formTimePicker(input) {
     }
 
     const form = timepickerContainer.closest("form");
-    const isAbideForm = form && form.dataset.abide === "true";
 
-    if (isAbideForm) {
-        timepickerContainer.addEventListener("click", (event) => {
-            if (
-              !["datepicker__select-clock", "datepicker__reset-clock"].some((className) =>
-                event.target.classList.contains(className)
-              )
-            ) {
-                return;
-            }
-            const timeInput = timepickerContainer.closest(".datepicker__time-column")?.querySelector("input");
-            if (timeInput) timeInput.dispatchEvent(new Event("change", { bubbles: true }));
-        });
-
-        $(form).foundation("_reflow", "abide");
-    }
+    timepickerContainer.addEventListener("click", (event) => {
+        if (!event.target.closest?.(".datepicker__select-clock, .datepicker__reset-clock")) {
+            return;
+        }
+        timepickerContainer.closest(".datepicker__time-column")?.querySelector("input")?.dispatchEvent(new Event("change", { bubbles: true }));
+    });
 
     const inputFieldValue = input.value;
     if (inputFieldValue !== "") {
@@ -90,7 +84,8 @@ export default function formTimePicker(input) {
         }
     }
 
-    input.parentElement.querySelectorAll(".form-error").forEach((error) => {
+    const errorScope = input.closest("label") || input.parentElement;
+    errorScope.querySelectorAll(".form-error").forEach((error) => {
         const timepickerRow = document.getElementById(`${input.id}_timepicker_row`);
         const timeColumn = timepickerRow?.querySelector(".datepicker__time-column");
         if (timeColumn) {
@@ -101,4 +96,8 @@ export default function formTimePicker(input) {
         }
         error.remove();
     });
+
+    preserveServerValidationError(document.getElementById(`${input.id}_time`));
+
+    bindDateTimePickerValidation(form, input);
 }

@@ -22,12 +22,16 @@
                 @apply border-primary-800 text-primary-800 focus:outline-primary-600;
 
                 &:not([disabled]):not([class*=button__text]):not(label):hover {
-                    @apply text-primary-800;
+                    @apply text-primary-800 hover:text-white;
                 }
             }
 
             progress::-webkit-progress-value {
                 @apply bg-success-800;
+            }
+
+            [data-template] span {
+                @apply flex-1;
             }
         }
     }

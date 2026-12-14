@@ -37,7 +37,6 @@ module Decidim
           Rails.logger.info "Form valid?: #{@form.valid?}"
           Rails.logger.info "Form errors: #{@form.errors.full_messages}" unless @form.valid?
           Rails.logger.info "Form is_adult: #{@form.is_adult.inspect}"
-          Rails.logger.info "Form guardian_consent_email: #{@form.guardian_consent_email.inspect}"
           Rails.logger.info "Form tos_agreement: #{@form.tos_agreement.inspect}"
           Rails.logger.info "Form presidential_agreement: #{@form.presidential_agreement.inspect}"
           CompleteVolunteerMigration.call(@form, current_user) do

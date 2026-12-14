@@ -43,74 +43,72 @@
               </td>
               <td class="table-list__actions">
                 <div class="table-list__actions__wrapper whitespace-normal">
-                  <div class="table-list__dropdown" data-dropdown>
-                    <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= faq_o_knowledge_item.id %>" aria-haspopup="true" aria-expanded="false">
+                  <div class="table-list__dropdown">
+                    <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= faq_o_knowledge_item.id %>" aria-controls="actions-dropdown-<%= faq_o_knowledge_item.id %>" aria-haspopup="true" aria-expanded="false">
                       <%= t("more", scope: "decidim.admin.actions") %>
                     </button>
-                    <div class="dropdown-pane" id="actions-dropdown-<%= faq_o_knowledge_item.id %>" data-dropdown data-auto-focus="true">
-                      <ul class="menu">
-                        <li>
-                          <%= link_to edit_knowledge_path(faq_o_knowledge_item, faq: "faq_o") do %>
-                            <%= icon "pencil-line", class: "size-4 mr-2" %>
-                            <%= t("edit", scope: "decidim.admin.knowledge") %>
-                          <% end %>
-                        </li>
-                        <li>
-                          <%= link_to decidim_volunteering_knowledge_base.send("knowledge_base_#{faq_o_knowledge_item.viewers.reject(&:blank?).first}_item_path", "faq", "najczęściej_zadawane_pytania"), target: "_blank", data: { "external-link": false } do %>
-                            <%= icon "eye-line", class: "size-4 mr-2" %>
-                            <%= t("show") %>
-                          <% end %>
-                        </li>
-                        <li>
-                          <%= link_to clone_knowledge_path(faq_o_knowledge_item) do %>
-                            <%= icon "file-copy-line", class: "size-4 mr-2" %>
-                            <%= t("clone", scope: "decidim.admin.knowledge") %>
-                          <% end %>
-                        </li>
-                        <li>
-                          <%= link_to copy_to_news_knowledge_path(faq_o_knowledge_item) do %>
-                            <%= icon "file-copy-line", class: "size-4 mr-2" %>
-                            <%= t("copy_to_news", scope: "decidim.admin.knowledge") %>
-                          <% end %>
-                        </li>
-                        <% if faq_o_knowledge_item.versions.any? %>
-                          <li>
-                            <%= link_to knowledge_version_path(faq_o_knowledge_item, faq_o_knowledge_item.versions.last) do %>
-                              <%= icon "replay-5-line", class: "size-4 mr-2" %>
-                              <%= t("previous_version", scope: "decidim.admin.news.news_versions") %>
-                            <% end %>
-                          </li>
+                    <ul class="dropdown dropdown__action" id="actions-dropdown-<%= faq_o_knowledge_item.id %>" aria-hidden="true">
+                      <li>
+                        <%= link_to edit_knowledge_path(faq_o_knowledge_item, faq: "faq_o") do %>
+                          <%= icon "pencil-line", class: "size-4 mr-2" %>
+                          <%= t("edit", scope: "decidim.admin.knowledge") %>
                         <% end %>
-                        <% if faq_o_knowledge_item.private == true %>
-                          <li>
-                            <%= link_to toggle_privacy_knowledge_path(faq_o_knowledge_item), method: :patch, data: { confirm: t("confirm_publish", scope: "decidim.volunteering.offers.user_applications") } do %>
-                              <%= icon "eye-2-line", class: "!text-success-600 size-4 mr-2" %>
-                              <%= t("publish", scope: "decidim.admin.knowledge") %>
-                            <% end %>
-                          </li>
+                      </li>
+                      <li>
+                        <%= link_to decidim_volunteering_knowledge_base.send("knowledge_base_#{faq_o_knowledge_item.viewers.reject(&:blank?).first}_item_path", "faq", "najczęściej_zadawane_pytania"), target: "_blank", data: { "external-link": false } do %>
+                          <%= icon "eye-line", class: "size-4 mr-2" %>
+                          <%= t("show") %>
                         <% end %>
-                        <% if faq_o_knowledge_item.private == false %>
-                          <li>
-                            <%= link_to toggle_privacy_knowledge_path(faq_o_knowledge_item), method: :patch, data: { confirm: t("confirm_unpublish", scope: "decidim.volunteering.offers.user_applications") } do %>
-                              <%= icon "eye-close-fill", class: "!text-error-400 size-4 mr-2" %>
-                              <%= t("unpublish", scope: "decidim.admin.knowledge") %>
-                            <% end %>
-                          </li>
+                      </li>
+                      <li>
+                        <%= link_to clone_knowledge_path(faq_o_knowledge_item) do %>
+                          <%= icon "file-copy-line", class: "size-4 mr-2" %>
+                          <%= t("clone", scope: "decidim.admin.knowledge") %>
                         <% end %>
+                      </li>
+                      <li>
+                        <%= link_to copy_to_news_knowledge_path(faq_o_knowledge_item) do %>
+                          <%= icon "file-copy-line", class: "size-4 mr-2" %>
+                          <%= t("copy_to_news", scope: "decidim.admin.knowledge") %>
+                        <% end %>
+                      </li>
+                      <% if faq_o_knowledge_item.versions.any? %>
                         <li>
-                          <%= link_to archive_knowledge_path(faq_o_knowledge_item.id), class: "action-icon--remove", method: :patch, data: { confirm: t("confirm_archive", scope: "decidim.volunteering.offers.user_applications") } do %>
-                            <%= icon "archive-line", class: "size-4 mr-2" %>
-                            <%= t("archive", scope: "decidim.admin.knowledge") %>
+                          <%= link_to knowledge_version_path(faq_o_knowledge_item, faq_o_knowledge_item.versions.last) do %>
+                            <%= icon "replay-5-line", class: "size-4 mr-2" %>
+                            <%= t("previous_version", scope: "decidim.admin.news.news_versions") %>
                           <% end %>
                         </li>
+                      <% end %>
+                      <% if faq_o_knowledge_item.private == true %>
                         <li>
-                          <%= link_to soft_delete_knowledge_path(faq_o_knowledge_item.id), class: "action-icon--remove", method: :patch, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") } do %>
-                            <%= icon "delete-bin-line", class: "size-4 mr-2" %>
-                            <%= t("delete", scope: "decidim.admin.knowledge") %>
+                          <%= link_to toggle_privacy_knowledge_path(faq_o_knowledge_item), method: :patch, data: { confirm: t("confirm_publish", scope: "decidim.volunteering.offers.user_applications") } do %>
+                            <%= icon "eye-2-line", class: "!text-success-600 size-4 mr-2" %>
+                            <%= t("publish", scope: "decidim.admin.knowledge") %>
                           <% end %>
                         </li>
-                      </ul>
-                    </div>
+                      <% end %>
+                      <% if faq_o_knowledge_item.private == false %>
+                        <li>
+                          <%= link_to toggle_privacy_knowledge_path(faq_o_knowledge_item), method: :patch, data: { confirm: t("confirm_unpublish", scope: "decidim.volunteering.offers.user_applications") } do %>
+                            <%= icon "eye-close-fill", class: "!text-error-400 size-4 mr-2" %>
+                            <%= t("unpublish", scope: "decidim.admin.knowledge") %>
+                          <% end %>
+                        </li>
+                      <% end %>
+                      <li>
+                        <%= link_to archive_knowledge_path(faq_o_knowledge_item.id), class: "action-icon--remove", method: :patch, data: { confirm: t("confirm_archive", scope: "decidim.volunteering.offers.user_applications") } do %>
+                          <%= icon "archive-line", class: "size-4 mr-2" %>
+                          <%= t("archive", scope: "decidim.admin.knowledge") %>
+                        <% end %>
+                      </li>
+                      <li>
+                        <%= link_to soft_delete_knowledge_path(faq_o_knowledge_item.id), class: "action-icon--remove", method: :patch, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") } do %>
+                          <%= icon "delete-bin-line", class: "size-4 mr-2" %>
+                          <%= t("delete", scope: "decidim.admin.knowledge") %>
+                        <% end %>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </td>
@@ -195,98 +193,96 @@
                         </td>
                         <td class="table-list__actions">
                           <div class="table-list__actions__wrapper whitespace-normal">
-                            <div class="table-list__dropdown" data-dropdown>
-                              <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= knowledge.id %>" aria-haspopup="true" aria-expanded="false">
+                            <div class="table-list__dropdown">
+                              <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= knowledge.id %>" aria-controls="actions-dropdown-<%= knowledge.id %>" aria-haspopup="true" aria-expanded="false">
                                 <%= t("more", scope: "decidim.admin.actions") %>
                               </button>
-                              <div class="dropdown-pane" id="actions-dropdown-<%= knowledge.id %>" data-dropdown data-auto-focus="true">
-                                <ul class="menu">
-                                  <li>
-                                    <%= link_to edit_knowledge_path(knowledge) do %>
-                                      <%= icon "pencil-line", class: "size-4 mr-2" %>
-                                      <%= t("edit", scope: "decidim.admin.knowledge") %>
-                                    <% end %>
-                                  </li>
-                                  <li>
-                                    <%= link_to decidim_volunteering_knowledge_base.send("knowledge_base_#{knowledge.viewers.reject(&:blank?).first}_item_path", general_key.to_s, knowledge.slug || ""), target: "_blank", data: { "external-link": false } do %>
-                                      <%= icon "eye-line", class: "size-4 mr-2" %>
-                                      <%= t("show") %>
-                                    <% end %>
-                                  </li>
-                                  <li>
-                                    <%= link_to clone_knowledge_path(knowledge) do %>
-                                      <%= icon "file-copy-line", class: "size-4 mr-2" %>
-                                      <%= t("clone", scope: "decidim.admin.knowledge") %>
-                                    <% end %>
-                                  </li>
-                                  <li>
-                                    <%= link_to copy_to_news_knowledge_path(knowledge) do %>
-                                      <%= icon "file-copy-line", class: "size-4 mr-2" %>
-                                      <%= t("copy_to_news", scope: "decidim.admin.knowledge") %>
-                                    <% end %>
-                                  </li>
-                                  <% if knowledge.versions.any? %>
-                                    <li>
-                                      <%= link_to knowledge_version_path(knowledge, knowledge.versions.last) do %>
-                                        <%= icon "replay-5-line", class: "size-4 mr-2" %>
-                                        <%= t("previous_version", scope: "decidim.admin.news.news_versions") %>
-                                      <% end %>
-                                    </li>
+                              <ul class="dropdown dropdown__action" id="actions-dropdown-<%= knowledge.id %>" aria-hidden="true">
+                                <li>
+                                  <%= link_to edit_knowledge_path(knowledge) do %>
+                                    <%= icon "pencil-line", class: "size-4 mr-2" %>
+                                    <%= t("edit", scope: "decidim.admin.knowledge") %>
                                   <% end %>
-                                  <% if index > 0 %>
-                                    <li>
-                                      <%= link_to move_up_knowledge_path(knowledge), method: :patch, data: { turbo: false }, class: "btn btn-link" do %>
-                                        <%= icon "arrow-up-line", class: "size-4 mr-2" %>
-                                        <%= t("move_up") %>
-                                      <% end %>
-                                    </li>
+                                </li>
+                                <li>
+                                  <%= link_to decidim_volunteering_knowledge_base.send("knowledge_base_#{knowledge.viewers.reject(&:blank?).first}_item_path", general_key.to_s, knowledge.slug || ""), target: "_blank", data: { "external-link": false } do %>
+                                    <%= icon "eye-line", class: "size-4 mr-2" %>
+                                    <%= t("show") %>
                                   <% end %>
-                                  <% if index < knowledge_by_category[category[:id]].size - 1 %>
-                                    <li>
-                                      <%= link_to move_down_knowledge_path(knowledge), method: :patch, data: { turbo: false }, class: "btn btn-link" do %>
-                                        <%= icon "arrow-down-line", class: "size-4 mr-2" %>
-                                        <%= t("move_down") %>
-                                      <% end %>
-                                    </li>
+                                </li>
+                                <li>
+                                  <%= link_to clone_knowledge_path(knowledge) do %>
+                                    <%= icon "file-copy-line", class: "size-4 mr-2" %>
+                                    <%= t("clone", scope: "decidim.admin.knowledge") %>
                                   <% end %>
-                                  <% if knowledge.private == true %>
-                                    <li>
-                                      <%= link_to toggle_privacy_knowledge_path(knowledge),
-                                                  method: :patch,
-                                                  data: {
-                                                    confirm: t("confirm_publish", scope: "decidim.volunteering.offers.user_applications")
-                                                  } do %>
-                                        <%= icon "eye-2-line", class: "!text-success-600 size-4 mr-2" %>
-                                        <%= t("publish", scope: "decidim.admin.knowledge") %>
-                                      <% end %>
-                                    </li>
+                                </li>
+                                <li>
+                                  <%= link_to copy_to_news_knowledge_path(knowledge) do %>
+                                    <%= icon "file-copy-line", class: "size-4 mr-2" %>
+                                    <%= t("copy_to_news", scope: "decidim.admin.knowledge") %>
                                   <% end %>
-                                  <% if knowledge.private == false %>
-                                    <li>
-                                      <%= link_to toggle_privacy_knowledge_path(knowledge),
-                                                  method: :patch,
-                                                  data: {
-                                                    confirm: t("confirm_unpublish", scope: "decidim.volunteering.offers.user_applications")
-                                                  } do %>
-                                        <%= icon "eye-close-fill", class: "!text-error-400 size-4 mr-2" %>
-                                        <%= t("unpublish", scope: "decidim.admin.knowledge") %>
-                                      <% end %>
-                                    </li>
-                                  <% end %>
+                                </li>
+                                <% if knowledge.versions.any? %>
                                   <li>
-                                    <%= link_to archive_knowledge_path(knowledge.id), class: "action-icon--remove", method: :patch, data: { confirm: t("confirm_archive", scope: "decidim.volunteering.offers.user_applications") } do %>
-                                      <%= icon "archive-line", class: "size-4 mr-2" %>
-                                      <%= t("archive", scope: "decidim.admin.knowledge") %>
+                                    <%= link_to knowledge_version_path(knowledge, knowledge.versions.last) do %>
+                                      <%= icon "replay-5-line", class: "size-4 mr-2" %>
+                                      <%= t("previous_version", scope: "decidim.admin.news.news_versions") %>
                                     <% end %>
                                   </li>
+                                <% end %>
+                                <% if index > 0 %>
                                   <li>
-                                    <%= link_to soft_delete_knowledge_path(knowledge.id), class: "action-icon--remove", method: :patch, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") } do %>
-                                      <%= icon "delete-bin-line", class: "size-4 mr-2" %>
-                                      <%= t("delete", scope: "decidim.admin.knowledge") %>
+                                    <%= link_to move_up_knowledge_path(knowledge), method: :patch, data: { turbo: false }, class: "btn btn-link" do %>
+                                      <%= icon "arrow-up-line", class: "size-4 mr-2" %>
+                                      <%= t("move_up") %>
                                     <% end %>
                                   </li>
-                                </ul>
-                              </div>
+                                <% end %>
+                                <% if index < knowledge_by_category[category[:id]].size - 1 %>
+                                  <li>
+                                    <%= link_to move_down_knowledge_path(knowledge), method: :patch, data: { turbo: false }, class: "btn btn-link" do %>
+                                      <%= icon "arrow-down-line", class: "size-4 mr-2" %>
+                                      <%= t("move_down") %>
+                                    <% end %>
+                                  </li>
+                                <% end %>
+                                <% if knowledge.private == true %>
+                                  <li>
+                                    <%= link_to toggle_privacy_knowledge_path(knowledge),
+                                                method: :patch,
+                                                data: {
+                                                  confirm: t("confirm_publish", scope: "decidim.volunteering.offers.user_applications")
+                                                } do %>
+                                      <%= icon "eye-2-line", class: "!text-success-600 size-4 mr-2" %>
+                                      <%= t("publish", scope: "decidim.admin.knowledge") %>
+                                    <% end %>
+                                  </li>
+                                <% end %>
+                                <% if knowledge.private == false %>
+                                  <li>
+                                    <%= link_to toggle_privacy_knowledge_path(knowledge),
+                                                method: :patch,
+                                                data: {
+                                                  confirm: t("confirm_unpublish", scope: "decidim.volunteering.offers.user_applications")
+                                                } do %>
+                                      <%= icon "eye-close-fill", class: "!text-error-400 size-4 mr-2" %>
+                                      <%= t("unpublish", scope: "decidim.admin.knowledge") %>
+                                    <% end %>
+                                  </li>
+                                <% end %>
+                                <li>
+                                  <%= link_to archive_knowledge_path(knowledge.id), class: "action-icon--remove", method: :patch, data: { confirm: t("confirm_archive", scope: "decidim.volunteering.offers.user_applications") } do %>
+                                    <%= icon "archive-line", class: "size-4 mr-2" %>
+                                    <%= t("archive", scope: "decidim.admin.knowledge") %>
+                                  <% end %>
+                                </li>
+                                <li>
+                                  <%= link_to soft_delete_knowledge_path(knowledge.id), class: "action-icon--remove", method: :patch, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") } do %>
+                                    <%= icon "delete-bin-line", class: "size-4 mr-2" %>
+                                    <%= t("delete", scope: "decidim.admin.knowledge") %>
+                                  <% end %>
+                                </li>
+                              </ul>
                             </div>
                           </div>
                         </td>
@@ -339,74 +335,72 @@
               </td>
               <td class="table-list__actions">
                 <div class="table-list__actions__wrapper whitespace-normal">
-                  <div class="table-list__dropdown" data-dropdown>
-                    <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= faq_v_knowledge_item.id %>" aria-haspopup="true" aria-expanded="false">
+                  <div class="table-list__dropdown">
+                    <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= faq_v_knowledge_item.id %>" aria-controls="actions-dropdown-<%= faq_v_knowledge_item.id %>" aria-haspopup="true" aria-expanded="false">
                       <%= t("more", scope: "decidim.admin.actions") %>
                     </button>
-                    <div class="dropdown-pane" id="actions-dropdown-<%= faq_v_knowledge_item.id %>" data-dropdown data-auto-focus="true">
-                      <ul class="menu">
-                        <li>
-                          <%= link_to edit_knowledge_path(faq_v_knowledge_item, faq: "faq_v") do %>
-                            <%= icon "pencil-line", class: "size-4 mr-2" %>
-                            <%= t("edit", scope: "decidim.admin.knowledge") %>
-                          <% end %>
-                        </li>
-                        <li>
-                          <%= link_to decidim_volunteering_knowledge_base.send("knowledge_base_#{faq_v_knowledge_item.viewers.reject(&:blank?).first}_item_path", "faq", "najczęściej_zadawane_pytania"), target: "_blank", data: { "external-link": false } do %>
-                            <%= icon "eye-line", class: "size-4 mr-2" %>
-                            <%= t("show") %>
-                          <% end %>
-                        </li>
-                        <li>
-                          <%= link_to clone_knowledge_path(faq_v_knowledge_item) do %>
-                            <%= icon "file-copy-line", class: "size-4 mr-2" %>
-                            <%= t("clone", scope: "decidim.admin.knowledge") %>
-                          <% end %>
-                        </li>
-                        <li>
-                          <%= link_to copy_to_news_knowledge_path(faq_v_knowledge_item) do %>
-                            <%= icon "file-copy-line", class: "size-4 mr-2" %>
-                            <%= t("copy_to_news", scope: "decidim.admin.knowledge") %>
-                          <% end %>
-                        </li>
-                        <% if faq_v_knowledge_item.versions.any? %>
-                          <li>
-                            <%= link_to knowledge_version_path(faq_v_knowledge_item, faq_v_knowledge_item.versions.last) do %>
-                              <%= icon "replay-5-line", class: "size-4 mr-2" %>
-                              <%= t("previous_version", scope: "decidim.admin.news.news_versions") %>
-                            <% end %>
-                          </li>
+                    <ul class="dropdown dropdown__action" id="actions-dropdown-<%= faq_v_knowledge_item.id %>" aria-hidden="true">
+                      <li>
+                        <%= link_to edit_knowledge_path(faq_v_knowledge_item, faq: "faq_v") do %>
+                          <%= icon "pencil-line", class: "size-4 mr-2" %>
+                          <%= t("edit", scope: "decidim.admin.knowledge") %>
                         <% end %>
-                        <% if faq_v_knowledge_item.private == true %>
-                          <li>
-                            <%= link_to toggle_privacy_knowledge_path(faq_v_knowledge_item), method: :patch, data: { confirm: t("confirm_publish", scope: "decidim.volunteering.offers.user_applications") } do %>
-                              <%= icon "eye-2-line", class: "!text-success-600 size-4 mr-2" %>
-                              <%= t("publish", scope: "decidim.admin.knowledge") %>
-                            <% end %>
-                          </li>
+                      </li>
+                      <li>
+                        <%= link_to decidim_volunteering_knowledge_base.send("knowledge_base_#{faq_v_knowledge_item.viewers.reject(&:blank?).first}_item_path", "faq", "najczęściej_zadawane_pytania"), target: "_blank", data: { "external-link": false } do %>
+                          <%= icon "eye-line", class: "size-4 mr-2" %>
+                          <%= t("show") %>
                         <% end %>
-                        <% if faq_v_knowledge_item.private == false %>
-                          <li>
-                            <%= link_to toggle_privacy_knowledge_path(faq_v_knowledge_item), method: :patch, data: { confirm: t("unpublish", scope: "decidim.admin.knowledge") } do %>
-                              <%= icon "eye-close-fill", class: "!text-error-400 size-4 mr-2" %>
-                              <%= t("unpublish", scope: "decidim.admin.knowledge") %>
-                            <% end %>
-                          </li>
+                      </li>
+                      <li>
+                        <%= link_to clone_knowledge_path(faq_v_knowledge_item) do %>
+                          <%= icon "file-copy-line", class: "size-4 mr-2" %>
+                          <%= t("clone", scope: "decidim.admin.knowledge") %>
                         <% end %>
+                      </li>
+                      <li>
+                        <%= link_to copy_to_news_knowledge_path(faq_v_knowledge_item) do %>
+                          <%= icon "file-copy-line", class: "size-4 mr-2" %>
+                          <%= t("copy_to_news", scope: "decidim.admin.knowledge") %>
+                        <% end %>
+                      </li>
+                      <% if faq_v_knowledge_item.versions.any? %>
                         <li>
-                          <%= link_to archive_knowledge_path(faq_v_knowledge_item.id), class: "action-icon--remove", method: :patch, data: { confirm: t("confirm_archive", scope: "decidim.volunteering.offers.user_applications") } do %>
-                            <%= icon "archive-line", class: "size-4 mr-2" %>
-                            <%= t("archive", scope: "decidim.admin.knowledge") %>
+                          <%= link_to knowledge_version_path(faq_v_knowledge_item, faq_v_knowledge_item.versions.last) do %>
+                            <%= icon "replay-5-line", class: "size-4 mr-2" %>
+                            <%= t("previous_version", scope: "decidim.admin.news.news_versions") %>
                           <% end %>
                         </li>
+                      <% end %>
+                      <% if faq_v_knowledge_item.private == true %>
                         <li>
-                          <%= link_to soft_delete_knowledge_path(faq_v_knowledge_item.id), class: "action-icon--remove", method: :patch, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") } do %>
-                            <%= icon "delete-bin-line", class: "size-4 mr-2" %>
-                            <%= t("delete", scope: "decidim.admin.knowledge") %>
+                          <%= link_to toggle_privacy_knowledge_path(faq_v_knowledge_item), method: :patch, data: { confirm: t("confirm_publish", scope: "decidim.volunteering.offers.user_applications") } do %>
+                            <%= icon "eye-2-line", class: "!text-success-600 size-4 mr-2" %>
+                            <%= t("publish", scope: "decidim.admin.knowledge") %>
                           <% end %>
                         </li>
-                      </ul>
-                    </div>
+                      <% end %>
+                      <% if faq_v_knowledge_item.private == false %>
+                        <li>
+                          <%= link_to toggle_privacy_knowledge_path(faq_v_knowledge_item), method: :patch, data: { confirm: t("unpublish", scope: "decidim.admin.knowledge") } do %>
+                            <%= icon "eye-close-fill", class: "!text-error-400 size-4 mr-2" %>
+                            <%= t("unpublish", scope: "decidim.admin.knowledge") %>
+                          <% end %>
+                        </li>
+                      <% end %>
+                      <li>
+                        <%= link_to archive_knowledge_path(faq_v_knowledge_item.id), class: "action-icon--remove", method: :patch, data: { confirm: t("confirm_archive", scope: "decidim.volunteering.offers.user_applications") } do %>
+                          <%= icon "archive-line", class: "size-4 mr-2" %>
+                          <%= t("archive", scope: "decidim.admin.knowledge") %>
+                        <% end %>
+                      </li>
+                      <li>
+                        <%= link_to soft_delete_knowledge_path(faq_v_knowledge_item.id), class: "action-icon--remove", method: :patch, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") } do %>
+                          <%= icon "delete-bin-line", class: "size-4 mr-2" %>
+                          <%= t("delete", scope: "decidim.admin.knowledge") %>
+                        <% end %>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </td>
@@ -491,90 +485,88 @@
                         </td>
                         <td class="table-list__actions">
                           <div class="table-list__actions__wrapper whitespace-normal">
-                            <div class="table-list__dropdown" data-dropdown>
-                              <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= knowledge.id %>" aria-haspopup="true" aria-expanded="false">
+                            <div class="table-list__dropdown">
+                              <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= knowledge.id %>" aria-controls="actions-dropdown-<%= knowledge.id %>" aria-haspopup="true" aria-expanded="false">
                                 <%= t("more", scope: "decidim.admin.actions") %>
                               </button>
-                              <div class="dropdown-pane" id="actions-dropdown-<%= knowledge.id %>" data-dropdown data-auto-focus="true">
-                                <ul class="menu">
-                                  <li>
-                                    <%= link_to edit_knowledge_path(knowledge) do %>
-                                      <%= icon "pencil-line", class: "size-4 mr-2" %>
-                                      <%= t("edit", scope: "decidim.admin.knowledge") %>
-                                    <% end %>
-                                  </li>
-                                  <li>
-                                    <%= link_to decidim_volunteering_knowledge_base.send("knowledge_base_#{knowledge.viewers.reject(&:blank?).first}_item_path", general_key.to_s, knowledge.slug || ""), target: "_blank", data: { "external-link": false } do %>
-                                      <%= icon "eye-line", class: "size-4 mr-2" %>
-                                      <%= t("show") %>
-                                    <% end %>
-                                  </li>
-                                  <li>
-                                    <%= link_to clone_knowledge_path(knowledge) do %>
-                                      <%= icon "file-copy-line", class: "size-4 mr-2" %>
-                                      <%= t("clone", scope: "decidim.admin.knowledge") %>
-                                    <% end %>
-                                  </li>
-                                  <li>
-                                    <%= link_to copy_to_news_knowledge_path(knowledge) do %>
-                                      <%= icon "file-copy-line", class: "size-4 mr-2" %>
-                                      <%= t("copy_to_news", scope: "decidim.admin.knowledge") %>
-                                    <% end %>
-                                  </li>
-                                  <% if knowledge.versions.any? %>
-                                    <li>
-                                      <%= link_to knowledge_version_path(knowledge, knowledge.versions.last) do %>
-                                        <%= icon "replay-5-line", class: "size-4 mr-2" %>
-                                        <%= t("previous_version", scope: "decidim.admin.news.news_versions") %>
-                                      <% end %>
-                                    </li>
+                              <ul class="dropdown dropdown__action" id="actions-dropdown-<%= knowledge.id %>" aria-hidden="true">
+                                <li>
+                                  <%= link_to edit_knowledge_path(knowledge) do %>
+                                    <%= icon "pencil-line", class: "size-4 mr-2" %>
+                                    <%= t("edit", scope: "decidim.admin.knowledge") %>
                                   <% end %>
-                                  <% if index > 0 %>
-                                    <li>
-                                      <%= link_to move_up_knowledge_path(knowledge), method: :patch, data: { turbo: false }, class: "btn btn-link" do %>
-                                        <%= icon "arrow-up-line", class: "size-4 mr-2" %>
-                                        <%= t("move_up") %>
-                                      <% end %>
-                                    </li>
+                                </li>
+                                <li>
+                                  <%= link_to decidim_volunteering_knowledge_base.send("knowledge_base_#{knowledge.viewers.reject(&:blank?).first}_item_path", general_key.to_s, knowledge.slug || ""), target: "_blank", data: { "external-link": false } do %>
+                                    <%= icon "eye-line", class: "size-4 mr-2" %>
+                                    <%= t("show") %>
                                   <% end %>
-                                  <% if index < knowledge_by_category[category[:id]].size - 1 %>
-                                    <li>
-                                      <%= link_to move_down_knowledge_path(knowledge), method: :patch, data: { turbo: false }, class: "btn btn-link" do %>
-                                        <%= icon "arrow-down-line", class: "size-4 mr-2" %>
-                                        <%= t("move_down") %>
-                                      <% end %>
-                                    </li>
+                                </li>
+                                <li>
+                                  <%= link_to clone_knowledge_path(knowledge) do %>
+                                    <%= icon "file-copy-line", class: "size-4 mr-2" %>
+                                    <%= t("clone", scope: "decidim.admin.knowledge") %>
                                   <% end %>
-                                  <% if knowledge.private == true %>
-                                    <li>
-                                      <%= link_to toggle_privacy_knowledge_path(knowledge), method: :patch, data: { confirm: t("confirm_publish", scope: "decidim.volunteering.offers.user_applications") } do %>
-                                        <%= icon "eye-2-line", class: "!text-success-600 size-4 mr-2" %>
-                                        <%= t("publish", scope: "decidim.admin.knowledge") %>
-                                      <% end %>
-                                    </li>
+                                </li>
+                                <li>
+                                  <%= link_to copy_to_news_knowledge_path(knowledge) do %>
+                                    <%= icon "file-copy-line", class: "size-4 mr-2" %>
+                                    <%= t("copy_to_news", scope: "decidim.admin.knowledge") %>
                                   <% end %>
-                                  <% if knowledge.private == false %>
-                                    <li>
-                                      <%= link_to toggle_privacy_knowledge_path(knowledge), method: :patch, data: { confirm: t("confirm_unpublish", scope: "decidim.volunteering.offers.user_applications") } do %>
-                                        <%= icon "eye-close-fill", class: "!text-error-400 size-4 mr-2" %>
-                                        <%= t("unpublish", scope: "decidim.admin.knowledge") %>
-                                      <% end %>
-                                    </li>
-                                  <% end %>
+                                </li>
+                                <% if knowledge.versions.any? %>
                                   <li>
-                                    <%= link_to archive_knowledge_path(knowledge.id), class: "action-icon--remove", method: :patch, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") } do %>
-                                      <%= icon "archive-line", class: "size-4 mr-2" %>
-                                      <%= t("archive", scope: "decidim.admin.knowledge") %>
+                                    <%= link_to knowledge_version_path(knowledge, knowledge.versions.last) do %>
+                                      <%= icon "replay-5-line", class: "size-4 mr-2" %>
+                                      <%= t("previous_version", scope: "decidim.admin.news.news_versions") %>
                                     <% end %>
                                   </li>
+                                <% end %>
+                                <% if index > 0 %>
                                   <li>
-                                    <%= link_to soft_delete_knowledge_path(knowledge.id), class: "action-icon--remove", method: :patch, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") } do %>
-                                      <%= icon "delete-bin-line", class: "size-4 mr-2" %>
-                                      <%= t("delete", scope: "decidim.admin.knowledge") %>
+                                    <%= link_to move_up_knowledge_path(knowledge), method: :patch, data: { turbo: false }, class: "btn btn-link" do %>
+                                      <%= icon "arrow-up-line", class: "size-4 mr-2" %>
+                                      <%= t("move_up") %>
                                     <% end %>
                                   </li>
-                                </ul>
-                              </div>
+                                <% end %>
+                                <% if index < knowledge_by_category[category[:id]].size - 1 %>
+                                  <li>
+                                    <%= link_to move_down_knowledge_path(knowledge), method: :patch, data: { turbo: false }, class: "btn btn-link" do %>
+                                      <%= icon "arrow-down-line", class: "size-4 mr-2" %>
+                                      <%= t("move_down") %>
+                                    <% end %>
+                                  </li>
+                                <% end %>
+                                <% if knowledge.private == true %>
+                                  <li>
+                                    <%= link_to toggle_privacy_knowledge_path(knowledge), method: :patch, data: { confirm: t("confirm_publish", scope: "decidim.volunteering.offers.user_applications") } do %>
+                                      <%= icon "eye-2-line", class: "!text-success-600 size-4 mr-2" %>
+                                      <%= t("publish", scope: "decidim.admin.knowledge") %>
+                                    <% end %>
+                                  </li>
+                                <% end %>
+                                <% if knowledge.private == false %>
+                                  <li>
+                                    <%= link_to toggle_privacy_knowledge_path(knowledge), method: :patch, data: { confirm: t("confirm_unpublish", scope: "decidim.volunteering.offers.user_applications") } do %>
+                                      <%= icon "eye-close-fill", class: "!text-error-400 size-4 mr-2" %>
+                                      <%= t("unpublish", scope: "decidim.admin.knowledge") %>
+                                    <% end %>
+                                  </li>
+                                <% end %>
+                                <li>
+                                  <%= link_to archive_knowledge_path(knowledge.id), class: "action-icon--remove", method: :patch, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") } do %>
+                                    <%= icon "archive-line", class: "size-4 mr-2" %>
+                                    <%= t("archive", scope: "decidim.admin.knowledge") %>
+                                  <% end %>
+                                </li>
+                                <li>
+                                  <%= link_to soft_delete_knowledge_path(knowledge.id), class: "action-icon--remove", method: :patch, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") } do %>
+                                    <%= icon "delete-bin-line", class: "size-4 mr-2" %>
+                                    <%= t("delete", scope: "decidim.admin.knowledge") %>
+                                  <% end %>
+                                </li>
+                              </ul>
                             </div>
                           </div>
                         </td>

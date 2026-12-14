@@ -92,33 +92,32 @@ export class FormSubmitGuard {
    * @private
    */
   initListeners() {
-    const formActionsRootElement = this.getFormActionsRootElement();
-    if (formActionsRootElement) {
-      formActionsRootElement.addEventListener('click', this.handleSubmit);
+    if (this.formElement) {
+      this.formElement.addEventListener('submit', this.handleSubmit);
+      this.formElement.addEventListener('forminvalid.formvalidator', this.handleFormInvalidEvent);
+      this.formElement.addEventListener('formvalid.formvalidator', this.handleFormValidEvent);
     }
-    this.formElement.addEventListener('submit', this.handleSubmit);
-    $(document).on("forminvalid.zf.abide", this.handleFormInvalidEvent);
-    $(document).on("formvalid.zf.abide", this.handleFormValidEvent);
   }
 
   /**
-   * Handle the form submit event.
-   * @param event {SubmitEvent}
+   * Block a second submit after the first one has been accepted.
+   * Disabling buttons is deferred until every submit listener has run,
+   * so a cancelled submit (for example a confirmation dialog) keeps the buttons usable.
+   * @param {SubmitEvent} event
    * @private
    */
   handleSubmit(event) {
-    if (!event.target.closest(this.formActionButtonsSelector)) {
-      return;
-    }
-    if (!this.formValid) {
-      return;
-    }
-    event.preventDefault();
     if (this.submitInProgress) {
+      event.preventDefault();
       return;
     }
-    this.submitInProgress = true;
-    this.disable();
+    window.setTimeout(() => {
+      if (event.defaultPrevented || !this.formValid) {
+        return;
+      }
+      this.submitInProgress = true;
+      this.disable();
+    }, 0);
   }
 
   /**
@@ -126,7 +125,8 @@ export class FormSubmitGuard {
    * @private
    */
   handleFormInvalidEvent() {
-    this.formValid = false
+    this.formValid = false;
+    this.submitInProgress = false;
   }
 
   /**

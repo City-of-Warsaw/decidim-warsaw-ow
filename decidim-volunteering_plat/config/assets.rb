@@ -12,13 +12,13 @@ base_path = File.expand_path("..", __dir__)
 # in your JavaScript entrypoints (or other JavaScript files within Decidim)
 # using `import "src/decidim/foo"` after you have registered the additional path
 # as follows.
-Decidim::Webpacker.register_path("#{base_path}/app/packs")
+Decidim::Shakapacker.register_path("#{base_path}/app/packs")
 
 # Register the entrypoints for your module. These entrypoints can be included
 # within your application using `javascript_pack_tag` and if you include any
 # SCSS files within the entrypoints, they become available for inclusion using
 # `stylesheet_pack_tag`.
-Decidim::Webpacker.register_entrypoints(
+Decidim::Shakapacker.register_entrypoints(
   decidim_admin_officializations_account_edit: "#{base_path}/app/packs/entrypoints/admin/officializations/account_edit.js",
   decidim_admin_organization_announcement: "#{base_path}/app/packs/entrypoints/admin/organization/organization_announcement.js",
   decidim_volunteering_plat: "#{base_path}/app/packs/entrypoints/decidim_volunteering_plat.js",
@@ -82,4 +82,4 @@ Decidim::Webpacker.register_entrypoints(
   decidim_volunteering_admin_volunteers_data: "#{base_path}/app/packs/entrypoints/decidim_volunteering_admin_volunteers_data.js",
   decidim_volunteering_notifications: "#{base_path}/app/packs/entrypoints/decidim_volunteering_notifications.js"
 )
-Decidim::Webpacker.register_stylesheet_import("stylesheets/decidim/cms/navigations/admin/navigations")
+Decidim::Shakapacker.register_stylesheet_import("stylesheets/decidim/cms/navigations/admin/navigations")

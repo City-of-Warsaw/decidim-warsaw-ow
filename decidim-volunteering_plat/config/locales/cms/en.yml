@@ -74,8 +74,13 @@ en:
                     title: User's account editing
                     update: Update
                 email: Email
+                export:
+                    button: Export
+                    csv: CSV
+                    excel: Excel
                 first_name: Name
                 last_name: Surname
+                mfa_status: MFA status
                 role: Role
             organization:
                 partner_organizations:

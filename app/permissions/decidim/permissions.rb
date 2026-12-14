@@ -9,6 +9,7 @@ module Decidim
       locales_action?
       component_public_action?
       search_scope_action?
+      public_content_action?
 
       public_report_content_action?
 
@@ -23,8 +24,6 @@ module Decidim
       amend_action?
       notification_action?
       conversation_action?
-      user_group_action?
-      user_group_invitations_action?
       apply_endorsement_permissions if permission_action.subject == :endorsement
 
       permission_action
@@ -68,6 +67,24 @@ module Decidim
       return unless permission_action.subject == :scope
 
       toggle_allow([:search, :pick].include?(permission_action.action))
+    end
+
+    # Public, non-resource content that any visitor is allowed to reach. The
+    # controllers using these subjects enforce the actual data visibility
+    # themselves (profile publication, private download tokens, newsletter
+    # tokens, etc.). Added in Decidim 0.32.2; this local class replaces the
+    # gem implementation, so the rule has to live here as well.
+    def public_content_action?
+      case permission_action.subject
+      when :open_data, :search, :profile, :private_download, :short_link,
+        :calendar, :badges, :static_map, :qr_code, :homepage, :manifest,
+        :offline, :link, :authorization, :error, :timeout, :page
+        allow! if permission_action.action == :read
+      when :newsletter
+        allow! if [:read, :unsubscribe].include?(permission_action.action)
+      when :upload_validation
+        allow! if permission_action.action == :create
+      end
     end
 
     def manage_self_user_action?
@@ -143,25 +160,6 @@ module Decidim
       return disallow! if [:create, :update].include?(permission_action.action) && !conversation&.accept_user?(interlocutor)
 
       toggle_allow(conversation&.participating?(interlocutor))
-    end
-
-    def user_group_action?
-      return unless permission_action.subject == :user_group
-      return allow! if [:join, :create].include?(permission_action.action)
-
-      user_group = context.fetch(:user_group)
-
-      if permission_action.action == :leave
-        user_can_leave_group = Decidim::UserGroupMembership.where(user:, user_group:).any?
-        return toggle_allow(user_can_leave_group)
-      end
-
-      user_manages_group = Decidim::UserGroups::ManageableUserGroups.for(user).include?(user_group)
-      toggle_allow(user_manages_group) if permission_action.action == :manage
-    end
-
-    def user_group_invitations_action?
-      allow! if permission_action.subject == :user_group_invitations
     end
 
     def user_can_preview_component?

@@ -1,6 +1,7 @@
 import "entrypoints/decidim_volunteering_account.scss";
 import createDynamicFields from "src/decidim/admin/dynamic_fields.component"
-import { getDictionary } from "src/decidim/i18n";
+import { scopeAccountFormErrors } from "src/decidim/volunteering/account/form_errors"
+import { getDictionary } from "src/decidim/refactor/moved/i18n";
 
 // ID Type Selector functionality
 document.addEventListener("DOMContentLoaded", function() {
@@ -8,6 +9,17 @@ document.addEventListener("DOMContentLoaded", function() {
   const idFields = document.querySelectorAll('.id-field');
   const form = document.querySelector('form.account-form');
   const messages = getDictionary("knownLanguages");
+
+  const applyAccountFormErrorScope = () => {
+    if (!form || typeof Stimulus === "undefined") {
+      return;
+    }
+
+    scopeAccountFormErrors(Stimulus.getControllerForElementAndIdentifier(form, "form-validator")?.formValidator);
+  };
+
+  applyAccountFormErrorScope();
+  setTimeout(applyAccountFormErrorScope, 0);
 
   // Function to determine which ID type should be selected based on existing data
   function determineInitialIdType() {
@@ -51,9 +63,19 @@ document.addEventListener("DOMContentLoaded", function() {
 
         input.required = fieldType === checkedRadio.value;
         if (fieldType !== checkedRadio.value) {
-          input.setAttribute('data-abide-ignore', '');
+          input.setAttribute('data-validator-ignore', '');
+          input.classList.remove('is-invalid-input');
+          input.removeAttribute('aria-invalid');
+          input.removeAttribute('data-invalid');
+          input.removeAttribute('aria-describedby');
+          field.querySelectorAll('.is-invalid-label').forEach((labelElement) => {
+            labelElement.classList.remove('is-invalid-label');
+          });
+          field.querySelectorAll('.form-error').forEach((errorElement) => {
+            errorElement.classList.remove('is-visible');
+          });
         } else {
-          input.removeAttribute('data-abide-ignore');
+          input.removeAttribute('data-validator-ignore');
         }
       })
       if (matchingField) {
@@ -78,7 +100,7 @@ document.addEventListener("DOMContentLoaded", function() {
           const input = field.querySelector('input');
           if (input) {
             input.value = ''; // Clear non-selected fields before submission
-            input.setAttribute('data-abide-ignore', '');
+            input.setAttribute('data-validator-ignore', '');
             input.required = false;
           }
         }
@@ -127,7 +149,7 @@ document.addEventListener("DOMContentLoaded", function() {
           firstSelectElement.focus();
         },
         onRemoveField: (field) => {
-            $(field).find('select').each((index, item) => item.setAttribute('data-abide-ignore', ''));
+            $(field).find('select').each((index, item) => item.setAttribute('data-validator-ignore', ''));
             announce(messages.languageRowRemoved);
             field.remove();
         }

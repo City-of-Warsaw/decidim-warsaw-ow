@@ -13,7 +13,7 @@ module Decidim
           end
 
           def query
-            Decidim::Volunteering::Event.where(id:)
+            Decidim::Volunteering::Event.where(id:, event_status: Decidim::Volunteering::Event::EVENT_STATUS_ACTIVE)
                                         .where("registration_start_date <= :current_date AND registration_end_date >= :current_date", current_date: Time.zone.now)
                                         .first!
           end

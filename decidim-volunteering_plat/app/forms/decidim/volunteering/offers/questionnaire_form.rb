@@ -5,11 +5,11 @@ module Decidim
     module Offers
       class QuestionnaireForm < Decidim::Forms::QuestionnaireForm
 
-        attribute :responses, Array[AnswerForm]
+        attribute :responses, Array[ResponseForm]
 
         def map_model(model)
           self.responses = model.questions.map do |question|
-            Decidim::Volunteering::Offers::AnswerForm.from_model(Decidim::Forms::Answer.new(question:))
+            Decidim::Volunteering::Offers::ResponseForm.from_model(Decidim::Forms::Response.new(question:))
           end
         end
       end

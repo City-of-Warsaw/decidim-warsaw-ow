@@ -1,6 +1,8 @@
 import {createFormFieldChangeConfirmationHandler} from "./form_field_change_confirmation_handler";
 import {AgeFormHandler} from "./age_form_handler";
 import {OfferFormHandler} from "./offer_form_handler";
+import FormValidator from "src/decidim/controllers/form_validator/form_validator"
+import {refreshControlValidation} from "../offer_form_helpers";
 
 const GroupVolunteeringType = {
   Family: 'family_groups',
@@ -32,8 +34,15 @@ export class GroupVolunteeringTypeFormHandler extends OfferFormHandler {
 
   rootElementId = 'group_recipients_options';
 
+  /**
+   * @private
+   * @type {FormValidator}
+   */
+  formValidator
+
   constructor(options = {}) {
     super();
+    this.formValidator = Stimulus.getControllerForElementAndIdentifier(this.form, 'form-validator').formValidator;
     this.options = options;
     this.initializeElements();
     this.bind();
@@ -74,6 +83,7 @@ export class GroupVolunteeringTypeFormHandler extends OfferFormHandler {
       input.required = visible;
       input.checked = false;
     });
+    refreshControlValidation(this.formValidator, this.groupTypeInputs, { ignore: !visible });
   }
 
   /**
@@ -93,7 +103,7 @@ export class GroupVolunteeringTypeFormHandler extends OfferFormHandler {
       },
       onClose: (element) => {
         if (element instanceof HTMLInputElement) {
-          $(this.form).foundation('validateInput', $(element));
+          this.formValidator.validateSingleInput(element);
         }
       },
     })

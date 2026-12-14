@@ -4,5 +4,5 @@ ruby RUBY_VERSION
 
 gemspec
 
-gem "decidim", "0.29.1"
-gem "decidim-dev", "0.29.1"
+gem "decidim", "0.32.2"
+gem "decidim-dev", "0.32.2"

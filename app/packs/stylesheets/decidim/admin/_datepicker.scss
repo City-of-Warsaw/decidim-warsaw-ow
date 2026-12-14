@@ -1,6 +1,6 @@
 .datepicker {
     &__actions-container {
-        @apply flex justify-end mt-2;
+        @apply flex justify-end mt-2 gap-2;
 
         button {
             @apply static;
@@ -52,6 +52,9 @@
 }
 
 .wc-datepicker {
+
+    @apply h-auto min-h-96;
+
     &__current-month {
         @apply items-center;
     }

@@ -32,12 +32,11 @@
   <td class="table-list__actions" id="offer-<%= offer.id %>">
     <div class="table-list__actions__wrapper">
       <%= icon_with_tooltip "question-line", t(offer.status, scope: "decidim.volunteering.admin.offers_list.tooltips"), class: "w-3.5 h-3.5 ml-1" %>
-      <div class="table-list__dropdown" data-dropdown>
-        <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= offer.id %>" aria-haspopup="true" aria-expanded="false">
+      <div class="table-list__dropdown">
+        <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= offer.id %>" aria-controls="actions-dropdown-<%= offer.id %>" aria-haspopup="true" aria-expanded="false">
           <%= t("more", scope: "decidim.volunteering.admin.offers_list.actions") %>
         </button>
-        <div class="dropdown-pane" id="actions-dropdown-<%= offer.id %>" data-dropdown data-auto-focus="true">
-          <ul class="menu">
+        <ul class="dropdown dropdown__action" id="actions-dropdown-<%= offer.id %>" aria-hidden="true">
             <% available_actions_for(offer).each do |action| %>
               <% if ["archive_offer"].include? action[0] %>
                 <li>
@@ -126,6 +125,7 @@
               <% elsif ["copy_offer_link"].include? action[0] %>
                 <li>
                   <%= link_to("javascript:void(0)", data: {
+                    "controller" => "clipboard-copy",
                     "clipboard-copy" => "#offer-#{offer.id}",
                     "clipboard-content" => request.base_url + decidim_volunteering_offers.offer_path(offer),
                     "clipboard-copy-label" => t("copied", scope: "decidim.admin.repository.files.actions.copy_link"),
@@ -181,7 +181,6 @@
               <% end %>
             <% end %>
           </ul>
-        </div>
       </div>
     </div>
   </td>

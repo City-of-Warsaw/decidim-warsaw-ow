@@ -1,8 +1,23 @@
+<% export_query = request.query_parameters["q"] %>
 <div class="item_show__header flex-col md:flex-row gap-4">
   <h1 class="item_show__header-title">
     <%= t("decidim.admin.menu.institutions.institutions") %> (<%=
     @institutions.total_count %>)
   </h1>
+  <div class="relative">
+    <button type="button" class="button button__sm button__secondary" data-controller="dropdown" data-target="institutions-export-dropdown">
+      <%= t("decidim.admin.institutions.export.button") %>
+      <%= icon "arrow-down-s-line", class: "!fill-white" %>
+    </button>
+    <ul class="dropdown dropdown__bottom" id="institutions-export-dropdown" aria-hidden="true">
+      <li class="dropdown__item">
+        <%= link_to t("decidim.admin.institutions.export.csv"), decidim_admin_volunteering_institutions.export_institutions_path({ export_format: "csv", q: export_query }.compact), class: "dropdown__button" %>
+      </li>
+      <li class="dropdown__item">
+        <%= link_to t("decidim.admin.institutions.export.excel"), decidim_admin_volunteering_institutions.export_institutions_path({ export_format: "xlsx", q: export_query }.compact), class: "dropdown__button" %>
+      </li>
+    </ul>
+  </div>
 </div>
 
 <div class="institutions-page__list bg-white p-8">
@@ -59,46 +74,44 @@
               <td><%= l(institution.created_at, format: :decidim_short) %></td>
               <td class="table-list__actions">
                 <div class="table-list__actions__wrapper">
-                  <div class="table-list__dropdown" data-dropdown>
-                    <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= institution.id %>" aria-haspopup="true" aria-expanded="false" id="actions-button-<%= institution.id %>"
+                  <div class="table-list__dropdown">
+                    <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= institution.id %>" aria-controls="actions-dropdown-<%= institution.id %>" aria-haspopup="true" aria-expanded="false" id="actions-button-<%= institution.id %>"
                     >
                       <%= t("decidim.admin.institutions.actions.more") %>
                     </button>
-                    <div class="dropdown-pane" id="actions-dropdown-<%= institution.id %>" data-dropdown data-auto-focus="true">
-                      <ul class="menu">
-                        <% available_actions_for_institution(institution).each do |action| %>
-                          <% if %w[go_to_verification manage_institution].include? action[0] %>
-                            <li>
-                              <%= link_to(decidim_admin_volunteering_institutions.institution_path(institution)) do %>
-                                <%= icon "eye-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
-                                <%= action[1] %>
-                              <% end %>
-                            </li>
-                          <% elsif ["edit_institution_data"].include? action[0] %>
-                            <li>
-                              <%= link_to(decidim_admin_volunteering_institutions.edit_institution_path(institution)) do %>
-                                <%= icon "pencil-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
-                                <%= action[1] %>
-                              <% end %>
-                            </li>
-                          <% elsif ["reset_countdown"].include? action[0] %>
-                            <li>
-                              <%= link_to(decidim_admin_volunteering_institutions.reset_countdown_institution_path(institution), method: :patch, data: { confirm: t("decidim.admin.institutions.actions.reset_countdown_confirm") }) do %>
-                                <%= icon "refresh-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
-                                <%= action[1] %>
-                              <% end %>
-                            </li>
-                          <% elsif ["delete_organization"].include? action[0] %>
-                            <li>
-                              <%= link_to(decidim_admin_volunteering_institutions.institution_path(institution), method: :delete, data: { confirm: t("decidim.admin.institutions.actions.delete_organization_confirm") }) do %>
-                                <%= icon "delete-bin-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
-                                <%= action[1] %>
-                              <% end %>
-                            </li>
-                          <% end %>
+                    <ul class="dropdown dropdown__action" id="actions-dropdown-<%= institution.id %>" aria-hidden="true">
+                      <% available_actions_for_institution(institution).each do |action| %>
+                        <% if %w[go_to_verification manage_institution].include? action[0] %>
+                          <li>
+                            <%= link_to(decidim_admin_volunteering_institutions.institution_path(institution)) do %>
+                              <%= icon "eye-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
+                              <%= action[1] %>
+                            <% end %>
+                          </li>
+                        <% elsif ["edit_institution_data"].include? action[0] %>
+                          <li>
+                            <%= link_to(decidim_admin_volunteering_institutions.edit_institution_path(institution)) do %>
+                              <%= icon "pencil-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
+                              <%= action[1] %>
+                            <% end %>
+                          </li>
+                        <% elsif ["reset_countdown"].include? action[0] %>
+                          <li>
+                            <%= link_to(decidim_admin_volunteering_institutions.reset_countdown_institution_path(institution), method: :patch, data: { confirm: t("decidim.admin.institutions.actions.reset_countdown_confirm") }) do %>
+                              <%= icon "refresh-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
+                              <%= action[1] %>
+                            <% end %>
+                          </li>
+                        <% elsif ["delete_organization"].include? action[0] %>
+                          <li>
+                            <%= link_to(decidim_admin_volunteering_institutions.institution_path(institution), method: :delete, data: { confirm: t("decidim.admin.institutions.actions.delete_organization_confirm") }) do %>
+                              <%= icon "delete-bin-line", class: "w-[16px] h-[16px] mr-2 fill-current" %>
+                              <%= action[1] %>
+                            <% end %>
+                          </li>
                         <% end %>
-                      </ul>
-                    </div>
+                      <% end %>
+                    </ul>
                   </div>
                 </div>
               </td>

@@ -7,6 +7,6 @@ class KrsValidator < ActiveModel::EachValidator
   def validate_each(record, attribute, value)
     return false if value.blank?
 
-    record.errors.add(attribute, options[:message] || :invalid_length) unless FORMAT_PATTERN.match(value)
+    record.errors.add(attribute, options[:message] || :krs) unless FORMAT_PATTERN.match(value)
   end
 end

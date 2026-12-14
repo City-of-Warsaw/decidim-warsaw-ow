@@ -6,7 +6,7 @@
         <% benefits.each do |benefit| %>
           <li class="flex gap-4">
             <%= ow_icon "tick-stroke", class: "text-secondary-800 text-lg fill-current flex-shrink-0 mt-0.5" %>
-            <%= benefit %>
+            <%= decidim_html_escape(benefit) %>
           </li>
         <% end %>
       </ul>

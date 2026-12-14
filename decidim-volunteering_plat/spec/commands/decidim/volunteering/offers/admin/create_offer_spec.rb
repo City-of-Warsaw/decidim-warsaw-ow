@@ -47,6 +47,8 @@ module Decidim::Volunteering::Offers
         tasks_to_persist:,
         additional_requirements_to_persist: [],
         add_documents: [],
+        add_attachments: [],
+        attachments: [],
         add_photos: []
       )
     end

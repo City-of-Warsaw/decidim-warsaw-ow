@@ -1,7 +1,7 @@
 <% if available_locales.length > 1 %>
   <% id = local_assigns.fetch(:id) %>
   <div class="language-selector">
-    <button id="<%= id %>-trigger" data-component="dropdown" data-target="<%= id %>-dropdown" class="language-selector__language-trigger">
+    <button id="<%= id %>-trigger" data-controller="dropdown" data-target="<%= id %>-dropdown" class="language-selector__language-trigger">
       <span class="language-selector__current-locale">
         <span aria-hidden="true"><%= locale.upcase %></span>
         <span class="sr-only"><%= t("name", scope: "locale" ) %></span>

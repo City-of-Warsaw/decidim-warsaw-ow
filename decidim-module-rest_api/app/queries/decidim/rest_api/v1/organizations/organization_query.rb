@@ -14,9 +14,9 @@ module Decidim
           end
 
           def call
-            base_query = Decidim::Volunteering::Institutions::Institution.where(organization:)
-            base_query = base_query.where(id:, status: [Volunteering::Institutions::Enums::InstitutionStatus::CONFIRMED,
-                                                        Volunteering::Institutions::Enums::InstitutionStatus::REQUIRES_CYCLIC_VALIDATION])
+            base_query = Decidim::Volunteering::Institutions::Institution.where(organization:, id:)
+            base_query = base_query.where(status: [Volunteering::Institutions::Enums::InstitutionStatus::CONFIRMED,
+                                                   Volunteering::Institutions::Enums::InstitutionStatus::REQUIRES_CYCLIC_VALIDATION])
                                    .or(base_query.where("decidim_volunteering_institutions.status IN (?) AND decidim_volunteering_institutions.verified_at IS NOT NULL",
                                                         [Volunteering::Institutions::Enums::InstitutionStatus::REJECTED, Volunteering::Institutions::Enums::InstitutionStatus::REQUIRES_VALIDATION]))
             base_query.first!

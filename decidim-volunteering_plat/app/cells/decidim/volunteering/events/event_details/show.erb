@@ -15,9 +15,9 @@
       <% if model.in_person? %>
         <% if model.location_type_exact_address? %>
           <div>
-            <p><%= model.full_street_name %></p>
+            <p><%= decidim_html_escape(model.full_street_name) %></p>
             <p><%= model.formatted_postal_code %></p>
-            <p><%= model.city %></p>
+            <p><%= decidim_html_escape(model.city) %></p>
           </div>
           <% if model.has_coordinate? %>
             <button class="ow-link mt-3" data-dialog-open="event-map-dialog">
@@ -43,7 +43,7 @@
     <% if model.leading_person.present? %>
       <div class="group">
         <span class="h5 group__title"><%= t("leading_person", scope: "decidim.volunteering.events.event") %></span>
-        <%= model.leading_person %>
+        <%= decidim_html_escape(model.leading_person) %>
       </div>
     <% end %>
     <% if model.volunteer_event? %>
@@ -63,7 +63,7 @@
           <% end %>
           <% if model.extra_sponsorships.any? %>
             <% model.extra_sponsorships.each do |sponsorship| %>
-              <li><%= translated_attribute(sponsorship.title) %></li>
+              <li><%= decidim_html_escape(translated_attribute(sponsorship.title)) %></li>
             <% end %>
           <% end %>
         </ul>

@@ -19,8 +19,8 @@ module Decidim
           def query
             base_query = Volunteering::Event.where(organization:)
                                             .includes(user: { additional_data: :partner_organization })
+                                            .where(event_status: Volunteering::Event::EVENT_STATUS_ACTIVE)
                                             .where("registration_start_date <= :current_date AND registration_end_date >= :current_date", current_date: Time.zone.now)
-                                            .distinct
             base_query = filter_by_main_category(base_query) if @options[:main_category].present?
             base_query = filter_by_recipients(base_query) if @options[:recipients].present?
             base_query = filter_title_by_locale(base_query) if @options[:query].present?
@@ -37,10 +37,6 @@ module Decidim
 
           def allowed_sort_by_options
             %w(created_at event_start_date title)
-          end
-
-          def default_sort_by_option
-            "event_start_date"
           end
 
           def filter_by_main_category(query)

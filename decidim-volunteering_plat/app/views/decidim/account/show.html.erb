@@ -20,7 +20,7 @@
       </div>
     </div>
   <% end %>
-  <%= decidim_form_for(@account, url: account_path, method: :put, html: { autocomplete: "on", class: "form-defaults edit_user account-form" }) do |f| %>
+  <%= decidim_form_for(@account, url: account_path, method: :put, data: { controller: "account-form" }, html: { "data-custom-validators": true, autocomplete: "on", class: "form-defaults edit_user account-form" }) do |f| %>
     <div class="form__wrapper pt-0">
       <%# avatar configuration disabled %>
       <%#= f.upload :avatar, button_class: "button button__lg button__transparent-secondary w-full" %>
@@ -73,7 +73,7 @@
         <%= render partial: "password_fields", locals: { form: f, user: current_user, password_label: t("activemodel.attributes.account.password") } %>
         <%= render partial: "old_password_field", locals: { form: f, show_help_text: true } %>
       <% elsif (current_organization.sign_in_enabled? && !current_user.admin?) %>
-        <div data-component="accordion" id="accordion-password">
+        <div data-controller="accordion" id="accordion-password">
           <%= button_tag(
                 class: "ow-button ow-button-outline",
                 id: "accordion-trigger-panel-password",

@@ -21,4 +21,14 @@ export class OfferFormHandler {
   registerOnChangeCallback(callback) {
     this.onChangeCallback.push(callback);
   }
+
+  /**
+   * @returns {object|undefined}
+   */
+  getFormValidator() {
+    if (!this.formValidator && this.form) {
+      this.formValidator = Stimulus.getControllerForElementAndIdentifier(this.form, "form-validator")?.formValidator;
+    }
+    return this.formValidator;
+  }
 }

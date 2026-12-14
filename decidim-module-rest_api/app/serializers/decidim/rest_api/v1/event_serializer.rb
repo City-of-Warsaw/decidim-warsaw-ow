@@ -5,36 +5,38 @@ module Decidim
     module V1
       class EventSerializer
         include RoutesHelper
+        include LocalizedText
 
-        def initialize(organization)
+        def initialize(organization, locale = Decidim::PRIMARY_LOCALE)
           @organization = organization
+          @locale = locale
         end
 
         def serialize(event)
           {
             id: event.id,
-            title: event.title,
-            description: event.description,
-            recipients: event.recipients.first.sub("vplat_", ""),
+            tytul: text(event.title),
+            opis: text(event.description),
+            odbiorcy: event.recipients.first.sub("vplat_", ""),
             url: event_url(event, @organization),
-            main_category: event.main_category,
-            categories: event.categories,
-            online: event.online,
-            in_person: event.in_person,
-            location: serialize_location(event),
+            glowna_kategoria: event.main_category,
+            kategorie: event.categories,
+            zdalnie: event.online,
+            stacjonarnie: event.in_person,
+            lokalizacja: serialize_location(event),
             partner: serialize_partner(event),
-            event_start_date: event.event_start_date&.iso8601,
-            event_end_date: event.event_end_date&.iso8601,
-            registration_start_date: event.registration_start_date&.iso8601,
-            registration_end_date: event.registration_end_date&.iso8601,
-            created_at: event.created_at&.iso8601
+            data_rozpoczecia_wydarzenia: event.event_start_date&.utc&.iso8601,
+            data_zakonczenia_wydarzenia: event.event_end_date&.utc&.iso8601,
+            data_rozpoczecia_rejestracji: event.registration_start_date&.utc&.iso8601,
+            data_zakonczenia_rejestracji: event.registration_end_date&.utc&.iso8601,
+            data_utworzenia: event.created_at&.utc&.iso8601
           }
         end
 
         def serialize_category(category)
           {
             id: category.id,
-            name: category.title
+            nazwa: category.title
           }
         end
 
@@ -43,7 +45,7 @@ module Decidim
 
           {
             id: institution.id,
-            name: institution.display_name,
+            nazwa: institution.display_name,
             url: organizer_url(institution, @organization)
           }
         end
@@ -51,8 +53,8 @@ module Decidim
         def serialize_partner(event)
           {
             id: event.user.id,
-            name: event.user.full_name,
-            organization: event.user.additional_data&.partner_organization&.name,
+            imie_i_nazwisko: event.user.full_name,
+            organizacja_partnera: event.user.additional_data&.partner_organization&.name,
           }
         end
 
@@ -61,24 +63,24 @@ module Decidim
 
           if event.location_type_exact_address?
             {
-              type: event.location_type,
-              place_name: event.place_name,
-              street: event.street_name,
-              building_no: event.building_no,
-              postal_code: event.postal_code,
-              city: event.city,
-              district: event.district,
-              lat: event.latitude,
-              lng: event.longitude
+              typ_lokalizacji: event.location_type,
+              nazwa_miejsca: event.place_name,
+              ulica: event.street_name,
+              numer_budynku: event.building_no,
+              kod_pocztowy: event.postal_code,
+              miejscowosc: event.city,
+              dzielnica: event.district,
+              szerokosc_geograficzna: event.latitude,
+              dlugosc_geograficzna: event.longitude
             }
           elsif event.location_type_districts?
             {
-              type: event.location_type,
-              districts: event.districts
+              typ_lokalizacji: event.location_type,
+              dzielnice: event.districts
             }
           elsif event.location_type_online?
             {
-              type: event.location_type
+              typ_lokalizacji: event.location_type
             }
           end
         end

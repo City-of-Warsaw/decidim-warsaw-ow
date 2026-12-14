@@ -8,6 +8,7 @@
     <%= text_field_tag "registration-resource", model.registration_extra_data, id: "registration-resource" %>
   </div>
   <%= button_tag id: "copy", class: "flex", type: "button", data: {
+    controller: "clipboard-copy",
     clipboard_copy: "#registration-resource",
     clipboard_copy_label: t("clipboard.copy.successful")
   } do %>

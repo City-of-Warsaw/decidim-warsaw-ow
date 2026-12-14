@@ -207,18 +207,16 @@ span[data-dropdown] {
       margin-bottom: 0;
     }
   }
-  .dropdown-pane {
-    top: 50px !important;
-    ul {
-      li {
-        height: 70px;
-        padding: 0;
-        a {
-          display: flex;
-          height: 100%;
-          padding: 1rem;
-          align-items: center;
-        }
+  .dropdown.dropdown__action {
+    li {
+      height: 70px;
+      padding: 0;
+
+      a {
+        display: flex;
+        height: 100%;
+        padding: 1rem;
+        align-items: center;
       }
     }
   }

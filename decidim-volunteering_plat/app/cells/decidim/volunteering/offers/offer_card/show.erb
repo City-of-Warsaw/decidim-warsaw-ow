@@ -15,7 +15,7 @@
           <%= image_tag offer.institution.attached_uploader(:logo).variant_url(:profile).presence || "", alt: "", class: "ow-logo-img" %>
         <% end %>
       </div>
-      <span class="offer-card__institution-name"><%= offer.institution.display_name %></span>
+      <span class="offer-card__institution-name"><%= decidim_html_escape(offer.institution.display_name) %></span>
     </div>
     <ul class="offer-card__tags">
       <% if has_district? %>
@@ -27,17 +27,17 @@
           <%= link_to t(district, scope: "decidim.volunteering.offers.districts.warsaw"),
                       offer_district_path(district, offer),
                       class: "badge badge--tertiary truncate relative",
-                      data: { tooltip: district_tooltip }
+                      data: { controller: "tooltip", tooltip: district_tooltip }
           %>
         </li>
       <% end %>
       <% categories.each do |category| %>
         <li class="offer-card__tag">
-          <% category_tooltip = content_tag(:div, translated_attribute(category.title), class: "bottom", role: "tooltip", aria: { hidden: true }) %>
-          <%= link_to translated_attribute(category.title),
+          <% category_tooltip = content_tag(:div, decidim_html_escape(translated_attribute(category.title)), class: "bottom", role: "tooltip", aria: { hidden: true }) %>
+          <%= link_to decidim_html_escape(translated_attribute(category.title)),
                       category_path(translated_attribute(category)),
                       class: "badge badge--tertiary truncate relative",
-                      data: { tooltip: category_tooltip }
+                      data: { controller: "tooltip", tooltip: category_tooltip }
           %>
         </li>
       <% end %>

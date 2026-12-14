@@ -1,6 +1,8 @@
+# frozen_string_literal: true
+
 Sentry.init do |config|
-  config.dsn = Rails.application.secrets.sentry[:dsn]
+  config.dsn = ENV.fetch("SENTRY_DSN", "")
   config.breadcrumbs_logger = [:active_support_logger, :http_logger]
-  config.traces_sample_rate = Rails.application.secrets.sentry[:traces_sample_rate]
-  config.profiles_sample_rate = Rails.application.secrets.sentry[:profiles_sample_rate]
+  config.traces_sample_rate = ENV.fetch("SENTRY_TRACES_SAMPLE_RATE", 1).to_f
+  config.profiles_sample_rate = ENV.fetch("SENTRY_PROFILES_SAMPLE_RATE", 1).to_f
 end

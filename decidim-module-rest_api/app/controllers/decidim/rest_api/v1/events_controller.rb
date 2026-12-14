@@ -13,8 +13,8 @@ module Decidim
           events = paginate(Events::EventsQuery.for(current_organization, permitted_params))
 
           render json: {
-            data: events.map { |events| serializer.serialize(events) },
-            meta: get_pagination_metadata(events)
+            dane: events.map { |events| serializer.serialize(events) },
+            metadane: get_pagination_metadata(events)
           }
         end
 
@@ -25,7 +25,7 @@ module Decidim
         private
 
         def serializer
-          @serializer ||= EventSerializer.new(current_organization)
+          @serializer ||= EventSerializer.new(current_organization, response_locale)
         end
 
         def permitted_params

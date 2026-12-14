@@ -79,36 +79,34 @@
           <td><%= l(work_card.created_at, format: :short) %></td>
           <td><%= t("work_cards.#{work_card.status}", scope: "decidim.volunteering.admin") %></td>
           <td class="table-list__actions">
-                        <span class="table-list__dropdown" data-dropdown>
-                            <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= work_card.id %>" aria-haspopup="true" aria-expanded="false">
-                              <%= t("more", scope: "decidim.volunteering.admin.offers_list.actions") %>
-                            </button>
-                            <div class="dropdown-pane" id="actions-dropdown-<%= work_card.id %>" data-dropdown data-auto-focus="true">
-                                <ul class="menu">
-                                  <% if work_card.status == "draft" %>
-                                        <li class="!p-0">
-                                          <%= link_to edit_offer_work_card_path(offer_id: offer.id, id: work_card.id), class: "action-icon--edit w-full inline-block text-md p-2" do %>
-                                            <%= ow_icon "pencil", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                                            <%= t("work_cards.edit", scope: "decidim.volunteering.admin") %>
-                                          <% end %>
-                                        </li>
-                                  <% else %>
-                                        <li class="!p-0">
-                                          <%= link_to offer_work_card_path(offer_id: offer.id, id: work_card.id), class: "action-icon--show w-full inline-block text-md p-2" do %>
-                                            <%= ow_icon "eye", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                                            <%= t("work_cards.show", scope: "decidim.volunteering.admin") %>
-                                          <% end %>
-                                        </li>
-                                  <% end %>
-                                  <li class="!p-0">
-                                    <button class="action-icon--show w-full text-left !text-md !font-normal p-2" type="button" data-dialog-open="delete-work-card-modal-<%= work_card.id %>">
-                                      <%= ow_icon "trash", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                                      <%= t("work_cards.delete_label", scope: "decidim.volunteering.admin") %>
-                                    </button>
-                                  </li>
-                                </ul>
-                            </div>
-                        </span>
+            <div class="table-list__dropdown">
+              <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= work_card.id %>" aria-controls="actions-dropdown-<%= work_card.id %>" aria-haspopup="true" aria-expanded="false">
+                <%= t("more", scope: "decidim.volunteering.admin.offers_list.actions") %>
+              </button>
+              <ul class="dropdown dropdown__action" id="actions-dropdown-<%= work_card.id %>" aria-hidden="true">
+                <% if work_card.status == "draft" %>
+                  <li class="!p-0">
+                    <%= link_to edit_offer_work_card_path(offer_id: offer.id, id: work_card.id), class: "action-icon--edit w-full inline-block text-md p-2" do %>
+                      <%= ow_icon "pencil", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                      <%= t("work_cards.edit", scope: "decidim.volunteering.admin") %>
+                    <% end %>
+                  </li>
+                <% else %>
+                  <li class="!p-0">
+                    <%= link_to offer_work_card_path(offer_id: offer.id, id: work_card.id), class: "action-icon--show w-full inline-block text-md p-2" do %>
+                      <%= ow_icon "eye", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                      <%= t("work_cards.show", scope: "decidim.volunteering.admin") %>
+                    <% end %>
+                  </li>
+                <% end %>
+                <li class="!p-0">
+                  <button class="action-icon--show w-full text-left !text-md !font-normal p-2" type="button" data-dialog-open="delete-work-card-modal-<%= work_card.id %>">
+                    <%= ow_icon "trash", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                    <%= t("work_cards.delete_label", scope: "decidim.volunteering.admin") %>
+                  </button>
+                </li>
+              </ul>
+            </div>
           </td>
         </tr>
         <%= decidim_modal id: "delete-work-card-modal-#{work_card.id}", class: "modal advantages_modal border-t-8 border-primary-800 rounded-b-md w-[60%] md:w-[632px] p-6" do %>

@@ -1,6 +1,7 @@
 import {OfferFormHandler} from "./offer_form_handler";
 import {RecipientsTypeFormHandler} from "./recipients_type_form_handler";
 import {RegistrationMethodFormHandler} from "./registration_method_form_handler";
+import {refreshControlValidation} from "../offer_form_helpers";
 
 export class VolunteersManagementModulesFormHandler extends OfferFormHandler {
 
@@ -76,6 +77,7 @@ export class VolunteersManagementModulesFormHandler extends OfferFormHandler {
       input.required = visible;
       input.checked = !visible && input.value === 'no_key';
     })
+    refreshControlValidation(this.getFormValidator(), this.managementEnabledRadioInputs, { ignore: !visible });
     this.setModulesVisible(false);
   }
 
@@ -89,6 +91,7 @@ export class VolunteersManagementModulesFormHandler extends OfferFormHandler {
       input.required = visible;
       input.checked = false;
     })
+    refreshControlValidation(this.getFormValidator(), this.modulesCheckboxInputs, { ignore: !visible });
   }
 
   /**

@@ -10,10 +10,16 @@ end
 
 ::Decidim::Forms::Admin::QuestionFormDecorator.decorate
 
-# Remove callbacks that impede validating the form
-callback= Decidim::Forms::Admin::QuestionForm.__callbacks[:validate].send(:chain).find {|c| c.kind == :before && c.filter.kind_of?(ActiveModel::Validations::InclusionValidator) && c.filter.attributes.include?(:question_type)}
-Decidim::Forms::Admin::QuestionForm.__callbacks[:validate].send(:chain).delete(callback)
-callback= Decidim::Forms::Question.__callbacks[:validate].send(:chain).find {|c| c.kind == :before && c.filter.kind_of?(ActiveModel::Validations::InclusionValidator) && c.filter.attributes.include?(:question_type)}
-Decidim::Forms::Question.__callbacks[:validate].send(:chain).delete(callback)
+# Remove callbacks that impede validating the form.
+# Question type constants are frozen in Decidim 0.30, so the engine reassigns
+# them. The inclusion callback is removed only when it is still present.
+[Decidim::Forms::Admin::QuestionForm, Decidim::Forms::Question].each do |klass|
+  callback = klass.__callbacks[:validate].send(:chain).find do |candidate|
+    candidate.kind == :before &&
+      candidate.filter.is_a?(ActiveModel::Validations::InclusionValidator) &&
+      candidate.filter.attributes.include?(:question_type)
+  end
+  klass.__callbacks[:validate].send(:chain).delete(callback) if callback
+end
 # validator= Decidim::Forms::Admin::QuestionForm.validators.find {|v| v.kind_of?(ActiveModel::Validations::InclusionValidator) && v.attributes.include?(:question_type)}
 # Decidim::Forms::Admin::QuestionForm.validators.remove(validator)

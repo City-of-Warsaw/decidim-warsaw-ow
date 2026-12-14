@@ -122,12 +122,15 @@ module Decidim
 
             # Copy all documents from original offer
             original_offer.documents.each do |document|
+              # WUM-2844: documents resent by the form are created from it (with their current title), not copied twice.
+              next if Array(@documents).any? { |resent| resent.file.blob&.signed_id == document.file.blob&.signed_id }
               Rails.logger.debug "Copying document: #{document.title}"
               copy_attachment(document, @attached_to)
             end
 
             # Copy all photos from original offer
             original_offer.photos.each do |photo|
+              next if Array(@photos).any? { |resent| resent.file.blob&.signed_id == photo.file.blob&.signed_id }
               Rails.logger.debug "Copying photo: #{photo.title}"
               copy_attachment(photo, @attached_to)
             end

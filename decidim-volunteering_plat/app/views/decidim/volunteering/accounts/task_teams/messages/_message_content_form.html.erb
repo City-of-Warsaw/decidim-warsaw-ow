@@ -3,13 +3,15 @@
   <h3 class="text-lg font-medium text-neutral-900">
     <%= t("new.message_section", scope: "decidim.volunteering.accounts.task_teams.messages") %>
   </h3>
-  
+
   <!-- Message title -->
   <div class="field">
     <%= form.label :title, t("new.message_title", scope: "decidim.volunteering.accounts.task_teams.messages"), class: "label" %>
-    <%= form.text_field :title, 
-        class: "form-control",
-        placeholder: t("new.title_placeholder", scope: "decidim.volunteering.accounts.task_teams.messages") %>
+    <%= form.text_field :title,
+                        class: "form-control",
+                        placeholder: t("new.title_placeholder", scope: "decidim.volunteering.accounts.task_teams.messages"),
+                        data: { controller: "character-counter" }
+    %>
     <div class="help-text">
       <%= t("new.title_help", scope: "decidim.volunteering.accounts.task_teams.messages") %>
     </div>
@@ -23,10 +25,12 @@
   <!-- Message content -->
   <div class="field">
     <%= form.label :content, t("new.message_content", scope: "decidim.volunteering.accounts.task_teams.messages"), class: "label" %>
-    <%= form.text_area :content, 
-        rows: 8,
-        class: "form-control",
-        placeholder: t("new.content_placeholder", scope: "decidim.volunteering.accounts.task_teams.messages") %>
+    <%= form.text_area :content,
+                       rows: 8,
+                       class: "form-control",
+                       placeholder: t("new.content_placeholder", scope: "decidim.volunteering.accounts.task_teams.messages"),
+                       data: { controller: "character-counter" }
+    %>
     <div class="help-text">
       <%= t("new.content_help", scope: "decidim.volunteering.accounts.task_teams.messages") %>
     </div>
@@ -42,16 +46,16 @@
     <h4 class="text-base font-medium text-neutral-900">
       <%= t("new.options_section", scope: "decidim.volunteering.accounts.task_teams.messages") %>
     </h4>
-    
+
     <!-- Send email notification -->
     <div class="field">
       <div class="flex items-center">
-        <%= form.check_box :send_email_notification, 
-            checked: true,
-            class: "form-checkbox mr-2" %>
-        <%= form.label :send_email_notification, 
-            t("new.send_email_notification", scope: "decidim.volunteering.accounts.task_teams.messages"), 
-            class: "text-sm font-medium text-neutral-700" %>
+        <%= form.check_box :send_email_notification,
+                           checked: true,
+                           class: "form-checkbox mr-2" %>
+        <%= form.label :send_email_notification,
+                       t("new.send_email_notification", scope: "decidim.volunteering.accounts.task_teams.messages"),
+                       class: "text-sm font-medium text-neutral-700" %>
       </div>
       <div class="help-text ml-6">
         <%= t("new.send_email_notification_help", scope: "decidim.volunteering.accounts.task_teams.messages") %>
@@ -61,12 +65,12 @@
     <!-- Allow reply -->
     <div class="field">
       <div class="flex items-center">
-        <%= form.check_box :allow_reply, 
-            checked: true,
-            class: "form-checkbox mr-2" %>
-        <%= form.label :allow_reply, 
-            t("new.allow_reply", scope: "decidim.volunteering.accounts.task_teams.messages"), 
-            class: "text-sm font-medium text-neutral-700" %>
+        <%= form.check_box :allow_reply,
+                           checked: true,
+                           class: "form-checkbox mr-2" %>
+        <%= form.label :allow_reply,
+                       t("new.allow_reply", scope: "decidim.volunteering.accounts.task_teams.messages"),
+                       class: "text-sm font-medium text-neutral-700" %>
       </div>
       <div class="help-text ml-6">
         <%= t("new.allow_reply_help", scope: "decidim.volunteering.accounts.task_teams.messages") %>

@@ -93,7 +93,12 @@ module Decidim
 
         initializer "decidim_cms_navigations.append_routes", after: :load_config_initializers do |_app|
           Rails.application.routes.append do
-            mount Decidim::Cms::Navigations::AdminEngine => "/"
+            Decidim::AdminDashboardRoutes.constrain(self) do
+              extend Decidim::Routes::LocaleRedirects
+              scope "/:locale", **locale_scope_options do
+                mount Decidim::Cms::Navigations::AdminEngine => "/"
+              end
+            end
           end
         end
 

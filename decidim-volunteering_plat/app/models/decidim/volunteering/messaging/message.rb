@@ -7,6 +7,7 @@ module Decidim
       class Message < ApplicationRecord
         include Decidim::Traceable
         include Decidim::Loggable
+        include Decidim::Volunteering::Ransackable
 
         self.table_name = "decidim_volunteering_messages"
 
@@ -32,7 +33,7 @@ module Decidim
                  through: :message_recipients,
                  source: :recipient
 
-        enum scope: {
+        enum :scope, {
           offer: "offer",
           event: "event",
           offer_event: "offer_event",

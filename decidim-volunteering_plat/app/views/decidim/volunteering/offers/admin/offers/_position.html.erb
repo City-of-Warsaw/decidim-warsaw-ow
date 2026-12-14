@@ -21,7 +21,8 @@
           label: t(".title_field"),
           maxlength: 70,
           readonly: disabled,
-          required: true
+          required: true,
+          data: { controller: "character-counter" }
         )
       %>
     </div>
@@ -35,7 +36,8 @@
           label: t(".description"),
           maxlength: 300,
           readonly: disabled,
-          required: true
+          required: true,
+          data: { controller: "character-counter" }
         )
       %>
     </div>

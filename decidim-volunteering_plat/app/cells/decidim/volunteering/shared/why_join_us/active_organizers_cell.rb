@@ -15,13 +15,7 @@ module Decidim
           end
 
           def organizers
-            @organizers ||= Decidim::Volunteering::Institutions::Institution
-                              .joins(:offers)
-                              .where(organization: current_organization)
-                              .where.not(status: [Institutions::Enums::InstitutionStatus::NEW, Institutions::Enums::InstitutionStatus::DELETED])
-                              .where(offers: { status: :active })
-                              .distinct
-                              .count
+            @organizers ||= Decidim::Volunteering::Institutions::OrganizersWithActiveOffers.new(current_organization).query.count
           end
         end
       end

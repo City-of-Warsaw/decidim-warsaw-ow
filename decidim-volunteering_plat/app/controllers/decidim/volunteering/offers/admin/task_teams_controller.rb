@@ -216,14 +216,16 @@ module Decidim
           private
 
           def offer_applicants
-            @offer_applicants ||= offer.applications
-                                       .left_outer_joins(:task_teams)
-                                       .includes({ user: :additional_data }, :positions, :task_teams)
-                                       .references(:additional_data)
-                                       .where(application_status: :accepted)
-                                       .where.not(user: current_user)
-                                       .order("additional_data.last_name": :asc)
-
+            @offer_applicants ||= Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+              offer.applications
+                   .left_outer_joins(:task_teams)
+                   .includes({ user: :additional_data }, :positions, :task_teams)
+                   .references(:additional_data)
+                   .where(application_status: :accepted)
+                   .where.not(user: current_user),
+              last_name: ->(application) { application.user&.additional_data&.last_name },
+              first_name: ->(application) { application.user&.additional_data&.first_name }
+            ).includes({ user: :additional_data }, :positions, :task_teams)
           end
 
           def task_team
@@ -241,13 +243,12 @@ module Decidim
           end
 
           def all_task_team_members
-            task_team.members
-                     .includes(application: [:offer_application_tags, { user: :additional_data }])
-                     .order(
-                       leader: :desc,
-                       "additional_data.last_name": :asc,
-                       "additional_data.first_name": :asc
-                     )
+            Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+              task_team.members.includes(application: [:offer_application_tags, { user: :additional_data }]),
+              last_name: ->(member) { member.application&.user&.additional_data&.last_name },
+              first_name: ->(member) { member.application&.user&.additional_data&.first_name },
+              prefix: ->(member) { member.leader ? 0 : 1 }
+            ).includes(application: [:offer_application_tags, { user: :additional_data }])
           end
 
           def pending_assignments
@@ -283,11 +284,11 @@ module Decidim
           def assigned_task_team_applications
             return OfferApplication.none unless @form&.task_team_members.present?
 
-            OfferApplication
-              .includes(user: :additional_data)
-              .includes(:offer_tags, :positions)
-              .where(id: @form.task_team_members)
-              .order("decidim_volunteering_offer_applications.last_name ASC")
+            Decidim::Volunteering::Offers::OfferApplicationNameOrder.order_relation(
+              OfferApplication.includes(user: :additional_data, offer_tags: [], positions: []).where(id: @form.task_team_members),
+              attribute: :last_name,
+              secondary: :first_name
+            )
           end
 
           def task_teams_limit_reached?

@@ -29,7 +29,7 @@
   }
 }
 
-label [data-tooltip] {
+label [data-controller="tooltip"] {
     @apply fill-black size-5 ml-0.5 inline-flex justify-center items-center align-text-bottom;
 }
 

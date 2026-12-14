@@ -2,14 +2,14 @@
   <div class="flex gap-6">
       <span class="text-neutral-400 inline-flex items-center">
         <button class="ow-button ow-button-link inline-flex lg:hidden gap-2 items-center mt-1"
-                data-component="dropdown"
+                data-controller="dropdown"
                 data-target="sort-menu"
         >
           <%= ow_icon "sort", class: "h-5" %><%= t("sort") %>
           <span class="sr-only"><%= sort_option_label_from_params(sort_name, sort_dir, i18n_ctx) %></span>
         </button>
         <button class="ow-button ow-button-link hidden lg:inline-flex gap-2 items-center no-underline text-neutral-600"
-                data-component="dropdown"
+                data-controller="dropdown"
                 data-target="sort-menu"
                 aria-labelledby="sort-label"
         >

@@ -1,23 +1,18 @@
-export function checkboxGroupChecked(
-    $el,
-    required
-) {
-    if (!required) return true;
-    const $form = $el.closest('form');
-    const $checkboxGroup = $el.closest('.checkbox-group');
-    const minimumSelectedCheckboxes = $checkboxGroup.data().checkboxGroupCheckedMin || 1;
-    const inputs = $checkboxGroup.find('input[type="checkbox"]').toArray();
-    const selectedCheckboxes = inputs.filter(input => input.checked);
+import { registerAbideValidator } from "./register_abide_validator";
 
-    const valid = selectedCheckboxes.length >= minimumSelectedCheckboxes;
-
-    if (valid) {
-        inputs.forEach(input => $form.foundation('removeErrorClasses', $(input), ['checkboxGroupChecked']));
-        $form.foundation('removeErrorClasses', $el, ['checkboxGroupChecked'])
-        return true
+export function checkboxGroupChecked(element, required) {
+    if (!required) {
+        return true;
     }
-    inputs.forEach(input => !input.checked && $form.foundation('addErrorClasses', $(input), ['checkboxGroupChecked']))
-    return false
+    const checkboxGroup = element.closest(".checkbox-group");
+    if (!checkboxGroup) {
+        return true;
+    }
+    const minimumSelectedCheckboxes = Number(checkboxGroup.dataset.checkboxGroupCheckedMin) || 1;
+    const inputs = [...checkboxGroup.querySelectorAll('input[type="checkbox"]')];
+    const selectedCheckboxes = inputs.filter((input) => input.checked);
+
+    return selectedCheckboxes.length >= minimumSelectedCheckboxes;
 }
 
-Foundation.Abide.defaults.validators['checkboxGroupChecked'] = checkboxGroupChecked;
+registerAbideValidator("checkboxGroupChecked", checkboxGroupChecked);

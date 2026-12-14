@@ -38,12 +38,11 @@
   </td>
   <td class="table-list__actions" id="offer-event-<%= offer_event.id %>">
     <div class="table-list__actions__wrapper">
-      <div class="table-list__dropdown" data-dropdown>
-        <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= offer_event.id %>" aria-haspopup="true" aria-expanded="false">
+      <div class="table-list__dropdown">
+        <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= offer_event.id %>" aria-controls="actions-dropdown-<%= offer_event.id %>" aria-haspopup="true" aria-expanded="false">
           <%= t("offer_events.actions.more", scope: "decidim.volunteering.offers.admin") %>
         </button>
-        <div class="dropdown-pane" id="actions-dropdown-<%= offer_event.id %>" data-dropdown data-auto-focus="true">
-          <ul class="menu">
+        <ul class="dropdown dropdown__action" id="actions-dropdown-<%= offer_event.id %>" aria-hidden="true">
             <li class="!p-0">
               <%= link_to offer_offer_event_path(@offer, offer_event), class: "action-icon--show w-full block text-left p-2" do %>
                 <%= ow_icon "info", class: "w-[16px] h-[16px] mr-2 text-black" %>
@@ -75,7 +74,6 @@
               </li>
             <% end %>
           </ul>
-        </div>
       </div>
     </div>
   </td>

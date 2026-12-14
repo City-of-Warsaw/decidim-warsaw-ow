@@ -1,15 +1,18 @@
 import createDynamicFields from "src/decidim/admin/dynamic_fields.component"
 import AutoLabelByPositionComponent from "src/decidim/volunteering/shared/admin/auto_label_by_position.component"
-import {getDictionary} from "src/decidim/i18n";
-import {dateToInputFormat} from 'src/decidim/utils/date_util';
+import {getDictionary} from "src/decidim/refactor/moved/i18n";
+import {dateToInputFormat, parseIsoDateAsLocal} from 'src/decidim/utils/date_util';
 import {displayTime} from 'src/decidim/utils/datepicker_util';
 import {displayDate} from 'src/decidim/datepicker/datepicker_functions';
-import {updateRepeatableFieldTabIds} from "src/decidim/utils/form_util";
+import {updateRepeatableFieldTabIds, syncFormValidatorInputs} from "src/decidim/utils/form_util";
 import { createFormSubmitGuard } from 'src/decidim/volunteering/shared/form_submit_guard';
 import TargetGroupRecipientsPreview from 'src/decidim/volunteering/offers/admin/target_group_recipients_preview';
+import {registerOfferFormValidators} from "./offer_form_validators";
+import {composeOneDayBlockEndAt} from "./offer_event_block_end_date";
+import {linkBlockFieldError} from "./offer_event_block_errors";
+import {scopeAccountFormErrors} from "src/decidim/volunteering/account/form_errors";
 
 $(() => {
-
     const i18nDate = getDictionary("date.formats");
     const i18nTime = getDictionary("time");
     const formats = {order: i18nDate.order, separator: i18nDate.separator, time: i18nTime.clock_format || 24}
@@ -34,6 +37,9 @@ $(() => {
     const blocksSection = document.getElementById('blocks-section');
     const addBlockButton = document.getElementById('add-block-button');
     const isEditForm = !!document.getElementById('edit-offer-event-form');
+    const formValidator = Stimulus.getControllerForElementAndIdentifier(offerEventForm, 'form-validator').formValidator;
+    registerOfferFormValidators(formValidator);
+    scopeAccountFormErrors(formValidator);
 
     let initialData = {
         eventStartDate: null,
@@ -140,13 +146,13 @@ $(() => {
         handleChangedEventBlockWithRegistrations(event);
     });
 
-    $(document).on('invalid.zf.abide', event => {
-        checkEventBlockDateInputsGroupValidation(event.target);
-    });
+    offerEventForm.addEventListener('invalid.formvalidator', (event) => {
+        checkEventBlockDateInputsGroupValidation(event.detail?.input || event.target);
+    }, true);
 
-    $(document).on('valid.zf.abide', event => {
-        checkEventBlockDateInputsGroupValidation(event.target);
-    });
+    offerEventForm.addEventListener('valid.formvalidator', (event) => {
+        checkEventBlockDateInputsGroupValidation(event.detail?.input || event.target);
+    }, true);
 
     blocksContainer.querySelectorAll('.event-block:not(.hidden)').forEach(block => {
         setEventBlockValidators(block);
@@ -262,46 +268,107 @@ $(() => {
 
     function updateEventBlocksValidationAttributes() {
         [...blocksContainer.children].forEach(block => {
-
-            block.querySelectorAll('.datepicker__datepicker-row').forEach(datepickerRow => {
-                const requiresErrorAttributeSync = block.querySelectorAll('.form-error[data-form-error-on="event_block_overlap"]:not([data-form-error-for])');
-                if (requiresErrorAttributeSync.length === 0) {
+            block.querySelectorAll('.event-block__date').forEach(dateBlock => {
+                const dateInput = dateBlock.querySelector('.datepicker__date-column input');
+                const timeInput = dateBlock.querySelector('.datepicker__time-column input');
+                if (!dateInput || !timeInput) {
                     return;
                 }
 
-                requiresErrorAttributeSync.forEach(element => {
-                    const dateBlock = element.closest('.event-block__date');
-                    const datepickerDateColumn = dateBlock.querySelector('.datepicker__date-column-wrapper');
-                    const datepickerTimeColumn = dateBlock.querySelector('.datepicker__time-column-wrapper');
-                    const datepickerDateInput = datepickerDateColumn.querySelector('input');
-                    const datepickerTimeInput = datepickerTimeColumn.querySelector('input');
-                    const dateErrorElement = element;
-                    const timeErrorElement = element.cloneNode(true)
+                dateBlock.querySelectorAll('.form-error[data-form-error-for]:not([data-form-error-on])').forEach(errorElement => {
+                    errorElement.setAttribute('data-form-error-on', 'required');
+                });
 
-                    dateErrorElement.setAttribute('data-form-error-for', datepickerDateInput.id)
-                    timeErrorElement.setAttribute('data-form-error-for', datepickerTimeInput.id);
-                    datepickerDateColumn.appendChild(dateErrorElement);
-                    datepickerTimeColumn.appendChild(timeErrorElement);
-                })
-            })
-        })
+                dateBlock.querySelectorAll('.form-error[data-form-error-on]:not([data-form-error-for])').forEach(errorElement => {
+                    [dateInput, timeInput].forEach(input => {
+                        const linkedError = linkBlockFieldError(errorElement, input);
+                        if (linkedError) {
+                            input.parentElement.appendChild(linkedError);
+                        }
+                    });
+                    errorElement.remove();
+                });
+            });
+        });
+        syncFormValidatorInputs(offerEventForm);
+    }
+
+    function setEndDateColumnValidation(dateColumnInput, validate) {
+        if (!dateColumnInput) {
+            return;
+        }
+
+        if (validate) {
+            dateColumnInput.setAttribute('required', '');
+            dateColumnInput.removeAttribute('data-validator-ignore');
+            return;
+        }
+
+        dateColumnInput.removeAttribute('required');
+        dateColumnInput.setAttribute('data-validator-ignore', '');
+        dateColumnInput.removeAttribute('aria-invalid');
+        clearValidationErrors(dateColumnInput);
     }
 
     function updateEventEndDateBlocksVisibility() {
-        const blocks = document.getElementById('blocks-container').querySelectorAll(
+        const blocksContainerElement = document.getElementById('blocks-container');
+        if (!blocksContainerElement) {
+            return;
+        }
+
+        const blocks = blocksContainerElement.querySelectorAll(
             '.event-block:not(.hidden) .event-block__end-date');
         const isOnDayEvent = onDayEvent();
         const eventStartDateHiddenInput = document.querySelector('input[name="offer_event[start_date]"]');
+        const eventDate = isOnDayEvent ? parseIsoDateAsLocal(eventStartDateHiddenInput?.value) : null;
         blocks.forEach(block => {
-            if (isOnDayEvent) {
-                const blockEndAtInput = block.querySelector('input[name*="[end_at]"]');
-                const startDate = new Date(eventStartDateHiddenInput.value);
-                const endDate = new Date(blockEndAtInput.value);
-                endDate.setFullYear(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
-                blockEndAtInput.value = dateToInputFormat(endDate);
-                block.querySelector('.datepicker__date-column input').value = displayDate(endDate, formats);
+            const dateColumnWrapper = block.querySelector('.datepicker__date-column-wrapper');
+            const blockEndAtInput = block.querySelector('input[name*="[end_at]"]');
+            if (!dateColumnWrapper || !blockEndAtInput) {
+                return;
             }
-            block.querySelector('.datepicker__date-column-wrapper').classList.toggle('invisible', isOnDayEvent);
+
+            const dateColumnInput = block.querySelector('.datepicker__date-column input');
+            setEndDateColumnValidation(dateColumnInput, !isOnDayEvent);
+
+            // A one-day event hides the end date. Keep it equal to the event day so the
+            // time picker can build end_at, and skip validation of the hidden date field.
+            if (eventDate && dateColumnInput) {
+                dateColumnInput.value = displayDate(eventDate, formats);
+                const timeInput = block.querySelector('.datepicker__time-column input');
+                const endAt = composeOneDayBlockEndAt(eventDate, timeInput?.value, blockEndAtInput.value);
+                if (endAt) {
+                    blockEndAtInput.value = endAt;
+                }
+            }
+            dateColumnWrapper.classList.toggle('invisible', isOnDayEvent);
+        });
+    }
+
+    function whenBlockDatepickersReady(block, callback) {
+        if (!block) {
+            return;
+        }
+
+        const dateGroups = [
+            block.querySelector('.event-block__start-date'),
+            block.querySelector('.event-block__end-date')
+        ].filter(Boolean);
+
+        const pendingGroups = dateGroups.filter((dateGroup) => !dateGroup.querySelector('.datepicker__date-column-wrapper'));
+        if (pendingGroups.length === 0) {
+            callback();
+            return;
+        }
+
+        let remaining = pendingGroups.length;
+        pendingGroups.forEach((dateGroup) => {
+            dateGroup.addEventListener('wc-datepicker.ready', () => {
+                remaining -= 1;
+                if (remaining === 0) {
+                    callback();
+                }
+            }, { once: true });
         });
     }
 
@@ -321,8 +388,10 @@ $(() => {
             autoLabelByPosition.run();
             setEventBlockValidators(field[0]);
             document.dispatchEvent(new CustomEvent('ajax:loaded', {detail: field[0]}))
-            updateEventEndDateBlocksVisibility();
-            updateEventBlocksValidationAttributes();
+            whenBlockDatepickersReady(field[0], () => {
+                updateEventEndDateBlocksVisibility();
+                updateEventBlocksValidationAttributes();
+            });
         },
         onRemoveField: (field) => {
             autoLabelByPosition.run();
@@ -344,14 +413,14 @@ $(() => {
             // Enable validation for radio buttons
             multipleBlockRegistrationsSection.querySelectorAll('input[type="radio"]').forEach(input => {
                 input.setAttribute('required', 'required');
-                input.removeAttribute('data-abide-ignore');
+                input.removeAttribute('data-validator-ignore');
             });
         } else {
             multipleBlockRegistrationsSection.classList.add('hidden');
             // Disable validation and clear errors for radio buttons
             multipleBlockRegistrationsSection.querySelectorAll('input[type="radio"]').forEach(input => {
                 input.removeAttribute('required');
-                input.setAttribute('data-abide-ignore', '');
+                input.setAttribute('data-validator-ignore', '');
                 clearValidationErrors(input);
             });
         }
@@ -378,9 +447,9 @@ $(() => {
         blocksContainer.querySelectorAll('.event-block:not(.hidden) [data-validator],[required]').forEach(
             input => {
                 if (validate) {
-                    input.removeAttribute('data-abide-ignore')
+                    input.removeAttribute('data-validator-ignore')
                 } else {
-                    input.setAttribute('data-abide-ignore', '')
+                    input.setAttribute('data-validator-ignore', '')
                     // Clear validation errors when disabling validation
                     clearValidationErrors(input);
                 }
@@ -390,7 +459,7 @@ $(() => {
     function removeEventBlockValidation(block) {
         block.querySelectorAll('[data-validator],[required]').forEach(
             input => {
-                input.setAttribute('data-abide-ignore', '');
+                input.setAttribute('data-validator-ignore', '');
                 clearValidationErrors(input);
             });
     }
@@ -422,6 +491,7 @@ $(() => {
                 const timepickerValidators = [...inputValidators, 'hoursMinutes'];
                 datepickerDateInput.setAttribute('data-validator', datepickerValidators.join(' ').trim());
                 datepickerTimeInput.setAttribute('data-validator', timepickerValidators.join(' ').trim());
+                syncFormValidatorInputs(offerEventForm);
             }, {once: true});
         }
 
@@ -499,10 +569,10 @@ $(() => {
         singleEventBlockContainer.querySelectorAll('input:not([type="time"])').forEach(input => {
             if (validate) {
                 input.setAttribute('required', '')
-                input.removeAttribute('data-abide-ignore')
+                input.removeAttribute('data-validator-ignore')
             } else {
                 input.removeAttribute('required')
-                input.setAttribute('data-abide-ignore', '')
+                input.setAttribute('data-validator-ignore', '')
                 // Clear validation errors
                 clearValidationErrors(input);
             }
@@ -842,10 +912,6 @@ $(() => {
         const newBlock = blocksContainer.lastElementChild;
 
         const startDate = getNextClosestStartDate(sourceBlock);
-
-        // Copy values to new block
-        updateDatePickerInputs(newBlock, sourceBlock, startDate);
-
         const newTitleInputs = newBlock.querySelectorAll('input[name*="title_"]');
         const newCapacityInput = newBlock.querySelector('input[name*="[capacity]"]');
 
@@ -860,7 +926,12 @@ $(() => {
         if (capacityInput && newCapacityInput) {
             newCapacityInput.value = capacityInput.value;
         }
-        updateEventEndDateBlocksVisibility()
+
+        whenBlockDatepickersReady(newBlock, () => {
+            updateDatePickerInputs(newBlock, sourceBlock, startDate);
+            updateEventEndDateBlocksVisibility();
+            updateEventBlocksValidationAttributes();
+        });
     }
 
     function checkEventBlockDateInputsGroupValidation(input) {
@@ -880,7 +951,7 @@ $(() => {
             eventBlockBulkValidation = false;
             return;
         }
-        dateFields.forEach(dateInput => $(offerEventForm).foundation('validateInput', $(dateInput)))
+        dateFields.forEach(dateInput => formValidator.validateSingleInput(dateInput))
         eventBlockBulkValidation = false;
     }
 
@@ -974,9 +1045,12 @@ $(() => {
         // Initialize blockCounter based on existing blocks
         blockCounter = existingBlocks.length;
 
-        existingBlocks.forEach((block, index) => {
+        existingBlocks.forEach((block) => {
             block.classList.contains('hidden') && removeEventBlockValidation(block);
             bindTimeChangeEvents(block);
+            whenBlockDatepickersReady(block, () => {
+                updateEventEndDateBlocksVisibility();
+            });
         });
 
         // Calculate initial time frame if we have blocks

@@ -19,7 +19,7 @@
             <% requirements.each do |requirement| %>
               <li class="flex gap-4">
                 <%= ow_icon "checkmark", class: "text-secondary-800 text-lg fill-current flex-shrink-0 mt-0.5" %>
-                <%= translated_attribute(requirement.title) %>
+                <%= decidim_html_escape(translated_attribute(requirement.title)) %>
               </li>
             <% end %>
           </ul>

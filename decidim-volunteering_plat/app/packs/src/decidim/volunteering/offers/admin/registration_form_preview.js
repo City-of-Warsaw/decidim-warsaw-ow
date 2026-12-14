@@ -53,9 +53,9 @@ export class RegistrationFormPreview {
             controls.push(this.createQuestionAdditionalText(questionDescriptionElement.value));
         }
 
-        if (questionType === 'short_answer') {
+        if (questionType === 'short_response') {
             controls.push(this.createShortText())
-        } else if (questionType === 'long_answer') {
+        } else if (questionType === 'long_response') {
             controls.push(this.createLongText())
         } else if (questionType === 'single_option') {
             const inputs = question.querySelectorAll(

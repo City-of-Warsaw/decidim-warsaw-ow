@@ -1,8 +1,8 @@
 /* eslint-disable require-jsdoc */
-import icon from "src/decidim/icon"
+import icon from "src/decidim/refactor/moved/icon"
 import { changeHourDisplay, changeMinuteDisplay, formatDate, hourDisplay, minuteDisplay, formatTime, setHour, setMinute, updateTimeValue, updateInputValue } from "src/decidim/datepicker/datepicker_functions"
 import { timeKeyDownListener, timeBeforeInputListener } from "src/decidim/datepicker/datepicker_listeners";
-import { getDictionary } from "src/decidim/i18n";
+import { getDictionary } from "src/decidim/refactor/moved/i18n";
 
 export default function generateTimePicker(input, row, formats) {
     const i18n = getDictionary("time.buttons");
@@ -27,7 +27,7 @@ export default function generateTimePicker(input, row, formats) {
 
     if (input.type === 'time') {
         time.setAttribute('placeholder', input.placeholder);
-        input.setAttribute('data-abide-ignore', '');
+        input.setAttribute('data-validator-ignore', '');
         input.removeAttribute('required');
     }
 
@@ -46,7 +46,8 @@ export default function generateTimePicker(input, row, formats) {
         const label = document.createElement("label");
         label.classList.add('datepicker__input-label');
         label.setAttribute("for", time.id);
-        if (input.dataset.timeLabel) {
+        const explicitTimeLabel = input.dataset.timeLabel && !input.dataset.dateLabel;
+        if (explicitTimeLabel) {
             label.innerText = input.dataset.timeLabel;
         } else {
             label.innerText = formLabelsI18n.time;

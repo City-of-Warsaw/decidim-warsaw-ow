@@ -60,15 +60,15 @@
 
 .questionnaire-question-type-icon {
 
-    &[data-field-type="short_answer"] {
+    &[data-field-type="short_response"] {
         @apply bg-secondary-800/10;
     }
 
-    &[data-field-type="long_answer"] {
+    &[data-field-type="long_response"] {
         @apply bg-primary-800/5;
     }
 
-    &[data-field-type="file"] {
+    &[data-field-type="files"] {
         @apply bg-neutral-25;
     }
 

@@ -58,10 +58,10 @@ module Decidim
       def create_user(ad_user)
         puts "Organization: #{Current.organization}"
         password = gen_password
-        nickname = ad_user.ad_name
+        nickname = ad_user.ad_name.to_s.downcase
         user = Decidim::User.new(
           email: ad_user.email,
-          name: nickname,
+          name: ad_user.ad_name,
           nickname: nickname,
           password: password,
           password_confirmation: password,
@@ -92,7 +92,7 @@ module Decidim
 
       # Find user by nickname or e-mail
       def find_user(ad_user)
-        user = Decidim::User.find_by(nickname: ad_user.ad_name)
+        user = Decidim::User.find_by(nickname: ad_user.ad_name.to_s.downcase)
         if not user.present?
           user = Decidim::User.find_by(email: ad_user.email)
         end
@@ -106,7 +106,7 @@ module Decidim
         @user.update_columns(
           email: ad_user.email,
           admin: true,
-          nickname: ad_user.ad_name,
+          nickname: ad_user.ad_name.to_s.downcase,
           name: ad_user.ad_name,
           # fix for all the invitations that were sent by mistake
           confirmed_at: DateTime.current,

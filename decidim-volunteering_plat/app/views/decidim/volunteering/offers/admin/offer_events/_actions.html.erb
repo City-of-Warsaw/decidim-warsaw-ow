@@ -1,40 +1,38 @@
-<div class="dropdown" data-dropdown>
-  <button class="dropdown-trigger button tiny hollow" data-toggle="actions-dropdown-<%= offer_event.id %>" aria-haspopup="true" aria-expanded="false">
+<div class="table-list__dropdown">
+  <button type="button" class="dropdown-trigger button tiny hollow" data-controller="dropdown" data-target="actions-dropdown-<%= offer_event.id %>" aria-controls="actions-dropdown-<%= offer_event.id %>" aria-haspopup="true" aria-expanded="false">
     <%= t("more", scope: "decidim.volunteering.offers.admin.offer_events") %>
     <span class="dropdown-caret"></span>
   </button>
 
-  <div class="dropdown-pane" id="actions-dropdown-<%= offer_event.id %>" data-dropdown data-auto-focus="true">
-    <ul class="vertical menu">
+  <ul class="dropdown dropdown__action" id="actions-dropdown-<%= offer_event.id %>" aria-hidden="true">
+    <li>
+      <%= link_to t("view", scope: "decidim.volunteering.offers.admin.offer_events"),
+                  offer_offer_event_path(@offer, offer_event) %>
+    </li>
+    <li>
+      <%= link_to t("edit", scope: "decidim.volunteering.offers.admin.offer_events"),
+                  edit_offer_offer_event_path(@offer, offer_event) %>
+    </li>
+    <li>
+      <%= link_to t("delete", scope: "decidim.volunteering.offers.admin.offer_events"),
+                  offer_offer_event_path(@offer, offer_event),
+                  method: :delete,
+                  confirm: t("confirm_delete", scope: "decidim.volunteering.offers.admin.offer_events"),
+                  class: "alert" %>
+    </li>
+    <% if offer_event.open_for_registration? %>
       <li>
-        <%= link_to t("view", scope: "decidim.volunteering.offers.admin.offer_events"),
-                    offer_offer_event_path(@offer, offer_event) %>
+        <%= link_to t("close_registration", scope: "decidim.volunteering.offers.admin.offer_events"),
+                    close_registration_offer_offer_event_path(@offer, offer_event),
+                    method: :patch,
+                    confirm: t("close_registration.confirm", scope: "decidim.volunteering.offers.admin.offer_events") %>
       </li>
+    <% end %>
+    <% if offer_event.blocks_enabled? %>
       <li>
-        <%= link_to t("edit", scope: "decidim.volunteering.offers.admin.offer_events"),
-                    edit_offer_offer_event_path(@offer, offer_event) %>
+        <%= link_to t("manage_blocks", scope: "decidim.volunteering.offers.admin.offer_events"),
+                    offer_offer_event_offer_event_blocks_path(@offer, offer_event) %>
       </li>
-      <li>
-        <%= link_to t("delete", scope: "decidim.volunteering.offers.admin.offer_events"),
-                    offer_offer_event_path(@offer, offer_event),
-                    method: :delete,
-                    confirm: t("confirm_delete", scope: "decidim.volunteering.offers.admin.offer_events"),
-                    class: "alert" %>
-      </li>
-      <% if offer_event.open_for_registration? %>
-        <li>
-          <%= link_to t("close_registration", scope: "decidim.volunteering.offers.admin.offer_events"),
-                      close_registration_offer_offer_event_path(@offer, offer_event),
-                      method: :patch,
-                      confirm: t("close_registration.confirm", scope: "decidim.volunteering.offers.admin.offer_events") %>
-        </li>
-      <% end %>
-      <% if offer_event.blocks_enabled? %>
-        <li>
-          <%= link_to t("manage_blocks", scope: "decidim.volunteering.offers.admin.offer_events"),
-                      offer_offer_event_offer_event_blocks_path(@offer, offer_event) %>
-        </li>
-      <% end %>
-    </ul>
-  </div>
+    <% end %>
+  </ul>
 </div>

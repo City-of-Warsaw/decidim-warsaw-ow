@@ -17,12 +17,13 @@ module Decidim
           def questions_limit = Decidim::Volunteering::Event::QUESTIONS_LIMIT
 
           def new
-            enforce_permission_to(:create, :volunteering_events)
+            enforce_permission_to(:create, :volunteering_events, event: event)
             @form = form(Decidim::Volunteering::Events::Admin::EventForm).from_model(event)
             @questionnaire_form = initialize_questionnaire
           end
 
           def create
+            enforce_permission_to(:create, :volunteering_events, event: event)
             @form = form(Decidim::Volunteering::Events::Admin::EventForm).from_params(params)
             
             # For cloning questionnaire:
@@ -55,7 +56,7 @@ module Decidim
 
           private
 
-          def answer_options_url(params)
+          def response_options_url(params)
             nil
           end
 
@@ -108,8 +109,8 @@ module Decidim
                   }
 
                   # Add answer options if present
-                  if question.answer_options.any?
-                    question_params[:answer_options] = question.answer_options.map do |option|
+                  if question.response_options.any?
+                    question_params[:response_options] = question.response_options.map do |option|
                       {
                         body: option.body,
                         free_text: option.free_text
@@ -132,7 +133,7 @@ module Decidim
                     question_params[:display_conditions] = question.display_conditions.map do |condition|
                       {
                         decidim_question_id: condition.decidim_question_id,
-                        decidim_answer_option_id: condition.decidim_answer_option_id,
+                        decidim_response_option_id: condition.decidim_response_option_id,
                         decidim_condition_question_id: condition.decidim_condition_question_id,
                         condition_type: condition.condition_type,
                         mandatory: condition.mandatory

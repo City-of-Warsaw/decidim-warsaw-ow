@@ -3,6 +3,6 @@
     <%= category_icon category %>
   </div>
   <h3 class="inline-block mt-5 h5">
-    <%= translated_attribute(category.title) %>
+    <%= decidim_html_escape(translated_attribute(category.title)) %>
   </h3>
 <% end %>

@@ -177,14 +177,14 @@ module Decidim
         end
 
         def answer_for_question(question)
-          answer = Decidim::Forms::Answer.where(decidim_user_id: application.user.id)
+          answer = Decidim::Forms::Response.where(decidim_user_id: application.user.id)
                                          .where(decidim_questionnaire_id: application.offer.questionnaire.id)
                                          .find_by(decidim_question_id: question.id)
           
           return "" unless answer
 
           case question.question_type
-          when "short_answer", "long_answer"
+          when "short_response", "long_response"
             answer.body
           when "files"
             if answer.attachments.any?
@@ -194,7 +194,7 @@ module Decidim
             end
           else
             # Handle choice-based questions (single_option, multiple_option)
-            choices = Decidim::Forms::AnswerChoice.where(decidim_answer_id: answer.id)
+            choices = Decidim::Forms::ResponseChoice.where(decidim_response_id: answer.id)
             choices.map(&:body).join(", ")
           end
         end

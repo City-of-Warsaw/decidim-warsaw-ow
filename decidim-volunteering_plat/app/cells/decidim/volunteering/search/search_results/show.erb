@@ -8,5 +8,5 @@
       ) %>
   <% end %>
 <% else %>
-  <p><%= t("no_results_found_for_term", scope: "decidim.searches", term: content_tag(:q, term)) %></p>
+  <p><%= t("no_results_found_for_term", scope: "decidim.searches", term: content_tag(:q, ERB::Util.html_escape(term))) %></p>
 <% end %>

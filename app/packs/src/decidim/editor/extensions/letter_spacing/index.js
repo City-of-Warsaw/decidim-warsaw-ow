@@ -35,9 +35,9 @@ export default Extension.create({
             setLetterSpacing:
                     (letterSpacing) =>
                             ({commands}) => {
-                                return this.options.types.every((type) =>
-                                        commands.updateAttributes(type, { letterSpacing })
-                                );
+                                return this.options.types
+                                        .map((type) => commands.updateAttributes(type, { letterSpacing }))
+                                        .some((response) => response);
                             },
         };
     },

@@ -19,6 +19,14 @@ module Decidim
             :email_or_additional_data_first_name_or_additional_data_last_name_cont
           end
 
+          def query
+            @query ||= base_query.ransack(
+              ransack_params,
+              search_context: :admin,
+              auth_object: current_user
+            )
+          end
+
           def filters_with_values
             {
               blocked_at_null: %w(false true),

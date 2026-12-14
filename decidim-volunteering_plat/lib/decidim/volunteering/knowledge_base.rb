@@ -7,10 +7,22 @@ require "decidim/volunteering/knowledge_base/admin_engine"
 module Decidim
   module Volunteering
     module KnowledgeBase
-      include ActiveSupport::Configurable
+      class << self
+        def config = self
 
-      config_accessor :knowledge_base_max_days_in_trash do
-        Decidim::Env.new("KNOWLEDGE_BASE_MAX_DAYS_IN_TRASH", 60).to_i.days
+        def configure
+          yield self
+        end
+
+        def knowledge_base_max_days_in_trash
+          return @knowledge_base_max_days_in_trash if defined?(@knowledge_base_max_days_in_trash)
+
+          Decidim::Env.new("KNOWLEDGE_BASE_MAX_DAYS_IN_TRASH", 60).to_i.days
+        end
+
+        def knowledge_base_max_days_in_trash=(value)
+          @knowledge_base_max_days_in_trash = value
+        end
       end
     end
   end

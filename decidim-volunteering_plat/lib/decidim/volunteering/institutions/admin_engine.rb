@@ -12,6 +12,7 @@ module Decidim
           resources :institutions, only: [:index, :show, :edit, :update, :destroy] do
             collection do
               get :search
+              get :export
             end
             member do
               get :coordinators
@@ -33,7 +34,9 @@ module Decidim
 
         initializer "decidim_institutions.admin_mount_routes" do
           Decidim::Admin::Engine.routes do
-            mount Decidim::Volunteering::Institutions::AdminEngine, at: "/volunteering", as: "decidim_admin_volunteering_institutions"
+            Decidim::AdminDashboardRoutes.constrain(self) do
+              mount Decidim::Volunteering::Institutions::AdminEngine, at: "/volunteering", as: "decidim_admin_volunteering_institutions"
+            end
           end
         end
 

@@ -7,6 +7,7 @@ module Decidim
         # A command with all the business logic that updates an offer which was previously published.
         class UpdatePublishedOffer < Decidim::Command
           include ::Decidim::MultipleAttachmentsMethods
+          include Decidim::Volunteering::DocumentCleanup
           include ::Decidim::GalleryMethods
           include ActsAsOfferCrud
           include Decidim::Volunteering::Forms::RegistrationFormCreator

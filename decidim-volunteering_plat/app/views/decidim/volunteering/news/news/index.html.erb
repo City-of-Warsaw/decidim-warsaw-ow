@@ -4,6 +4,23 @@
   <%= render partial: "decidim/shared/page_title", locals: { title: t("decidim.news.index.title") } %>
   <article class="py-6 lg:py-[72px]">
     <div class="container">
+      <% if highlighted_news.any? %>
+        <section class="mb-10" aria-labelledby="highlighted-news-heading">
+          <h2 id="highlighted-news-heading" class="sr-only">
+            <%= t("highlighted", scope: "decidim.volunteering.news.news.index") %>
+          </h2>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
+            <% highlighted_news.each do |news| %>
+              <li class="grid grid-cols-1">
+                <%= cell "decidim/volunteering/news/news_card", news, highlighted: true %>
+              </li>
+            <% end %>
+          </ul>
+          <% if news_list.any? %>
+            <hr class="mt-10 border-neutral-50">
+          <% end %>
+        </section>
+      <% end %>
       <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
         <% news_list.each do |news| %>
           <li class="grid grid-cols-1">

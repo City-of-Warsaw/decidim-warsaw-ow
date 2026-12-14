@@ -2,11 +2,14 @@
 
 <div class="card" id="volunteering-offers">
   <div class="page_header">
-    <% if current_user.admin? %>
-      <h1 class="page_header__title"><%= t("offers", scope: "decidim.volunteering.admin.offers_list.actions.admin") %></h1>
-    <% else %>
-      <h1 class="page_header__title"><%= t("my_offers", scope: "decidim.volunteering.admin.offers_list.actions") %></h1>
-    <% end %>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <% if current_user.admin? %>
+        <h1 class="page_header__title"><%= t("offers", scope: "decidim.volunteering.admin.offers_list.actions.admin") %></h1>
+        <%= render partial: "decidim/volunteering/offers/admin/offers/export_dropdown", locals: { export_route: :export_deleted_offers_path } %>
+      <% else %>
+        <h1 class="page_header__title"><%= t("my_offers", scope: "decidim.volunteering.admin.offers_list.actions") %></h1>
+      <% end %>
+    </div>
     <%= render partial: "decidim/volunteering/offers/admin/offers/offers_filters" %>
   </div>
   

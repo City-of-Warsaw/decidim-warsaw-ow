@@ -16,7 +16,7 @@
           <ul id="<%= component_id %>-list" class="latest-news__news-list swiper-wrapper">
             <% news_list.each do |news| %>
               <li class="swiper-slide">
-                <%= cell "decidim/volunteering/news/news_card", news, title_heading_level: "h3" %>
+                <%= cell "decidim/volunteering/news/news_card", news, title_heading_level: "h3", highlighted: news.highlight_position == 1 %>
               </li>
             <% end %>
           </ul>

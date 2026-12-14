@@ -1,5 +1,6 @@
 import {Node} from "@tiptap/core";
 import RepositoryDialog from "./dialog";
+import {withAdminLocale} from "src/decidim/locale_path";
 
 const Repository = Node.create({
     name: "repository",
@@ -92,13 +93,13 @@ function creteLinkElement(element) {
 }
 
 function fetchFilesList(folder_id = 0) {
-    const url = new URL(location.origin + '/admin/repository/files/files_list')
+    const url = new URL(location.origin + withAdminLocale("/admin/repository/files/files_list"))
     url.searchParams.append('folder_request_id', folder_id)
     return fetch(url).then(response => response.text())
 }
 
 function fetchFolderList() {
-    const url = new URL(location.origin + '/admin/repository/folders/folder_list')
+    const url = new URL(location.origin + withAdminLocale("/admin/repository/folders/folder_list"))
     url.searchParams.append('format', 'json')
     return fetch(url).then(response => response.json())
 }

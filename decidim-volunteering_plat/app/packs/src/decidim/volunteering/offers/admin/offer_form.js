@@ -5,6 +5,7 @@ import {isCurrentStepValid} from './offer_form_steps_validator'
 import {
     hasPresentPositions,
     hasPresentTasks,
+    isCheckboxGroupSatisfied,
     togglePositionsRequiredErrorMessage,
     toggleTasksRequiredErrorMessage,
 } from "src/decidim/volunteering/offers/admin/offer_form_helpers";
@@ -21,9 +22,11 @@ import {createGroupSizeFormHandler} from "./offer_form/group_size_form_handler";
 import {createEngagementTimeFormHandler} from "./offer_form/engagement_time_form_handler";
 import {createLocationFormHandler} from "./offer_form/location_form_handler";
 import {createFormChangeHandler} from "./offer_form/form_change_handler";
+import {registerOfferFormValidators} from "./offer_form_validators";
 
 $(() => {
     const offerForm = document.getElementById('offer-form');
+    registerOfferFormValidators(Stimulus.getControllerForElementAndIdentifier(offerForm, 'form-validator').formValidator);
     const isNewForm = offerForm.classList.contains('new_offer');
     const isEditOfferForm = offerForm.classList.contains('edit_offer');
     const formSubmitButton = offerForm.querySelector('[type="submit"]');
@@ -122,13 +125,13 @@ $(() => {
     positionsFormHandler.setPositionsRequired(recipientsTypeFormHandler.isIndividualRecipientTypeSelected());
     updateRegistrationFormFixedListItems();
 
-    $(document).on('forminvalid.zf.abide', (event) => {
-        isCurrentStepValid(getCurrentStepRootElement())
-    })
+    offerForm.addEventListener("invalid.formvalidator", (event) => {
+        toggleControlErrorMessage(event.detail?.input || event.target, false);
+    }, true);
 
-    $(document).on("invalid.zf.abide", (ev, elem) => toggleControlErrorMessage(elem[0], false))
-
-    $(document).on("valid.zf.abide", (ev, elem) => toggleControlErrorMessage(elem[0], true))
+    offerForm.addEventListener("valid.formvalidator", (event) => {
+        toggleControlErrorMessage(event.detail?.input || event.target, true);
+    }, true);
 
     function removeQuestionnaireQuestions() {
         questionnaireQuestionsContainer.querySelectorAll('.remove-question')
@@ -258,14 +261,24 @@ $(() => {
 
     saveDraftHandler(offerForm);
 
+    function isRadioGroupSatisfied(element) {
+        if (!element || element.type !== "radio" || !element.name) {
+            return false;
+        }
+        const group = [...offerForm.querySelectorAll(`input[type="radio"][name="${element.name}"]`)];
+        const required = group.some((input) => input.required);
+        const checked = group.some((input) => input.checked);
+        return !required || checked;
+    }
+
     function toggleControlErrorMessage(element, valid) {
         const formRow = element.closest('.form-group')
         if (!formRow) {
             return;
         }
-        const formError = formRow.querySelector('.form-error[data-form-error-on="required"]');
+        const formError = formRow.querySelector(':scope > .form-error[data-group-error-on="required"], :scope > fieldset .form-error[data-group-error-on="required"]');
         if (formError) {
-            formError.classList.toggle('is-visible', !valid)
+            formError.classList.toggle('is-visible', !(valid || isRadioGroupSatisfied(element) || isCheckboxGroupSatisfied(offerForm, element)))
         }
     }
 

@@ -19,9 +19,9 @@
     <%= t("filters", scope: "decidim.volunteering_plat.filters") %>
   </button>
   <div class="md:hidden">
-    <div data-dropdown>
+    <div data-controller="dropodown">
       <button class="dropdown-trigger ow-button ow-button-link inline-flex md:hidden gap-2 items-center"
-              type="button" data-component="dropdown" data-target="dropdown-menu-offer-actions" aria-haspopup="true" aria-expanded="false">
+              type="button" data-controller="dropdown" data-target="dropdown-menu-offer-actions" aria-haspopup="true" aria-expanded="false">
         <%= ow_icon "menu-dots", class: "w-4 h-4" %>
         <%= t("more", scope: "decidim.volunteering_plat") %>
       </button>

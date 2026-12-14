@@ -1,5 +1,6 @@
 import {OfferFormHandler} from "./offer_form_handler";
 import {createLocationMapPreview} from "src/decidim/location_map_preview";
+import {refreshControlValidation} from "../offer_form_helpers";
 
 const EXACT_ADDRESS_CITY = 'Warszawa';
 
@@ -62,34 +63,63 @@ export class AddressLocationFormHandler extends OfferFormHandler {
   setAddressSelected(selected, isAway = false) {
     this.locationFormRootElement.classList.toggle('hidden', !selected);
     this.locationFormRootElement.classList.toggle('flex', selected);
-    this.cityInput.disabled = !isAway;
-    this.cityInput.value = EXACT_ADDRESS_CITY;
-    this.districtSelect.disabled = isAway;
-    this.districtSelect.parentElement.classList.toggle('hidden', isAway);
-    this.setFieldsRequired(selected, isAway);
+    this.cityInput.value = selected && !isAway ? EXACT_ADDRESS_CITY : '';
 
     if (isAway) {
-      this.cityInput.value = '';
       this.districtSelect.value = '';
     }
 
     if (!selected) {
-      this.cityInput.value = '';
       this.streetInput.value = '';
       this.buildingNumberInput.value = '';
       this.apartmentNumberInput.value = '';
       this.postalCodeInput.value = '';
       this.districtSelect.value = '';
     }
+    this.applyAddressControlState(selected, isAway, true);
     this.locationPreview.updatePreviewButtonState();
   }
 
   setFieldsRequired(required, isAway = false) {
-    this.streetInput.required = required;
-    this.buildingNumberInput.required = required;
-    this.postalCodeInput.required = required;
-    this.cityInput.required = isAway && required;
-    this.districtSelect.required = !isAway && required;
+    this.applyAddressControlState(required, isAway, false);
+  }
+
+  /**
+   * @private
+   * @param {boolean} selected
+   * @param {boolean} isAway
+   * @param {boolean} toggleDistrictVisibility
+   */
+  applyAddressControlState(selected, isAway, toggleDistrictVisibility) {
+    const controls = [
+      { input: this.streetInput, required: selected, disabled: false },
+      { input: this.buildingNumberInput, required: selected, disabled: false },
+      { input: this.postalCodeInput, required: selected, disabled: false },
+      { input: this.cityInput, required: isAway && selected, disabled: !isAway },
+      { input: this.districtSelect, required: !isAway && selected, disabled: isAway }
+    ];
+
+    if (toggleDistrictVisibility) {
+      controls.forEach(({ input }) => {
+        input.disabled = false;
+      });
+    }
+
+    controls.forEach(({ input, required }) => {
+      input.required = required;
+    });
+
+    const inactiveControls = controls.filter(({ required }) => !required).map(({ input }) => input);
+    const activeControls = controls.filter(({ required }) => required).map(({ input }) => input);
+    refreshControlValidation(this.getFormValidator(), inactiveControls, { ignore: true });
+    refreshControlValidation(this.getFormValidator(), activeControls, { ignore: false });
+
+    if (toggleDistrictVisibility) {
+      controls.forEach(({ input, disabled }) => {
+        input.disabled = disabled;
+      });
+      this.districtSelect.parentElement.classList.toggle('hidden', isAway);
+    }
   }
 
   /**

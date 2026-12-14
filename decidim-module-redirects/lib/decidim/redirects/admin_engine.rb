@@ -16,8 +16,12 @@ module Decidim
       end
 
       initializer "decidim_redirects.admin_mount_routes" do
-        Decidim::Core::Engine.routes do
-          mount Decidim::Redirects::AdminEngine, at: "/admin/redirects", as: "decidim_admin_redirects"
+        # Admin is mounted at /:locale/admin. A Core mount at /admin/redirects
+        # loses to Decidim's /admin/*rest locale redirect.
+        Decidim::Admin::Engine.routes do
+          Decidim::AdminDashboardRoutes.constrain(self) do
+            mount Decidim::Redirects::AdminEngine, at: "/redirects", as: "decidim_admin_redirects"
+          end
         end
       end
 

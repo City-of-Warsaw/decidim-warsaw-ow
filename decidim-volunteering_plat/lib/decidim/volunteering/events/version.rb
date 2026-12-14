@@ -5,7 +5,7 @@ module Decidim
   module Volunteering
     module Events
       def self.decidim_version
-        "~> 0.29"
+        "~> 0.32.0"
       end
     end
   end

@@ -54,33 +54,31 @@
           <td><%= task_team.members.count %></td>
           <td class="table-list__actions">
             <div class="table-list__actions__wrapper">
-              <div class="table-list__dropdown" data-dropdown>
-                <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= task_team.id %>" aria-haspopup="true" aria-expanded="false">
+              <div class="table-list__dropdown">
+                <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= task_team.id %>" aria-controls="actions-dropdown-<%= task_team.id %>" aria-haspopup="true" aria-expanded="false">
                   <%= t("more", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
                 </button>
-                <div class="dropdown-pane" id="actions-dropdown-<%= task_team.id %>" data-dropdown data-auto-focus="true">
-                    <ul class="menu">
-                      <li class="!p-0">
-                        <%= link_to decidim_admin_volunteering_offers.edit_offer_task_team_path(offer, task_team), class: "font-normal p-2 w-full block" do %>
-                          <%= ow_icon "pencil", class: "mr-2 text-black" %>
-                          <%= t("edit", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
-                        <% end %>
-                      </li>
-                      <li class="!p-0">
-                        <%= button_tag data: { dialog_open: "task-team-remove-modal-#{task_team.id}" }, class: "font-normal p-2 w-full block text-left" do %>
-                          <%= ow_icon "trash", class: "mr-2 text-black" %>
-                          <%= t("delete", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
-                        <% end %>
-                        <%= render partial: "task_team_remove_modal", locals: { task_team:} %>
-                      </li>
-                      <li class="!p-0">
-                        <%= link_to decidim_admin_volunteering_offers.offer_task_team_path(offer, task_team), class: "font-normal p-2 w-full block" do %>
-                          <%= ow_icon "people", class: "mr-2 text-black" %>
-                          <%= t("show_members", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
-                        <% end %>
-                      </li>
-                    </ul>
-                </div>
+                <ul class="dropdown dropdown__action" id="actions-dropdown-<%= task_team.id %>" aria-hidden="true">
+                  <li class="!p-0">
+                    <%= link_to decidim_admin_volunteering_offers.edit_offer_task_team_path(offer, task_team), class: "font-normal p-2 w-full block" do %>
+                      <%= ow_icon "pencil", class: "mr-2 text-black" %>
+                      <%= t("edit", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
+                    <% end %>
+                  </li>
+                  <li class="!p-0">
+                    <%= button_tag data: { dialog_open: "task-team-remove-modal-#{task_team.id}" }, class: "font-normal p-2 w-full block text-left" do %>
+                      <%= ow_icon "trash", class: "mr-2 text-black" %>
+                      <%= t("delete", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
+                    <% end %>
+                    <%= render partial: "task_team_remove_modal", locals: { task_team: } %>
+                  </li>
+                  <li class="!p-0">
+                    <%= link_to decidim_admin_volunteering_offers.offer_task_team_path(offer, task_team), class: "font-normal p-2 w-full block" do %>
+                      <%= ow_icon "people", class: "mr-2 text-black" %>
+                      <%= t("show_members", scope: "decidim.admin.volunteering.offers.task_teams.actions") %>
+                    <% end %>
+                  </li>
+                </ul>
               </div>
             </div>
           </td>

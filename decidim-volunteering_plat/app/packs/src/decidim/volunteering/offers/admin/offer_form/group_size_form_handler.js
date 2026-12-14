@@ -1,4 +1,5 @@
 import {OfferFormHandler} from "./offer_form_handler";
+import {refreshControlValidation} from "../offer_form_helpers";
 
 export class GroupSizeFormHandler extends OfferFormHandler {
 
@@ -25,6 +26,7 @@ export class GroupSizeFormHandler extends OfferFormHandler {
     this.minSizeInput.required = visible;
     this.maxSizeInput.value = '';
     this.minSizeInput.value = '';
+    refreshControlValidation(this.getFormValidator(), [this.maxSizeInput, this.minSizeInput], { ignore: !visible });
   }
 }
 

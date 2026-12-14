@@ -20,7 +20,7 @@ echo ""
 
 # Clear Redis
 echo "Clearing Redis rate limit keys..."
-docker exec ow-redis redis-cli -a qaz123 --no-auth-warning DEL $(docker exec ow-redis redis-cli -a qaz123 --no-auth-warning KEYS "rack::attack:*" 2>/dev/null | tr '\n' ' ') 2>/dev/null
+docker exec ow-redis redis-cli -a "${REDIS_PASSWORD}" --no-auth-warning DEL $(docker exec ow-redis redis-cli -a "${REDIS_PASSWORD}" --no-auth-warning KEYS "rack::attack:*" 2>/dev/null | tr '\n' ' ') 2>/dev/null
 echo "[OK] Redis cleared"
 echo ""
 
@@ -28,7 +28,7 @@ echo ""
 echo "================================================================================"
 echo "STEP 1: Redis state BEFORE test"
 echo "================================================================================"
-KEYS_BEFORE=$(docker exec ow-redis redis-cli -a qaz123 --no-auth-warning KEYS "rack::attack:*" 2>&1 | grep -v Warning)
+KEYS_BEFORE=$(docker exec ow-redis redis-cli -a "${REDIS_PASSWORD}" --no-auth-warning KEYS "rack::attack:*" 2>&1 | grep -v Warning)
 if [ "$KEYS_BEFORE" == "(empty array)" ] || [ -z "$KEYS_BEFORE" ]; then
     echo "[OK] No rate limit keys (clean state)"
 else
@@ -101,21 +101,21 @@ echo "==========================================================================
 echo "STEP 3: Redis state AFTER test"
 echo "================================================================================"
 
-KEYS_AFTER=$(docker exec ow-redis redis-cli -a qaz123 --no-auth-warning KEYS "rack::attack:*" 2>&1 | grep -v Warning)
+KEYS_AFTER=$(docker exec ow-redis redis-cli -a "${REDIS_PASSWORD}" --no-auth-warning KEYS "rack::attack:*" 2>&1 | grep -v Warning)
 
 if echo "$KEYS_AFTER" | grep -q "gus_api"; then
     echo "[OK] Found rate limit keys in Redis:"
     echo ""
     
     # Show all keys with details
-    docker exec ow-redis redis-cli -a qaz123 --no-auth-warning KEYS "rack::attack:*" 2>&1 | grep -v Warning | while read -r key; do
+    docker exec ow-redis redis-cli -a "${REDIS_PASSWORD}" --no-auth-warning KEYS "rack::attack:*" 2>&1 | grep -v Warning | while read -r key; do
         if [ ! -z "$key" ] && [ "$key" != "(empty array)" ]; then
             # Remove quotes and numbering
             clean_key=$(echo "$key" | sed 's/^[0-9]*) "//; s/"$//')
             
             if [ ! -z "$clean_key" ]; then
-                value=$(docker exec ow-redis redis-cli -a qaz123 --no-auth-warning GET "$clean_key" 2>&1 | grep -v Warning)
-                ttl=$(docker exec ow-redis redis-cli -a qaz123 --no-auth-warning TTL "$clean_key" 2>&1 | grep -v Warning)
+                value=$(docker exec ow-redis redis-cli -a "${REDIS_PASSWORD}" --no-auth-warning GET "$clean_key" 2>&1 | grep -v Warning)
+                ttl=$(docker exec ow-redis redis-cli -a "${REDIS_PASSWORD}" --no-auth-warning TTL "$clean_key" 2>&1 | grep -v Warning)
                 
                 echo "  Key: $clean_key"
                 echo "    Value: $value (request count)"

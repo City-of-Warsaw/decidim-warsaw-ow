@@ -11,6 +11,7 @@ module Decidim
       include Decidim::VolunteeringPlat::DataFormattingHelper
       include Decidim::Loggable
       include Decidim::FilterableResource
+      include Decidim::Volunteering::Ransackable
       include Decidim::Searchable
       include Decidim::TranslatableAttributes
 
@@ -229,11 +230,12 @@ module Decidim
           END
         ")
       end
-      enum volunteers_management: { yes_key: "yes", no_key: "no" }, _prefix: true
-      enum registration_method: { decidim_form: "decidim_form", email: "email", external: "external" }, _prefix: true
-      enum location_type: { exact_address: "exact_address", districts: "districts", online: "online", away: "away" }, _prefix: true
-      enum engagement_time: { provide_guidelines: "provide_guidelines", determined_individually: "determined_individually" }, _prefix: true
-      enum publication_method: { automatically: "automatically", manual: "manual" }, _prefix: true
+      attribute :volunteers_management, :string
+      enum :volunteers_management, { yes_key: "yes", no_key: "no" }, prefix: true
+      enum :registration_method, { decidim_form: "decidim_form", email: "email", external: "external" }, prefix: true
+      enum :location_type, { exact_address: "exact_address", districts: "districts", online: "online", away: "away" }, prefix: true
+      enum :engagement_time, { provide_guidelines: "provide_guidelines", determined_individually: "determined_individually" }, prefix: true
+      enum :publication_method, { automatically: "automatically", manual: "manual" }, prefix: true
 
       # Offer statuses:
       ##  :draft - The offer is a draft, visible only to organizers, not yet submitted for verification.
@@ -246,16 +248,16 @@ module Decidim
       ##  :expired - The offer has expired; the submission period has ended.
       ##  :archived - The offer has been archived and is no longer active.
       ##  :deleted - The offer has been deleted.
-      enum status: { active: "active",
-                     archived: "archived",
-                     changes_required: "changes_required",
-                     deleted: "deleted",
-                     draft: "draft",
-                     expired: "expired",
-                     revision: "revision",
-                     verifying: "verifying",
-                     published_changes_required: "published_changes_required",
-                     published_verifying: "published_verifying" }, _prefix: true
+      enum :status, { active: "active",
+                      archived: "archived",
+                      changes_required: "changes_required",
+                      deleted: "deleted",
+                      draft: "draft",
+                      expired: "expired",
+                      revision: "revision",
+                      verifying: "verifying",
+                      published_changes_required: "published_changes_required",
+                      published_verifying: "published_verifying" }, prefix: true
     end
   end
 end

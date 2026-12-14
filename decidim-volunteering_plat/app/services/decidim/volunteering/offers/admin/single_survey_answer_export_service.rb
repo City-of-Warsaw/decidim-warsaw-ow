@@ -84,7 +84,7 @@ module Decidim
 
           def export_rows
             rows = []
-            answers = survey.questionnaire.answers.where(session_token: session_token).includes(:question, :user)
+            answers = survey.questionnaire.responses.where(session_token: session_token).includes(:question, :user)
             
             return rows if answers.empty?
             
@@ -125,7 +125,7 @@ module Decidim
             return "" unless answer
 
             case question.question_type
-            when "short_answer", "long_answer"
+            when "short_response", "long_response"
               answer.body || ""
             when "single_option"
               if answer.choices.any?
@@ -195,7 +195,7 @@ module Decidim
 
           def filename_with_timestamp
             participant_info = if survey.personal?
-              answers = survey.questionnaire.answers.where(session_token: session_token).includes(:user).first
+              answers = survey.questionnaire.responses.where(session_token: session_token).includes(:user).first
               if answers&.user&.additional_data
                 "_#{answers.user.additional_data.first_name}_#{answers.user.additional_data.last_name}".gsub(/[^a-zA-Z0-9_]/, '')
               else

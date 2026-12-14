@@ -7,6 +7,7 @@ module Decidim
         self.table_name = "decidim_volunteering_offer_applications"
 
         include Decidim::FilterableResource
+        include Decidim::Volunteering::Ransackable
         include Decidim::Loggable
 
         module ApplicationStatusType
@@ -17,6 +18,20 @@ module Decidim
           REJECTED = "rejected"
           RESIGNATION = "resignation"
         end
+
+        # Documents stay deterministic so a profile lookup and the copied value share one ciphertext.
+        # The remaining personal columns are not filtered in SQL.
+        encrypts :pesel, deterministic: true
+        encrypts :passport_number, deterministic: true
+        encrypts :residence_card_number, deterministic: true
+        encrypts :first_name, :last_name, :contact_first_name, :contact_last_name
+        encrypts :birth_date, :phone_number, :email
+        encrypts :street_name, :building_no, :apartment_no, :postal_code, :city
+        encrypts :contact_phone_no, :contact_email
+
+        # Rails `normalizes` would wrap the encrypted type and hide plaintext from extended queries.
+        before_validation :normalize_encrypted_personal_data
+        after_save :refresh_name_blind_index, if: :refresh_name_blind_index?
 
         before_save :check_tag
 
@@ -62,8 +77,13 @@ module Decidim
                  foreign_key: "decidim_volunteering_offer_application_id",
                  dependent: :destroy
 
-        enum status: { new: "new", read: "read" }, _suffix: true, _default: "new"
-        enum application_status: { awaiting: "awaiting", in_recruitment: "in_recruitment", accepted: "accepted", rejected: "rejected", resignation: "resignation", submitted: "submitted" }, _suffix: true
+        has_many :name_blind_indexes,
+                 class_name: "Decidim::Volunteering::Offers::NameBlindIndex",
+                 foreign_key: "decidim_volunteering_offer_application_id",
+                 dependent: :delete_all
+
+        enum :status, { new: "new", read: "read" }, suffix: true, default: "new"
+        enum :application_status, { awaiting: "awaiting", in_recruitment: "in_recruitment", accepted: "accepted", rejected: "rejected", resignation: "resignation", submitted: "submitted" }, suffix: true
 
         before_save :track_status_change
         before_save :set_accepted_at
@@ -80,9 +100,20 @@ module Decidim
         }
         scope :sort_by_publish_date, ->(dir = :asc) { order(:created_at => dir) }
 
-        scope :sort_by_first_name, ->(dir = :asc) { order(first_name: dir) }
-        scope :sort_by_last_name, ->(dir = :asc) { order(last_name: dir) }
         scope :sort_by_offer_positions, ->(dir = :asc) { order(offer_positions: dir) }
+
+        IDENTITY_DOCUMENT_ATTRIBUTES = %i[pesel passport_number residence_card_number].freeze
+        PERSONAL_TEXT_ATTRIBUTES = %i[
+          first_name last_name contact_first_name contact_last_name
+          birth_date phone_number email
+          street_name building_no apartment_no postal_code city
+          contact_phone_no contact_email
+        ].freeze
+        ENCRYPTED_PERSONAL_ATTRIBUTES = (IDENTITY_DOCUMENT_ATTRIBUTES + PERSONAL_TEXT_ATTRIBUTES).freeze
+
+        def self.ransackable_attributes(auth_object = nil)
+          super.grep_v(/\A(?:#{ENCRYPTED_PERSONAL_ATTRIBUTES.join("|")})\z/)
+        end
 
         def self.log_presenter_class_for(_log)
           Decidim::Volunteering::Offers::AdminLog::OfferApplicationPresenter
@@ -142,9 +173,35 @@ module Decidim
         end
 
         def check_tag
+          return unless application_status_changed?
           return if offer_tags.empty?
+          return unless %w(rejected resignation).include?(application_status)
 
-          offer_application_tags.destroy_all if %w(rejected resignation).include?(application_status)
+          offer_application_tags.destroy_all
+        end
+
+        def normalize_encrypted_personal_data
+          self.class::IDENTITY_DOCUMENT_ATTRIBUTES.each do |attribute|
+            assign_encrypted_value(attribute, Decidim::Volunteering::Accounts::UserAdditionalData.normalize_identity_document(attribute, public_send(attribute)))
+          end
+
+          self.class::PERSONAL_TEXT_ATTRIBUTES.each do |attribute|
+            assign_encrypted_value(attribute, Decidim::Volunteering::Accounts::UserAdditionalData.normalize_address_value(public_send(attribute)))
+          end
+        end
+
+        def assign_encrypted_value(attribute, normalized)
+          return if normalized == public_send(attribute)
+
+          public_send("#{attribute}=", normalized)
+        end
+
+        def refresh_name_blind_index?
+          previously_new_record? || saved_change_to_first_name? || saved_change_to_last_name?
+        end
+
+        def refresh_name_blind_index
+          NameBlindIndex.rebuild_for(self)
         end
 
         def should_send_status_notification?

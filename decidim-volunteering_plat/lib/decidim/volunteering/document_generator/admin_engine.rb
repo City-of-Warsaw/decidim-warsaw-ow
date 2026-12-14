@@ -41,21 +41,21 @@ module Decidim
 
         initializer "decidim_document_generator.admin_mount_routes" do
           Decidim::Admin::Engine.routes do
-            mount Decidim::Volunteering::DocumentGenerator::AdminEngine, at: "/volunteering/document_generator", as: "decidim_admin_volunteering_document_generator"
+            Decidim::AdminDashboardRoutes.constrain(self) do
+              mount Decidim::Volunteering::DocumentGenerator::AdminEngine, at: "/volunteering/document_generator", as: "decidim_admin_volunteering_document_generator"
 
-            # Add routes for admin document templates
-            resources :document_templates do
-              member do
-                get :preview
-                get :duplicate
-                get :preview_pdf
-                post :preview_pdf
-              end
-              collection do
-                post :preview_pdf
+              resources :document_templates do
+                member do
+                  get :preview
+                  get :duplicate
+                  get :preview_pdf
+                  post :preview_pdf
+                end
+                collection do
+                  post :preview_pdf
+                end
               end
             end
-
           end
         end
 

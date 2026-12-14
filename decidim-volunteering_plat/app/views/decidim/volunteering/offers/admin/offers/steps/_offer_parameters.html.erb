@@ -4,7 +4,7 @@
     <div id="location-group" class="row column form-group" data-invalid-group="<%= form.object.errors.include?(:location_type) %>">
       <fieldset>
         <%= form.label :location_type, "#{t(".volunteering_location")} <span class='inline text-alert'>*</span>".html_safe %>
-        <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+        <div class="form-error" data-group-error-on="required"><%= t("errors.required") %></div>
         <%= form.collection_radio_buttons :location_type,
                                           @form.type_of_location_select,
                                           :last,
@@ -21,13 +21,13 @@
             <%= ow_icon "info", class: "disclaimer__icon" %>
             <%= t("location_help_text", scope: "decidim.admin.shared.location_preview") %>
           </div>
-          <%= form.text_field :place_name, label: t("address_place_name", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.place_name_placeholder"), maxlength: 100 %>
+          <%= form.text_field :place_name, label: t("address_place_name", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.place_name_placeholder"), maxlength: 100, data: { controller: "character-counter" } %>
           <div class="form-group grid grid-cols-1 sm:grid-cols-2 gap-4 location-address">
-            <%= form.text_field :address_street, label: t("address_street", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_street_placeholder"), maxlength: 150, required:  true %>
-            <%= form.text_field :address_number, label: t("address_number", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_number_placeholder"), maxlength: 15, required:  true %>
-            <%= form.text_field :address_premises, label: t("address_premises", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_premises_placeholder"), maxlength: 15 %>
-            <%= form.text_field :address_postal_code, label: t("address_postal_code", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_postal_code_placeholder"), maxlength: 6, required:  true %>
-            <%= form.text_field :address_city, label: t("address_city", scope: "decidim.volunteering.offers"), disabled: @form.exact_address_selected?, placeholder: t("decidim.volunteering.offers.address_city_placeholder"), maxlength: 100, required:  true %>
+            <%= form.text_field :address_street, label: t("address_street", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_street_placeholder"), maxlength: 150, data: { controller: "character-counter" }, required:  true %>
+            <%= form.text_field :address_number, label: t("address_number", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_number_placeholder"), maxlength: 15, data: { controller: "character-counter" }, required:  true %>
+            <%= form.text_field :address_premises, label: t("address_premises", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_premises_placeholder"), maxlength: 15, data: { controller: "character-counter" } %>
+            <%= form.text_field :address_postal_code, label: t("address_postal_code", scope: "decidim.volunteering.offers"), placeholder: t("decidim.volunteering.offers.address_postal_code_placeholder"), maxlength: 6, data: { controller: "character-counter" }, required:  true %>
+            <%= form.text_field :address_city, label: t("address_city", scope: "decidim.volunteering.offers"), disabled: @form.exact_address_selected?, placeholder: t("decidim.volunteering.offers.address_city_placeholder"), maxlength: 100, data: { controller: "character-counter" }, required:  true %>
             <%= form.select :address_district, @form.districts_select,
                             { include_blank: t(".select_district"), label: t("address_district", scope: "decidim.volunteering.offers") + required_indicator, label_options: { class: "#{"hidden" if @form.away_address_selected?}" } }, required:  true %>
           </div>
@@ -45,7 +45,7 @@
         <fieldset id="districts" class="text-neutral-600 mt-3 <%= "hidden" unless form.object.location_type == "districts" %>" data-location-type="districts">
           <legend class="mb-3"><%= t("decidim.volunteering.offers.districts_subtitle") %></legend>
           <div>
-            <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+            <div class="form-error" data-group-error-on="required"><%= t("errors.required") %></div>
             <div class="all_districts">
               <label class="form__wrapper-checkbox-label">
             <span class="ow-checkbox-wrapper">
@@ -75,7 +75,7 @@
     <div id="engagement-time" class="row column form-group engagement_time" data-invalid-group="<%= form.object.errors.include?(:engagement_time) %>">
       <%= form.label :engagement_time, "#{t(".engagement_time")} <span class='inline text-alert'>*</span>".html_safe %>
       <p class="text-neutral-600 my-3"><%= t("decidim.volunteering.offers.engagement_time_subtitle") %></p>
-      <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+      <div class="form-error" data-group-error-on="required"><%= t("errors.required") %></div>
       <fieldset class="radio-button-collection">
         <%= form.collection_radio_buttons :engagement_time,
                                           @form.engagement_time_radio_options,
@@ -102,7 +102,7 @@
             </div>
           </div>
           <div class="text_area_wrapper">
-            <%= form.translated :text_area, :engagement_time_guidelines, placeholder: t("decidim.volunteering.offers.engagement_time_guidelines_placeholder"), maxlength: 200, required: true %>
+            <%= form.translated :text_area, :engagement_time_guidelines, placeholder: t("decidim.volunteering.offers.engagement_time_guidelines_placeholder"), maxlength: 200, data: { controller: "character-counter" }, required: true %>
           </div>
         </div>
       </fieldset>

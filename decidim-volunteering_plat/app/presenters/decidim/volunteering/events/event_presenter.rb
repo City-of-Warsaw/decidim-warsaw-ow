@@ -9,10 +9,10 @@ module Decidim
           __getobj__
         end
 
-        def title(links: false, extras: true, html_escape: false, all_locales: false)
+        def title(html_escape: false, all_locales: false)
           return unless model
 
-          super model.title, links, html_escape, all_locales, extras:
+          super model.title, html_escape, all_locales
         end
       end
     end

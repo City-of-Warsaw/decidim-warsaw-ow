@@ -137,7 +137,8 @@
           <%= form.text_field :title, 
                               class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-primary-500 focus:border-primary-500 sm:text-sm #{'border-red-300' if form.object.errors[:title].any?}",
                               placeholder: t("messages.form.subject_placeholder", scope: "decidim.volunteering.events.admin"),
-                              maxlength: 500 %>
+                              maxlength: 500,
+                              data: { controller: "character-counter" } %>
           <% if form.object.errors[:title].any? %>
             <p class="text-sm text-red-600">
               <%= form.object.errors[:title].join(", ") %>
@@ -156,7 +157,8 @@
                              rows: 8,
                              class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-primary-500 focus:border-primary-500 sm:text-sm #{'border-red-300' if form.object.errors[:content].any?}",
                              placeholder: t("messages.form.content_placeholder", scope: "decidim.volunteering.events.admin"),
-                             maxlength: 5000 %>
+                             maxlength: 5000,
+                             data: { controller: "character-counter" } %>
           <% if form.object.errors[:content].any? %>
             <p class="text-sm text-red-600">
               <%= form.object.errors[:content].join(", ") %>

@@ -19,6 +19,7 @@ module Decidim
         def query
           query = Decidim::Volunteering::News::News.where
                                                    .not(published_at: nil)
+                                                   .status_active
                                                    .where(decidim_organization_id: @organization.id)
                                                    .where(
                                                      "(visibility_start_date IS NULL OR visibility_start_date <= :now) AND (visibility_end_date IS NULL OR visibility_end_date >= :now)",

@@ -2,6 +2,10 @@
     .share-modal {
         @apply p-8;
 
+        &__list {
+            @apply max-w-none justify-start;
+        }
+
         &__title {
             @apply h5;
         }

@@ -33,9 +33,8 @@ module Decidim
             applications = offer.applications
                                 .includes(:user, :positions, :offer_application_positions)
                                 .where(application_status: application_status)
-                                .order(:first_name, :last_name)
 
-            return applications if application_status == DocumentGenerationForm::STATUS_REJECTED
+            return ordered_by_name(applications).includes(:user, :positions, :offer_application_positions) if application_status == DocumentGenerationForm::STATUS_REJECTED
 
             applications.select { |application| matches_accepted_filters?(application) }
                         .then { |matched| wrap_relation(matched) }
@@ -62,10 +61,19 @@ module Decidim
           end
 
           def wrap_relation(applications)
-            Decidim::Volunteering::Offers::OfferApplication
-              .includes(:user)
-              .where(id: applications.map(&:id))
-              .order(:first_name, :last_name)
+            Decidim::Volunteering::Offers::OfferApplicationNameOrder.relation_for(
+              applications,
+              attribute: :first_name,
+              secondary: :last_name
+            ).includes(:user)
+          end
+
+          def ordered_by_name(applications)
+            Decidim::Volunteering::Offers::OfferApplicationNameOrder.order_relation(
+              applications,
+              attribute: :first_name,
+              secondary: :last_name
+            )
           end
 
           def normalized_ids(ids)

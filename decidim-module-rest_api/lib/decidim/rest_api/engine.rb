@@ -15,6 +15,8 @@ module Decidim
             resources :events, only: [:index, :show]
             resources :offers, only: [:index, :show]
             resources :organizations, only: [:index, :show]
+            get "statistics/snapshots", to: "statistics#snapshots"
+            get "statistics/totals", to: "statistics#totals"
           end
         end
       end

@@ -1,7 +1,7 @@
 <% question = form.object %>
 <% is_expanded = question.errors.any? %>
 <div class="card questionnaire-question" id="accordion-<%= id %>-field">
-  <div class="form__wrapper" data-component="accordion">
+  <div class="form__wrapper" data-controller="accordion">
     <div class="question-bar">
       <h2 class="card-title flex flex-wrap gap-y-4 items-center">
         <% if editable %>
@@ -84,7 +84,7 @@
             label: t("statement", scope: "decidim.forms.admin.questionnaires.question"),
             disabled: !editable,
             maxlength: 200,
-            data: { field_name: "question_title" }
+            data: { field_name: "question_title", controller: "character-counter" }
           )
         %>
       </div>
@@ -100,7 +100,7 @@
             label: t("description", scope: "decidim.forms.admin.questionnaires.question"),
             disabled: !editable,
             maxlength: 500,
-            data: { field_name: "question_description" }
+            data: { field_name: "question_description", controller: "character-counter" }
           )
         %>
       </div>
@@ -136,9 +136,9 @@
 
       <div class="questionnaire-question-answer-options" data-template="<%= answer_option_template_selector %>">
         <div class="questionnaire-question-answer-options-list">
-          <% question.answer_options.each do |answer_option| %>
-            <%= fields_for "questionnaire[questions][#{question.to_param}][answer_options][]", answer_option do |answer_option_form| %>
-              <%= render "decidim/forms/admin/questionnaires/creator/answer_option", form: answer_option_form, question:, editable: %>
+          <% question.response_options.each do |response_option| %>
+            <%= fields_for "questionnaire[questions][#{question.to_param}][response_options][]", response_option do |response_option_form| %>
+              <%= render "decidim/forms/admin/questionnaires/creator/answer_option", form: response_option_form, question:, editable: %>
             <% end %>
           <% end %>
         </div>
@@ -151,7 +151,7 @@
                 <path d="M6 8H0V6H6V0H8V6H14V8H8V14H6V8Z" fill="#000A5A"/>
               </svg>
               </span>
-              <span class="text-primary-800 text-underline font-medium"><%= t("add_answer_option", scope: "decidim.forms.admin.questionnaires.question") %></span>
+              <span class="text-primary-800 text-underline font-medium"><%= t("add_response_option", scope: "decidim.forms.admin.questionnaires.question") %></span>
             </button>
           </div>
         <% end %>

@@ -50,17 +50,21 @@ module Decidim
             return query if @filters[:search].blank?
 
             sanitized_term = ActiveRecord::Base.sanitize_sql_like(@filters[:search])
+            # Profile names are encrypted, so names are matched through the blind index.
+            conditions = ["decidim_volunteering_offer_applications.offer_positions ILIKE :term"]
+            user_ids = Decidim::Volunteering::Accounts::ProfileNameBlindIndex.user_ids_for(@filters[:search])
+            unless user_ids.nil?
+              conditions << Decidim::Volunteering::Accounts::ProfileNameBlindIndex.user_id_sql(
+                "decidim_volunteering_work_cards.decidim_user_id",
+                user_ids
+              )
+            end
 
             @application = Decidim::Volunteering::Offers::OfferApplication.find_by(decidim_user_id: @filters[:search], decidim_volunteering_offer_id: @offer.id)
 
-            query.joins(user: [:additional_data])
-                 .joins("LEFT JOIN decidim_volunteering_offer_applications ON decidim_volunteering_offer_applications.decidim_user_id = decidim_volunteering_work_cards.decidim_user_id AND decidim_volunteering_offer_applications.decidim_volunteering_offer_id = decidim_volunteering_work_cards.decidim_volunteering_offer_id")
-                 .where(
-                   "decidim_volunteering_user_additional_data.first_name ILIKE :term OR " \
-                   "decidim_volunteering_user_additional_data.last_name ILIKE :term OR " \
-                   "decidim_volunteering_offer_applications.offer_positions ILIKE :term",
-                   term: "%#{sanitized_term}%"
-                 ).distinct
+            query.joins("LEFT JOIN decidim_volunteering_offer_applications ON decidim_volunteering_offer_applications.decidim_user_id = decidim_volunteering_work_cards.decidim_user_id AND decidim_volunteering_offer_applications.decidim_volunteering_offer_id = decidim_volunteering_work_cards.decidim_volunteering_offer_id")
+                 .where(conditions.join(" OR "), term: "%#{sanitized_term}%")
+                 .distinct
           end
         end
       end

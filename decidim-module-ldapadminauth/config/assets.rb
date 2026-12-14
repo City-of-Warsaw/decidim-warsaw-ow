@@ -2,8 +2,8 @@
 
 base_path = File.expand_path("..", __dir__)
 
-Decidim::Webpacker.register_path("#{base_path}/app/packs")
-Decidim::Webpacker.register_entrypoints(
+Decidim::Shakapacker.register_path("#{base_path}/app/packs")
+Decidim::Shakapacker.register_entrypoints(
   decidim_ldapadminauth: "#{base_path}/app/packs/entrypoints/decidim_ldapadminauth.js"
 )
-Decidim::Webpacker.register_stylesheet_import("stylesheets/decidim/ldapadminauth/ldapadminauth")
+Decidim::Shakapacker.register_stylesheet_import("stylesheets/decidim/ldapadminauth/ldapadminauth")

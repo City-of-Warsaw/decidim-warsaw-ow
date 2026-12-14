@@ -43,23 +43,23 @@ module Decidim
                             .includes(:additional_data)
 
               if params[:q].present?
-                query = "%#{params[:q]}%"
-                # Check if the query is a numeric ID
+                query = "%#{ActiveRecord::Base.sanitize_sql_like(params[:q])}%"
+                conditions = ["decidim_users.name ILIKE ?", "decidim_users.email ILIKE ?"]
+                binds = [query, query]
                 if params[:q].match?(/^\d+$/)
-                  user_id = params[:q].to_i
-                  collection = collection.where(
-                    "decidim_users.id = ? OR decidim_users.name ILIKE ? OR decidim_users.email ILIKE ? OR decidim_volunteering_user_additional_data.first_name ILIKE ? OR decidim_volunteering_user_additional_data.last_name ILIKE ?",
-                    user_id, query, query, query, query
-                  )
-                else
-                  collection = collection.where(
-                    "decidim_users.name ILIKE ? OR decidim_users.email ILIKE ? OR decidim_volunteering_user_additional_data.first_name ILIKE ? OR decidim_volunteering_user_additional_data.last_name ILIKE ?",
-                    query, query, query, query
-                  )
+                  conditions.unshift("decidim_users.id = ?")
+                  binds.unshift(params[:q].to_i)
                 end
+                user_ids = Decidim::Volunteering::Accounts::ProfileNameBlindIndex.user_ids_for(params[:q])
+                conditions << Decidim::Volunteering::Accounts::ProfileNameBlindIndex.user_id_sql("decidim_users.id", user_ids) unless user_ids.nil?
+                collection = collection.where(conditions.join(" OR "), *binds)
               end
 
-              collection.order("decidim_volunteering_user_additional_data.first_name", "decidim_volunteering_user_additional_data.last_name")
+              Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+                collection,
+                last_name: ->(user) { user.additional_data&.last_name },
+                first_name: ->(user) { user.additional_data&.first_name }
+              ).includes(:additional_data)
             end
           end
 

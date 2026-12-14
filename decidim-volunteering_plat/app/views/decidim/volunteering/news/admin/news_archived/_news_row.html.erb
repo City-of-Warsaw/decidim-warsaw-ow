@@ -1,12 +1,19 @@
 <tr>
   <td><%= check_box_tag "news[#{news.id}]", news.id, false, class: "js-check-all-news" %></td>
   <td>
-    <%= link_to translated_attribute(news.title), edit_news_path(news.slug) %>
+    <%= link_to translated_attribute(news.title), edit_news_path(news) %>
   </td>
   <td><%= news.author.additional_data.first_name %> <%= news.author.additional_data.last_name %></td>
   <td><%= l(news.created_at) %></td>
   <td><%= news.published_at.present? ? l(news.published_at) : "-" %></td>
+  <td>
+    <% if news.highlight_position.present? %>
+      <%= t("highlight_position.position_#{news.highlight_position}", scope: "decidim.admin.news") %>
+    <% else %>
+      <%= t("highlight_position.blank", scope: "decidim.admin.news") %>
+    <% end %>
+  </td>
   <td class="table-list__actions">
-    <%= icon_link_to "refresh-line", archived_news_restore_path(news.slug), t("restore_archived_news", scope: "decidim.admin.actions"), method: :patch %>
+    <%= icon_link_to "refresh-line", archived_news_restore_path(news), t("restore_archived_news", scope: "decidim.admin.actions"), method: :patch %>
   </td>
 </tr>

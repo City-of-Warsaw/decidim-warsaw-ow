@@ -7,8 +7,8 @@ module Decidim
         queue_as :default
 
         def perform
-          unconfirmed_users = find_unconfirmed_users_older_than_24h
-          Rails.logger.info "[UnconfirmedUsersCleanupJob] Found #{unconfirmed_users.count} unconfirmed users older than 24 hours."
+          unconfirmed_users = find_expired_unconfirmed_users
+          Rails.logger.info "[UnconfirmedUsersCleanupJob] Found #{unconfirmed_users.count} users with own email or guardian consent unconfirmed for over 24 hours."
 
           processed_count = 0
           error_count = 0
@@ -17,7 +17,7 @@ module Decidim
           unconfirmed_users.find_each do |user|
             begin
               # Additional safety check - skip if user is confirmed (race condition protection)
-              if user.confirmed_at.present?
+              if user.confirmed_at.present? && !user.additional_data&.guardian_consent_pending?
                 Rails.logger.warn "[UnconfirmedUsersCleanupJob] SKIPPED - User already confirmed during job execution: email=#{user.email}, id=#{user.id}, confirmed_at=#{user.confirmed_at}"
                 skipped_count += 1
                 next
@@ -55,12 +55,24 @@ module Decidim
 
         private
 
-        def find_unconfirmed_users_older_than_24h
+        # Requirement 1.1.3: an account is removed 24 hours after the registration form was submitted when
+        # the user's own email is not confirmed or, for a minor volunteer, the guardian has not given consent
+        # (even if the volunteer confirmed their own email). For invited users the registration form is
+        # submitted when the invitation is accepted. Resending the consent request does not extend this period.
+        def find_expired_unconfirmed_users
+          cutoff = 24.hours.ago
+
           # Use correct association name :additional_data instead of :volunteering_user_additional_data
           Decidim::User
             .left_outer_joins(:additional_data)
-            .where(confirmed_at: nil)
-            .where("decidim_users.created_at < ?", 24.hours.ago)
+            .where(<<~SQL.squish, cutoff, cutoff)
+              (decidim_users.confirmed_at IS NULL AND decidim_users.created_at < ?)
+              OR (decidim_volunteering_user_additional_data.is_adult = FALSE
+                  AND decidim_volunteering_user_additional_data.guardian_consent_email <> ''
+                  AND decidim_volunteering_user_additional_data.guardian_consent_confirmation_date IS NULL
+                  AND decidim_volunteering_user_additional_data.guardian_consent_confirmation_sent IS NOT NULL
+                  AND COALESCE(decidim_users.invitation_accepted_at, decidim_users.created_at) < ?)
+            SQL
             .where("decidim_users.admin = ?", false)
             .where("decidim_users.roles && ARRAY[?]::varchar[]", [
               Decidim::VolunteeringPlat.role(:volunteer),

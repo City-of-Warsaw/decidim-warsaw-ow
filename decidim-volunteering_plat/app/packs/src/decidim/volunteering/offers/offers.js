@@ -104,6 +104,9 @@ $(() => {
 
     function updateMapOffers(offers) {
         const $map = $('#map');
+        if (!$map.length) {
+            return;
+        }
         let mapId = $map.attr("id");
         if (!mapId) {
             mapId = `map-${Math.random().toString(36).substr(2, 9)}`;

@@ -27,7 +27,10 @@ module Decidim
 
     def update
       enforce_permission_to(:update, :user, current_user:)
-      @account = form(AccountForm).from_params(account_params)
+      @account = form(AccountForm).from_params(
+        account_params,
+        additional_data_required: session[:return_to_after_profile_update].present?
+      )
       UpdateAccount.call(@account) do
         on(:ok) do |email_is_unconfirmed|
 

@@ -21,15 +21,15 @@
           <%= t("offer_events.actions.edit", scope: "decidim.volunteering.offers.admin") %>
         <% end %>
 
-        <div class="table-list__dropdown" data-dropdown>
-          <button class="dropdown-trigger ow-button bg-neutral-50 text-primary-800 h-full after:!content-['']" data-toggle="actions-dropdown-<%= @offer_event.id %>" aria-haspopup="true" aria-expanded="false" id="actions-button-<%= @offer_event.id %>">
+        <div class="table-list__dropdown">
+          <button type="button" class="dropdown-trigger ow-button bg-neutral-50 text-primary-800 h-full after:!content-['']" data-controller="dropdown" data-target="actions-dropdown-<%= @offer_event.id %>" aria-controls="actions-dropdown-<%= @offer_event.id %>" aria-haspopup="true" aria-expanded="false" id="actions-button-<%= @offer_event.id %>">
             <span class="sr-only">
               <%= t("decidim.admin.institutions.actions.more") %>
             </span>
             <%= ow_icon "menu-dots", class: "h-5" %>
           </button>
-          <div class="dropdown-pane" id="actions-dropdown-<%= @offer_event.id %>" data-dropdown data-auto-focus="true">
-            <ul class="menu">
+          <div class="relative">
+            <ul class="dropdown dropdown__action" id="actions-dropdown-<%= @offer_event.id %>" aria-hidden="true">
               <li class="!p-0">
                 <%= link_to offer_offer_event_path(@offer, @offer_event),
                             method: :delete,

@@ -57,27 +57,25 @@
           <td><%= share_display_value(file.inherited_share) %></td>
           <td><%= l(file.created_at, format: :short) %></td>
           <td class="table-list__actions">
-                <div class="table-list__dropdown" data-dropdown>
-                    <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= file.id %>" aria-haspopup="true" aria-expanded="false">
-                      <%= t("more", scope: "decidim.volunteering.admin.offers_list.actions") %>
-                    </button>
-                    <div class="dropdown-pane" id="actions-dropdown-<%= file.id %>" data-dropdown data-auto-focus="true">
-                        <ul class="menu">
-                        <li class="!p-0">
-                            <%= link_to edit_offer_file_path(offer_id: offer.id, id: file.id), class: "action-icon--edit w-full block text-left p-2" do %>
-                            <%= ow_icon "pencil", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                            <%= t("files.edit_label", scope: "decidim.volunteering.admin") %>
-                          <% end %>
-                        </li>
-                        <li class="!p-0">
-                          <%= link_to offer_file_path(offer_id: offer.id, id: file.id), method: :delete, class: "action-icon--show w-full block text-left p-2", data: { confirm: t("files.delete_confirm_message", scope: "decidim.volunteering.admin") } do %>
-                            <%= ow_icon "trash", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                            <%= t("files.delete", scope: "decidim.volunteering.admin") %>
-                          <% end %>
-                        </li>
-                        </ul>
-                    </div>
-                </div>
+            <div class="table-list__dropdown">
+              <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= file.id %>" aria-controls="actions-dropdown-<%= file.id %>" aria-haspopup="true" aria-expanded="false">
+                <%= t("more", scope: "decidim.volunteering.admin.offers_list.actions") %>
+              </button>
+              <ul class="dropdown dropdown__action" id="actions-dropdown-<%= file.id %>" aria-hidden="true">
+                <li class="!p-0">
+                  <%= link_to edit_offer_file_path(offer_id: offer.id, id: file.id), class: "action-icon--edit w-full block text-left p-2" do %>
+                    <%= ow_icon "pencil", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                    <%= t("files.edit_label", scope: "decidim.volunteering.admin") %>
+                  <% end %>
+                </li>
+                <li class="!p-0">
+                  <%= link_to offer_file_path(offer_id: offer.id, id: file.id), method: :delete, class: "action-icon--show w-full block text-left p-2", data: { confirm: t("files.delete_confirm_message", scope: "decidim.volunteering.admin") } do %>
+                    <%= ow_icon "trash", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                    <%= t("files.delete", scope: "decidim.volunteering.admin") %>
+                  <% end %>
+                </li>
+              </ul>
+            </div>
           </td>
         </tr>
       <% end %>

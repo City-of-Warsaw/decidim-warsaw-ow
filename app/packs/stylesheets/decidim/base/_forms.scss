@@ -137,8 +137,16 @@
         @apply mb-4;
     }
 
+    .form__wrapper-block {
+        @apply border-t-2 border-t-neutral-25;
+    }
+
     .form__wrapper {
         @apply gap-4;
+
+        .help-text {
+            @apply mt-4;
+        }
 
         &.buttons {
             @apply  pt-0 flex flex-row justify-between items-center;

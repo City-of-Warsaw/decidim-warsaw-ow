@@ -23,7 +23,7 @@ module Decidim
 
           def survey
             @survey ||= Decidim::Volunteering::Offers::OfferSurvey
-                          .includes({ questionnaire: [{ questions: [:question_extended, :answer_options] }] }, :positions, :task_teams)
+                          .includes({ questionnaire: [{ questions: [:question_extended, :response_options] }] }, :positions, :task_teams)
                           .find(params[:id])
           end
 

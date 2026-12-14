@@ -43,71 +43,69 @@
               <%= cell "decidim/volunteering/offers/survey_status", survey %>
             </td>
             <td class="table-list__actions">
-              <div class="table-list__dropdown" data-dropdown>
-                <button class="dropdown-trigger button tiny hollow underline" data-toggle="actions-dropdown-<%= survey.id %>" aria-haspopup="true" aria-expanded="false">
+              <div class="table-list__dropdown">
+                <button type="button" class="dropdown-trigger button tiny hollow underline" data-controller="dropdown" data-target="actions-dropdown-<%= survey.id %>" aria-controls="actions-dropdown-<%= survey.id %>" aria-haspopup="true" aria-expanded="false">
                   <%= t("more", scope: "decidim.volunteering.admin.offers_list.actions") %>
                 </button>
-                <div class="dropdown-pane" id="actions-dropdown-<%= survey.id %>" data-dropdown data-auto-focus="true">
-                  <ul class="menu">
+                <ul class="dropdown dropdown__action" id="actions-dropdown-<%= survey.id %>" aria-hidden="true">
+                  <li class="!p-0">
+                    <%= link_to decidim_admin_volunteering_offers.show_questions_offer_survey_path(offer, survey), class: "w-full block text-left p-2" do %>
+                      <%= icon "eye-line", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                      <%= t("offer_surveys.actions.survey_preview", scope: "decidim.volunteering.offers.admin") %>
+                    <% end %>
+                  </li>
+                  <% unless survey.finished? %>
                     <li class="!p-0">
-                      <%= link_to decidim_admin_volunteering_offers.show_questions_offer_survey_path(offer, survey), class: "w-full block text-left p-2" do %>
-                        <%= icon "eye-line", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                        <%= t("offer_surveys.actions.survey_preview", scope: "decidim.volunteering.offers.admin") %>
+                      <%= link_to decidim_admin_volunteering_offers.edit_offer_survey_path(offer, survey), class: "w-full block text-left p-2" do %>
+                        <%= ow_icon "pencil", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                        <%= t("offer_surveys.actions.edit", scope: "decidim.volunteering.offers.admin") %>
                       <% end %>
                     </li>
-                    <% unless survey.finished? %>
-                      <li class="!p-0">
-                        <%= link_to decidim_admin_volunteering_offers.edit_offer_survey_path(offer, survey), class: "w-full block text-left p-2" do %>
-                          <%= ow_icon "pencil", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                          <%= t("offer_surveys.actions.edit", scope: "decidim.volunteering.offers.admin") %>
-                        <% end %>
-                      </li>
+                  <% end %>
+                  <li class="!p-0">
+                    <%= link_to decidim_admin_volunteering_offers.offer_survey_path(offer, survey), method: :delete, data: { confirm: t("offer_surveys.actions.confirm_delete", scope: "decidim.volunteering.offers.admin", name: translated_attribute(survey.questionnaire.title)) }, class: "w-full block text-left p-2" do %>
+                      <%= ow_icon "trash", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                      <%= t("offer_surveys.actions.remove", scope: "decidim.volunteering.offers.admin") %>
                     <% end %>
+                  </li>
+                  <% if offers_select_options.present? %>
                     <li class="!p-0">
-                      <%= link_to decidim_admin_volunteering_offers.offer_survey_path(offer, survey), method: :delete, data: { confirm: t("offer_surveys.actions.confirm_delete", scope: "decidim.volunteering.offers.admin", name: translated_attribute(survey.questionnaire.title)) }, class: "w-full block text-left p-2" do %>
-                        <%= ow_icon "trash", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                        <%= t("offer_surveys.actions.remove", scope: "decidim.volunteering.offers.admin") %>
+                      <button type="button" class="ow-link !no-underline clone-survey w-full block text-left p-2" data-dialog-open="offer-survey-clone-modal" data-survey-id="<%= survey.id %>">
+                        <%= ow_icon "duplicate", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                        <%= t("offer_surveys.actions.duplicate", scope: "decidim.volunteering.offers.admin") %>
+                      </button>
+                    </li>
+                  <% end %>
+                  <% if !survey.finished? || survey.questionnaire.published_at.blank? %>
+                    <li class="!p-0">
+                      <% if survey.questionnaire.published_at.blank? %>
+                        <%= link_to decidim_admin_volunteering_offers.publish_offer_survey_path(offer, survey), method: :put, class: "w-full block text-left p-2" do %>
+                          <%= icon "file-line", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                          <%= t("offer_surveys.actions.publish", scope: "decidim.volunteering.offers.admin") %>
+                        <% end %>
+                      <% elsif !survey.finished? %>
+                        <%= link_to decidim_admin_volunteering_offers.finish_offer_survey_path(offer, survey), method: :put, class: "w-full block text-left p-2" do %>
+                          <%= icon "file-forbid-line", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                          <%= t("offer_surveys.actions.finish_survey", scope: "decidim.volunteering.offers.admin") %>
+                        <% end %>
                       <% end %>
                     </li>
-                    <% if offers_select_options.present? %>
-                      <li class="!p-0">
-                        <button type="button" class="ow-link !no-underline clone-survey w-full block text-left p-2" data-dialog-open="offer-survey-clone-modal" data-survey-id="<%= survey.id %>">
-                          <%= ow_icon "duplicate", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                          <%= t("offer_surveys.actions.duplicate", scope: "decidim.volunteering.offers.admin") %>
-                        </button>
-                      </li>
-                    <% end %>
-                    <% if !survey.finished? || survey.questionnaire.published_at.blank? %>
-                      <li class="!p-0">
-                        <% if survey.questionnaire.published_at.blank? %>
-                          <%= link_to decidim_admin_volunteering_offers.publish_offer_survey_path(offer, survey), method: :put, class: "w-full block text-left p-2" do %>
-                            <%= icon "file-line", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                            <%= t("offer_surveys.actions.publish", scope: "decidim.volunteering.offers.admin") %>
-                          <% end %>
-                        <% elsif !survey.finished? %>
-                          <%= link_to decidim_admin_volunteering_offers.finish_offer_survey_path(offer, survey), method: :put, class: "w-full block text-left p-2" do %>
-                            <%= icon "file-forbid-line", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                            <%= t("offer_surveys.actions.finish_survey", scope: "decidim.volunteering.offers.admin") %>
-                          <% end %>
-                        <% end %>
-                      </li>
-                    <% end %>
-                    <% if survey.questionnaire.answers.size.positive? %>
-                      <li class="!p-0">
-                        <%= link_to decidim_admin_volunteering_offers.index_offer_survey_path(offer, survey), class: "w-full block text-left p-2" do %>
-                          <%= icon "bar-chart-box-line", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                          <%= t("offer_surveys.actions.show_results", scope: "decidim.volunteering.offers.admin") %>
-                        <% end %>
-                      </li>
-                      <li class="!p-0">
-                        <button type="button" class="ow-link !no-underline w-full block text-left p-2" onclick="document.getElementById('export-survey-<%= survey.id %>-modal').classList.remove('hidden')">
-                          <%= icon "download-line", class: "w-[10px] h-[10px] mr-2 text-black" %>
-                          <%= t("offer_surveys.actions.export_answers", scope: "decidim.volunteering.offers.admin") %>
-                        </button>
-                      </li>
-                    <% end %>
-                  </ul>
-                </div>
+                  <% end %>
+                  <% if survey.questionnaire.responses.size.positive? %>
+                    <li class="!p-0">
+                      <%= link_to decidim_admin_volunteering_offers.index_offer_survey_path(offer, survey), class: "w-full block text-left p-2" do %>
+                        <%= icon "bar-chart-box-line", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                        <%= t("offer_surveys.actions.show_results", scope: "decidim.volunteering.offers.admin") %>
+                      <% end %>
+                    </li>
+                    <li class="!p-0">
+                      <button type="button" class="ow-link !no-underline w-full block text-left p-2" onclick="document.getElementById('export-survey-<%= survey.id %>-modal').classList.remove('hidden')">
+                        <%= icon "download-line", class: "w-[10px] h-[10px] mr-2 text-black" %>
+                        <%= t("offer_surveys.actions.export_answers", scope: "decidim.volunteering.offers.admin") %>
+                      </button>
+                    </li>
+                  <% end %>
+                </ul>
               </div>
             </td>
           </tr>
@@ -121,7 +119,7 @@
 <%= render partial: "survey_clone_modal" %>
 
 <% surveys.each do |survey| %>
-  <% if survey.questionnaire.answers.size.positive? %>
+  <% if survey.questionnaire.responses.size.positive? %>
     <%= render "decidim/volunteering/offers/admin/shared/survey_export_modal",
                modal_id: "export-survey-#{survey.id}-modal",
                export_url: decidim_admin_volunteering_offers.export_answers_offer_survey_path(offer, survey) %>

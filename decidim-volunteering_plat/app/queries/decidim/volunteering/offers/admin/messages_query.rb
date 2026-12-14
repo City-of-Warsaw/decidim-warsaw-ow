@@ -75,7 +75,9 @@ module Decidim
             term = self.class.normalize_search_term(@filters[:search])
             return query if term.blank?
 
-            search_conditions = message_text_search_conditions + sender_name_search_conditions
+            search_conditions = message_text_search_conditions + sender_account_search_conditions
+            profile_sql = profile_user_sql("decidim_users.id", @filters[:search])
+            search_conditions << profile_sql if profile_sql
 
             query.left_joins(sender: :additional_data)
                  .where(search_conditions.join(" OR "), term: "%#{term}%")
@@ -87,8 +89,9 @@ module Decidim
             return query if term.blank?
 
             individual_recipient = "decidim_volunteering_message_recipients.decidim_recipient_id IS NOT NULL"
-            search_conditions = message_text_search_conditions +
-                                recipient_name_search_conditions(individual_recipient)
+            search_conditions = message_text_search_conditions
+            profile_sql = profile_user_sql("decidim_volunteering_message_recipients.decidim_recipient_id", @filters[:search])
+            search_conditions << "(#{individual_recipient} AND #{profile_sql})" if profile_sql
 
             query.left_joins(message_recipients: { recipient: :additional_data })
                  .where(search_conditions.join(" OR "), term: "%#{term}%")
@@ -102,33 +105,18 @@ module Decidim
             ]
           end
 
-          def sender_name_search_conditions
-            additional_data_table = "decidim_volunteering_user_additional_data"
-            name_conditions = user_name_search_conditions(additional_data_table)
-            name_conditions + [
+          def sender_account_search_conditions
+            [
               diacritic_insensitive_like("decidim_users.name"),
               diacritic_insensitive_like("decidim_users.nickname")
             ]
           end
 
-          def recipient_name_search_conditions(individual_recipient_condition)
-            additional_data_table = "decidim_volunteering_user_additional_data"
-            user_name_search_conditions(additional_data_table, only_when: individual_recipient_condition)
-          end
+          def profile_user_sql(column, phrase)
+            user_ids = Decidim::Volunteering::Accounts::ProfileNameBlindIndex.user_ids_for(phrase)
+            return if user_ids.nil?
 
-          def user_name_search_conditions(additional_data_table, only_when: nil)
-            full_name = "COALESCE(#{additional_data_table}.first_name, '') || ' ' || " \
-                        "COALESCE(#{additional_data_table}.last_name, '')"
-
-            conditions = [
-              diacritic_insensitive_like("COALESCE(#{additional_data_table}.first_name, '')"),
-              diacritic_insensitive_like("COALESCE(#{additional_data_table}.last_name, '')"),
-              diacritic_insensitive_like(full_name)
-            ]
-
-            return conditions unless only_when
-
-            conditions.map { |condition| "(#{only_when} AND #{condition})" }
+            Decidim::Volunteering::Accounts::ProfileNameBlindIndex.user_id_sql(column, user_ids)
           end
 
           def base_offer_messages

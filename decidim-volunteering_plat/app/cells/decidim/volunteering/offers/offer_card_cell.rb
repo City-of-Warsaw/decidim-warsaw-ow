@@ -19,7 +19,7 @@ module Decidim
         end
 
         def title_tag
-          content_tag(options[:title_tag] || "h3", translated_attribute(offer.title), id: "offer-#{offer.id}-title", class: "offer-card__title")
+          content_tag(options[:title_tag] || "h3", decidim_html_escape(translated_attribute(offer.title)), id: "offer-#{offer.id}-title", class: "offer-card__title")
         end
 
         def categories

@@ -1,5 +1,8 @@
 @use 'multiple-select-vanilla/dist/styles/sass/multiple-select.scss';
 
+@forward "buttons";
+@forward "forms-extra";
+@forward "logs-extra";
 @forward "../base/typoraphy";
 @forward "../base/checkbox";
 @forward "../base/forms";
@@ -22,6 +25,7 @@
 @forward "card";
 @forward "datepicker";
 @forward "details-list";
+@forward "dropdowns";
 @forward "editor";
 @forward "filters-dropdown";
 @forward "file-uploader";

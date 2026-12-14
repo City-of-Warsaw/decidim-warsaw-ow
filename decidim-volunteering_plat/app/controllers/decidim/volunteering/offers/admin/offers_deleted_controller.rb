@@ -13,6 +13,7 @@ module Decidim
           include Paginable
           include Decidim::Volunteering::Offers::Admin::Filterable
           include Decidim::Volunteering::Offers::Admin::StatusBasedActionsProvider
+          include Decidim::Volunteering::Offers::Admin::OffersExportable
 
           layout "decidim/admin/offers/offers"
 
@@ -40,27 +41,29 @@ module Decidim
           # Override filtered_collection to support grouped statuses
           # Note: Deleted offers don't have revision drafts, so no need for revision title search
           def filtered_collection
-            # Get ransack params - but exclude status_eq to handle it manually
+            paginate(filtered_offers_scope)
+          end
+
+          # Filtered deleted offers without pagination, so the export returns every matching row.
+          def filtered_offers_scope
             params_for_ransack = ransack_params.except(:status_eq)
-            ransack_query = base_query.ransack(params_for_ransack, auth_object: :admin)
-            result = ransack_query.result
-            
-            # If filtering by status, map grouped statuses
+            result = base_query.ransack(params_for_ransack, auth_object: :admin).result
+
             if ransack_params[:status_eq].present?
               status = ransack_params[:status_eq]
               statuses_to_search = case status
-                                   when 'verifying'
-                                     ['verifying', 'published_verifying']
-                                   when 'changes_required'
-                                     ['changes_required', 'published_changes_required']
+                                   when "verifying"
+                                     %w(verifying published_verifying)
+                                   when "changes_required"
+                                     %w(changes_required published_changes_required)
                                    else
                                      [status]
                                    end
-              
+
               result = result.where(status: statuses_to_search)
             end
-            
-            paginate(result.order(created_at: :desc))
+
+            result.preload(:institution, :categories, drafts: :categories).order(created_at: :desc)
           end
 
           def destroy
@@ -80,6 +83,14 @@ module Decidim
           end
 
           private
+
+          def export_filename_prefix
+            "oferty_kosz"
+          end
+
+          def export_list_name
+            "deleted"
+          end
 
           def check_manage_permissions
             enforce_permission_to(:manage_deleted, :volunteering_offers)

@@ -72,6 +72,8 @@ pl:
                     attributes:
                         group_volunteer_min_age:
                             positive_number: Wiek musi być większy od zera
+                        group_volunteer_max_age:
+                            positive_number: Wiek musi być większy od zera
                 offer:
                     attributes:
                         contact_phone_number:
@@ -110,11 +112,13 @@ pl:
                         end_at:
                             event_block_overlap: Bloki wydarzeń nie mogą się pokrywać
                             event_block_date_range: Zakres dat bloku wydarzenia jest nieprawidłowy
+                            event_block_date_event_range: Data bloku musi mieścić się w datach wydarzenia
                             block_end_in_past: Data zakończenia bloku nie może być wcześniejsza od aktualnej daty
                             block_end_before_block_start: Data zakończenia bloku nie może być wcześniejsza od daty rozpoczęcia bloku
                         start_at:
                             event_block_overlap: Bloki wydarzeń nie mogą się pokrywać
                             event_block_date_range: Zakres dat bloku wydarzenia jest nieprawidłowy
+                            event_block_date_event_range: Data bloku musi mieścić się w datach wydarzenia
                             block_end_in_past: Data rozpoczęcia bloku nie może być wcześniejsza od aktualnej daty
                             block_start_in_past: Data rozpoczęcia bloku nie może być wcześniejsza od aktualnej daty
                         title:
@@ -152,10 +156,13 @@ pl:
                     validation_error: Błąd walidacji! Sprawdź, czy plik ma dozwolone rozszerzenie lub rozmiar.
             admin:
                 questionnaires:
+                    answers:
+                        actions:
+                            back: Wróć
                     question:
                         statement: Nagłówek
                         description: Dodatkowy opis (opcjonalnie)
-                    answer_option:
+                    response_option:
                         statement: Odpowiedź
         admin:
             select_all: Zaznacz wszystkie
@@ -1087,9 +1094,9 @@ pl:
                         title: Zapisy na ten wolontariat odbywają się poprzez formularz na stronie organizatora
                     minimum_age:
                         find_matching_offers: Znajdź pasujące oferty
-                        message_row_1: Niestety, ta oferta jest przeznaczona tylko osób, które ukończyły %{age} lat.
+                        message_row_1: Niestety, ta oferta jest przeznaczona tylko dla osób, które ukończyły %{age} lat.
                         message_row_2: Wróć do ofert i skorzystaj z filtru wieku, aby znaleźć ofertę dla siebie.
-                        title: Nie spełniasz wymaganego wieku
+                        title: Nie spełniasz wymaganego wieku.
                     incomplete_profile:
                         complete_profile: Uzupełnij profil
                         message: Aby zapisać się na ofertę, uzupełnij brakujące dane w profilu. Po zapisaniu zmian zostaniesz przekierowany do formularza zgłoszeniowego oferty.
@@ -1855,7 +1862,7 @@ pl:
                         title: Duplikowanie ankiety
                     offer_survey_questions:
                         show:
-                            answer_options: Opcje odpowiedzi
+                            response_options: Opcje odpowiedzi
                             mandatory: (wymagane)
                             question_type: "Rodzaj pytania:"
                             title: Podgląd ankiety
@@ -1879,6 +1886,19 @@ pl:
                     family_groups: Dla rodzin
                     scholar_groups: Dla szkół
                     no_offers: Brak ofert na liście
+                    export:
+                        button: Eksportuj
+                        csv: CSV
+                        excel: Excel
+                        columns:
+                            recipients: Typ adresatów
+                            categories: Tematy ofert
+                            districts: Dzielnice
+                            engagement_type: Typ zaangażowania
+                            participation_form: Forma udziału
+                            volunteer_age: Wymagany wiek
+                            group_min_size: Minimalna ilość osób w grupie
+                            group_max_size: Maksymalna ilość osób w grupie
                     request_changes:
                         title: Poproś o zmiany
                     tooltips:

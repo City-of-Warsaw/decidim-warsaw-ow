@@ -12,9 +12,7 @@ module Decidim
         def pesel_uniqueness
           return if pesel.blank? || id_type != 'pesel'
 
-          return unless Decidim::Volunteering::Accounts::UserAdditionalData
-                          .where.not(user: current_user)
-                          .where(pesel:).any?
+          return unless identity_document_taken?(:pesel, pesel)
 
           errors.add(:pesel, :invalid_format)
         end
@@ -22,9 +20,7 @@ module Decidim
         def passport_number_uniqueness
           return if passport_number.blank? || id_type != 'passport'
 
-          return unless Decidim::Volunteering::Accounts::UserAdditionalData
-                          .where.not(user: current_user)
-                          .where(passport_number:).any?
+          return unless identity_document_taken?(:passport_number, passport_number)
 
           errors.add(:passport_number, :invalid_format)
         end
@@ -32,11 +28,19 @@ module Decidim
         def residence_card_number_uniqueness
           return if residence_card_number.blank? || id_type != 'residence_card'
 
-          return unless Decidim::Volunteering::Accounts::UserAdditionalData
-                          .where.not(user: current_user)
-                          .where(residence_card_number:).any?
+          return unless identity_document_taken?(:residence_card_number, residence_card_number)
 
           errors.add(:residence_card_number, :invalid_format)
+        end
+
+        def identity_document_taken?(attribute, value)
+          normalized = Decidim::Volunteering::Accounts::UserAdditionalData.normalize_identity_document(attribute, value)
+          return false if normalized.blank?
+
+          Decidim::Volunteering::Accounts::UserAdditionalData
+            .where.not(user: current_user)
+            .where(attribute => normalized)
+            .any?
         end
 
         def volunteer_age

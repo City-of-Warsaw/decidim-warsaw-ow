@@ -32,7 +32,9 @@ module Decidim
 
       initializer "decidim_bulletin.admin_mount_routes" do
         Decidim::Admin::Engine.routes do
-          mount Decidim::Bulletin::AdminEngine, at: "/bulletin", as: "decidim_admin_bulletin"
+          Decidim::AdminDashboardRoutes.constrain(self) do
+            mount Decidim::Bulletin::AdminEngine, at: "/bulletin", as: "decidim_admin_bulletin"
+          end
         end
       end
 

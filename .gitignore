@@ -5,9 +5,14 @@
 #   git config --global core.excludesfile '~/.gitignore_global'
 
 # Ignore IDE files
-/.idea/
+.idea/
 .vscode/
 *.iml
+/out/
+*:Zone.Identifier
+__pycache__/
+# RBS collection files written by IntelliJ on Windows under a literal "C:\Users\..." file name
+C:*AppData*JetBrains*
 
 # Ignore bundler config.
 /.bundle
@@ -41,6 +46,28 @@
 
 ## migrations
 /migrations/*.sql
+# Legacy data dumps, exported input data and import results (keep only the .keep placeholders)
+/migrations/dumps/
+/migrations/**/*_export/*
+/migrations/**/output/*
+!/migrations/**/.keep
+/test/performance/test_data_generators/tmp/
+
+# RSpec example status persistence file
+/spec/examples.txt
+
+# Local project documentation (PFT deliverables, SSO proposals, WBS estimates)
+/docs/
+
+# Personal AI assistant and tool configuration
+/CLAUDE.local.md
+/.claude/settings.local.json
+/.agents/
+/skills-lock.json
+/mise.toml
+
+# Environment-specific Entra ID signing certificates (provided via ENV or azure_ad_saml.crt)
+/config/certs/*.cer
 
 # Ignore env configuration files
 .env
@@ -52,6 +79,7 @@
 /public/packs-test
 /public/sw.js
 /public/sw.js.map
+/public/sw.js*
 /app/views/static/api/docs/*
 
 # Ignore node modules

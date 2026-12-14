@@ -468,7 +468,7 @@ class MessageRecipientsFormController {
 
     const enabled = this.hasRecipients();
     this.submitButton.disabled = !enabled;
-    const tooltipElement = this.submitButton.closest('[data-tooltip]');
+    const tooltipElement = this.submitButton.closest('[data-controller="tooltip"]');
     if (tooltipElement) {
       tooltipElement.setAttribute('data-tooltip-disabled', enabled.toString());
     }

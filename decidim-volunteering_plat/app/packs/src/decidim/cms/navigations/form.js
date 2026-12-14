@@ -1,6 +1,5 @@
 import createDynamicFields from "src/decidim/cms/navigations/dynamic_menu_fields.component"
 import createSortList from "src/decidim/cms/navigations/sort_list.component"
-import createTooltip from "src/decidim/tooltips"
 
 const currentLang = document.documentElement.lang;
 
@@ -66,7 +65,7 @@ function moveElements(event) {
 }
 
 function addTooltips(element) {
-    element.find("[data-tooltip]").each((_, node) => createTooltip(node));
+    element.find('[data-controller="tooltip"]').each((_, node) => createTooltip(node));
 }
 
 function updateAddButton(element) {

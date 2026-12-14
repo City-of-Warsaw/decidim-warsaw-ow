@@ -11,8 +11,12 @@
     <span class="login__info-separator"></span>
 
     <div class="form__wrapper">
-      <%= link_to @saml_redirect_url, class: "ow-button ow-button-primary w-full text-center block" do %>
-        <%= t("decidim.samladminauth.sessions.new.login_button") %>
+      <% if @saml_redirect_url.present? %>
+        <%= link_to @saml_redirect_url, class: "ow-button ow-button-primary w-full text-center block" do %>
+          <%= t("decidim.samladminauth.sessions.new.login_button") %>
+        <% end %>
+      <% else %>
+        <p class="text-center"><%= t("decidim.samladminauth.sessions.new.unavailable") %></p>
       <% end %>
 
       <p class="text-sm text-gray-500 text-center mt-4">

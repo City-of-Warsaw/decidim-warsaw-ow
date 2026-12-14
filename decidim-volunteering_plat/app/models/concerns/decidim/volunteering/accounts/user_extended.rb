@@ -10,6 +10,7 @@ module Decidim
 
           include Confirmable
           include Decidim::Loggable
+          include Decidim::Volunteering::Ransackable
 
           has_one :additional_data,
                   class_name: "Decidim::Volunteering::Accounts::UserAdditionalData",
@@ -38,8 +39,28 @@ module Decidim
 
           scope :with_role, ->(role) { where("? = ANY(roles)", role) }
 
-          def self.ransackable_scopes(auth_object = nil)
-            %i[with_role]
+          # Name matches the participants search field so the shared admin filter can
+          # read the typed phrase. Profile names are matched through the blind index;
+          # the encrypted columns stay off the Ransack allowlist.
+          scope :email_or_additional_data_first_name_or_additional_data_last_name_cont, lambda { |term|
+            email_sql = "decidim_users.email ILIKE :term"
+            like = "%#{ActiveRecord::Base.sanitize_sql_like(term.to_s)}%"
+            user_ids = Decidim::Volunteering::Accounts::ProfileNameBlindIndex.user_ids_for(term)
+            if user_ids.nil?
+              where(email_sql, term: like)
+            else
+              name_sql = Decidim::Volunteering::Accounts::ProfileNameBlindIndex.user_id_sql("decidim_users.id", user_ids)
+              where("#{email_sql} OR #{name_sql}", term: like)
+            end
+          }
+
+          def self.ransackable_scopes(_auth_object = nil)
+            [:with_role, :email_or_additional_data_first_name_or_additional_data_last_name_cont]
+          end
+
+          # Ransack would turn "1", "0", "true" and "false" into booleans before the scope runs.
+          def self.ransackable_scopes_skip_sanitize_args
+            [:email_or_additional_data_first_name_or_additional_data_last_name_cont]
           end
 
           def full_name

@@ -16,6 +16,9 @@ en:
                         delete: Deletion
                         duplicate: Duplication
                         expire: Expiration
+                        export_offers: Export offers
+                        export_institutions: Export institutions
+                        export_users: Export users
                         finish: Finish
                         invite: Invitation
                         multi_factor_disabled: Multi-factor authentication disabled
@@ -36,6 +39,7 @@ en:
                         unlock: Unlock
                         unpublish: Unpublish
                         update: Update
+                        verification_failed: Failed verification
                         verification_success: Success verification
                     fields:
                         placeholders:
@@ -53,9 +57,12 @@ en:
                         "Decidim::Cms::Navigations::KnowledgeCategories": Knowledge base category
                         "Decidim::Cms::Navigations::KnowledgeItem": Knowledge base article
                         "Decidim::Cms::Navigations::Menu": Navigation menu
+                        "Decidim::OAuthApplication": OAuthApplication
                         "Decidim::Organization": Platform instance
                         "Decidim::Repository::File": Repository file
                         "Decidim::Repository::Folder": Repository folder
+                        "Decidim::Scope": Scope
+                        "Decidim::ScopeType": ScopeType
                         "Decidim::StaticPage": Page
                         "Decidim::User": User
                         "Decidim::Volunteering::DocumentGenerator::DocumentTemplate": Document template

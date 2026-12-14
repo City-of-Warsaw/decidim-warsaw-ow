@@ -5,6 +5,7 @@ module Decidim
     module Institutions
       module Admin
         class InstitutionsController < ApplicationController
+          EXPORT_FORMATS = %w(csv xlsx).freeze
           include Decidim::ApplicationHelper
           include Decidim::Volunteering::Institutions::Admin::InstitutionsHelper
           include Decidim::Volunteering::Institutions::Admin::InstitutionVersionsHelper
@@ -24,14 +25,33 @@ module Decidim
           rescue_from ActiveRecord::RecordNotFound, with: :handle_institution_not_found
 
           def index
-            # redirect to the institution dashboard if the user is a vplat organizer and has an institution
-            if current_user.roles.include?("vplat_organizer") && current_user.institution.present? && !current_user.admin?
-              redirect_to decidim_admin_volunteering_institutions.institution_path(current_user.institution) and return
-            end
+            return redirect_to(decidim_admin_volunteering_institutions.institution_path(current_user.institution)) if organizer_limited_to_own_institution?
 
             enforce_permission_to(:read, :volunteering_institutions)
 
             @institutions = filtered_collection
+          end
+
+          def export
+            return redirect_to(decidim_admin_volunteering_institutions.institution_path(current_user.institution)) if organizer_limited_to_own_institution?
+
+            enforce_permission_to(:read, :volunteering_institutions)
+
+            export_format = params[:export_format].to_s.downcase
+            unless EXPORT_FORMATS.include?(export_format)
+              head :unprocessable_content
+              return
+            end
+
+            institutions = query.result
+            result = InstitutionsExportService.new(institutions:, format: export_format).call
+            log_institutions_export(export_format, institutions.size)
+            content = export_format == "csv" ? "\uFEFF#{result[:content]}" : result[:content]
+
+            send_data content,
+                      filename: result[:filename],
+                      type: result[:content_type],
+                      disposition: "attachment"
           end
 
           def search
@@ -390,6 +410,30 @@ module Decidim
           end
 
           private
+
+          def log_institutions_export(export_format, records_count)
+            Decidim::ActionLogger.log(
+              "export_institutions",
+              current_user,
+              current_organization,
+              nil,
+              {
+                visibility: "admin-only",
+                export_format:,
+                filters: export_filters,
+                records_count:
+              }
+            )
+          end
+
+          def export_filters
+            ransack_params.slice(*filters, :s)
+          end
+
+          # Coordinators manage one organization and must not download or browse the full list.
+          def organizer_limited_to_own_institution?
+            current_user.roles.include?("vplat_organizer") && current_user.institution.present? && !current_user.admin?
+          end
 
           def build_institution_form
             # Process social media fields

@@ -7,7 +7,6 @@ module Decidim
   # obsolete in the future
   class UserConversationsController < Decidim::ApplicationController
     include Paginable
-    include UserGroups
     include FormFactory
     include Messaging::ConversationHelper
     include HasProfileBreadcrumb
@@ -127,11 +126,6 @@ module Decidim
     end
 
     def ensure_profile_manager
-      return if user.is_a?(UserGroup) && current_user.manageable_user_groups.include?(user)
-
-      # For the moment, this controller is only for UserGroup profiles,
-      # next line may be removed if in the future user conversations are handled in the
-      # profile page as well
       return redirect_to conversations_path if user == current_user
 
       # if the previous line is removed, next must be uncommented to ensure only authorized

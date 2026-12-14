@@ -13,7 +13,7 @@ describe "Redirection" do
   before do
     switch_to_host(organization.host)
     login_as user, scope: :user
-    visit "/admin/redirects/redirections"
+    visit "/#{organization.default_locale}/admin/redirects/redirections"
   end
 
   describe "redirects index" do

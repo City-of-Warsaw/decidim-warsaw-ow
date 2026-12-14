@@ -14,7 +14,7 @@
                 <div class="card-section">
                   <div class="row column localized-form-label-primary">
                     <%= form.translated :text_field, :custom_name,
-                                        label: t("form.custom_name", scope: "decidim.admin.document_generator.generated_documents"), maxlength: 100 %>
+                                        label: t("form.custom_name", scope: "decidim.admin.document_generator.generated_documents"), maxlength: 100, data: { controller: "character-counter" } %>
                   </div>
                   <div class="row column">
                     <%= form.label :visible_to_volunteers, t("form.visible_to_volunteers", scope: "decidim.admin.document_generator.generated_documents"), class: "form-label-primary" %>

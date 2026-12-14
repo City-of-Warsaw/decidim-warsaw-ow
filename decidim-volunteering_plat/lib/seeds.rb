@@ -14,7 +14,7 @@ user = Decidim::User.new(
   nickname: "organizer_user",
   email: "organizer@example.org",
   locale: "en",
-  password: "decidim123456789",
+  password: ENV.fetch("SEED_ADMIN_PASSWORD") { SecureRandom.hex(16) },
   accepted_tos_version: org.tos_version,
   tos_agreement: true,
   admin_terms_accepted_at: Time.current, # depending on decidim version must be removed

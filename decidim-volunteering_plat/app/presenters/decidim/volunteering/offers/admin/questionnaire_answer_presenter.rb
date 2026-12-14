@@ -4,21 +4,21 @@ module Decidim
   module Volunteering
     module Offers
       module Admin
-        class QuestionnaireAnswerPresenter < Decidim::Forms::Admin::QuestionnaireAnswerPresenter
+        class QuestionnaireAnswerPresenter < Decidim::Forms::Admin::QuestionnaireResponsePresenter
 
           def body
-            return answer.body if answer.body.present?
-            return attachments if answer.attachments.any?
-            return "-" if answer.choices.empty?
+            return response.body if response.body.present?
+            return attachments if response.attachments.any?
+            return "-" if response.choices.empty?
 
-            choices = answer.choices.map do |choice|
+            choices = response.choices.map do |choice|
               {
-                answer_option_body: choice.try(:answer_option).try(:translated_body),
+                response_option_body: choice.try(:response_option).try(:translated_body),
                 choice_body: body_or_custom_body(choice)
               }
             end
 
-            return render_body_for(choices.first) if answer.question.question_type == "single_option"
+            return render_body_for(choices.first) if response.question.question_type == "single_option"
 
             content_tag(:ul) do
               safe_join(choices.map { |c| choice(c) })

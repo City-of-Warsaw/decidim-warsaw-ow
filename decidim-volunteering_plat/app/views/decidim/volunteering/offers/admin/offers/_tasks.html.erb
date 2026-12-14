@@ -2,7 +2,7 @@
   <div class="offer-tasks w-full restricted-controls-width">
     <%= form.label :offer_type, "#{t("decidim.volunteering.offers.tasks_label")} <span class='inline text-alert'>*</span>".html_safe %>
     <%= field_errors_block(form, :tasks) %>
-    <div class="form-error" data-form-error-on="required"><%= t("errors.required") %></div>
+    <div class="form-error" data-group-error-on="required"><%= t("errors.required") %></div>
     <p class="text-neutral-600 my-4"><%= t("decidim.volunteering.offers.tasks_subtitle") %></p>
     <script type="text/template" class="decidim-template">
       <%= fields_for "offer[tasks][#{blank_task.to_param}]", blank_task do |task_form| %>

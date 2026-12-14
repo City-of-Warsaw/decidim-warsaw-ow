@@ -1,0 +1,11 @@
+.logs {
+    &__log {
+        &__actions {
+            @apply shrink-0;
+        }
+
+        &__date {
+            @apply w-min lg:w-max;
+        }
+    }
+}

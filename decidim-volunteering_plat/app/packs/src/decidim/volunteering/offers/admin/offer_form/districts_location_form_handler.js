@@ -1,4 +1,6 @@
 import {OfferFormHandler} from "./offer_form_handler";
+import FormValidator from "src/decidim/controllers/form_validator/form_validator"
+import {refreshControlValidation} from "../offer_form_helpers";
 
 export class DistrictsLocationFormHandler extends OfferFormHandler {
 
@@ -20,8 +22,15 @@ export class DistrictsLocationFormHandler extends OfferFormHandler {
    */
   districtsRootElement;
 
+  /**
+   * @private
+   * @type {FormValidator}
+   */
+  formValidator
+
   constructor(options = {}) {
     super();
+    this.formValidator = Stimulus.getControllerForElementAndIdentifier(this.form, 'form-validator').formValidator;
     this.options = options;
     this.bind();
     this.initializeElements();
@@ -37,9 +46,9 @@ export class DistrictsLocationFormHandler extends OfferFormHandler {
       input.required = selected;
       if (!selected) {
         input.checked = false;
-        $(this.form).foundation('validateInput', $(input));
       }
     });
+    refreshControlValidation(this.formValidator, this.districtsCheckboxInputs, { ignore: !selected });
   }
 
   /**

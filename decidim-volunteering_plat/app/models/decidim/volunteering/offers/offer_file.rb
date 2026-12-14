@@ -7,6 +7,7 @@ module Decidim
         include Decidim::HasUploadValidations
         include Decidim::Traceable
         include Decidim::FilterableResource
+        include Decidim::Volunteering::Ransackable
         include Decidim::Loggable
 
         validate :correct_file_size

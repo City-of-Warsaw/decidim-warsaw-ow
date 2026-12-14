@@ -25,6 +25,10 @@ module Decidim
           members.find_by(leader: true)
         end
 
+        def self.ransackable_attributes(auth_object = nil)
+          authorizable_ransackable_attributes
+        end
+
         def self.log_presenter_class_for(_log)
           Decidim::Volunteering::Offers::AdminLog::OfferTaskTeamPresenter
         end

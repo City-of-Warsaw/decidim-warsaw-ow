@@ -48,6 +48,8 @@ pl:
                         age:
                             not_selected: Minimalny wiek wolontariusza nie został wybrany
         attributes:
+            area:
+                area_type_id: Kategoria
             settings:
                 accessibility_building_url: "Adres URL do strony \"Dostępność budynków\""
                 accessibility_building_url_external: Otwórz link w nowej zakładce
@@ -63,6 +65,10 @@ pl:
                 event_image: Obrazek wydarzenia
                 slug: Slug
                 title: Tytuł
+            organization:
+                comments_max_length: Maksymalna liczba znaków w komentarzu (pozostaw 0, aby użyć wartości domyślnej)
+            static_page:
+                topic: Temat
             user:
                 apartment_no: Numer mieszkania
                 birth_date: Data urodzenia
@@ -114,6 +120,8 @@ pl:
                 legal_form: Forma prawna
     activerecord:
         attributes:
+            decidim/user:
+                email: Adres e-mail
             user:
                 first_name: Imię
                 last_name: Nazwisko
@@ -140,6 +148,10 @@ pl:
     confirm: Potwierdź
     criteria: Kryteria
     decidim:
+        share_widget:
+            download: Pobierz
+            print: Wydrukuj
+            qr_code: Kod QR
         shared:
             share_modal:
                 copy_share_link: Kopiuj link
@@ -229,9 +241,60 @@ pl:
                     privacy_policy: politykę prywatności
                     terms: regulamin
         admin:
+            areas:
+                deprecated: Pamiętaj, że kategorie zostały uznane za przestarzałe i zostaną usunięte w przyszłych wersjach. Zamiast nich należy korzystać z taksonomii. Jedynym modułem, który obecnie wykorzystuje obszary, jest moduł inicjatyw.
+                index:
+                    title: Kategorie
+            authorization_workflows:
+                index:
+                    title: Zarządzanie przepływami autoryzacji
+            conflicts:
+                index:
+                    title: Konflikty weryfikacji
             filters:
                 remove_all: Wyczyść filtry
+            impersonatable_users:
+                index:
+                    title: Uczestnicy
+            menu:
+                homepage: Strona główna
+                taxonomies: Taksonomie
+            officializations:
+                index:
+                    block: Blokuj
+                    show_email: Pokaż adres e-mail
+            organization:
+                form:
+                    admin_terms_of_service: Warunki korzystania z usługi dla administratorów
+                    basic_configuration: Konfiguracja podstawowa
+                    colors:
+                        choose_color: Wybierz kolor podstawowy
+                        colors_title: Kolory organizacji
+                        colors_warning_html: 'Uwaga! Zmiana tych kolorów może zaburzyć kontrast i negatywnie wpłynąć na dostępność. Możesz sprawdzić kontrast wybranych kolorów za pomocą narzędzia <a href="https://webaim.org/resources/contrastchecker">WebAIM Contrast Checker</a> lub innych podobnych narzędzi.'
+                        explanation: To narzędzie pomaga wybrać schemat kolorystyczny składający się z barw równomiernie rozmieszczonych na kole barw, który będzie wykorzystywany na stronie internetowej organizacji.
+                        legend_html: 'Główne kolory aplikacji, wyznaczone na podstawie <a href="https://www.color-meanings.com/triadic-colors/">schematu triadycznego</a>. Kolor <i>drugorzędny</i> jest obliczany automatycznie na podstawie wybranego koloru podstawowego i poziomu nasycenia.'
+                        saturation: Nasycenie
+                        title: Wybór kolorów
+                        update_suggested_colors: Zaktualizuj sugerowane kolory
+                    extra_features: Dodatkowe funkcje
+                    logos:
+                        organization_logos: Logotypy organizacji
+                        preview: Podgląd
+                    welcome_notification: Wiadomość powitalna
+            organization_external_domain_allowlist:
+                edit:
+                    title: Lista dozwolonych domen zewnętrznych
+            scope_types:
+                index:
+                    title: Typy zakresów
+            scopes:
+                deprecated: Pamiętaj, że zakresy zostały uznane za przestarzałe i zostaną usunięte w przyszłych wersjach. Zamiast nich należy stosować taksonomie. Jedynym modułem, który obecnie korzysta z zakresów, jest moduł inicjatyw.
+                index:
+                    title: Zakresy
             shared:
+                gallery:
+                    add_images: Dodaj obrazy
+                    edit_images: Edytuj obrazy
                 location_preview:
                     data_mismatch_message: Adres z formularza różni się od danych zwróconych przez mapę. Sprawdź poprawność.
                     location_help_text: Aby umożliwić podgląd adresu na mapie, nazwę ulicy pochodzącą od nazwiska osoby wpisz w formie samego nazwiska, np. „Skłodowskiej”.
@@ -248,6 +311,7 @@ pl:
                     replace_image: Zmień obrazek
                     title: Tytuł
             actions:
+                actions: Akcje
                 created_at: Data utworzenia
                 more: Więcej
                 new_event: Nowe wydarzenie
@@ -265,9 +329,9 @@ pl:
             forms:
                 field_type:
                     files: Załącznik
-                    long_answer: Długie pole tekstowe
+                    long_response: Długie pole tekstowe
                     multiple_option: Pytanie wielokrotnego wyboru
-                    short_answer: Krótkie pole tekstowe
+                    short_response: Krótkie pole tekstowe
                     single_option: Pytanie jednokrotnego wyboru
                 save_and_exit: Zapisz i zamknij
             models:
@@ -295,9 +359,23 @@ pl:
                             vplat_organizer: Koordynator
                             vplat_partner: Partner
                             vplat_volunteer: Wolontariusz
+            static_page_topics:
+                index:
+                    title: Tematy
+                new:
+                    create: Utwórz temat
             static_pages:
+                actions:
+                    view: Podgląd
                 form:
                     slug_help_html: Wpisz końcówkę adresu URL. Dozwolone są tylko litery, cyfry i myślniki, musi zaczynać się od litery, np. "nowa-edycja-2026".
+                index:
+                    title: Strony
+                new:
+                    create: Utwórz stronę
+            titles:
+                participants: Uczestnicy
+                users: Użytkownicy
         forms:
             errors:
                 error: W tym polu wystąpił błąd
@@ -755,8 +833,14 @@ pl:
                 invalid_email: Wprowadzony adres email jest nieprawidłowy. Wprowadź adres w formacie "nazwa@domena.pl"
             language:
                 duplicated: Podany język można wybrać tylko raz
+            presidential_agreement:
+                accepted: Zgoda musi zostać zaakceptowana
+            presidential_agreement_non_adult:
+                accepted: Zgoda musi zostać zaakceptowana
             postal_code:
                 invalid_postal_code: "Wprowadzony kod pocztowy jest nieprawidłowy. Wprowadź kod w formacie \"12-345\""
+            rodo_non_adult:
+                accepted: Zgoda musi zostać zaakceptowana
             regon:
                 invalid_length: Numer REGON musi składać się z 9 albo 14 cyfr
             tos_agreement:
@@ -795,6 +879,7 @@ pl:
         required: Pole jest wymagane
     file_help:
         document:
+            explanation: 'Wytyczne dotyczące pliku:'
             message_1: Maksymalnie 3 dokumenty
             message_2: "Maksymalna waga pojedynczego pliku: 5MB"
     volunteering_plat:

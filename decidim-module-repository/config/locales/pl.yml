@@ -2,6 +2,8 @@
 pl:
   activemodel:
     attributes:
+      attachment:
+        files: Pliki
       file:
         alt: Opis alternatywny obrazka
         author: Autor

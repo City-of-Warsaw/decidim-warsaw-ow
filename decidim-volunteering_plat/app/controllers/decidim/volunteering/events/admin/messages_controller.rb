@@ -133,7 +133,8 @@ module Decidim
               skipped_events = []
 
               selected_event_ids.each do |event_id|
-                target_event = Decidim::Volunteering::Event.find_by(id: event_id, organization: current_organization)
+                # A Partner may only target own events.
+                target_event = current_organization_events.find_by(id: event_id)
                 next unless target_event
 
                 # Create separate form for each event

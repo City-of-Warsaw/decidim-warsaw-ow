@@ -19,11 +19,13 @@ module Decidim
           def call
             return broadcast(:invalid, :already_approved) if @offer.status_active?
 
-            # Store old values for subscription change detection before updating
+            # Store old values for subscription change detection before updating.
+            # The address district is part of the location: exact-address offers leave districts empty.
             if @offer.parent_offer
               main_offer = @offer.parent_offer
               @old_category_ids = main_offer.category_ids
-              @old_districts = main_offer.districts
+              @old_districts = (Array(main_offer.districts) + [main_offer.address_district]).compact_blank.uniq
+              @old_offer_type = main_offer.group_offer? ? "groups" : "individuals"
             end
 
             Decidim.traceability.perform_action!(:approve, @offer, @user) do
@@ -101,21 +103,16 @@ module Decidim
           end
 
           def new_matching_subscriptions(main_offer)
-            # Get current matching subscriptions (after update)
             current_subscriptions = subscriptions(main_offer)
+            old_subscriptions = Decidim::Volunteering::Offers::OfferSubscribers.new(
+              main_offer,
+              districts: @old_districts,
+              category_ids: @old_category_ids,
+              offer_type: @old_offer_type
+            ).query
 
-            # Build query for old subscriptions based on values before update
-            old_subscriptions = Decidim::Volunteering::Offers::OfferSubscription
-                                  .left_outer_joins(:subscriber)
-                                  .where.not(confirmed_at: nil)
-                                  .joins(:categories)
-                                  .where("districts && ARRAY[?]::varchar[] OR decidim_volunteering_offer_categories.id IN (?)",
-                                         @old_districts, @old_category_ids)
-                                  .where(offer_type: main_offer.group_offer? ? "groups" : "individuals")
-                                  .distinct
-
-            # Return only new subscriptions (not in old list)
-            current_subscriptions.where.not(id: old_subscriptions.pluck(:id))
+            previously_matched_ids = old_subscriptions.pluck(Arel.sql("decidim_volunteering_offer_subscriptions.id"))
+            current_subscriptions.where.not(decidim_volunteering_offer_subscriptions: { id: previously_matched_ids })
           end
 
           def update_active_from_draft

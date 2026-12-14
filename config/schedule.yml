@@ -47,6 +47,10 @@ news_trash_cleanup:
   cron: "5 * * * *"
   class: "Decidim::Volunteering::News::Admin::NewsTrashCleanUpJob"
   queue: "default"
+news_highlight_cleanup:
+  cron: "15 * * * *"
+  class: "Decidim::Volunteering::News::Admin::NewsHighlightCleanupJob"
+  queue: "default"
 knowledge_trash_cleanup:
   cron: "5 * * * *"
   class: "Decidim::Volunteering::Knowledge::Admin::KnowledgeTrashCleanUpJob"
@@ -74,4 +78,9 @@ unread_messages_digest:
 weekly_summary:
   cron: "0 9 * * 1"
   class: "Decidim::Volunteering::Admin::WeeklySummaryJob"
+  queue: "default"
+rest_api_statistics_snapshot:
+  # Shortly after midnight in Warsaw: the job freezes the statistics of the day that has just ended.
+  cron: "5 0 * * * Europe/Warsaw"
+  class: "Decidim::RestApi::Statistics::SnapshotJob"
   queue: "default"

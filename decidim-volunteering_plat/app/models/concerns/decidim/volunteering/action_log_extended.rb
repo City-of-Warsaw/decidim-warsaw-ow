@@ -60,7 +60,7 @@ module Decidim
                     elsif klass.reflect_on_association(:organization)
                       scope.where(id: relation_ids).includes(:organization)
                     elsif klass_name == "Decidim::Comments::Comment"
-                      scope.where(id: relation_ids).includes([:moderation, :root_commentable, :user_group])
+                      scope.where(id: relation_ids).includes([:moderation, :root_commentable])
                     else
                       scope
                     end
@@ -71,8 +71,14 @@ module Decidim
           end
         end
 
+        def self.ransackable_attributes(auth_object = nil)
+          return [] unless auth_object&.admin?
+
+          %w(created_at user_id resource_type action)
+        end
+
         def self.ransackable_scopes(auth_object = nil)
-          base = [:with_resource_type, :with_action, :user_with_role, :with_event_title_or_offer_title]
+          base = [:with_resource_type, :user_with_role, :with_event_title_or_offer_title]
           return base unless auth_object&.admin?
 
           # Add extra scopes for admins for the admin panel searches

@@ -1,4 +1,4 @@
-<div class="card" data-component="accordion" id="accordion-metadata">
+<div class="card" data-controller="accordion" id="accordion-metadata">
   <div class="card-divider">
     <button class="card-divider-button" data-open="true" data-controls="panel-metadata" type="button">
       <%= icon "arrow-right-s-line" %>
@@ -9,10 +9,10 @@
   </div>
   <div id="panel-metadata" class="card-section">
     <div class="row column !mb-8">
-      <%= form.translated :text_field, :meta_title, label: t("title", scope: "decidim.admin.shared.metadata_form"), maxlength: 60 %>
+      <%= form.translated :text_field, :meta_title, label: t("title", scope: "decidim.admin.shared.metadata_form"), maxlength: 60, data: { controller: "character-counter" } %>
     </div>
     <div class="row column !mb-8 clear-both">
-      <%= form.translated :text_area, :meta_description, label: t("description", scope: "decidim.admin.shared.metadata_form"), maxlength: 160 %>
+      <%= form.translated :text_area, :meta_description, label: t("description", scope: "decidim.admin.shared.metadata_form"), maxlength: 160, data: { controller: "character-counter" } %>
     </div>
   </div>
 </div>

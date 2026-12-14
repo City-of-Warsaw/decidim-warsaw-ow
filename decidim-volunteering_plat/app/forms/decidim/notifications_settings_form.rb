@@ -46,7 +46,7 @@ module Decidim
     end
 
     def meet_push_notifications_requirements?
-      Rails.application.secrets.vapid[:public_key].present?
+      ENV["VAPID_PUBLIC_KEY"].present?
     end
   end
 end

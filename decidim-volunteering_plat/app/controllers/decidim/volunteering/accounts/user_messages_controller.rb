@@ -223,8 +223,8 @@ module Decidim
           # - If there is no leader -> send to the institution (all organizers will see)
           @recipients = if @task_team.leader.present?
                           [{
-                            id: @task_team.leader.user.id.to_s,
-                            name: "#{@task_team.leader.user.additional_data.first_name} #{@task_team.leader.user.additional_data.last_name} (#{t("activemodel.attributes.offer_task_team.leader")})"
+                            id: @task_team.leader.application.user.id.to_s,
+                            name: "#{@task_team.leader.application.user.additional_data.first_name} #{@task_team.leader.application.user.additional_data.last_name} (#{t("activemodel.attributes.offer_task_team.leader")})"
                           }]
                         else
                           [{
@@ -370,15 +370,15 @@ module Decidim
           # Check if this is a message to leader/institution
           # Check if this is a message to leader (no more institution support)
           is_message_to_leader = @form.recipient_ids.present? && @form.recipient_ids.any? do |id|
-            id.to_s == @task_team.leader&.user&.id.to_s
+            id.to_s == @task_team.leader&.application&.user&.id.to_s
           end
 
           if is_message_to_leader
             # This is a member-to-leader message
             if @task_team.leader.present?
               [{
-                id: @task_team.leader.user.id.to_s,
-                name: "#{@task_team.leader.user.additional_data.first_name} #{@task_team.leader.user.additional_data.last_name} (#{t("activemodel.attributes.offer_task_team.leader")})"
+                id: @task_team.leader.application.user.id.to_s,
+                name: "#{@task_team.leader.application.user.additional_data.first_name} #{@task_team.leader.application.user.additional_data.last_name} (#{t("activemodel.attributes.offer_task_team.leader")})"
               }]
             else
               [{ id: "institution_#{@task_team.offer.institution.id}", name: @task_team.offer.institution.display_name }]

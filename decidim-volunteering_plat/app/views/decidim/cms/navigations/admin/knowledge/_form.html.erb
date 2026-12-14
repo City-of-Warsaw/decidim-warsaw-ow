@@ -16,6 +16,7 @@
                              placeholder: t("slug", scope: "decidim.admin.knowledge.form"), 
                              label: t("slug", scope: "decidim.admin.knowledge.form"),
                              pattern: "^(?!faq_[vo]$).*$",
+                              data: { controller: "character-counter" },
                              title: "Cannot use faq_v or faq_o as slug" %>
         <% end %>
       </div>

@@ -10,6 +10,12 @@ require "active_support/core_ext/integer/time"
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  # Fixed keys so the suite does not depend on the developer environment.
+  config.active_record.encryption.primary_key = "test-primary-key-ow-0001"
+  config.active_record.encryption.deterministic_key = "test-deterministic-key-ow-0001"
+  config.active_record.encryption.key_derivation_salt = "test-key-derivation-salt-ow-0001"
+  config.x.blind_index_key = "test-blind-index-key-ow-0001"
+
   # Turn false under Spring and add config.action_view.cache_template_loading = true.
   config.cache_classes = true
 

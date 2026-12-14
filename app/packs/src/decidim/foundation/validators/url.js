@@ -1,16 +1,16 @@
-export function url(
-  $el
-) {
-  const raw = $el.val().trim();
-  if (!raw) {
-    return true
-  }
-  try {
-    const url = new URL($el.val());
-    return !$el.val().startsWith(' ') && !$el.val().endsWith(' ') && (url.protocol === 'http:' || url.protocol === 'https:');
-  } catch (e) {
-    return false
-  }
+import { registerAbideValidator } from "./register_abide_validator";
+
+export function url(element) {
+    const raw = element.value;
+    if (!raw.trim()) {
+        return true;
+    }
+    try {
+        const parsedUrl = new URL(raw);
+        return !raw.startsWith(" ") && !raw.endsWith(" ") && (parsedUrl.protocol === "http:" || parsedUrl.protocol === "https:");
+    } catch {
+        return false;
+    }
 }
 
-Foundation.Abide.defaults.validators['url'] = url;
+registerAbideValidator("url", url);

@@ -53,7 +53,7 @@ puts "STEP 1: Check Redis BEFORE test"
 puts "=" * 80
 puts ""
 
-redis_check_before = `docker exec ow-redis redis-cli -a qaz123 --no-auth-warning KEYS "rack::attack:*" 2>&1`
+redis_check_before = `docker exec ow-redis redis-cli -a #{ENV['REDIS_PASSWORD']} --no-auth-warning KEYS "rack::attack:*" 2>&1`
 puts "Redis keys before test:"
 if redis_check_before.strip == "(empty array)" || redis_check_before.strip.empty?
   puts "  [OK] No rate limit keys (clean state)"
@@ -135,7 +135,7 @@ puts ""
 sleep 0.5
 
 puts "Checking Redis keys..."
-redis_keys = `docker exec ow-redis redis-cli -a qaz123 --no-auth-warning KEYS "rack::attack:*" 2>&1`
+redis_keys = `docker exec ow-redis redis-cli -a #{ENV['REDIS_PASSWORD']} --no-auth-warning KEYS "rack::attack:*" 2>&1`
 
 if redis_keys.include?("gus_api")
   puts "[OK] Found rate limit keys in Redis:"
@@ -147,8 +147,8 @@ if redis_keys.include?("gus_api")
     next if key.empty? || key.start_with?("Warning") || key == "(empty array)"
     key = key.strip.gsub(/^\d+\)\s*"?|"?$/, '') # Clean up Redis output
 
-    value = `docker exec ow-redis redis-cli -a qaz123 --no-auth-warning GET "#{key}" 2>&1 | grep -v Warning`.strip
-    ttl = `docker exec ow-redis redis-cli -a qaz123 --no-auth-warning TTL "#{key}" 2>&1 | grep -v Warning`.strip
+    value = `docker exec ow-redis redis-cli -a #{ENV['REDIS_PASSWORD']} --no-auth-warning GET "#{key}" 2>&1 | grep -v Warning`.strip
+    ttl = `docker exec ow-redis redis-cli -a #{ENV['REDIS_PASSWORD']} --no-auth-warning TTL "#{key}" 2>&1 | grep -v Warning`.strip
 
     puts "  Key: #{key}"
     puts "    Value: #{value} (request count)"
@@ -163,7 +163,7 @@ end
 
 # Check global key
 puts "Checking global rate limit key..."
-global_value = `docker exec ow-redis redis-cli -a qaz123 --no-auth-warning GET "rack::attack:gus_api/global:gus_api_global" 2>&1 | grep -v Warning`.strip
+global_value = `docker exec ow-redis redis-cli -a #{ENV['REDIS_PASSWORD']} --no-auth-warning GET "rack::attack:gus_api/global:gus_api_global" 2>&1 | grep -v Warning`.strip
 if global_value && !global_value.empty? && global_value != "(nil)"
   puts "[OK] Global counter: #{global_value} requests"
 else

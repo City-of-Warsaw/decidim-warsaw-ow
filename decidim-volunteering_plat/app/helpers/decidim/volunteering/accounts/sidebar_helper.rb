@@ -28,7 +28,7 @@ module Decidim
         end
 
         def documents_visible?
-          return false unless application&.user && (%w(accepted resignation).member?(application.application_status) || application&.completed?)
+          return false unless application&.user && (%w(accepted resignation rejected).member?(application.application_status) || application&.completed?)
 
           Decidim::Volunteering::Accounts::DocumentsAggregatorService.new(application, current_user).call.count.positive?
         end

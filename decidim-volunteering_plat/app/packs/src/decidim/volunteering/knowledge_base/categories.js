@@ -16,7 +16,7 @@ const isMobileInlineCategories = () => {
 };
 
 const stickyHeaderOffset = () => {
-    const stickyHeader = document.querySelector('[data-sticky-header]');
+    const stickyHeader = document.querySelector('#sticky-header-container');
     return stickyHeader?.offsetHeight || 0;
 };
 

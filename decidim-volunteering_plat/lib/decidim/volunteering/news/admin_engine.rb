@@ -41,7 +41,9 @@ module Decidim
 
         initializer "decidim_news.admin_mount_routes" do
           Decidim::Admin::Engine.routes do
-            mount Decidim::Volunteering::News::AdminEngine, at: "/", as: "decidim_admin_volunteering_news"
+            Decidim::AdminDashboardRoutes.constrain(self) do
+              mount Decidim::Volunteering::News::AdminEngine, at: "/", as: "decidim_admin_volunteering_news"
+            end
           end
         end
 

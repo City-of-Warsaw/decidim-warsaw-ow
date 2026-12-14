@@ -132,6 +132,18 @@ describe Decidim::Volunteering::Offers::Permissions do
         )
       end
 
+      context "when exporting volunteering offers" do
+        let(:action) do
+          { scope: :admin, action: :export, subject: :volunteering_offers }
+        end
+
+        it_behaves_like(
+          "access for roles",
+          org_admin: true,
+          organizer: false
+        )
+      end
+
       context "when managing volunteering offers registration form" do
         let(:action) do
           { scope: :admin, action: :update, subject: :questionnaire }

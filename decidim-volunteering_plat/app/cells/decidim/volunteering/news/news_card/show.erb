@@ -1,4 +1,4 @@
-<article class="resource-card resource-card-news resource-card--link p-0 border-none bg-transparent">
+<article class="resource-card resource-card-news resource-card--link relative p-0 border-none bg-transparent">
   <%= link_to "", decidim_volunteering_news.news_path(news.slug),
               title: t("see_details", scope: "decidim.volunteering.news"),
               class: "ow-button resource-card__link-area",
@@ -9,17 +9,18 @@
       <%= image_tag news.attached_uploader(:featured_image).variant_url(:thumb) || "", class: "w-full h-full object-contain", alt: "" %>
     <% end %>
   </div>
+  <%= render :highlight_badge if highlighted? %>
   <div class="grid grid-cols-1 gap-y-2">
     <%= news_card_title id: "news-#{news.id}-title", class: "font-medium text-md" do %>
       <span class="ow-link">
-        <%= translated_attribute(news.title) %>
+        <%= decidim_html_escape(translated_attribute(news.title)) %>
       </span>
     <% end %>
     <time datetime="<%= news.published_at.iso8601 %>" class="text-sm flex items-center">
       <%= ow_icon "calendar-1", class: "fill-neutral-400 mr-2.5 -mt-0.5" %> <%= l(news.published_at.to_date) %>
     </time>
     <% if news.lead.present? %>
-      <p><%= translated_attribute(news.lead) %></p>
+      <p><%= decidim_html_escape(translated_attribute(news.lead)) %></p>
     <% end %>
   </div>
 </article>

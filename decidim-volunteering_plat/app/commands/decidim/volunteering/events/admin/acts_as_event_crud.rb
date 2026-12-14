@@ -13,7 +13,7 @@ module Decidim
           included do
             def events_attributes
               {
-                title: Decidim::ContentProcessor.parse_with_processor(:hashtag, form.title, current_organization: form.current_organization).rewrite,
+                title: Decidim::ContentProcessor.parse(form.title, current_organization: form.current_organization).rewrite,
                 description: Decidim::ContentProcessor.parse(form.description, current_organization: form.current_organization).rewrite,
                 organization: form.current_organization,
                 event_start_date: form.event_start_date,

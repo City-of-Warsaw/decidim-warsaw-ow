@@ -18,11 +18,9 @@ module Decidim
 
           def query
             base_query = Decidim::Volunteering::Offer.where(organization:)
-                                                     .left_joins(:categories)
                                                      .includes(:categories, :institution)
                                                      .where("visibility_start_date <= :current_date AND visibility_end_date >= :current_date", current_date: Time.zone.today)
                                                      .status_active
-                                                     .distinct
             base_query = filter_by_organizer(base_query) if @options[:organizer_id].present?
             base_query = filter_by_category(base_query) if @options[:category].present?
             base_query = filter_title_by_locale(base_query) if @options[:query].present?
@@ -38,11 +36,13 @@ module Decidim
           private
 
           def filter_by_category(query)
-            query.where(categories: { id: [@options[:category]] })
+            # A subquery instead of a join, so the response still lists all categories of the offer
+            query.where(id: Decidim::Volunteering::OfferCategory.where(decidim_volunteering_offer_category_id: @options[:category])
+                                                                .select(:decidim_volunteering_offer_id))
           end
 
           def filter_by_organizer(query)
-            query.where(institution: { id: @options[:organizer_id] })
+            query.where(decidim_volunteering_institution_id: @options[:organizer_id])
           end
 
           def filter_by_visibility_start_after(query)
@@ -55,10 +55,6 @@ module Decidim
 
           def allowed_sort_by_options
             %w(created_at visibility_start_date title)
-          end
-
-          def default_sort_by_option
-            "created_at"
           end
 
           def filter_title_by_locale(query)

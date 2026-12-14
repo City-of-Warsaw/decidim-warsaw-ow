@@ -149,6 +149,10 @@ en:
                 common:
                     branch_institution: Branch
                     main_institution: Main organization
+                export:
+                    button: Export
+                    csv: CSV
+                    excel: Excel
                 menu:
                     institutions:
                         institutions: Organizations list

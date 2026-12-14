@@ -8,6 +8,7 @@ en:
                 lead: Lead
                 slug: Friendly URL
                 title: Title
+                highlight_position: Highlight
                 visibility_end_date: Visible until
                 visibility_start_date: Visible from
     decidim:
@@ -20,9 +21,20 @@ en:
                     news:
                         filters:
                             author: Author
+                            highlighted: Highlighted
+                            highlighted_yes: "Yes"
+                            highlighted_no: "No"
                             search_placeholder: Search news by title
                             status: Status
                         form:
+                            highlight_position_help: Up to three news items can be highlighted. To free a taken position, set it to “Do not highlight” on the article that currently holds it. A draft can reserve a position and becomes visible publicly only after it is published.
+                            highlight_position:
+                                none: Do not highlight
+                                position_1: Position 1 — homepage and first on the list
+                                position_2: Position 2 — news list only
+                                position_3: Position 3 — news list only
+                                occupied: "%{label} (taken)"
+                                occupied_unpublished: "%{label} (taken, unpublished)"
                             featured_image:
                                 image: Featured image
                             file_help:
@@ -51,6 +63,10 @@ en:
                 search:
                     see_more: See details
                 see_details: See details
+                highlighted: Featured
+                news:
+                    index:
+                        highlighted: Featured
         admin:
             actions:
                 archive_news: Archive content
@@ -84,6 +100,7 @@ en:
                         actions: Actions
                         author: Author
                         created_at: Created at
+                        highlight_position: Highlight
                         published_at: Published at
                         status: Status
                         title: Title
@@ -136,6 +153,11 @@ en:
                 restore_version:
                     error: An error occurred while restoring the previous version of the article
                     success: The previous version of the article was successfully restored
+                highlight_position:
+                    blank: "-"
+                    position_1: Position 1
+                    position_2: Position 2
+                    position_3: Position 3
                 status:
                     archived: Archived
                     published: Published

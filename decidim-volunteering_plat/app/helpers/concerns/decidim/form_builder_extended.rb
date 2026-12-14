@@ -6,6 +6,7 @@ module Decidim
     included do
 
       include Volunteering::IconHelper
+      include VolunteeringPlat::TooltipHelper
 
       def checkbox(attribute, options = {}, checked_value = "1", unchecked_value = "0")
         content_tag(:span, class: "ow-checkbox") do
@@ -76,7 +77,10 @@ module Decidim
 
         validators = (options.dig(:data, :validator) || "").split
         validators << "max_length" if max_length.present?
-        options.merge!({ data: { validator: validators.join(" ") } }) if validators.any?
+        if validators.any?
+          data_attribute = options[:data] || {}
+          options[:data] = data_attribute.merge(validator: validators.join(" "))
+        end
         options
       end
 
@@ -170,6 +174,45 @@ module Decidim
         end
 
         safe_join [label_tabs, tabs_content]
+      end
+
+      def hashtaggable_text_field(type, name, locale, options = {})
+        options[:hashtaggable] = true if type.to_sym == :editor
+
+        content_tag(:div) do
+          if options[:value]
+            send(type, name_with_locale(name, locale), options.merge(label: options[:label], value: options[:value][locale]))
+          else
+            send(type, name_with_locale(name, locale), options.merge(label: options[:label]))
+          end
+        end
+      end
+
+      def required_indicator
+        visible_title = content_tag(:span, "*", "aria-hidden": true)
+        screenreader_title = content_tag(
+          :span,
+          I18n.t("required", scope: "forms"),
+          class: "sr-only"
+        )
+        with_tooltip(I18n.t("required", scope: "forms"), options.merge(class: "top", tabindex: -1)) do
+          content_tag(
+            :span,
+            visible_title + screenreader_title,
+            class: "label-required"
+          )
+        end.html_safe
+      end
+
+      # Decidim 0.30 dropped the Foundation grid wrapper. Prefix and postfix
+      # are still passed through field options, so keep the previous markup
+      # when they are present and return the field unchanged otherwise.
+      def wrap_prefix_and_postfix(content, prefix_options, postfix_options)
+        prefix = tag_from_options("prefix", prefix_options)
+        postfix = tag_from_options("postfix", postfix_options)
+        return content if prefix.blank? && postfix.blank?
+
+        content_tag(:span, safe_join([prefix, content, postfix]), class: "row collapse")
       end
 
       def help_text(options = {})

@@ -28,7 +28,6 @@ export default class MobileMenu extends Menu {
 
   initListeners() {
     super.initListeners();
-    console.log('initListeners');
     window.addEventListener('pageshow', () => this._closeDropdown());
     this.menuDropdown.addEventListener('open.a11y.dropdown', this._handleOpenDropdown);
     this.menuDropdown.addEventListener('close.a11y.dropdown', this._handleCloseDropdown);

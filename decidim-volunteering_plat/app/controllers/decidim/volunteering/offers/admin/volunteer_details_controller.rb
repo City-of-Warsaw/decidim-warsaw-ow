@@ -14,6 +14,8 @@ module Decidim
 
           helper_method :task_teams, :language_data_for_volunteer, :answer_for_question, :task_teams_options, :positions_options, :tags_options, :application_statuses_options, :scope
 
+          # Volunteer personal data: only the offer's organization (and administrators) may read or change it.
+          before_action :enforce_volunteer_access
           before_action :set_breadcrumbs
           before_action :check_offer_modifiable, only: [:create_volunteer_note, :update_volunteer_note, :update_volunteer_data]
 
@@ -49,7 +51,8 @@ module Decidim
           end
 
           def update_volunteer_note
-            @volunteer_note = Decidim::Volunteering::Offers::OfferApplicationNote.find(params[:note_id])
+            # Only a note of the application in the address, never one of another offer (WUM-2828).
+            @volunteer_note = volunteer.notes.find(params[:note_id])
             @form = Decidim::Volunteering::Offers::Admin::OfferApplicationNoteForm.from_params(params)
 
             Decidim::Volunteering::Offers::Admin::UpdateOfferApplicationNote.call(@volunteer_note, @form) do
@@ -87,7 +90,6 @@ module Decidim
           end
 
           def export_volunteer_data
-            enforce_permission_to(:enter, :offer, offer:)
             
             volunteer_app = volunteer
             
@@ -209,8 +211,16 @@ module Decidim
             members.map(&:offer_task_team).select { |team| team.decidim_volunteering_offer_id == volunteer.decidim_volunteering_offer_id }
           end
 
+          # The application must belong to the offer from the URL.
           def volunteer
-            Decidim::Volunteering::Offers::OfferApplication.find(params[:id])
+            @volunteer_application ||= offer.applications.find_by(id: params[:id]) || main_offer.applications.find(params[:id])
+          end
+
+          def enforce_volunteer_access
+            enforce_permission_to(:read, :individual_applications, offer:)
+            return unless %w(create_volunteer_note update_volunteer_note update_volunteer_data).include?(action_name)
+
+            enforce_permission_to(:manage, :accepted_volunteers, offer:)
           end
 
           def language_data_for_volunteer
@@ -223,14 +233,14 @@ module Decidim
           end
 
           def answer_for_question(question)
-            answer = Decidim::Forms::Answer.where(decidim_user_id: volunteer.user.id)
+            answer = Decidim::Forms::Response.where(decidim_user_id: volunteer.user.id)
                                            .where(decidim_questionnaire_id: offer.questionnaire.id)
                                            .find_by(decidim_question_id: question.id)
             
             return "" unless answer
 
             case question.question_type
-            when "short_answer", "long_answer"
+            when "short_response", "long_response"
               answer.body
             when "files"
               if answer.attachments.any?
@@ -240,7 +250,7 @@ module Decidim
               end
             else
               # Handle choice-based questions (single_option, multiple_option)
-              choices = Decidim::Forms::AnswerChoice.where(decidim_answer_id: answer.id)
+              choices = Decidim::Forms::ResponseChoice.where(decidim_response_id: answer.id)
               choices.map(&:body).join(", ")
             end
           end

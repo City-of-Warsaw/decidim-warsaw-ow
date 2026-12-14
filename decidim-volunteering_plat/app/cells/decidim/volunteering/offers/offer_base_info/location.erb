@@ -2,8 +2,8 @@
   <%= ow_icon "location", class: "flex-shrink-0 mr-3 mt-0.5 text-secondary-800" %>
   <% if model.location_type_exact_address? %>
     <div>
-      <span><%= formatted_street %>,</span>
-      <span><%= model.address_postal_code %> <%= model.address_city %></span>
+      <span><%= decidim_html_escape(formatted_street) %>,</span>
+      <span><%= decidim_html_escape(model.address_postal_code) %> <%= decidim_html_escape(model.address_city) %></span>
     </div>
   <% elsif model.location_type_districts? %>
     <span class="mr-3">

@@ -1,0 +1,11 @@
+.dropdown {
+    --tw-drop-shadow: none;
+
+    @apply rounded-none border;
+}
+
+[data-target*=dropdown] {
+    svg {
+        @apply text-neutral-900;
+    }
+}

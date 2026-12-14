@@ -1,12 +1,12 @@
-export function positiveNumberValidator(
-        $el
-) {
-    if (!$el.val()) {
+import { registerAbideValidator } from "./register_abide_validator";
+
+export function positiveNumberValidator(element) {
+    if (!element.value) {
         return true;
     }
-    const value = $el[0].valueAsNumber;
+    const value = element.valueAsNumber;
 
     return !isNaN(value) && value > 0;
 }
 
-Foundation.Abide.defaults.validators['positive_number'] = positiveNumberValidator;
+registerAbideValidator("positive_number", positiveNumberValidator);

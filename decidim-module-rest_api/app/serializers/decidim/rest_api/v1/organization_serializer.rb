@@ -5,47 +5,49 @@ module Decidim
     module V1
       class OrganizationSerializer
         include RoutesHelper
+        include LocalizedText
 
         attr_reader :organization
 
-        def initialize(organization)
+        def initialize(organization, locale = Decidim::PRIMARY_LOCALE)
           @organization = organization
+          @locale = locale
         end
 
         def serialize(organizer)
           {
             id: organizer.id,
-            name: organizer.name,
-            short_name: organizer.short_name,
-            description: organizer.description,
-            legal_form: organizer.legal_form,
-            is_branch: organizer.is_branch,
+            nazwa: organizer.name,
+            skrocona_nazwa: organizer.short_name,
+            opis: text(organizer.description),
+            forma_prawna: organizer.legal_form,
+            oddzial: organizer.is_branch,
             nip: organizer.nip,
             krs: organizer.krs,
             regon: organizer.regon,
             url: organizer_url(organizer, organization),
-            address: serialize_address(organizer),
-            contact: serialize_contact(organizer),
-            verified_at: organizer.verified_at,
-            created_at: organizer.created_at
+            adres: serialize_address(organizer),
+            kontakt: serialize_contact(organizer),
+            zweryfikowano: organizer.verified_at&.utc&.iso8601,
+            data_utworzenia: organizer.created_at&.utc&.iso8601
           }
         end
 
         def serialize_address(organization)
           {
-            street: organization.street_name,
-            building_no: organization.building_no,
-            apartment_no: organization.apartment_no,
-            city: organization.city,
-            postal_code: organization.postal_code
+            ulica: organization.street_name,
+            numer_budynku: organization.building_no,
+            numer_lokalu: organization.apartment_no,
+            miejscowosc: organization.city,
+            kod_pocztowy: organization.postal_code
           }
         end
 
         def serialize_contact(organization)
           {
-            email: organization.contact_email,
-            phone: organization.contact_phone,
-            website: organization.website
+            email_kontaktowy: organization.contact_email,
+            telefon_kontaktowy: organization.contact_phone,
+            strona_internetowa: organization.website
           }
         end
       end

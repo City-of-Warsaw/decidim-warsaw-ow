@@ -21,7 +21,6 @@ module Decidim
         validates :is_adult, inclusion: { in: [true, false], message: I18n.t("decidim.volunteering.registration.is_adult_required") }
         validates :guardian_consent_email, presence: true, if: ->(record) { record.is_adult == false }
         validates :guardian_consent_email, format: { with: URI::MailTo::EMAIL_REGEXP }, if: ->(record) { record.is_adult == false && record.guardian_consent_email.present? }
-        validates :tos_agreement, presence: true
         validates :presidential_agreement, acceptance: true, if: ->(record) { record.is_adult == true }
         # rodo is optional - users can choose not to receive newsletters
         validates :presidential_agreement_non_adult, acceptance: true, if: ->(record) { record.is_adult == false }

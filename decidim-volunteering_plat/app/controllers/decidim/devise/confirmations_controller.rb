@@ -6,8 +6,6 @@ module Decidim
     class ConfirmationsController < ::Devise::ConfirmationsController
       include Decidim::DeviseControllers
 
-      helper_method :new_user_group_session_path
-
       def create
         super do |resource|
           resource.errors.delete(:decidim_organization_id) if resource.errors.any?
@@ -27,10 +25,7 @@ module Decidim
         super.merge(decidim_organization_id: current_organization.id)
       end
 
-      # Overwrites the default method to handle user groups confirmations.
-      def after_confirmation_path_for(resource_name, resource)
-        return profile_path(resource.nickname) if resource_name == :user_group
-
+      def after_confirmation_path_for(_resource_name, _resource)
         # Don't automatically sign in the user after confirmation
         # Instead, redirect to login page with a success message
         flash[:notice] = I18n.t("devise.confirmations.confirmed_please_sign_in")

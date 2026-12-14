@@ -1,6 +1,15 @@
 ---
 en:
     decidim:
+        admin_log:
+            organization:
+                export_offers: "%{user_name} exported the volunteering offers list (%{list})."
+                export_users: "%{user_name} exported the users list."
+                export_institutions: "%{user_name} exported the organizations list."
+                export_offers_lists:
+                    active: "active"
+                    archived: "archive"
+                    deleted: "trash"
         volunteering:
             mailer:
                 contact_us: Contact us

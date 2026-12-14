@@ -11,6 +11,7 @@ module Decidim
           include Decidim::Admin::Filterable
           include Decidim::Paginable
           include Decidim::Volunteering::Offers::Admin::OfferModifiabilityCheck
+          include Decidim::Volunteering::Offers::Admin::OfferApplicationNameSorting
           helper Volunteering::Admin::FilterableHelper
 
           helper_method :positions_options, :tags_options, :task_teams_for_accepted_volunteer, :positions_for_accepted_volunteer, :acceptance_date, :work_card_exists?, :work_card,

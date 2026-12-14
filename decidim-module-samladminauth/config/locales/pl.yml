@@ -6,6 +6,7 @@ pl:
           title: "Logowanie administratora"
           description: "Zaloguj się przez Azure AD używając swoich danych z Active Directory."
           login_button: "Zaloguj przez Azure AD"
+          unavailable: "Logowanie przez Azure AD nie jest skonfigurowane w tym środowisku."
           help_text: "Zostaniesz przekierowany do strony logowania Microsoft. Po uwierzytelnieniu (w tym MFA) wrócisz tutaj jako zalogowany administrator."
           standard_login_text: "Alternatywnie: "
           standard_login_link: "Standardowe logowanie Decidim"

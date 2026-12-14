@@ -77,13 +77,24 @@ module Decidim
 
           title_expr = localized_jsonb_search_expr("title", locale: locale)
           desc_expr = localized_jsonb_search_expr("description", locale: locale)
+          text_expr = "#{title_expr} || ' ' || #{desc_expr} || ' ' || #{ORGANIZER_NAME_EXPR}"
 
           query.where(
-            "to_tsvector('simple', #{title_expr} || ' ' || #{desc_expr}) @@ plainto_tsquery('simple', ?) OR LOWER(#{title_expr} || ' ' || #{desc_expr}) LIKE ?",
+            "to_tsvector('simple', #{text_expr}) @@ plainto_tsquery('simple', ?) OR LOWER(#{text_expr}) LIKE ?",
             term,
             "%#{sanitized_term_for_like.downcase}%"
           )
         end
+
+        # WUM-2836: requirement 4.4.5, events are found also by the organizer (partner organization of the author).
+        ORGANIZER_NAME_EXPR = <<~SQL.squish
+          COALESCE((SELECT partner_organizations.name
+                    FROM decidim_volunteering_user_additional_data additional_data
+                    JOIN decidim_volunteering_partner_organizations partner_organizations
+                      ON partner_organizations.id = additional_data.decidim_volunteering_partner_organization_id
+                    WHERE additional_data.decidim_user_id = decidim_volunteering_events.decidim_user_id
+                    LIMIT 1), '')
+        SQL
       end
     end
   end

@@ -42,7 +42,6 @@ module Decidim
 
             applications = offer.applications
                                 .includes(:user, :positions, :offer_application_positions, :offer_application_tags)
-                                .order(:first_name, :last_name)
 
             applications = applications.where(application_status: application_statuses) if application_statuses.any?
 
@@ -81,10 +80,11 @@ module Decidim
           end
 
           def wrap_relation(applications)
-            Decidim::Volunteering::Offers::OfferApplication
-              .includes(:user)
-              .where(id: applications.map(&:id))
-              .order(:first_name, :last_name)
+            Decidim::Volunteering::Offers::OfferApplicationNameOrder.relation_for(
+              applications,
+              attribute: :first_name,
+              secondary: :last_name
+            ).includes(:user)
           end
 
           def normalized_ids(ids)

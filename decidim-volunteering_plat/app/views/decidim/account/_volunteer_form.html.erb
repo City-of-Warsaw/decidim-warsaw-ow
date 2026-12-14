@@ -8,12 +8,12 @@
       </span>
     </div>
     <div>
-      <%= form.text_field :building_no, autocomplete: "building_no", placeholder: t("building_no", scope: "decidim.accounts.placeholders"), maxlength: 10 %>
+      <%= form.text_field :building_no, autocomplete: "building_no", placeholder: t("building_no", scope: "decidim.accounts.placeholders"), maxlength: 10, data: { controller: "character-counter" } %>
       <span class="form-error" data-form-error-for="user_building_no" data-form-error-on="required">
         <%= t("errors.required") %>
       </span>
     </div>
-    <%= form.text_field :apartment_no, autocomplete: "apartment_no", placeholder: t("apartment_no", scope: "decidim.accounts.placeholders"), maxlength: 10 %>
+    <%= form.text_field :apartment_no, autocomplete: "apartment_no", placeholder: t("apartment_no", scope: "decidim.accounts.placeholders"), maxlength: 10, data: { controller: "character-counter" } %>
     <div>
       <%= form.text_field :postal_code, autocomplete: "postal_code", placeholder: t("postal_code", scope: "decidim.accounts.placeholders"), data: { validator: "postalCode" } %>
       <span class="form-error" data-form-error-for="user_postal_code" data-form-error-on="required">
@@ -70,7 +70,7 @@
       
       <div id="passport-field" class="id-field" data-id-type="passport" style="display: none;">
         <%= form.text_field :passport_number, autocomplete: "passport", placeholder: t("passport", scope: "decidim.accounts.placeholders"), label: "#{t("passport", scope: "decidim.accounts")} <span class='inline text-alert'>*</span>".html_safe %>
-        <span class="form-error" data-form-error-for="user_passport" data-form-error-on="required">
+        <span class="form-error" data-form-error-for="user_passport_number" data-form-error-on="required">
           <%= t("errors.required") %>
         </span>
       </div>

@@ -72,11 +72,11 @@ module Decidim
           end
 
           def all_accepted_volunteers
-            offer.applications
-                 .joins(:user)
-                 .includes(user: [:additional_data])
-                 .where(application_status: "accepted")
-                 .order("additional_data.last_name ASC, additional_data.first_name ASC")
+            Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+              offer.applications.joins(:user).includes(user: [:additional_data]).where(application_status: "accepted"),
+              last_name: ->(application) { application.user&.additional_data&.last_name },
+              first_name: ->(application) { application.user&.additional_data&.first_name }
+            ).includes(user: [:additional_data])
           end
 
           def filtered_accepted_volunteers

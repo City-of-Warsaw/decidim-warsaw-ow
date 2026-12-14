@@ -14,6 +14,7 @@
                             multiple:,
                             direct_upload: true,
                             hidden: true,
+                            accept: options[:accept_extensions]&.map { |extension| ".#{extension}" }&.join(","),
                             data: {
                               direct_upload_url:,
                               upload_validations_url:
@@ -30,7 +31,8 @@
             title: t("decidim.forms.upload.labels.title"),
             uploaded: t("decidim.forms.upload.labels.uploaded"),
             validating: t("decidim.forms.upload.labels.validating"),
-            validation_error: t("decidim.forms.upload.labels.validation_error")
+            validation_error: t("decidim.forms.upload.labels.validation_error"),
+            extension_not_allowed: t("decidim.forms.file_validation.allowed_file_extensions", extensions: Array(options[:accept_extensions]).join(", "))
           }
         } %>
 

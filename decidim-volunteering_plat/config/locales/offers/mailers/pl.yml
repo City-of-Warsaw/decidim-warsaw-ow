@@ -20,6 +20,18 @@ pl:
                             many: "Na bieżąco przeglądam oferty i sprawdzam, co może Cię zainteresować. W ciągu ostatniej doby pojawiło się %{count} nowych ofert dopasowanych do Twoich preferencji. Zerkniesz?"
                             other: "Na bieżąco przeglądam oferty i sprawdzam, co może Cię zainteresować. W ciągu ostatniej doby pojawiły się nowe ogłoszenia dopasowane do Twoich preferencji. Zerkniesz?"
                         unsubscribe_info: "Przypominam, że zawsze możesz zmienić preferencje powiadomień: kliknij w link, aby usunąć obecne ustawienia, a na Portalu ustaw nowe! Mam wiele ofert wartych uwagi."
+                        unsubscribe_info_1: "Przypominam, że zawsze możesz zmienić preferencje powiadomień: kliknij w link, aby usunąć obecne ustawienia: "
+                        unsubscribe_info_2: ", a na Portalu ustaw nowe! Mam wiele ofert wartych uwagi."
+                        unsubscribe_link: kliknij tutaj
+                        institution: Organizator
+                        categories: Kategorie
+                        view_offer: Zobacz ofertę
+                        view_all_offers: Zobacz wszystkie oferty
+                        showing_first_offers:
+                            one: "Pokazuję pierwszą ofertę z %{total}."
+                            few: "Pokazuję pierwsze %{count} oferty z %{total}."
+                            many: "Pokazuję pierwszych %{count} ofert z %{total}."
+                            other: "Pokazuję pierwszych %{count} ofert z %{total}."
                         unsubscribe_button: "Usuń obecne powiadomienie"
                         unsubscribe_aria: "Kliknij, aby usunąć obecne ustawienia powiadomień"
                         preferences_info: "Po usunięciu obecnych ustawień możesz skonfigurować nowe preferencje powiadomień bezpośrednio na Portalu."

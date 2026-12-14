@@ -27,7 +27,7 @@
       <% end %>
 
       <div class="institutions-page__edit">
-        <%= decidim_form_for(@form, url: decidim_admin_volunteering_institutions.institution_path(@institution), method: :patch, html: { class: "form ow-form form-defaults edit_institution", multipart: true }) do |f| %>
+        <%= decidim_form_for(@form, url: decidim_admin_volunteering_institutions.institution_path(@institution), method: :patch, html: { "data-custom-validators": true, class: "form ow-form form-defaults edit_institution", multipart: true }) do |f| %>
           <div class="card">
             <%= render partial: "decidim/volunteering/institutions/admin/institutions/form/basic_information", locals: { f: } %>
             <%= render partial: "decidim/volunteering/institutions/admin/institutions/form/additional_information", locals: { f: } %>

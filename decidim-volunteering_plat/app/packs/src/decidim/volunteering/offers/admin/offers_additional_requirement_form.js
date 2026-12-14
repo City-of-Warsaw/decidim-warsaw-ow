@@ -2,7 +2,6 @@ import AutoButtonsByPositionComponent from "src/decidim/admin/auto_buttons_by_po
 import AutoLabelByPositionComponent from "src/decidim/volunteering/shared/admin/auto_label_by_position.component"
 import createSortList from "src/decidim/admin/sort_list.component"
 import createDynamicFields from "src/decidim/admin/dynamic_fields.component"
-import { initializeInputCounter } from "src/decidim/utils/form_util"
 import { setLocalizedFieldRequired, updateFormValidation} from 'src/decidim/volunteering/offers/admin/offer_form_helpers'
 
 $(() => {
@@ -53,7 +52,6 @@ $(() => {
     onAddField: (element) => {
       createSortableList();
       setLocalizedFieldRequired(element[0], true);
-      initializeInputCounter(element);
       autoLabelByPosition.run();
       autoButtonsByPosition.run();
       updateFormValidation();

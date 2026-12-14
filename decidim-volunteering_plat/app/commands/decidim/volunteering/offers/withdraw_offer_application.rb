@@ -51,7 +51,7 @@ module Decidim
         end
 
         def remove_task_teams
-          @application.user.task_teams_for(@application.offer).destroy_all
+          @application.offer_application_task_teams.destroy_all
         end
 
         def remove_tags

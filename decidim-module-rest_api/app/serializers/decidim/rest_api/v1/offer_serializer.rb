@@ -5,32 +5,34 @@ module Decidim
     module V1
       class OfferSerializer
         include RoutesHelper
+        include LocalizedText
 
-        def initialize(organization)
+        def initialize(organization, locale = Decidim::PRIMARY_LOCALE)
           @organization = organization
+          @locale = locale
         end
 
         def serialize(offer)
           {
             id: offer.id,
-            title: offer.title,
-            description: offer.description,
-            offer_type: offer.offer_types&.first,
-            recipients: offer.recipients,
-            categories: offer.categories.map { |cat| serialize_category(cat) },
-            organizer: serialize_organizer(offer.institution),
-            location: serialize_location(offer),
+            tytul: text(offer.title),
+            opis: text(offer.description),
+            typ_oferty: offer.offer_types&.first,
+            odbiorcy: offer.recipients,
+            kategorie: offer.categories.map { |cat| serialize_category(cat) },
+            organizator: serialize_organizer(offer.institution),
+            lokalizacja: serialize_location(offer),
             url: offer_url(offer, @organization),
-            visibility_start_date: offer.visibility_start_date&.iso8601,
-            visibility_end_date: offer.visibility_end_date&.iso8601,
-            created_at: offer.created_at&.iso8601,
+            widoczny_od: offer.visibility_start_date&.utc&.iso8601,
+            widoczny_do: offer.visibility_end_date&.utc&.iso8601,
+            data_utworzenia: offer.created_at&.utc&.iso8601,
           }
         end
 
         def serialize_category(category)
           {
             id: category.id,
-            name: category.title
+            nazwa: text(category.title)
           }
         end
 
@@ -39,7 +41,7 @@ module Decidim
 
           {
             id: institution.id,
-            name: institution.display_name,
+            nazwa: institution.display_name,
             url: organizer_url(institution, @organization)
           }
         end
@@ -49,35 +51,35 @@ module Decidim
 
           if offer.location_type_exact_address?
             {
-              type: offer.location_type,
-              place_name: offer.place_name,
-              street: offer.address_street,
-              building_no: offer.address_number,
-              postal_code: offer.address_postal_code,
-              city: offer.address_city,
-              district: offer.address_district,
-              lat: offer.latitude,
-              lng: offer.longitude
+              typ_lokalizacji: offer.location_type,
+              nazwa_miejsca: offer.place_name,
+              ulica: offer.address_street,
+              numer_budynku: offer.address_number,
+              kod_pocztowy: offer.address_postal_code,
+              miejscowosc: offer.address_city,
+              dzielnica: offer.address_district,
+              szerokosc_geograficzna: offer.latitude,
+              dlugosc_geograficzna: offer.longitude
             }
           elsif offer.location_type_away?
             {
-              type: offer.location_type,
-              place_name: offer.place_name,
-              street: offer.address_street,
-              building_no: offer.address_number,
-              postal_code: offer.address_postal_code,
-              city: offer.address_city,
-              lat: offer.latitude,
-              lng: offer.longitude
+              typ_lokalizacji: offer.location_type,
+              nazwa_miejsca: offer.place_name,
+              ulica: offer.address_street,
+              numer_budynku: offer.address_number,
+              kod_pocztowy: offer.address_postal_code,
+              miejscowosc: offer.address_city,
+              szerokosc_geograficzna: offer.latitude,
+              dlugosc_geograficzna: offer.longitude
             }
           elsif offer.location_type_districts?
             {
-              type: offer.location_type,
-              districts: offer.districts
+              typ_lokalizacji: offer.location_type,
+              dzielnice: offer.districts
             }
           elsif offer.location_type_online?
             {
-              type: offer.location_type
+              typ_lokalizacji: offer.location_type
             }
           end
         end

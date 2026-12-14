@@ -7,6 +7,17 @@ pl:
                 min_characters: Minimalna liczba znaków
     decidim:
         forms:
+            admin:
+                questionnaires:
+                    form:
+                        already_answered_warning: "Użytkownik już odpowiedział na to pytanie."
+                    matrix_row:
+                        statement: Odpowiedź
+                    question:
+                        add_response_option: Dodaj opcję odpowiedzi
+                        down: W dół
+                        statement: Odpowiedź
+                        up: W górę
             extended:
                 admin:
                     errors:

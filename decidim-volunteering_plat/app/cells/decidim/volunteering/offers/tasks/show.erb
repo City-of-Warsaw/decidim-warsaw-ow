@@ -6,7 +6,7 @@
         <% tasks.each do |task| %>
           <li class="flex gap-4">
             <%= ow_icon "tick-stroke", class: "text-secondary-800 text-lg fill-current flex-shrink-0 mt-0.5" %>
-            <%= translated_attribute(task.title) %>
+            <%= decidim_html_escape(translated_attribute(task.title)) %>
           </li>
         <% end %>
       </ul>

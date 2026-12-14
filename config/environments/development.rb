@@ -5,6 +5,16 @@ require "active_support/core_ext/integer/time"
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  # Local fallback so development can encrypt without a secret store.
+  # Production and UAT must set the three ACTIVE_RECORD_ENCRYPTION_* variables.
+  if ENV["ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY"].blank?
+    config.active_record.encryption.primary_key = "local-dev-primary-key-ow-0001"
+    config.active_record.encryption.deterministic_key = "local-dev-deterministic-key-ow-0001"
+    config.active_record.encryption.key_derivation_salt = "local-dev-key-derivation-salt-ow-0001"
+  end
+
+  config.x.blind_index_key = "local-dev-blind-index-key-ow-0001" if ENV["BLIND_INDEX_KEY"].blank?
+
   # In the development environment your application's code is reloaded any time
   # it changes. This slows down response time but is perfect for development
   # since you don't have to restart the web server when you make code changes.

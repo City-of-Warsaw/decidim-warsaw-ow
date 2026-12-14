@@ -13,8 +13,8 @@ module Decidim
           offers = paginate(V1::Offers::OffersQuery.for(current_organization, permitted_params))
 
           render json: {
-            data: offers.map { |offer| serializer.serialize(offer) },
-            meta: get_pagination_metadata(offers)
+            dane: offers.map { |offer| serializer.serialize(offer) },
+            metadane: get_pagination_metadata(offers)
           }
         end
 
@@ -25,7 +25,7 @@ module Decidim
         private
 
         def serializer
-          @serializer ||= OfferSerializer.new(current_organization)
+          @serializer ||= OfferSerializer.new(current_organization, response_locale)
         end
 
         def permitted_params

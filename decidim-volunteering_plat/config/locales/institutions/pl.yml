@@ -117,6 +117,10 @@ pl:
                 common:
                     branch_institution: Placówka
                     main_institution: Organizacja główna
+                export:
+                    button: Eksportuj
+                    csv: CSV
+                    excel: Excel
                 index:
                     no_institutions: Brak organizacji
                     search: Tytuł lub opis

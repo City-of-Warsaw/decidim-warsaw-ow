@@ -1,6 +1,17 @@
+const LOCALES = ["pl", "en"];
+
+const adminPath = (path) => {
+  const segment = window.location.pathname.split("/")[1];
+  if (!LOCALES.includes(segment) || path.startsWith(`/${segment}/`)) {
+    return path;
+  }
+
+  return `/${segment}${path}`;
+};
+
 // Constants
 const API_ENDPOINTS = {
-  FILES_LIST: '/admin/repository/files/files_list'
+  FILES_LIST: adminPath("/admin/repository/files/files_list")
 };
 
 const DEFAULT_PAGINATION = {

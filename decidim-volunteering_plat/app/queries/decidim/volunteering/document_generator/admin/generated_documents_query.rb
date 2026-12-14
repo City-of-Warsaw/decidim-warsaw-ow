@@ -114,19 +114,20 @@ module Decidim
               collection = collection.where(decidim_document_template_id: filters[:template_id])
             end
 
-            # Filter by volunteer name (searching in user additional data)
+            # Filter by volunteer name through the profile index, or by the document's own name.
             if filters[:volunteer_name].present?
-              search_term = "%#{filters[:volunteer_name]}%"
-              collection = collection.left_joins(application: :user)
-                          .left_joins(application: { user: :additional_data })
-                          .where(
-                            "decidim_volunteering_user_additional_data.first_name ILIKE ? OR " \
-                            "decidim_volunteering_user_additional_data.last_name ILIKE ? OR " \
-                            "CONCAT(decidim_volunteering_user_additional_data.first_name, ' ', decidim_volunteering_user_additional_data.last_name) ILIKE ? OR " \
-                            "(decidim_volunteering_document_generator_documents.custom_name->>'pl') ILIKE ? OR " \
-                            "(decidim_volunteering_document_generator_documents.custom_name->>'en') ILIKE ?",
-                            search_term, search_term, search_term, search_term, search_term
-                          )
+              search_term = "%#{ActiveRecord::Base.sanitize_sql_like(filters[:volunteer_name])}%"
+              conditions = [
+                "(decidim_volunteering_document_generator_documents.custom_name->>'pl') ILIKE ?",
+                "(decidim_volunteering_document_generator_documents.custom_name->>'en') ILIKE ?"
+              ]
+              binds = [search_term, search_term]
+              user_ids = Decidim::Volunteering::Accounts::ProfileNameBlindIndex.user_ids_for(filters[:volunteer_name])
+              unless user_ids.nil?
+                conditions << Decidim::Volunteering::Accounts::ProfileNameBlindIndex.user_id_sql("decidim_users.id", user_ids)
+                collection = collection.left_joins(application: :user)
+              end
+              collection = collection.where(conditions.join(" OR "), *binds)
             end
 
             collection
@@ -147,9 +148,12 @@ module Decidim
               collection = collection.joins(:template)
                           .order("decidim_volunteering_document_generator_templates.name ->> '#{safe_locale}' #{safe_direction}")
             when 'volunteer_name'
-              collection = collection.left_joins(application: :user)
-                          .left_joins(application: { user: :additional_data })
-                          .order("decidim_volunteering_user_additional_data.first_name #{safe_direction}, decidim_volunteering_user_additional_data.last_name #{safe_direction}")
+              collection = Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+                collection.includes(application: { user: :additional_data }),
+                last_name: ->(document) { document.application&.user&.additional_data&.last_name },
+                first_name: ->(document) { document.application&.user&.additional_data&.first_name },
+                direction: safe_direction
+              )
             else
               collection = collection.order("decidim_volunteering_document_generator_documents.generated_at DESC")
             end

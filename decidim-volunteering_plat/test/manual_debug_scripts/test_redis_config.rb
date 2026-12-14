@@ -61,8 +61,8 @@ puts ""
 
 puts "📦 Development (docker-compose-local-app-dev.yml):"
 puts "  REDIS_URL: redis://redis:6379"
-puts "  REDIS_PASSWORD: qaz123"
-puts "  → Rack::Attack will use: redis://redis:6379 with password 'qaz123'"
+puts "  REDIS_PASSWORD: <from ENV>"
+puts "  → Rack::Attack will use: redis://redis:6379 with password from REDIS_PASSWORD"
 puts ""
 
 puts "[TEST] Production:"

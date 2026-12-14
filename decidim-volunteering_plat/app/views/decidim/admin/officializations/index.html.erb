@@ -1,7 +1,24 @@
 <% add_decidim_page_title(t("decidim.admin.titles.participants")) %>
+<% export_query = request.query_parameters["q"] %>
 <div class="card" id="user-groups">
   <div class="item_show__header">
-    <h1 class="item_show__header-title"><%= t "decidim.admin.titles.participants" %></h1>
+    <h1 class="item_show__header-title">
+      <%= t "decidim.admin.titles.participants" %>
+      <div class="relative">
+        <button type="button" class="button button__sm button__secondary" data-controller="dropdown" data-target="participants-export-dropdown">
+          <%= t("decidim.admin.officializations.export.button") %>
+          <%= icon "arrow-down-s-line", class: "!fill-white" %>
+        </button>
+        <ul class="dropdown dropdown__bottom" id="participants-export-dropdown" aria-hidden="true">
+          <li class="dropdown__item">
+            <%= link_to t("decidim.admin.officializations.export.csv"), decidim_admin.export_officializations_path({ export_format: "csv", q: export_query }.compact), class: "dropdown__button" %>
+          </li>
+          <li class="dropdown__item">
+            <%= link_to t("decidim.admin.officializations.export.excel"), decidim_admin.export_officializations_path({ export_format: "xlsx", q: export_query }.compact), class: "dropdown__button" %>
+          </li>
+        </ul>
+      </div>
+    </h1>
   </div>
   <%= admin_filter_selector %>
   <div class="table-scroll">
@@ -19,7 +36,7 @@
       </tr>
       </thead>
       <tbody>
-      <% @users.order(email: :asc).each do |user| %>
+      <% @users.each do |user| %>
         <tr data-user-id="<%= user.id %>">
           <td><%= link_to user.email, decidim_admin_officializations.edit_account_officialization_path(user) %></td>
           <td><%= user.additional_data&.first_name %></td>

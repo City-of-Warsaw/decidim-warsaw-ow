@@ -95,6 +95,7 @@ module Decidim
           self.birth_date = current_user&.additional_data&.birth_date&.to_date
           self.pesel = current_user&.additional_data&.pesel
           self.passport_number = current_user&.additional_data&.passport_number
+          self.residence_card_number = current_user&.additional_data&.residence_card_number
           self.email = current_user.email
           self.phone_number = format_phone_number(current_user&.additional_data&.phone_number)
           self.street_name = current_user&.additional_data&.street_name
@@ -104,13 +105,30 @@ module Decidim
           self.city = current_user&.additional_data&.city
           self.questionnaire = Decidim::Volunteering::Offers::QuestionnaireForm.from_model(offer.questionnaire)
           self.questionnaire.responses = offer.questionnaire.questions.map do |question|
-            Decidim::Volunteering::Offers::AnswerForm.from_model(Decidim::Forms::Answer.new(question:))
+            Decidim::Volunteering::Offers::ResponseForm.from_model(Decidim::Forms::Response.new(question:))
           end
           self.languages = current_user&.additional_data&.user_additional_data_languages&.map { |language| LanguageForm.from_model(language) }
         end
 
         def validate_age
-          errors.add(:birth_date, :invalid) if current_user&.additional_data&.age < offer.volunteer_age
+          age = current_user&.additional_data&.age
+          return if age.present? && age >= offer.volunteer_age.to_i
+
+          errors.add(:birth_date, :minimum_age, age: offer.volunteer_age)
+        end
+
+        # Identity fields are read-only copies of the profile. A failed submit must not replace them
+        # with an empty residence card and a blank birth date (WUM-2872).
+        def restore_identity_from_profile
+          data = current_user&.additional_data
+          return if data.blank?
+
+          self.first_name = data.first_name
+          self.last_name = data.last_name
+          self.pesel = data.pesel
+          self.passport_number = data.passport_number
+          self.residence_card_number = data.residence_card_number
+          self.birth_date = data.birth_date&.to_date
         end
 
         def validate_position_selection

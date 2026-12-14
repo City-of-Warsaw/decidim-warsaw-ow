@@ -105,9 +105,7 @@ module Decidim
 
       # deprecated
       def user_groups
-        return [] unless current_organization.user_groups_enabled?
-
-        current_user.manageable_user_groups
+        []
       end
 
       def validation_messages

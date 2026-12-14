@@ -66,10 +66,10 @@
                 <% if translated_attribute(question.description).present? %>
                   <p class="mb-2"><%= translated_attribute(question.description) %></p>
                 <% end %>
-                <% if question.answer_options.any? %>
-                  <span id="<%= "question-#{question.id}-answer-options" %>"><%= t("decidim.volunteering.offers.admin.offer_survey_questions.show.answer_options") %></span>
+                <% if question.response_options.any? %>
+                  <span id="<%= "question-#{question.id}-answer-options" %>"><%= t("decidim.volunteering.offers.admin.offer_survey_questions.show.response_options") %></span>
                   <ul class="list-disc list-inside pl-4" aria-describedby="<%= "question-#{question.id}-answer-options" %>">
-                    <% question.answer_options.each do |answer_option| %>
+                    <% question.response_options.each do |answer_option| %>
                       <li><%= translated_attribute(answer_option.body) %></li>
                     <% end %>
                   </ul>

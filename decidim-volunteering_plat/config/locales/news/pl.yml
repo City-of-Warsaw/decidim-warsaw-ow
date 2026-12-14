@@ -8,6 +8,7 @@ pl:
                 lead: Treść wprowadzająca
                 slug: Przyjazny URL
                 title: Tytuł
+                highlight_position: Wyróżnienie
                 visibility_end_date: Widoczny do
                 visibility_start_date: Widoczny od
     decidim:
@@ -20,9 +21,20 @@ pl:
                     news:
                         filters:
                             author: Autor
+                            highlighted: Wyróżniony
+                            highlighted_yes: Tak
+                            highlighted_no: Nie
                             search_placeholder: Szukaj aktualności po tytule
                             status: Status
                         form:
+                            highlight_position_help: Można wyróżnić maksymalnie trzy aktualności. Zajętą pozycję należy najpierw zwolnić w edycji aktualności, która ją zajmuje. Pozycję można nadać szkicowi — publicznie pojawi się dopiero po publikacji.
+                            highlight_position:
+                                none: Nie wyróżniaj
+                                position_1: Pozycja 1 — strona główna i pierwsza na liście
+                                position_2: Pozycja 2 — tylko lista aktualności
+                                position_3: Pozycja 3 — tylko lista aktualności
+                                occupied: "%{label} (zajęta)"
+                                occupied_unpublished: "%{label} (zajęta, nieopublikowana)"
                             featured_image:
                                 image: Obrazek wyróżniający
                             file_help:
@@ -50,10 +62,12 @@ pl:
                 news:
                     index:
                         empty: Brak aktualności
+                        highlighted: Wyróżnione
                 recommended_offers: Polecane oferty wolontariatów
                 search:
                     see_more: Sprawdź szczegóły
                 see_details: Zobacz szczegóły
+                highlighted: Wyróżnione
         admin:
             actions:
                 archive_news: Archiwizuj treść
@@ -90,6 +104,7 @@ pl:
                         actions: Akcje
                         author: Autor
                         created_at: Data utworzenia
+                        highlight_position: Wyróżnienie
                         published_at: Data publikacji
                         status: Status
                         title: Tytuł
@@ -142,6 +157,11 @@ pl:
                 restore_version:
                     error: Wystąpił błąd podczas przywracania poprzedniej wersji artykułu
                     success: Poprzednia wersja artykułu została przywrócona
+                highlight_position:
+                    blank: "-"
+                    position_1: Pozycja 1
+                    position_2: Pozycja 2
+                    position_3: Pozycja 3
                 status:
                     archived: Zarchiwizowano
                     published: Opublikowano

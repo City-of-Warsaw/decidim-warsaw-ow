@@ -8,6 +8,7 @@ module Decidim
 
           include ::Decidim::GalleryMethods
           include ::Decidim::MultipleAttachmentsMethods
+          include Decidim::Volunteering::DocumentCleanup
           include ActsAsEventCrud
 
           include Decidim::Volunteering::Forms::RegistrationFormCreator
@@ -68,7 +69,8 @@ module Decidim
             Decidim.traceability.update!(
               event,
               form.current_user,
-              events_attributes.merge(address_fields, event_status: Event::EVENT_STATUS_ACTIVE)
+              # The author stays the creator: an administrator editing a Partner's event must not take it over.
+              events_attributes.except(:user).merge(address_fields, event_status: Event::EVENT_STATUS_ACTIVE)
             )
           end
 

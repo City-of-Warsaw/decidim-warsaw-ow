@@ -11,14 +11,14 @@
         <%= t("decidim.volunteering.offers.group_offer") %>
       <% end %>
     </div>
-    <h3 class="offer-card__title"><%= translated_attribute(offer.title) %></h3>
+    <h3 class="offer-card__title"><%= decidim_html_escape(translated_attribute(offer.title)) %></h3>
     <div class="offer-card__institution">
       <div class="offer-card__institution-logo">
         <% if offer.institution.attached_uploader(:logo).present? %>
           <%= image_tag offer.institution.attached_uploader(:logo).variant_url(:profile).presence || "", alt: "", class: "ow-logo-img" %>
         <% end %>
       </div>
-      <span class="offer-card__institution-name"><%= offer.institution.display_name %></span>
+      <span class="offer-card__institution-name"><%= decidim_html_escape(offer.institution.display_name) %></span>
     </div>
     <ul class="offer-card__tags">
       <% if has_district? %>
@@ -31,7 +31,7 @@
       <% end %>
       <% categories.each do |category| %>
         <li class="offer-card__tag">
-          <%= link_to translated_attribute(category.title),
+          <%= link_to decidim_html_escape(translated_attribute(category.title)),
                       category_path(translated_attribute(category)),
                       class: "badge badge--tertiary truncate relative"
           %>

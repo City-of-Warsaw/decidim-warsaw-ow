@@ -65,26 +65,21 @@ module Decidim
           end
 
           def all_task_team_members
-            task_team.members
-                     .includes(user: [:additional_data])
-                     .references(user: :additional_data)
-                     .order(
-                       leader: :desc,
-                       "additional_data.last_name": :asc,
-                       "additional_data.first_name": :asc
-                     )
+            Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+              task_team.members.includes(user: [:additional_data]),
+              last_name: ->(member) { member.user&.additional_data&.last_name },
+              first_name: ->(member) { member.user&.additional_data&.first_name },
+              prefix: ->(member) { member.leader ? 0 : 1 }
+            ).includes(user: [:additional_data])
           end
 
           def selected_task_team_members
-            task_team.members
-                     .includes(user: [:additional_data])
-                     .references(user: :additional_data)
-                     .where(id: form.selected_ids)
-                     .order(
-                       leader: :desc,
-                       "additional_data.last_name": :asc,
-                       "additional_data.first_name": :asc
-                     )
+            Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+              task_team.members.includes(user: [:additional_data]).where(id: form.selected_ids),
+              last_name: ->(member) { member.user&.additional_data&.last_name },
+              first_name: ->(member) { member.user&.additional_data&.first_name },
+              prefix: ->(member) { member.leader ? 0 : 1 }
+            ).includes(user: [:additional_data])
           end
         end
       end

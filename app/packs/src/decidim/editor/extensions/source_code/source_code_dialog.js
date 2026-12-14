@@ -1,6 +1,6 @@
 import Dialog from "a11y-dialog-component";
 
-import { getDictionary } from "src/decidim/i18n";
+import { getDictionary } from "src/decidim/refactor/moved/i18n";
 import { uniqueId } from "src/decidim/editor/common/helpers";
 import { edit } from "ace-builds";
 import "ace-builds/src-noconflict/ext-language_tools";

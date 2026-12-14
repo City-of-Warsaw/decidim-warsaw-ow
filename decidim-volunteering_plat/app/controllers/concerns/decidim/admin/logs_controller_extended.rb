@@ -27,16 +27,12 @@ module Decidim
         end
 
         def users
-          @users ||= Decidim::User.joins(:additional_data)
-                                  .select([:id,
-                                           :nickname,
-                                           :deleted_at,
-                                           "decidim_volunteering_user_additional_data.first_name",
-                                           "decidim_volunteering_user_additional_data.last_name"
-                                          ])
-                                  .order("decidim_volunteering_user_additional_data.last_name, decidim_volunteering_user_additional_data.first_name")
-                                  .sort { |user| user.deleted_at.present? ? 1 : 0 }
-                                  .map { |user| [user_display_name(user), user.id] }
+          @users ||= Decidim::Volunteering::Accounts::ProfileNameOrder.sort_records(
+            Decidim::User.includes(:additional_data).to_a,
+            last_name: ->(user) { user.additional_data&.last_name },
+            first_name: ->(user) { user.additional_data&.first_name },
+            prefix: ->(user) { user.deleted_at.present? ? 1 : 0 }
+          ).map { |user| [user_display_name(user), user.id] }
         end
 
         def base_query
@@ -47,8 +43,8 @@ module Decidim
         def user_display_name(user)
           if user.deleted_at.present?
             user_name = I18n.t("decidim.profile.deleted")
-          elsif user.first_name.present? && user.last_name.present?
-            user_name = user.first_name + " " + user.last_name
+          elsif user.additional_data&.first_name.present? && user.additional_data&.last_name.present?
+            user_name = "#{user.additional_data.first_name} #{user.additional_data.last_name}"
           else
             user_name = user.nickname
           end

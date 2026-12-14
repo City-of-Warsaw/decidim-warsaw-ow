@@ -51,6 +51,7 @@
                     <%= f.text_area :content,
                                     placeholder: t("user_messages.reply.content_placeholder", scope: "decidim.volunteering.offers"),
                                     label: false,
+                                    data: { controller: "character-counter" },
                                     rows: 8 %>
                   </dd>
                 </div>

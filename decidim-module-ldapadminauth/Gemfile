@@ -4,6 +4,6 @@ source "https://rubygems.org"
 
 ruby RUBY_VERSION
 
-gem "decidim", "0.29.1"
+gem "decidim", "0.32.2"
 gem 'rectify'
 gem "decidim-module-ldapadminauth", path: "."

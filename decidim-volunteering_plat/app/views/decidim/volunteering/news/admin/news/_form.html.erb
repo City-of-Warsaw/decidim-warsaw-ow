@@ -3,11 +3,11 @@
     <div class="row column">
       <%= form.translated :text_field, :title, autofocus: true, required: true %>
     </div>
-    <div class="row column slug">
-      <%= form.text_field :slug, required: true, help_text: t(".slug_help_html") %>
+    <div class="row column" data-controller="slug">
+      <%= form.text_field :slug, required: true, help_text: t(".slug_help_html"), data: { controller: "character-counter" } %>
     </div>
     <div class="row column">
-      <%= form.translated :text_area, :lead, maxlength: 200, required: true %>
+      <%= form.translated :text_area, :lead, maxlength: 200, data: { controller: "character-counter" }, required: true %>
     </div>
     <div class="row column">
       <%= form.translated :editor, :body, required: true %>
@@ -22,6 +22,15 @@
     </div>
     <div class="row column">
       <%= form.datetime_field :visibility_end_date %>
+    </div>
+    <div class="row column">
+      <%= form.select :highlight_position,
+                      options_for_select(
+                        @form.highlight_position_options,
+                        selected: @form.highlight_position.presence || "",
+                        disabled: @form.taken_highlight_positions
+                      ),
+                      { include_blank: false, help_text: t(".highlight_position_help") } %>
     </div>
   </div>
   <%= render partial: "decidim/shared/admin/forms/metadata_form", locals: { form:, resource: news } %>

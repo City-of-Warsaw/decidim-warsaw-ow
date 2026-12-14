@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "active_support/core_ext/integer/time"
+require_relative "../../lib/multi_io"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -39,7 +40,7 @@ Rails.application.configure do
   # config.action_dispatch.x_sendfile_header = "X-Accel-Redirect" # for NGINX
 
   # Store uploaded files on the local file system (see config/storage.yml for options).
-  config.active_storage.service = Rails.application.secrets.dig(:storage, :provider) || :local
+  config.active_storage.service = ENV.fetch("STORAGE_PROVIDER", "local").to_sym
 
   # Mount Action Cable outside main process or domain.
   # config.action_cable.mount_path = nil
@@ -83,14 +84,14 @@ Rails.application.configure do
   # Use default logging formatter so that PID and timestamp are not suppressed.
   config.log_formatter = Logger::Formatter.new
   config.action_mailer.smtp_settings = {
-    :address => Rails.application.secrets.smtp_address,
-    :port => Rails.application.secrets.smtp_port,
-    :authentication => Rails.application.secrets.smtp_authentication,
-    :user_name => Rails.application.secrets.smtp_username,
-    :password => Rails.application.secrets.smtp_password,
-    :domain => Rails.application.secrets.smtp_domain,
-    :enable_starttls_auto => Rails.application.secrets.smtp_starttls_auto,
-    :openssl_verify_mode => "none"
+    address: ENV["SMTP_ADDRESS"],
+    port: ENV.fetch("SMTP_PORT", 587).to_i,
+    authentication: ENV.fetch("SMTP_AUTHENTICATION", "plain"),
+    user_name: ENV["SMTP_USERNAME"],
+    password: ENV["SMTP_PASSWORD"],
+    domain: ENV["SMTP_DOMAIN"],
+    enable_starttls_auto: ActiveModel::Type::Boolean.new.cast(ENV["SMTP_STARTTLS_AUTO"]),
+    openssl_verify_mode: "none"
   }
 
   # Use a different logger for distributed setups.
@@ -98,15 +99,16 @@ Rails.application.configure do
   # config.logger = ActiveSupport::TaggedLogging.new(Syslog::Logger.new "app-name")
 
   if ENV["RAILS_LOG_TO_STDOUT"].present?
-    # Broadcast to both stdout and the log file simultaneously.
-    # Without broadcasting, setting config.logger to a stdout logger would
-    # replace the default file logger, causing log/production.log to be empty.
-    stdout_logger = ActiveSupport::Logger.new($stdout)
-    stdout_logger.formatter = config.log_formatter
-    file_logger = ActiveSupport::Logger.new(Rails.root.join("log/#{Rails.env}.log"))
-    file_logger.formatter = config.log_formatter
-    file_logger.extend(ActiveSupport::Logger.broadcast(stdout_logger))
-    config.logger = ActiveSupport::TaggedLogging.new(file_logger)
+    # Write to both stdout and the log file through a single logger.
+    # A broadcast logger is not used on purpose: in Rails 7.0 it propagates formatter=,
+    # so TaggedLogging clones (e.g. dotenv's "dotenv" tag) replaced the stdout formatter
+    # and request_id tags were missing on stdout (WUM-2759).
+    log_file = Rails.root.join("log/#{Rails.env}.log").open("a")
+    log_file.binmode
+    log_file.sync = true
+    logger = ActiveSupport::Logger.new(MultiIO.new($stdout, log_file))
+    logger.formatter = config.log_formatter
+    config.logger = ActiveSupport::TaggedLogging.new(logger)
   end
 
   # Do not dump schema after migrations.

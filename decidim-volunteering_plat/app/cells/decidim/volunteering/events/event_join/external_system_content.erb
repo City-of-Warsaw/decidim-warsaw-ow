@@ -12,6 +12,7 @@
   </div>
   <%= button_tag id: "copy", class: "flex items-center", type: "button",
                  data: {
+                   controller: "clipboard-copy",
                    clipboard_copy: "#registration-resource",
                    clipboard_copy_label: t("clipboard.copy.successful")
                  } do %>

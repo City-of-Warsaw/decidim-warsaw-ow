@@ -12,7 +12,7 @@ module Decidim
           end
 
           def news_list
-            @news_list ||= Decidim::Volunteering::News::OrganizationNews.for(current_organization).limit(3)
+            @news_list ||= Decidim::Volunteering::News::OrganizationNews.new(current_organization).homepage
           end
 
           def component_id

@@ -1,12 +1,12 @@
-export function postalCode(
-    $el
-) {
-    if (!$el.val()) {
-        return true
+import { registerAbideValidator } from "./register_abide_validator";
+
+export function postalCode(element) {
+    if (!element.value) {
+        return true;
     }
     const pattern = /^\d{2}-?\d{3}$/;
 
-    return pattern.test($el.val());
+    return pattern.test(element.value);
 }
 
-Foundation.Abide.defaults.validators['postalCode'] = postalCode;
+registerAbideValidator("postalCode", postalCode);

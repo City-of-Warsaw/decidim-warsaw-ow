@@ -136,7 +136,7 @@ en:
                         link_validity: This confirmation link is valid for 24 hours from the time it was sent.
                     invalid_token: The confirmation link is invalid or has expired.
                     already_confirmed: This registration has already been confirmed.
-                    expired: "The confirmation link has expired. Use the 'Didn't receive confirmation instructions?' option on the sign-in page and provide the volunteer's account email address."
+                    expired: "The confirmation link has expired. The registration was not confirmed within 24 hours, so the volunteer's data will be deleted. The volunteer can register again on the platform."
                     confirmed_successfully: The registration of the minor's account has been confirmed.
                     spam_detected: Suspicious activity detected. Please try again.
                 guardian_mailer:

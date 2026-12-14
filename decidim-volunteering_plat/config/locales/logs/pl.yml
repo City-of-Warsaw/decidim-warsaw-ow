@@ -16,6 +16,9 @@ pl:
                         delete: Usunięcie
                         duplicate: Zduplikowanie
                         expire: Wygaśnięcie
+                        export_offers: Eksport ofert
+                        export_institutions: Eksport instytucji
+                        export_users: Eksport użytkowników
                         finish: Zakończenie
                         invite: Zaproszenie
                         multi_factor_disabled: Wyłączenie logowania wieloskładnikowe
@@ -37,6 +40,7 @@ pl:
                         unpublish: Wycofanie publikacji
                         update: Aktualizacja
                         update_institution: Aktualizacja organizacji
+                        verification_failed: Błąd weryfikacji
                         verification_success: Pomyślna weryfikacja
                     fields:
                         placeholders:
@@ -55,9 +59,12 @@ pl:
                         "Decidim::Cms::Navigations::KnowledgeItem": Artykuł bazy wiedzy
                         "Decidim::Cms::Navigations::Menu": Menu nawigacyjne
                         "Decidim::Forms::Questionnaire": Formularz
+                        "Decidim::OAuthApplication": OAuthApplication
                         "Decidim::Organization": Instancja platformy
                         "Decidim::Repository::File": Plik repozytorium
                         "Decidim::Repository::Folder": Folder repozytorium
+                        "Decidim::Scope": Scope
+                        "Decidim::ScopeType": ScopeType
                         "Decidim::StaticPage": Strona
                         "Decidim::User": Użytkownik
                         "Decidim::Volunteering::DocumentGenerator::DocumentTemplate": Szablon dokumentu

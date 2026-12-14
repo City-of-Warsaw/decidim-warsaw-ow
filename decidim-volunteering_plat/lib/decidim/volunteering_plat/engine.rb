@@ -4,6 +4,8 @@ require "rails"
 require "decidim/core"
 require "wicked_pdf"
 require "decidim/volunteering_plat/overrides/gus_bir1"
+require "decidim/volunteering_plat/overrides/graphql_api"
+require "decidim/volunteering_plat/overrides/cells_paginate"
 require "decidim/volunteering_plat/menu_item"
 require "decidim/volunteering_plat/content_blocks/registry_manager"
 require "decidim/volunteering/migration/engine"
@@ -14,13 +16,19 @@ module Decidim
     class Engine < ::Rails::Engine
       isolate_namespace Decidim::VolunteeringPlat
 
+      initializer "decidim_volunteering_plat.ignore_overrides" do
+        Rails.autoloaders.main.ignore(root.join("app/overrides"))
+      end
+
       initializer "decidim_volunteering_plat.webpacker.assets_path" do
         Decidim.register_assets_path File.expand_path("app/packs", root)
       end
 
       initializer "decidim_volunteering_plat.add_extra_filter_params" do
         Rails.application.config.filter_parameters += [
-          :pesel, :phone_number, :passport_number, :residence_card_number
+          :pesel, :phone_number, :passport_number, :residence_card_number,
+          :street_name, :building_no, :apartment_no, :postal_code, :city,
+          :telephone_number, :amenities, :guardian_consent_email
         ]
       end
 
@@ -68,6 +76,20 @@ module Decidim
         end
       end
 
+      initializer "decidim_volunteering_plat.restrict_graphql_api" do
+        config.to_prepare do
+          Decidim::Api::ApplicationController.include(Decidim::VolunteeringPlat::Overrides::GraphqlApiAccess)
+          Decidim::Core::UserEntityList.prepend(Decidim::VolunteeringPlat::Overrides::GraphqlUserList)
+          Decidim::Core::UserEntityFinder.prepend(Decidim::VolunteeringPlat::Overrides::GraphqlUserFinder)
+        end
+      end
+
+      initializer "decidim_volunteering_plat.cells_paginate" do
+        config.to_prepare do
+          ::Kaminari::Helpers::Tag.prepend(Decidim::VolunteeringPlat::Overrides::KaminariCellPartials)
+        end
+      end
+
       initializer "decidim_volunteering_plat.content_blocks" do
         Decidim::VolunteeringPlat::ContentBlocks::RegistryManager.register!
       end
@@ -96,13 +118,6 @@ module Decidim
                           I18n.t("authorizations", scope: "layouts.decidim.user_profile"),
                           decidim_verifications.authorizations_path,
                           position: 1.2
-          end
-
-          if current_organization.user_groups_enabled? && user_groups.any?
-            menu.add_item :own_user_groups,
-                          I18n.t("user_groups", scope: "layouts.decidim.user_profile"),
-                          decidim.own_user_groups_path,
-                          position: 1.3
           end
 
           menu.add_item :my_subscriptions,

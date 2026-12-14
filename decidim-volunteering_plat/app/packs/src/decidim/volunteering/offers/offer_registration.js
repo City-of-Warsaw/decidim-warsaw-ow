@@ -1,5 +1,5 @@
 import createDynamicFields from "src/decidim/admin/dynamic_fields.component"
-import { getDictionary } from "src/decidim/i18n";
+import { getDictionary } from "src/decidim/refactor/moved/i18n";
 import { createFormSubmitGuard } from 'src/decidim/volunteering/shared/form_submit_guard';
 
 $(() => {

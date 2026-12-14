@@ -3,7 +3,7 @@
 <div class="card" id="reply-message-form">
   <!-- Header -->
   <div class="item_show__header">
-   <div class="w-full flex items-center justify-end">
+    <div class="w-full flex items-center justify-end">
       <h1 class="item_show__header-title">
         <%= t("messages.reply.title", scope: "decidim.volunteering.offers.admin") %>
       </h1>
@@ -46,7 +46,7 @@
   <!-- Reply form -->
   <div class="w-full">
     <%= decidim_form_for(@form, url: reply_offer_message_path(offer, @original_message, tab: current_tab), method: :post, html: { class: "space-y-6 ow-form" }) do |form| %>
-      
+
       <!-- Reply title (read-only display) -->
       <div class="field">
         <%= form.label :title, t("messages.form.title", scope: "decidim.volunteering.offers.admin") %>
@@ -58,11 +58,13 @@
       <!-- Reply content -->
       <div class="field">
         <%= form.label :content, t("messages.reply.content", scope: "decidim.volunteering.offers.admin") %>
-        <%= form.text_area :content, 
-            label: false,
-            rows: 8,
-            class: "form-control",
-            placeholder: t("messages.reply.content_placeholder", scope: "decidim.volunteering.offers.admin") %>
+        <%= form.text_area :content,
+                           label: false,
+                           rows: 8,
+                           class: "form-control",
+                           placeholder: t("messages.reply.content_placeholder", scope: "decidim.volunteering.offers.admin"),
+                           data: { controller: "character-counter" }
+        %>
         <% if form.object.errors[:content].any? %>
           <div class="form-error">
             <%= form.object.errors[:content].first %>
@@ -75,24 +77,24 @@
         <h3 class="text-lg font-medium text-neutral-900 mb-4">
           <%= t("messages.form.options_section", scope: "decidim.volunteering.offers.admin") %>
         </h3>
-        
+
         <!-- Send email notification -->
         <div class="field">
           <div class="check_boxes_tree">
-            <%= form.check_box :send_email_notification, 
-                label: t("messages.form.send_email_notification", scope: "decidim.volunteering.offers.admin"),
-                checked: @original_message.send_email_notification,
-                class: "form-checkbox mr-2" %>
+            <%= form.check_box :send_email_notification,
+                               label: t("messages.form.send_email_notification", scope: "decidim.volunteering.offers.admin"),
+                               checked: @original_message.send_email_notification,
+                               class: "form-checkbox mr-2" %>
           </div>
         </div>
 
         <!-- Allow reply -->
         <div class="field">
           <div class="check_boxes_tree">
-            <%= form.check_box :allow_reply, 
-                label: t("messages.form.allow_reply", scope: "decidim.volunteering.offers.admin"),
-                checked: true,
-                class: "form-checkbox mr-2" %>
+            <%= form.check_box :allow_reply,
+                               label: t("messages.form.allow_reply", scope: "decidim.volunteering.offers.admin"),
+                               checked: true,
+                               class: "form-checkbox mr-2" %>
           </div>
         </div>
       </div>
@@ -101,7 +103,7 @@
       <div class="flex flex-wrap items-center justify-end mt-8 gap-4">
         <%= link_to t("messages.actions.cancel", scope: "decidim.volunteering.offers.admin"), offer_message_path(offer, @original_message, tab: current_tab), class: "ow-button ow-button-outline ow-button-outline-primary" %>
         <%= form.submit t("messages.reply.send_reply", scope: "decidim.volunteering.offers.admin"),
-            class: "ow-button ow-button-primary" %>
+                        class: "ow-button ow-button-primary" %>
       </div>
 
 

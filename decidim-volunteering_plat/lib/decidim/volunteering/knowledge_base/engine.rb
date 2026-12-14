@@ -33,7 +33,10 @@ module Decidim
 
         initializer "decidim_volunteering_knowledge_base.initialize_routes" do
           Rails.application.routes.append do
-            mount Decidim::Volunteering::KnowledgeBase::Engine, at: "/"
+            extend Decidim::Routes::LocaleRedirects
+            scope "/:locale", **locale_scope_options do
+              mount Decidim::Volunteering::KnowledgeBase::Engine, at: "/"
+            end
           end
         end
       end

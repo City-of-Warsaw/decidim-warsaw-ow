@@ -56,7 +56,7 @@ module Decidim
         end
 
         def answered_questionnaire_ids
-          @answered_questionnaire_ids ||= Decidim::Forms::Answer
+          @answered_questionnaire_ids ||= Decidim::Forms::Response
                                             .user_collection(user_application.user)
                                             .pluck(:decidim_questionnaire_id)
         end

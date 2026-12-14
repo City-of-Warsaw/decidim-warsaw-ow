@@ -11,14 +11,19 @@ module Decidim
         isolate_namespace Decidim::Volunteering::Registration
 
         routes do
-          get "rejestracja", to: "registration_types#show", as: :registration_type_selection
-          
-          scope :registration do
-            resource :volunteer, only: [:new, :create], path_names: { new: "" }
-            resource :organization, only: [:new, :create], path_names: { new: "" } do
-              resource :join, only: [:new, :create], path_names: { new: "" }
+          extend Decidim::Routes::LocaleRedirects
+          scope "/:locale", **locale_scope_options do
+            get "rejestracja", to: "registration_types#show", as: :registration_type_selection
+
+            scope :registration do
+              resource :volunteer, only: [:new, :create], path_names: { new: "" }
+              resource :organization, only: [:new, :create], path_names: { new: "" } do
+                resource :join, only: [:new, :create], path_names: { new: "" }
+              end
+              get "guardian_consent/:token", to: "guardian_consents#show", as: :guardian_consent
             end
-            get "guardian_consent/:token", to: "guardian_consents#show", as: :guardian_consent
+          end
+          scope :registration do
             post "gus_data/fetch", to: "gus_data#fetch", as: :gus_data_fetch
           end
         end

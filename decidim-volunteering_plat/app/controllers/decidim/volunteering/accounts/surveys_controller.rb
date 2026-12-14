@@ -27,7 +27,7 @@ module Decidim
           enforce_permission_to(:submit, :survey, application:, survey:)
 
           @form = form(OfferSurveyQuestionnaire).from_params(params[:questionnaire], session_token:, ip_hash:)
-          Decidim::Forms::AnswerQuestionnaire.call(@form, questionnaire) do
+          Decidim::Forms::ResponseQuestionnaire.call(@form, questionnaire) do
             on(:ok) do
               send_notification_to_organizers
               redirect_to individual_survey_path(application, survey)
@@ -75,7 +75,7 @@ module Decidim
         end
 
         def visitor_already_answered?
-          questionnaire.answered_by?(current_user)
+          questionnaire.responded_by?(current_user)
         end
 
         def send_notification_to_organizers

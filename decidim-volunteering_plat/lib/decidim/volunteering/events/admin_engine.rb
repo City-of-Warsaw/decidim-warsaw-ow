@@ -41,7 +41,9 @@ module Decidim
 
         initializer "decidim_events.admin_mount_routes" do
           Decidim::Admin::Engine.routes do
-            mount Decidim::Volunteering::Events::AdminEngine, at: "/volunteering", as: "decidim_admin_volunteering_events"
+            Decidim::AdminDashboardRoutes.constrain(self) do
+              mount Decidim::Volunteering::Events::AdminEngine, at: "/volunteering", as: "decidim_admin_volunteering_events"
+            end
           end
         end
 

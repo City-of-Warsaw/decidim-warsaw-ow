@@ -10,22 +10,24 @@ module Decidim
           included do
             include Decidim::Volunteering::Admin::Filterable
 
-            helper_method :authors, :statuses
+            helper_method :authors, :statuses, :highlighted_options
 
             def base_query
               collection
             end
 
             def authors
-              @authors ||= Decidim::User.joins(:news)
-                                        .includes(:additional_data)
-                                        .references(:additional_data)
-                                        .order("additional_data.last_name asc, additional_data.first_name asc")
-                                        .distinct
-                                        .filter_map do |user|
-                next unless user.additional_data
+              @authors ||= begin
+                users = Decidim::User.joins(:news).includes(:additional_data).distinct.to_a
+                Decidim::Volunteering::Accounts::ProfileNameOrder.sort_records(
+                  users,
+                  last_name: ->(user) { user.additional_data&.last_name },
+                  first_name: ->(user) { user.additional_data&.first_name }
+                ).filter_map do |user|
+                  next unless user.additional_data
 
-                ["#{user.additional_data.first_name} #{user.additional_data.last_name}", user.id]
+                  ["#{user.additional_data.first_name} #{user.additional_data.last_name}", user.id]
+                end
               end
             end
 
@@ -36,8 +38,15 @@ module Decidim
               ]
             end
 
+            def highlighted_options
+              [
+                [t("highlighted_yes", scope: "decidim.volunteering.news.admin.news.filters"), false],
+                [t("highlighted_no", scope: "decidim.volunteering.news.admin.news.filters"), true]
+              ]
+            end
+
             def filters
-              [:decidim_author_id_eq, :title_eq, :published_at_null]
+              [:decidim_author_id_eq, :title_eq, :published_at_null, :highlight_position_null]
             end
 
             def collection

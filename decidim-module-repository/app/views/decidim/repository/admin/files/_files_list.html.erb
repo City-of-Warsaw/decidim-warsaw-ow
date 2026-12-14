@@ -34,6 +34,7 @@
                            t("copy_link", scope: "decidim.admin.repository.files.actions.copy_link"),
                            class: "action-icon--copy",
                            data: {
+                             "controller" => "clipboard-copy",
                              "clipboard-copy" => "#file-#{file.id}",
                              "clipboard-content" => active_storage_blob_url(file.file),
                              "clipboard-copy-label" => t("copied", scope: "decidim.admin.repository.files.actions.copy_link"),

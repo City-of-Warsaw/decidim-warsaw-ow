@@ -35,7 +35,20 @@ module Decidim
 
         initializer "decidim_admin.add_routes" do
           Rails.application.routes.append do
-            mount Decidim::Admin::Officializations::AdminEngine, at: "/"
+            Decidim::AdminDashboardRoutes.constrain(self) do
+              extend Decidim::Routes::LocaleRedirects
+              scope "/:locale", **locale_scope_options do
+                mount Decidim::Admin::Officializations::AdminEngine, at: "/"
+              end
+            end
+          end
+        end
+
+        initializer "decidim_admin.officializations_export_routes" do
+          Decidim::Admin::Engine.routes do
+            Decidim::AdminDashboardRoutes.constrain(self) do
+              get "officializations/export", to: "officializations#export", as: :export_officializations
+            end
           end
         end
 

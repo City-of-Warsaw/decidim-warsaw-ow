@@ -114,7 +114,7 @@ module Decidim
           end
 
           def delete_answers
-            @questionnaire.answers.destroy_all
+            @questionnaire.responses.destroy_all
           end
 
           def internal_registration?

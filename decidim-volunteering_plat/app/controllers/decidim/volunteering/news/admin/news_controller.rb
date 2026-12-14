@@ -84,7 +84,7 @@ module Decidim
           def clone
             enforce_permission_to(:create, :news)
             original = news
-            attributes = original.attributes.except("id", "slug", "created_at", "updated_at", "published_at")
+            attributes = original.attributes.except("id", "slug", "created_at", "updated_at", "published_at", "highlight_position")
             @form = form(Decidim::Volunteering::News::Admin::NewsForm).from_params(attributes)
             render :new
           end
@@ -156,7 +156,7 @@ module Decidim
           def news
             return Decidim::Volunteering::News::News.new unless params[:id]
 
-            @news ||= collection.where(slug: params[:id]).first
+            @news ||= collection.find(params[:id])
           end
 
           def trashable_deleted_resource_type

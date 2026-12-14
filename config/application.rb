@@ -18,14 +18,23 @@ Bundler.require(*Rails.groups)
 module DecidimWarsawOw
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 6.1
+    config.load_defaults 8.1
 
     # Enable Rack::Attack middleware for rate limiting
     config.middleware.use Rack::Attack
 
-    # Fall back to Polish content when a translation is not available in the requested locale.
-    # This ensures all content is visible in the English version even without an English translation.
-    config.i18n.fallbacks = { en: [:pl] }
+    # English falls back to Polish so unfinished English copy still shows Polish text.
+    # Polish falls back to English so new Decidim strings render before they are translated.
+    config.i18n.fallbacks = { en: [:pl], pl: [:en] }
+
+    # Identity documents stay readable while older rows are still plaintext.
+    # Keep both flags until profile-name backfill has been checked on production.
+    # A later deploy turns them off. Turning them off earlier hides every column that is still plaintext.
+    config.active_record.encryption.primary_key = ENV["ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY"]
+    config.active_record.encryption.deterministic_key = ENV["ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY"]
+    config.active_record.encryption.key_derivation_salt = ENV["ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT"]
+    require_relative "../lib/decidim/admin_dashboard_routes"
+    require_relative "../lib/decidim/public_locale_mount"
 
     # Configuration for the application, engines, and railties goes here.
     #

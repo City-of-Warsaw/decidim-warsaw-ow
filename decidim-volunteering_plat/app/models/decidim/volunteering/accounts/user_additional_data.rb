@@ -5,6 +5,7 @@ module Decidim::Volunteering::Accounts
     include Decidim::HasAttachments
     include Decidim::HasUploadValidations
     include Decidim::VolunteeringPlat::UserHelper
+    include Decidim::Volunteering::Ransackable
 
     belongs_to :organization, class_name: "Decidim::Organization", foreign_key: "decidim_organization_id"
     belongs_to :user, class_name: "Decidim::User", foreign_key: "decidim_user_id"
@@ -15,6 +16,11 @@ module Decidim::Volunteering::Accounts
                foreign_key: "decidim_volunteering_partner_organization_id",
                optional: true
 
+    has_many :profile_name_blind_indexes,
+             class_name: "Decidim::Volunteering::Accounts::ProfileNameBlindIndex",
+             foreign_key: "decidim_volunteering_user_additional_data_id",
+             dependent: :delete_all
+
     has_many :user_additional_data_languages,
              class_name: "Decidim::Volunteering::Accounts::UserAdditionalDataLanguage",
              foreign_key: "decidim_volunteering_user_additional_data_id",
@@ -23,6 +29,35 @@ module Decidim::Volunteering::Accounts
     has_one_attached :identification_photo
     validates_upload :identification_photo, uploader: Decidim::AvatarUploader
 
+    # Deterministic so uniqueness and exact lookups keep working during and after backfill.
+    encrypts :pesel, deterministic: true
+    encrypts :passport_number, deterministic: true
+    encrypts :residence_card_number, deterministic: true
+
+    # Address is not used in SQL filters or sorting, so each write gets a fresh initialization vector.
+    encrypts :street_name
+    encrypts :building_no
+    encrypts :apartment_no
+    encrypts :postal_code
+    encrypts :city
+
+    # The column is text so the ciphertext fits. Declaring the date type first makes the
+    # encryption decorator cast decrypted and legacy plaintext values back to Date.
+    attribute :birth_date, :date
+    encrypts :birth_date
+    encrypts :phone_number
+    encrypts :guardian_consent_email
+    encrypts :first_name, :last_name
+
+    # Normalization stays off the attribute type. Rails `normalizes` wraps the encrypted type and
+    # drops the plaintext value from extended queries, so legacy rows would no longer match.
+    before_validation :normalize_identity_documents
+    before_validation :normalize_address_fields
+    before_validation :normalize_birth_date_and_phone
+    before_validation :normalize_guardian_consent_email
+    before_validation :normalize_profile_names
+    after_save :refresh_profile_name_blind_index, if: :refresh_profile_name_blind_index?
+
     validates :pesel, uniqueness: true, allow_nil: true, allow_blank: true
 
     # Update profile data in all user's volunteer applications when profile changes
@@ -30,6 +65,87 @@ module Decidim::Volunteering::Accounts
 
     # Field migrated indicates whether user account was created during data migration
     # from old platform. It's set to true during migration process, null/false for new users
+
+    IDENTITY_DOCUMENT_ATTRIBUTES = %i[pesel passport_number residence_card_number].freeze
+    ADDRESS_ATTRIBUTES = %i[street_name building_no apartment_no postal_code city].freeze
+    BIRTH_DATE_AND_PHONE_ATTRIBUTES = %i[birth_date phone_number].freeze
+    GUARDIAN_CONSENT_EMAIL_ATTRIBUTES = %i[guardian_consent_email].freeze
+    PROFILE_NAME_ATTRIBUTES = %i[first_name last_name].freeze
+
+    def self.ransackable_attributes(_auth_object = nil)
+      super.grep_v(/\A(?:phone_number|guardian_consent_email|first_name|last_name)\z/)
+    end
+
+    # Passport and residence card numbers are stored in upper case so lookups match either spelling.
+    def self.normalize_identity_document(attribute, value)
+      stripped = value.to_s.strip
+      return if stripped.blank?
+
+      attribute.to_sym == :pesel ? stripped : stripped.upcase
+    end
+
+    # Blank address text is stored as NULL. Any other value is kept, including its original case.
+    def self.normalize_address_value(value)
+      return if value.nil?
+
+      text = value.to_s
+      text.blank? ? nil : text
+    end
+
+    # A blank birth date is stored as NULL. Any other value stays a Date so a second
+    # backfill does not treat the decrypted date as a new string.
+    def self.normalize_birth_date(value)
+      return if value.blank?
+
+      value.to_date
+    end
+
+    def normalize_identity_documents
+      self.pesel = self.class.normalize_identity_document(:pesel, pesel)
+      self.passport_number = self.class.normalize_identity_document(:passport_number, passport_number)
+      self.residence_card_number = self.class.normalize_identity_document(:residence_card_number, residence_card_number)
+    end
+
+    def normalize_address_fields
+      self.class::ADDRESS_ATTRIBUTES.each do |attribute|
+        value = public_send(attribute)
+        normalized = self.class.normalize_address_value(value)
+        next if normalized == value
+
+        public_send("#{attribute}=", normalized)
+      end
+    end
+
+    def normalize_birth_date_and_phone
+      normalized_date = self.class.normalize_birth_date(birth_date)
+      self.birth_date = normalized_date unless normalized_date == birth_date
+
+      normalized_phone = self.class.normalize_address_value(phone_number)
+      self.phone_number = normalized_phone unless normalized_phone == phone_number
+    end
+
+    def normalize_guardian_consent_email
+      normalized = self.class.normalize_address_value(guardian_consent_email)
+      self.guardian_consent_email = normalized unless normalized == guardian_consent_email
+    end
+
+    def normalize_profile_names
+      self.class::PROFILE_NAME_ATTRIBUTES.each do |attribute|
+        value = public_send(attribute)
+        normalized = self.class.normalize_address_value(value)
+        next if normalized == value
+
+        public_send("#{attribute}=", normalized)
+      end
+    end
+
+    def refresh_profile_name_blind_index?
+      previously_new_record? || saved_change_to_first_name? || saved_change_to_last_name?
+    end
+
+    def refresh_profile_name_blind_index
+      ProfileNameBlindIndex.rebuild_for(self)
+    end
 
     def age
       return nil if birth_date.blank?
@@ -225,28 +341,31 @@ module Decidim::Volunteering::Accounts
 
     private
 
-    # Encrypt MFA code using Rails secret
+    # Encrypt MFA code using Rails secret.
+    # Digest and serializer stay pinned to the Rails 7.2 defaults so existing
+    # mfa_secret_encrypted values still decrypt after load_defaults 8.1.
     def encrypt_mfa(code)
       return nil if code.nil?
 
-      crypt = ActiveSupport::MessageEncryptor.new(
-        Rails.application.secret_key_base[0..31],
-        cipher: 'aes-256-gcm'
-      )
-      crypt.encrypt_and_sign(code)
+      mfa_encryptor.encrypt_and_sign(code)
     end
 
     # Decrypt MFA code
     def decrypt_mfa(encrypted_code)
       return nil if encrypted_code.nil?
 
-      crypt = ActiveSupport::MessageEncryptor.new(
-        Rails.application.secret_key_base[0..31],
-        cipher: 'aes-256-gcm'
-      )
-      crypt.decrypt_and_verify(encrypted_code)
+      mfa_encryptor.decrypt_and_verify(encrypted_code)
     rescue ActiveSupport::MessageEncryptor::InvalidMessage
       nil
+    end
+
+    def mfa_encryptor
+      ActiveSupport::MessageEncryptor.new(
+        Rails.application.secret_key_base[0..31],
+        cipher: "aes-256-gcm",
+        digest: "SHA256",
+        serializer: :json_allow_marshal
+      )
     end
 
     # Check if any profile data that should be synchronized to applications has changed
@@ -276,12 +395,16 @@ module Decidim::Volunteering::Accounts
       update_attributes[:passport_number] = passport_number if saved_change_to_passport_number?
       update_attributes[:residence_card_number] = residence_card_number if saved_change_to_residence_card_number?
 
-      # Update all user's offer applications with the changed data
-      if update_attributes.any?
-        Decidim::Volunteering::Offers::OfferApplication
-          .where(decidim_user_id: user.id)
-          .update_all(update_attributes)
-      end
+      # update! encrypts the copied columns and refreshes the name index. update_all would store plaintext.
+      return if update_attributes.empty?
+
+      update_attributes[:birth_date] = birth_date&.to_s if update_attributes.key?(:birth_date)
+
+      Decidim::Volunteering::Offers::OfferApplication
+        .where(decidim_user_id: user.id)
+        .find_each do |application|
+          application.update!(update_attributes)
+        end
     end
   end
 end

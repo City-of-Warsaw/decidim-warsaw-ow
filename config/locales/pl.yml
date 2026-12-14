@@ -30,6 +30,10 @@
 # available at https://guides.rubyonrails.org/i18n.html.
 
 pl:
+    activemodel:
+        attributes:
+            taxonomy:
+                name: Nazwa taksonomii
     date:
         formats:
             default: "%d.%m.%Y"
@@ -62,17 +66,72 @@ pl:
             actions:
                 user:
                     new: Nowy użytkownik
+            admin_terms:
+                show:
+                    title: Warunki użytkowania dla administratorów
             dashboard:
                 pending_moderations:
                     announcement:
                         one: Masz %{count} oczekującą moderację
                         other: Masz %{count} oczekujących moderacji
+                show:
+                    title: Panel
+            logs:
+                index:
+                    title: Logi administratora
             menu:
                 see_site: Powrót do portalu
             table:
                 actions: Akcje
+            taxonomies:
+                actions:
+                    actions: Działania
+                    destroy: Usuń
+                    edit: Edytuj
+                    filters: Zastosuj filtry
+                breadcrumb:
+                    edit: Edytuj taksonomię
+                    new: Nowa taksonomia
+                count: Powiązane zasoby
+                create:
+                    invalid: Wystąpił problem podczas tworzenia taksonomii.
+                    success: Taksonomia została pomyślnie utworzona.
+                destroy:
+                    invalid: Wystąpił problem podczas usuwania taksonomii.
+                    success: Taksonomia została pomyślnie usunięta.
+                edit:
+                    back: Wstecz
+                    description: Elementy tej taksonomii będą wykorzystywane do klasyfikowania lub filtrowania zasobów, takich jak przestrzenie partycypacyjne lub komponenty. Przeciągaj i upuszczaj elementy, aby zmienić ich kolejność na liście.
+                    new_item: Nowy element
+                    no_items: Obecnie ta taksonomia nie zawiera żadnych elementów. Utwórz tutaj listę elementów służących do klasyfikowania lub filtrowania zasobów, takich jak przestrzenie partycypacyjne lub komponenty. Elementy mogą być zagnieżdżone na maksymalnie trzech poziomach.
+                    subtitle: Elementy taksonomii „%{taxonomy_name}”
+                    title: Edytuj taksonomię „%{taxonomy_name}”
+                    update: Aktualizuj
+                filters:
+                    search_placeholder: Szukaj
+                index:
+                    description: Taksonomie i filtry umożliwiają administratorom porządkowanie i organizowanie treści. Na przykład można dodać taksonomię zawierającą dzielnice i osiedla miasta, a następnie utworzyć filtry obejmujące wyłącznie dzielnice lub konkretne osiedle.
+                    new_taxonomy: Nowa taksonomia
+                    no_items_found: Nie znaleziono taksonomii spełniających kryteria wyszukiwania.
+                    title: Taksonomie
+                name: Nazwa
+                new:
+                    create: Utwórz taksonomię
+                    title: Nowa taksonomia
+                no_taxonomies: Obecnie nie ma żadnych taksonomii. Utwórz tutaj listę taksonomii i zdefiniuj w każdej z nich elementy służące do klasyfikowania lub filtrowania zasobów.
+                table:
+                    to_next_page: Przeciągnij tutaj, aby przejść do następnej strony
+                    to_prev_page: Przeciągnij tutaj, aby przejść do poprzedniej strony
+                taxonomy_actions:
+                    confirm_destroy: 'Czy na pewno chcesz usunąć %{name}? Spowoduje to również usunięcie wszystkich elementów podrzędnych. UWAGA: Zasoby korzystające z tej taksonomii pozostaną bez zmian, ale utracą powiązanie z nią.'
+                total_filters: Filtry
+                total_items: Elementy taksonomii
+                update:
+                    invalid: Wystąpił problem podczas aktualizowania taksonomii.
+                    success: Taksonomia została pomyślnie zaktualizowana.
             titles:
                 participant_details: Szczegóły uczestnika
+                statistics: Statystyki
             users:
                 new:
                     title: Tworzenie nowego użytkownika
@@ -86,6 +145,10 @@ pl:
         core:
             actions:
                 unauthorized: Nie masz uprawnień do wykonania tej akcji
+        forms:
+            file_help:
+                file:
+                    message_2: Jeśli jest to obraz, najlepiej poziomy i bez tekstu. Platforma docina go automatycznie.
         pages:
             terms_of_service:
                 refuse:

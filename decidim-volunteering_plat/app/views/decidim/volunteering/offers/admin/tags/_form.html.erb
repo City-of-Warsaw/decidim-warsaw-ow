@@ -1,5 +1,5 @@
 <div class="row column">
-    <%= form.text_field :name, placeholder: t("name", scope: "decidim.admin.volunteering.offers.tags"), label_options: { class: "form-label-primary" }, label: t("name", scope: "decidim.admin.volunteering.offers.tags"), maxlength: 100 %>
+    <%= form.text_field :name, placeholder: t("name", scope: "decidim.admin.volunteering.offers.tags"), label_options: { class: "form-label-primary" }, label: t("name", scope: "decidim.admin.volunteering.offers.tags"), maxlength: 100, data: { controller: "character-counter" } %>
 </div>
 
 <div class="row column flex flex-col gap-1">

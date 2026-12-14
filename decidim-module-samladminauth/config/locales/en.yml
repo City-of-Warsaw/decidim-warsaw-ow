@@ -6,6 +6,7 @@ en:
           title: "Administrator Login"
           description: "Sign in through Azure AD using your Active Directory credentials."
           login_button: "Sign in with Azure AD"
+          unavailable: "Azure AD sign-in is not configured in this environment."
           help_text: "You will be redirected to Microsoft login page. After authentication (including MFA) you will return here as a logged in administrator."
           standard_login_text: "Alternatively: "
           standard_login_link: "Standard Decidim login"

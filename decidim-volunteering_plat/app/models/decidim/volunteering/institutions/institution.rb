@@ -6,6 +6,7 @@ module Decidim
 
         include Decidim::HasUploadValidations
         include Decidim::FilterableResource
+        include Decidim::Volunteering::Ransackable
         include Decidim::Loggable
         include Decidim::Searchable
         include Decidim::TranslatableAttributes
@@ -74,7 +75,7 @@ module Decidim
           )
         }
 
-        enum status: {
+        enum :status, {
           new: Enums::InstitutionStatus::NEW,
           confirmed: Enums::InstitutionStatus::CONFIRMED,
           rejected: Enums::InstitutionStatus::REJECTED,
@@ -82,7 +83,7 @@ module Decidim
           requires_cyclic_validation: Enums::InstitutionStatus::REQUIRES_CYCLIC_VALIDATION,
           deleted: Enums::InstitutionStatus::DELETED,
           draft: Enums::InstitutionStatus::DRAFT
-        }, _prefix: true
+        }, prefix: true
 
         # Scopes for versioning system
         scope :main_institutions, -> { where(parent_id: nil) }
@@ -272,7 +273,8 @@ module Decidim
             begin
               destroy!
             rescue NoMethodError => e
-              if e.message.include?("undefined method `id' for nil:NilClass")
+              # Matched by method and receiver: the message text differs between Ruby versions (3.4 changed it).
+              if e.name == :id && e.receiver.nil?
                 Rails.logger.warn "Searchable callback failed for draft institution #{id}: #{e.message}. Using delete instead."
                 # Fall back to delete without callbacks if searchable fails
                 delete

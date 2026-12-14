@@ -6,7 +6,7 @@
           <%= ow_icon "arrow-left", class: "mr-4" %>
           <%= t("back_to_event", scope: "decidim.volunteering.events") %>
         <% end %>
-        <%= decidim_form_for(@form, url: event_registration_path, html: { id: "application-form" }) do |form| %>
+        <%= decidim_form_for(@form, url: event_registration_path, html: { "data-custom-validators": true, id: "application-form" }) do |form| %>
           <div class="grid gap-4">
             <div class="text-center card bg-white rounded px-8 lg:px-14 py-10">
               <h1 class="h5 mb-8"><%= t("application_to_event", scope: "activemodel.attributes.user") %>:</h1>

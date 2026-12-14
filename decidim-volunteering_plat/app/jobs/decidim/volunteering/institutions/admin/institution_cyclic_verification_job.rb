@@ -17,7 +17,7 @@ module Decidim
         # @author System
         # @since 2025-07-04
         # @see config/schedule.yml for job scheduling configuration
-        # @see config/secrets.yml for configuration options
+        # @see config/initializers/decidim.rb for configuration options
         class InstitutionCyclicVerificationJob < ApplicationJob
           queue_as :default
 

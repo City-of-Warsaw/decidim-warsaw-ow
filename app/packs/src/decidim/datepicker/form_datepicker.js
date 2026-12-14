@@ -3,7 +3,8 @@ import { defineCustomElements } from "wc-datepicker/dist/loader";
 import generateDatePicker from "src/decidim/datepicker/generate_datepicker";
 import generateTimePicker from "src/decidim/datepicker/generate_timepicker";
 import { formatInputDate, formatInputTime } from "src/decidim/datepicker/datepicker_functions";
-import { getDictionary } from "src/decidim/i18n";
+import { getDictionary } from "src/decidim/refactor/moved/i18n";
+import { bindDateTimePickerValidation, preserveServerValidationError } from "src/decidim/utils/form_util";
 
 export default function formDatePicker(input) {
 
@@ -19,6 +20,10 @@ export default function formDatePicker(input) {
 
     if (!input.id) {
         input.id = "demo-datepicker"
+    }
+
+    if (input.closest(".datepicker__datepicker-row")) {
+        return;
     }
 
     input.style.display = "none";
@@ -45,17 +50,13 @@ export default function formDatePicker(input) {
     const datepickerContainer = generateDatePicker(input, datepickerDateColumnWrapper, formats);
 
     const form = datepickerContainer.closest('form');
-    const isAbideForm = form && form.dataset.abide === 'true';
 
-    if (isAbideForm) {
-        datepickerContainer.addEventListener('click', event => {
-            if (!event.target.classList.contains('datepicker__pick-calendar')) {
-                return;
-            }
-            const input = row.querySelector('input');
-            input.dispatchEvent(new Event('change', { bubbles: true }));
-        });
-    }
+    datepickerContainer.addEventListener('click', event => {
+        if (!event.target.closest?.('.datepicker__pick-calendar')) {
+            return;
+        }
+        row.querySelector('.datepicker__date-column > input')?.dispatchEvent(new Event('change', { bubbles: true }));
+    });
 
     if (input.type === "datetime-local") {
         const datepickerTimeColumnWrapper = document.createElement("div");
@@ -78,15 +79,12 @@ export default function formDatePicker(input) {
             datepickerTimeColumnWrapper.insertBefore(timeHelpTextContainer, datepickerTimeColumnWrapper.firstElementChild.nextElementSibling);
         }
 
-        if (isAbideForm) {
-            timepickerContainer.addEventListener('click', event => {
-                if (!['datepicker__select-clock', 'datepicker__reset-clock'].some(className => event.target.classList.contains(className))) {
-                    return;
-                }
-                const input = timepickerContainer.closest('.datepicker__time-column').querySelector('input');
-                input.dispatchEvent(new Event('change', { bubbles: true }));
-            });
-        }
+        timepickerContainer.addEventListener('click', event => {
+            if (!event.target.closest?.('.datepicker__select-clock, .datepicker__reset-clock')) {
+                return;
+            }
+            timepickerContainer.closest('.datepicker__time-column')?.querySelector('input')?.dispatchEvent(new Event('change', { bubbles: true }));
+        });
     }
 
     if (!input.getAttribute("hide_help")) {
@@ -105,13 +103,10 @@ export default function formDatePicker(input) {
         document.getElementById(`period_am_${input.id}`).checked = true;
     }
 
-    if (isAbideForm) {
-        $(form).foundation('_reflow', 'abide');
-    }
-
     updateDateTimeInputs(input);
 
-    input.parentElement.querySelectorAll(".form-error").forEach((error) => {
+    const errorScope = input.closest("label") || input.parentElement;
+    errorScope.querySelectorAll(".form-error").forEach((error) => {
         const datepickerRow = document.getElementById(`${input.id}_datepicker_row`);
         const datepickerDateColumn = datepickerRow.querySelector('.datepicker__date-column');
         const datepickerTimeColumn = datepickerRow.querySelector('.datepicker__time-column');
@@ -128,8 +123,13 @@ export default function formDatePicker(input) {
         error.remove();
     });
 
+    preserveServerValidationError(document.getElementById(`${input.id}_date`));
+    preserveServerValidationError(document.getElementById(`${input.id}_time`));
+
+    bindDateTimePickerValidation(form, input);
+
     document.addEventListener('updateDatePickerInputs', event => {
-        const input = event.target.detail;
+        const input = event.detail;
         if (input) {
             updateDateTimeInputs(input);
         }

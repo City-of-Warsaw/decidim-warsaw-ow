@@ -1,3 +1,5 @@
+import {withAdminLocale} from "./locale_path";
+
 export class LocationMapPreview {
     constructor(options = {}) {
         this.mapControllerId = options.mapControllerId;
@@ -118,7 +120,7 @@ export class LocationMapPreview {
     }
 
     get mapController() {
-        return window.Decidim.mapControllers[this.mapControllerId];
+        return $(document.getElementById(this.mapControllerId)).data('map-controller');
     }
 
     get mismatchClassNames() {
@@ -142,7 +144,7 @@ export class LocationMapPreview {
      * @return {Promise<any>}
      */
     async fetchAddressCoordinates() {
-        const url = new URL(location.origin + '/admin/volunteering/utils/geocoding/geocode');
+        const url = new URL(location.origin + withAdminLocale("/admin/volunteering/utils/geocoding/geocode"));
         const searchParams = url.searchParams;
         searchParams.set('street', `${this.streetInput.value} ${this.buildingNumberInput.value}`);
         searchParams.set('city', this.cityInput.value);

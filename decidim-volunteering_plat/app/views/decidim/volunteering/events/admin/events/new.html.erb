@@ -8,7 +8,7 @@
 </div>
 <div class="item__edit item__edit-1col">
   <div class="item__edit-form">
-    <%= decidim_form_for(@form, html: { id: "event-form", class: "form-defaults form new_event" }) do |f| %>
+    <%= decidim_form_for(@form, html: { "data-custom-validators": true, id: "event-form", class: "form-defaults form new_event" }) do |f| %>
       <%= render partial: "decidim/volunteering/events/admin/events/form", object: f %>
       <div class="form-actions item__edit-sticky">
         <div class="item__edit-sticky-container">

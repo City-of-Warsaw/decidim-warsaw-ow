@@ -34,6 +34,8 @@ module Decidim
                   toggle_allow(user&.admin?)
                 in [:admin, :volunteering_offers, :delete]
                   toggle_allow(user&.admin?)
+                in [:admin, :volunteering_offers, :export]
+                  toggle_allow(user&.admin?)
                 in [:admin, :offers_categories, :manage]
                   toggle_allow(user&.admin?)
                 in [:admin, :questionnaire, :update]
@@ -89,6 +91,8 @@ module Decidim
           end
 
           def controls_user_permissions?
+            return false unless user
+
             user.admin? || user.roles.include?("vplat_organizer")
           end
 

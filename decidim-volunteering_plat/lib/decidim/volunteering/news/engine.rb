@@ -21,7 +21,12 @@ module Decidim
 
         initializer "decidim_news.add_routes" do
           Rails.application.routes.append do
-            mount Decidim::Volunteering::News::Engine, at: "/"
+            extend Decidim::Routes::LocaleRedirects
+            scope "/:locale", **locale_scope_options do
+              mount Decidim::Volunteering::News::Engine, at: "/"
+            end
+            get "/aktualnosci", to: redirect(&locale_redirector("/aktualnosci"))
+            get "/aktualnosci/*rest", to: redirect { |params, request| locale_redirector("/aktualnosci/#{params[:rest]}").call(params, request) }
           end
         end
 

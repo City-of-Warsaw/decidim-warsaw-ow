@@ -1,7 +1,9 @@
 import {createFormFieldChangeConfirmationHandler} from "./form_field_change_confirmation_handler";
+import {refreshControlValidation} from "../offer_form_helpers";
 import {OfferFormHandler} from "./offer_form_handler";
 import {PositionsFormHandler} from "./positions_form_handler";
 import {VolunteersManagementModulesFormHandler} from "./volunteers_management_modules_form_handler";
+import FormValidator from "src/decidim/controllers/form_validator/form_validator"
 
 export const RegistrationMethodType = Object.freeze({
   DecidimForm: 'decidim_form',
@@ -53,8 +55,15 @@ export class RegistrationMethodFormHandler extends OfferFormHandler {
    */
   registrationUrlInput
 
+  /**
+   * @private
+   * @type {FormValidator}
+   */
+  formValidator
+
   constructor(options = {}) {
     super();
+    this.formValidator = Stimulus.getControllerForElementAndIdentifier(this.form, 'form-validator').formValidator;
     this.options = options;
     this.initializeElements();
     this.bind();
@@ -160,8 +169,8 @@ export class RegistrationMethodFormHandler extends OfferFormHandler {
     this.registrationEmailInput.required = selected;
     if (!selected) {
       this.registrationEmailInput.value = '';
-      $(this.form).foundation('validateInput', $(this.registrationEmailInput));
     }
+    refreshControlValidation(this.formValidator, [this.registrationEmailInput], { ignore: !selected });
   }
 
   /**
@@ -173,8 +182,8 @@ export class RegistrationMethodFormHandler extends OfferFormHandler {
     this.registrationUrlInput.required = selected;
     if (!selected){
       this.registrationUrlInput.value = '';
-      $(this.form).foundation('validateInput', $(this.registrationUrlInput));
     }
+    refreshControlValidation(this.formValidator, [this.registrationUrlInput], { ignore: !selected });
   }
 }
 

@@ -35,7 +35,7 @@ module Decidim
           self.telephone_number = current_user&.additional_data&.phone_number
           self.questionnaire = Decidim::Volunteering::Events::QuestionnaireForm.from_model(event.questionnaire)
           questionnaire.responses = event.questionnaire.questions.map do |question|
-            Decidim::Volunteering::Events::AnswerForm.from_model(Decidim::Forms::Answer.new(question:))
+            Decidim::Volunteering::Events::ResponseForm.from_model(Decidim::Forms::Response.new(question:))
           end
         end
 

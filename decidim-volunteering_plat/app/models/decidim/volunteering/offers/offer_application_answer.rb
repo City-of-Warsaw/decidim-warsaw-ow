@@ -8,7 +8,7 @@ module Decidim
                    class_name: "Decidim::Volunteering::Offers::OfferApplication",
                    foreign_key: "decidim_volunteering_offer_applications_id"
         belongs_to :forms_answer,
-                   class_name: "Decidim::Forms::Answer",
+                   class_name: "Decidim::Forms::Response",
                    foreign_key: "decidim_forms_answer_id"
       end
     end

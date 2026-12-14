@@ -5,7 +5,7 @@ module Decidim
   module Cms
     module Navigations
       def self.version
-        "0.29.1"
+        "0.32.2"
       end
     end
   end

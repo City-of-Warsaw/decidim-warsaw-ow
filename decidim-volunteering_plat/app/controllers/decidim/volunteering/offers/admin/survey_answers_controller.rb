@@ -6,7 +6,7 @@ module Decidim
       module Admin
         class SurveyAnswersController < ApplicationController
 
-          include Decidim::Forms::Admin::Concerns::HasQuestionnaireAnswers
+          include Decidim::Forms::Admin::Concerns::HasQuestionnaireResponses
 
           helper_method :offer, :survey
 
@@ -27,7 +27,7 @@ module Decidim
           def export_all_answers
             enforce_permission_to(:index, :offer_survey_answers, offer:)
             
-            return redirect_back(fallback_location: index_offer_survey_path(offer, survey)) if survey.questionnaire.answers.empty?
+            return redirect_back(fallback_location: index_offer_survey_path(offer, survey)) if survey.questionnaire.responses.empty?
             
             format = params[:format]&.downcase || 'csv'
             
@@ -94,7 +94,7 @@ module Decidim
             index_offer_survey_path(offer, survey)
           end
 
-          def questionnaire_participant_answers_url(session_token)
+          def questionnaire_participant_responses_url(session_token)
             show_offer_survey_path(offer, survey, { session_token: })
           end
 
@@ -112,6 +112,10 @@ module Decidim
 
           def participant(answer)
             Decidim::Volunteering::Offers::Admin::QuestionnaireParticipantPresenter.new(participant: answer)
+          end
+
+          def current_idx
+            participant_ids.index(params[:session_token])
           end
         end
       end

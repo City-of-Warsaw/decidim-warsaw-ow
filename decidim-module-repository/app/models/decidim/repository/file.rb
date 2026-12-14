@@ -8,6 +8,14 @@ module Decidim
       MAX_MULTIPLE_UPLOADS_FILE = 10
 
       include Decidim::FilterableResource
+
+      def self.ransackable_attributes(_auth_object = nil)
+        authorizable_ransackable_attributes
+      end
+
+      def self.ransackable_associations(_auth_object = nil)
+        authorizable_ransackable_associations
+      end
       include Decidim::HasUploadValidations
       include Decidim::Loggable
       include Decidim::Searchable

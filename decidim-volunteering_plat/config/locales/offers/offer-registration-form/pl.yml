@@ -67,3 +67,5 @@ pl:
                 between_min_and_max: Liczebność grupy musi być pomiędzy %{min} a %{max}
             offer_positions:
                 required: Co najmniej jedno stanowisko musi być wybrane
+            birth_date:
+                minimum_age: "Nie spełniasz wymaganego wieku. Ta oferta jest przeznaczona dla osób, które ukończyły %{age} lat."

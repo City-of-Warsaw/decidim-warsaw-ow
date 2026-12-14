@@ -35,7 +35,7 @@ module Decidim
         def remove_questionnaire_answers!
           return unless event_application.event.questionnaire
 
-          Decidim::Forms::Answer.where(
+          Decidim::Forms::Response.where(
             user: event_application.user,
             questionnaire: event_application.event.questionnaire
           ).destroy_all

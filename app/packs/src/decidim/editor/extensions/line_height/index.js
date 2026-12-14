@@ -42,17 +42,17 @@ export const LineHeight = Extension.create({
                                     return false;
                                 }
 
-                                return this.options.types.every((type) =>
-                                        commands.updateAttributes(type, {lineHeight: height})
-                                );
+                                return this.options.types
+                                        .map((type) => commands.updateAttributes(type, {lineHeight: height}))
+                                        .some((response) => response);
                             },
 
             unsetLineHeight:
                     () =>
                             ({commands}) => {
-                                return this.options.types.every((type) =>
-                                        commands.resetAttributes(type, "lineHeight")
-                                );
+                                return this.options.types
+                                        .map((type) => commands.resetAttributes(type, "lineHeight"))
+                                        .some((response) => response);
                             },
         };
     },

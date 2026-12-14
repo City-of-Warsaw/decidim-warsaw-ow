@@ -4,11 +4,11 @@ source "https://rubygems.org"
 
 ruby RUBY_VERSION
 
-gem "decidim", "0.29.1"
-# gem "decidim-conferences", "0.29.1"
-# gem "decidim-design", "0.29.1"
-# gem "decidim-initiatives", "0.29.1"
-# gem "decidim-templates", "0.29.1"
+gem "decidim", "0.32.2"
+# gem "decidim-conferences", "0.32.2"
+# gem "decidim-design", "0.32.2"
+# gem "decidim-initiatives", "0.32.2"
+# gem "decidim-templates", "0.32.2"
 
 gem "decidim-bulletin", path: "./decidim-module-bulletin"
 gem "decidim-forms-extended", path: "./decidim-forms-extended"
@@ -38,7 +38,7 @@ gem "sentry-ruby"
 gem "stackprof"
 
 gem "gus_bir1"
-gem "sidekiq"
+gem "sidekiq", "~> 7.3", ">= 7.3.10"
 gem "sidekiq-cron"
 gem "sidekiq-status"
 
@@ -57,10 +57,10 @@ group :development, :test do
   gem "byebug", "~> 11.0", platform: :mri
 
   gem "brakeman", "~> 6.1"
-  gem "decidim-dev", "0.29.1"
-  gem "net-imap", "~> 0.2.3"
+  gem "decidim-dev", "0.32.2"
+  gem "net-imap", "~> 0.5.0"
   gem "net-pop", "~> 0.1.1"
-  gem "net-smtp", "~> 0.3.1"
+  gem "net-smtp", "~> 0.5.0"
 end
 
 group :development do

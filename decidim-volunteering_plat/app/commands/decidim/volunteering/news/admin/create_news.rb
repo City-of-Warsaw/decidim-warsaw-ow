@@ -46,7 +46,8 @@ module Decidim
               meta_description: form.meta_description,
               organization: @organization,
               author: @user,
-              status: :active
+              status: :active,
+              highlight_position: form.highlight_position
             }.merge(
               attachment_attributes(:featured_image)
             )

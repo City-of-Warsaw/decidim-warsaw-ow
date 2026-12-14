@@ -1,11 +1,12 @@
-export function hoursMinutesValidator(
-    $el,
-    required
-) {
-    if (!$el.val()) return true;
+import { registerAbideValidator } from "./register_abide_validator";
+
+export function hoursMinutesValidator(element) {
+    if (!element.value) {
+        return true;
+    }
     const pattern = /^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$/;
 
-    return pattern.test($el.val());
+    return pattern.test(element.value);
 }
 
-Foundation.Abide.defaults.validators['hoursMinutes'] = hoursMinutesValidator;
+registerAbideValidator("hoursMinutes", hoursMinutesValidator);

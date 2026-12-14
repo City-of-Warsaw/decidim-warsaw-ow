@@ -1,13 +1,12 @@
-export function krsValidator(
-        $el,
-        required
-) {
-    if (!$el.val()) {
-        return true
+import { registerAbideValidator } from "./register_abide_validator";
+
+export function krsValidator(element) {
+    if (!element.value) {
+        return true;
     }
     const pattern = /^\d{10}$/;
 
-    return pattern.test($el.val());
+    return pattern.test(element.value);
 }
 
-Foundation.Abide.defaults.validators['krs'] = krsValidator;
+registerAbideValidator("krs", krsValidator);

@@ -49,13 +49,48 @@ module Decidim
         }
 
         def self.ransackable_attributes(_auth = nil)
-          super + ["registrations_count"]
+          authorizable_ransackable_attributes
         end
 
-        enum status: { upcoming: "upcoming", in_progress: "in_progress", finished: "finished" }, _prefix: true
+        def self.ransackable_associations(_auth = nil)
+          authorizable_ransackable_associations
+        end
+
+        enum :status, { upcoming: "upcoming", in_progress: "in_progress", finished: "finished" }, prefix: true
 
         ransacker :registrations_count, type: :integer do
           Arel.sql("registrations_count")
+        end
+
+        # List status from requirement 3.3.37. The persisted status column follows
+        # the event date range and is updated by a cron job, so the admin list
+        # must not filter or sort on that column.
+        ransacker :status, type: :string do
+          Arel.sql(list_status_sql)
+        end
+
+        def self.list_status_sql
+          table = connection.quote_table_name(table_name)
+          blocks = connection.quote_table_name("decidim_volunteering_offer_event_blocks")
+          now = connection.quote(Time.current)
+          zone = connection.quote(Time.zone.tzinfo.identifier)
+          end_time = <<~SQL.squish
+            COALESCE(
+              (SELECT MAX(event_blocks.end_at)
+               FROM #{blocks} event_blocks
+               WHERE event_blocks.decidim_volunteering_offer_event_id = #{table}.id
+                 AND event_blocks.end_at IS NOT NULL),
+              ((#{table}.end_date + TIME '23:59:59.999999') AT TIME ZONE #{zone})
+            )
+          SQL
+
+          <<~SQL.squish
+            CASE
+              WHEN #{end_time} <= #{now} THEN 'finished'
+              WHEN #{table}.sign_up_start_date > #{now} THEN 'upcoming'
+              ELSE 'in_progress'
+            END
+          SQL
         end
 
         ransacker :title, formatter: proc { |v| v.mb_chars.downcase.to_s } do |parent|
@@ -288,6 +323,16 @@ module Decidim
           return false unless end_time
 
           Time.current >= end_time
+        end
+
+        # Upcoming before registration opens, in progress from the opening of
+        # registration until the event ends, finished once the event has ended.
+        # For an event with blocks the end is the latest block end time.
+        def list_status
+          return "finished" if finished?
+          return "upcoming" unless registration_started?
+
+          "in_progress"
         end
 
         def in_progress?

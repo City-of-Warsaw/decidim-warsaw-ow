@@ -7,8 +7,8 @@ module Decidim
         module FormHelper
 
           QUESTION_TYPE = {
-            short_answer: { icon_name: "short-text", background: "bg-[#00B1D11A]" },
-            long_answer: { icon_name: "long-text", background: "bg-[#000A5A0D]" },
+            short_response: { icon_name: "short-text", background: "bg-[#00B1D11A]" },
+            long_response: { icon_name: "long-text", background: "bg-[#000A5A0D]" },
             single_option: { icon_name: "single-choice", background: "bg-[#FDC41F1A]" },
             multiple_option: { icon_name: "multiple-choice", background: "bg-[#FF00001A]" },
             files: { icon_name: "attachment", background: "bg-neutral-25" },

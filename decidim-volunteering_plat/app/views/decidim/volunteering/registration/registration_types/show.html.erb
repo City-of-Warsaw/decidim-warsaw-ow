@@ -16,7 +16,7 @@
 
   <div class="user-registration__types">
     <div class="user-registration__types-wrapper">
-      <% if Rails.application.secrets.registration[:volunteer_disabled] == true %>
+      <% if ActiveModel::Type::Boolean.new.cast(ENV.fetch("VOLUNTEER_REGISTRATION_DISABLED", "false")) %>
         <div class="user-registration__type user-registration__type--disabled ow-card opacity-60 cursor-not-allowed">
           <%= image_tag asset_pack_path("media/images/register_volounteer.svg"),
               alt: t("decidim.volunteering.registration.select.sign_up.volunteer.subtitle"),

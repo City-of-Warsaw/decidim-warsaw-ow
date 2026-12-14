@@ -57,7 +57,7 @@ module Decidim
         def can_enter_documents?
           return unless permission_action.action == :enter && permission_action.subject == :documents
 
-          return unless application&.offer && (%w(accepted resignation).member?(application.application_status) || application&.completed?)
+          return unless application&.offer && (%w(accepted resignation rejected).member?(application.application_status) || application&.completed?)
 
           toggle_allow(user&.volunteer? && application.decidim_user_id == user.id)
         end
@@ -181,7 +181,7 @@ module Decidim
 
           return disallow! unless application.user == user && survey.questionnaire.published?
 
-          allow! unless survey.questionnaire.answered_by?(user)
+          allow! unless survey.questionnaire.responded_by?(user)
         end
 
         def can_withdraw_praise?

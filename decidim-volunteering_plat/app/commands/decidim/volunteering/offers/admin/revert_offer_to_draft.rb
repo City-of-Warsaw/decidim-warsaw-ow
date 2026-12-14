@@ -9,6 +9,7 @@ module Decidim
         # update it with form data, and save it as draft without creating a revision version.
         class RevertOfferToDraft < Decidim::Command
           include ::Decidim::MultipleAttachmentsMethods
+          include Decidim::Volunteering::DocumentCleanup
           include ::Decidim::GalleryMethods
           include ActsAsOfferCrud
           include Decidim::Volunteering::Forms::RegistrationFormCreator

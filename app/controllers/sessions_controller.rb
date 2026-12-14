@@ -50,6 +50,21 @@ class SessionsController < Decidim::Devise::SessionsController
     decidim.root_path
   end
 
+  # Chrome requests this URL on its own. If it was stored as the page to
+  # return to, send the user to the homepage instead.
+  def after_sign_in_path_for(resource)
+    path = super
+    return decidim.root_path if browser_probe_path?(path)
+
+    path
+  end
+
+  def browser_probe_path?(path)
+    URI.parse(path.to_s).path.to_s.start_with?("/.well-known/")
+  rescue URI::InvalidURIError
+    false
+  end
+
   protected
 
   # Check MFA requirement BEFORE Devise processes authentication

@@ -14,6 +14,16 @@ en:
                             one: "I continuously review offers to find what might interest you. In the last 24 hours, a new listing matching your preferences has appeared. Want to take a look?"
                             other: "I continuously review offers to find what might interest you. In the last 24 hours, %{count} new listings matching your preferences have appeared. Want to take a look?"
                         unsubscribe_info: "Remember, you can always change your notification preferences: click the link to remove your current settings, then set up new ones on the Portal! I have many great offers waiting for you."
+                        unsubscribe_info_1: "Just a reminder that you can change your notification preferences at any time: click the link to clear your current settings: "
+                        unsubscribe_info_2: " and set up new ones on the Portal! I have many great offers waiting for you."
+                        unsubscribe_link: click here
+                        institution: Organizer
+                        categories: Categories
+                        view_offer: View offer
+                        view_all_offers: View all offers
+                        showing_first_offers:
+                            one: "Showing the first offer of %{total}."
+                            other: "Showing the first %{count} offers of %{total}."
                         unsubscribe_button: "Remove current notification"
                         unsubscribe_aria: "Click to remove current notification settings"
                         preferences_info: "After removing your current settings, you can configure new notification preferences directly on the Portal."

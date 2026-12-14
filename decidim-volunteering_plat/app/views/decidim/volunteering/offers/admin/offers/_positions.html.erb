@@ -2,7 +2,7 @@
   <% positions_disabled = local_assigns.fetch(:disabled, false) %>
   <div class="offer-positions w-full restricted-controls-width">
     <p class="text-neutral-600 my-4"><%= t("decidim.volunteering.offers.positions_add_subtitle") %></p>
-    <div class="form-error" data-form-error-on="required"><%= t("decidim.volunteering.offers.admin.errors.positions.min") %></div>
+    <div class="form-error" data-group-error-on="required"><%= t("decidim.volunteering.offers.admin.errors.positions.min") %></div>
     <script type="text/template" class="decidim-template">
       <%= fields_for "offer[positions][#{blank_position.to_param}]", blank_position do |position_form| %>
         <%= render "position", form: position_form, id: tabs_id_for_position(blank_position) %>

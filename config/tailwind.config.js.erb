@@ -5,7 +5,7 @@
 // https://docs.decidim.org/en/develop/customize/styles
 //
 
-const { inherit, current, transparent, white } = require("tailwindcss/colors")
+const { inherit, current, transparent, white, neutral } = require("tailwindcss/colors")
 
 const withOpacity =
         (variable) =>
@@ -43,6 +43,7 @@ module.exports = {
                 5: "#F6F8FA"
             },
             neutral: {
+                ...neutral,
                 2: "#F9F9FA",
                 5: "#F9F9FA",
                 25: "#F3F3F4",
@@ -52,13 +53,15 @@ module.exports = {
                 300: "#71717A",
                 400: "#6A6B75",
                 600: "#383A47",
-                800: "#060819"
+                800: "#060819",
+                900: "#040610"
             },
             background: {
                 DEFAULT: "#F3F4F7",
                 2: "#FAFBFC",
                 3: "#EFEFEF",
-                4: "#E4EEFF99" // 60% opacity
+                4: "#E4EEFF99", // 60% opacity
+                5: "#E9E9E9"
             },
             primary: {
                 DEFAULT: withOpacity("--primary-rgb"),
@@ -69,15 +72,13 @@ module.exports = {
                 600: "#375195",
                 800: "#143282"
             },
-            secondary: {
-                DEFAULT: withOpacity("--secondary-rgb"),
-                50: "#E1F8FC",
-                100: "#C3F0F8",
-                200: "#A4E9F5",
-                400: "#68DAEE",
-                600: "#56CBE0",
-                800: "#00B1D1"
-            },
+            secondary: withOpacity("--secondary-rgb"),
+            'secondary-50': "#E1F8FC",
+            'secondary-100': "#C3F0F8",
+            'secondary-200': "#A4E9F5",
+            'secondary-400': "#68DAEE",
+            'secondary-600': "#56CBE0",
+            'secondary-800': "#00B1D1",
             tertiary: {
                 DEFAULT: withOpacity("--tertiary-rgb"),
                 50: "#FFF9EB",

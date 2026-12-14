@@ -17,7 +17,9 @@ module Decidim
 
       initializer "decidim.rest_api.append_routes" do
         Decidim::Admin::Engine.routes do
-          mount AdminEngine => "/rest_api", as: "decidim_admin_rest_api"
+          Decidim::AdminDashboardRoutes.constrain(self) do
+            mount AdminEngine => "/rest_api", as: "decidim_admin_rest_api"
+          end
         end
       end
 

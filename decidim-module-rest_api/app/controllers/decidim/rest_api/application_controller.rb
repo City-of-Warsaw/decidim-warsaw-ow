@@ -31,11 +31,11 @@ module Decidim
       end
 
       def render_not_found
-        render json: { status: 404, message: "Not Found" }, status: :not_found
+        render json: { status: 404, komunikat: "Not Found" }, status: :not_found
       end
 
       def render_unauthorized
-        render json: { status: 401, message: "Unauthorized" }, status: :unauthorized
+        render json: { status: 401, komunikat: "Unauthorized" }, status: :unauthorized
       end
 
       def auth_token
@@ -43,6 +43,13 @@ module Decidim
         return unless authorization_header&.start_with?("Bearer")
 
         authorization_header.split.last
+      end
+
+      private
+
+      # Language of the translated fields, validated by the params schema of the endpoint
+      def response_locale
+        params[:locale].presence || Decidim::PRIMARY_LOCALE
       end
     end
   end

@@ -104,7 +104,7 @@ module Decidim
       end
 
       def clone_answer_options(source_question, target_question)
-        source_question.answer_options.each do |option|
+        source_question.response_options.each do |option|
           new_option = option.dup
           new_option.question = target_question
           new_option.save!

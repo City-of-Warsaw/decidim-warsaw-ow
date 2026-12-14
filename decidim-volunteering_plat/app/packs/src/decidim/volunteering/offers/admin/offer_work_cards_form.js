@@ -3,7 +3,8 @@ import AutoLabelByPositionComponent from "src/decidim/volunteering/shared/admin/
 import createSortList from "src/decidim/admin/sort_list.component"
 import createDynamicFields from "src/decidim/admin/dynamic_fields.component"
 import { validDateFormat, validTimeFormat } from "src/decidim/utils/date_util"
-import { fixTranslatableFieldTab, initializeInputCounter } from "src/decidim/utils/form_util"
+import { fixTranslatableFieldTab, syncFormValidatorInputs } from "src/decidim/utils/form_util"
+import {registerOfferFormValidators} from "./offer_form_validators";
 
 $(() => {
   const wrapperSelector = ".work-card-entries";
@@ -18,9 +19,13 @@ $(() => {
   const workCardEntriesTotalTimeElement = document.getElementById('work-card-entries-total-time');
   const confirmSubmitDialog = Decidim.currentDialogs['confirm-final-save-dialog'];
 
+  const workCardForm = document.querySelector(workCardFormSelector);
+  const formValidator = Stimulus.getControllerForElementAndIdentifier(workCardForm, 'form-validator')?.formValidator;
+  registerOfferFormValidators(formValidator);
+
   confirmSubmitDialog.config.onClose = () => false;
 
-  $(document).on('forminvalid.zf.abide', () => {
+  workCardForm.addEventListener('forminvalid.formvalidator', () => {
     if (confirmSubmitDialog.isOpen) {
       confirmSubmitDialog.close();
     }
@@ -84,7 +89,6 @@ $(() => {
     moveDownFieldButtonSelector: ".move-down-work-card-entry",
     onAddField: (element) => {
       createSortableList();
-      initializeInputCounter(element);
       autoLabelByPosition.run();
       autoButtonsByPosition.run();
       document.dispatchEvent(new CustomEvent("ajax:loaded", {detail: element[0]}));
@@ -94,7 +98,7 @@ $(() => {
       autoLabelByPosition.run();
       autoButtonsByPosition.run();
       updateTimeElement(workCardEntriesTotalTimeElement, formatTime(calculateWorkCardEntriesTotalTime()));
-      element[0].querySelectorAll('input,textarea').forEach((element) => element.setAttribute('data-abide-ignore', ''));
+      element[0].querySelectorAll('input,textarea').forEach((element) => element.setAttribute('data-validator-ignore', ''));
       element[0].remove();
     },
     onMoveUpField: () => {
@@ -185,6 +189,7 @@ $(() => {
 
   function setWorkCardDateFieldsValidators(workCardRow) {
       workCardRow.querySelectorAll('.datepicker__date-column > input').forEach(input => input.setAttribute('data-validator', 'date'));
+      syncFormValidatorInputs(workCardForm);
   }
 
   autoLabelByPosition.run();

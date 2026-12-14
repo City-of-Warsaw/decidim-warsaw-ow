@@ -62,32 +62,20 @@ module Decidim
           attr_reader :form, :offer_event_block
 
           def determine_registrations_to_export
-            case form.export_type
-            when 'selected'
-              if form.selected_ids.any?
-                offer_event_block.offer_event_block_registrations.where(id: form.selected_ids)
-                                .includes(
-                                  offer_application: [user: :additional_data]
-                                )
-                                .joins(offer_application: [user: :additional_data])
-                                .order(
-                                  "decidim_volunteering_user_additional_data.last_name": :asc,
-                                  "decidim_volunteering_user_additional_data.first_name": :asc
-                                )
-              else
-                Decidim::Volunteering::Offers::OfferEventBlockRegistration.none
-              end
-            else # 'all'
-              offer_event_block.offer_event_block_registrations
-                              .includes(
-                                offer_application: [user: :additional_data]
-                              )
-                              .joins(offer_application: [user: :additional_data])
-                              .order(
-                                "decidim_volunteering_user_additional_data.last_name": :asc,
-                                "decidim_volunteering_user_additional_data.first_name": :asc
-                              )
-            end
+            scope = case form.export_type
+                    when 'selected'
+                      return Decidim::Volunteering::Offers::OfferEventBlockRegistration.none if form.selected_ids.empty?
+
+                      offer_event_block.offer_event_block_registrations.where(id: form.selected_ids)
+                    else
+                      offer_event_block.offer_event_block_registrations
+                    end
+
+            Decidim::Volunteering::Accounts::ProfileNameOrder.order_relation(
+              scope.includes(offer_application: [user: :additional_data]),
+              last_name: ->(registration) { registration.offer_application&.user&.additional_data&.last_name },
+              first_name: ->(registration) { registration.offer_application&.user&.additional_data&.first_name }
+            ).includes(offer_application: [user: :additional_data])
           end
         end
       end

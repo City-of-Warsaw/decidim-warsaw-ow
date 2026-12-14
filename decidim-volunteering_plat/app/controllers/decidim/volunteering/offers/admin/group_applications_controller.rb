@@ -42,21 +42,21 @@ module Decidim
           def answer_for_question(question)
             # Find the answer based on application type (user or group)
             answer = if application.user
-                       Decidim::Forms::Answer.where(decidim_user_id: application.user.id)
+                       Decidim::Forms::Response.where(decidim_user_id: application.user.id)
                                              .where(decidim_questionnaire_id: application.offer.questionnaire.id)
                                              .find_by(decidim_question_id: question.id)
                      else
                        # Optimize N+1 query - fetch all answers at once
                        answers = Decidim::Volunteering::Offers::OfferApplicationAnswer.where(decidim_volunteering_offer_applications_id: application.id)
                        answer_ids = answers.pluck(:decidim_forms_answer_id)
-                       Decidim::Forms::Answer.where(id: answer_ids)
+                       Decidim::Forms::Response.where(id: answer_ids)
                                              .find_by(decidim_question_id: question.id)
                      end
             
             return "" unless answer
 
             case question.question_type
-            when "short_answer", "long_answer"
+            when "short_response", "long_response"
               answer.body
             when "files"
               if answer.attachments.any?
@@ -66,7 +66,7 @@ module Decidim
               end
             else
               # Handle choice-based questions (single_option, multiple_option)
-              choices = Decidim::Forms::AnswerChoice.where(decidim_answer_id: answer.id)
+              choices = Decidim::Forms::ResponseChoice.where(decidim_response_id: answer.id)
               choices.map(&:body).join(", ")
             end
           end

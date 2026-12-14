@@ -106,8 +106,12 @@ module Decidim
           "published"
         end
 
-        def self.ransackable_attributes(auth_object = nil)
-          super + %w(status)
+        def self.ransackable_attributes(_auth_object = nil)
+          authorizable_ransackable_attributes + %w(status)
+        end
+
+        def self.ransackable_associations(_auth_object = nil)
+          authorizable_ransackable_associations
         end
 
         def status_label

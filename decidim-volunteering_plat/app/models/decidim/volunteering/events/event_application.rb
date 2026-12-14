@@ -7,6 +7,14 @@ module Decidim
 
         include Decidim::Loggable
 
+        # These columns are not used in SQL filters. organization_name and age stay plaintext.
+        encrypts :first_name, :last_name, :email, :telephone_number, :amenities
+
+        # Rails `normalizes` would wrap the encrypted type and hide plaintext from extended queries.
+        before_validation :normalize_encrypted_personal_data
+
+        ENCRYPTED_PERSONAL_ATTRIBUTES = %i[first_name last_name email telephone_number amenities].freeze
+
         belongs_to :user, foreign_key: "decidim_user_id", class_name: "Decidim::User"
         belongs_to :event, foreign_key: "decidim_volunteering_event_id", class_name: "Decidim::Volunteering::Event"
 
@@ -27,6 +35,18 @@ module Decidim
 
         def self.log_presenter_class_for(_log)
           Decidim::Volunteering::Events::AdminLog::EventApplicationPresenter
+        end
+
+        private
+
+        def normalize_encrypted_personal_data
+          self.class::ENCRYPTED_PERSONAL_ATTRIBUTES.each do |attribute|
+            value = public_send(attribute)
+            normalized = Decidim::Volunteering::Accounts::UserAdditionalData.normalize_address_value(value)
+            next if normalized == value
+
+            public_send("#{attribute}=", normalized)
+          end
         end
       end
     end

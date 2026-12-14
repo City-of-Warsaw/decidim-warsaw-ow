@@ -6,7 +6,6 @@ import AutoLabelByPositionComponent from "src/decidim/admin/auto_label_by_positi
 import createSortList from "src/decidim/admin/sort_list.component"
 import createDynamicFields from "src/decidim/volunteering/shared/registration_dynamic_fields.component"
 import createFieldDependentInputs from "src/decidim/admin/field_dependent_inputs.component"
-import initLanguageChangeSelect from "src/decidim/admin/choose_language"
 
 export default function createEditableQuestionnaireForm(options = {}) {
     const wrapperSelector = ".questionnaire-questions";
@@ -97,7 +96,7 @@ export default function createEditableQuestionnaireForm(options = {}) {
         const autoSelectOptions = createAutoMaxChoicesByNumberOfAnswerOptions(fieldId);
 
         return createDynamicFields({
-            placeholderId: "questionnaire-question-answer-option-id",
+            placeholderId: "questionnaire-question-response-option-id",
             wrapperSelector: `#${fieldId} ${answerOptionsWrapperSelector}`,
             containerSelector: ".questionnaire-question-answer-options-list",
             fieldSelector: answerOptionFieldSelector,
@@ -216,8 +215,6 @@ export default function createEditableQuestionnaireForm(options = {}) {
 
             autoLabelByPosition.run();
             autoButtonsByPosition.run();
-
-            initLanguageChangeSelect($field.find("select.language-change").toArray());
 
             // instead of initialize specific stuff, we send an event, with the DOM fragment we wanna update/refresh/bind
             document.dispatchEvent(new CustomEvent("ajax:loaded", {detail: $field[0]}));

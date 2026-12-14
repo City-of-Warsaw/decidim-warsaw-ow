@@ -73,31 +73,29 @@
             }
         }
 
-        .dropdown-pane {
-            @apply p-1;
+        .dropdown.dropdown__action {
+            @apply p-1 divide-y-0;
 
-            .menu {
-                li {
-                    @apply p-0 text-neutral-600;
+            li {
+                @apply p-0 text-neutral-600;
 
-                    &:not(:last-child):not(.separator) {
-                        @apply border-none;
-                    }
+                &:not(:last-child):not(.separator) {
+                    @apply border-none;
+                }
 
-                    &.separator {
-                        @apply border-b border-neutral-100 my-2 p-0;
-                    }
+                &.separator {
+                    @apply border-b border-neutral-100 my-2 p-0;
+                }
 
-                    &:hover {
-                        @apply bg-neutral-5;
-                    }
+                &:hover {
+                    @apply bg-neutral-5;
+                }
 
-                    a, button {
-                        @apply p-2 flex items-center w-full text-primary-800;
+                a, button {
+                    @apply p-2 flex items-center w-full text-primary-800;
 
-                        svg {
-                            @apply text-neutral-600;
-                        }
+                    svg {
+                        @apply text-neutral-600;
                     }
                 }
             }

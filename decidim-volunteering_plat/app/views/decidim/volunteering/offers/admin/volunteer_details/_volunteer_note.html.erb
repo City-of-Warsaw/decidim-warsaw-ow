@@ -19,7 +19,7 @@
                 <% if @volunteer_note.present? %>
                     <% @form_url = request.path.include?("individual_applications") ? update_volunteer_note_offer_individual_application_path(offer_id: offer.id, id: @volunteer.id, note_id: @volunteer_note.id) : update_volunteer_note_offer_accepted_volunteer_path(offer_id: offer.id, id: @volunteer.id, note_id: @volunteer_note.id) %>
                     <%= decidim_form_for @note_form, url: @form_url, method: :patch, html: { class: "form-defaults" } do |f| %>
-                        <%= f.text_area :note, class: "w-full", label: false, maxlength: 1000 %>
+                        <%= f.text_area :note, class: "w-full", label: false, maxlength: 1000, data: { controller: "character-counter" } %>
                         <div class="flex justify-end">
                             <%= f.submit t("save", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details"), class: "ow-button ow-button-primary" %>
                         </div>
@@ -27,7 +27,7 @@
                 <% else %>
                     <% @form_url = request.path.include?("individual_applications") ? create_volunteer_note_offer_individual_application_path(offer_id: offer.id, id: @volunteer.id) : create_volunteer_note_offer_accepted_volunteer_path(offer_id: offer.id, id: @volunteer.id) %>
                     <%= decidim_form_for @note_form, url: @form_url, method: :post, html: { class: "form-defaults" } do |f| %>
-                        <%= f.text_area :note, class: "w-full", label: false, maxlength: 1000 %>
+                        <%= f.text_area :note, class: "w-full", label: false, maxlength: 1000, data: { controller: "character-counter" } %>
                         <div class="flex justify-end">
                             <%= f.submit t("save", scope: "decidim.volunteering.admin.accepted_volunteers.volunteer_details"), class: "ow-button ow-button-primary" %>
                         </div>
